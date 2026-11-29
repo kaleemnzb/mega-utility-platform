@@ -754,39 +754,52 @@ function standardConversion(data, system) {
 
 /* Indian Rupees and Paise conversion */
 
+
 function rupeeConversion(data) {
 
-  if (data.decimal !== null) {
+  let integer = data.integer;
+  let decimal = data.decimal || "";
 
-    // Currency is limited to two decimal places.
-    // Extra zeroes are accepted; non-zero extra digits are rejected.
+  // Round decimal to two paise digits
+  let paise = Number((decimal + "00").slice(0, 2));
 
-    if (data.decimal.length > 2 &&
-        /[1-9]/.test(data.decimal.slice(2))) {
-      throw new Error(
-        "Rupee conversion supports up to two decimal places. Please round the amount first."
-      );
+  if (decimal.length > 2 && Number(decimal[2]) >= 5) {
+    paise++;
+  }
+
+  // Handle rounding carry
+  if (paise >= 100) {
+    paise = 0;
+
+    let digits = integer.split("");
+
+    for (let i = digits.length - 1; i >= 0; i--) {
+
+      if (digits[i] !== "9") {
+        digits[i] = String(Number(digits[i]) + 1);
+        break;
+      }
+
+      digits[i] = "0";
+
+      if (i === 0) {
+        digits.unshift("1");
+      }
     }
+
+    integer = digits.join("");
   }
 
-  const rupeeWords = integerToWords(data.integer, "indian");
+  const rupeeWords = integerToWords(integer, "indian");
 
-  let paise = 0;
-
-  if (data.decimal !== null) {
-    paise = Number((data.decimal + "00").slice(0, 2));
-  }
-
-  let result = rupeeWords + (data.integer === "1"
-    ? " Rupee"
-    : " Rupees");
+  let result = rupeeWords +
+    (integer === "1" ? " Rupee" : " Rupees");
 
   if (paise > 0) {
 
     result += " and " +
       integerToWords(String(paise), "indian") +
       (paise === 1 ? " Paisa" : " Paise");
-
   }
 
   result += " Only";
@@ -797,6 +810,7 @@ function rupeeConversion(data) {
 
   return result;
 }
+
 
 
 /* =========================================
