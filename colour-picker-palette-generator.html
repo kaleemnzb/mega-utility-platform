@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Colour Picker &amp; Palette Generator — HEX, RGB, HSL &amp; Harmonies</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
+  --surf:#fff;--surf2:#F5F5F5;--txt:#0A0A0A;
+  --txt2:#53565A;--brd:#E6E6E6;--r:10px;
+  --sh:0 1px 4px rgba(0,0,0,.08);--ff:"Open Sans",Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--surf:#1C1C1C;--surf2:#252525;--txt:#F0F0F0;--txt2:#9E9E9E;
+        --brd:#333;--g:#86EB22;--gd:#70C01A;}
+}
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;
+}
+body{font-family:var(--ff);background:var(--surf2);color:var(--txt);min-height:100vh}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--g);outline-offset:2px;border-radius:4px;
+}
+header{background:var(--surf);border-bottom:1px solid var(--brd);
+  padding:0 clamp(16px,4vw,48px);height:54px;display:flex;align-items:center;
+  gap:10px;box-shadow:var(--sh);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.ltxt{font-size:.9rem;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.ltxt em{font-style:normal;font-weight:300}
+.back-hub{font-size:.72rem;font-weight:700;text-decoration:none;color:var(--txt2);
+  background:var(--surf2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px}
+.back-hub:hover{color:var(--txt);border-color:var(--g)}
+.hpill{margin-left:auto;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--surf2);border:1px solid var(--brd);
+  color:var(--txt2);padding:3px 10px;border-radius:20px}
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(14px,2.5vw,24px) clamp(16px,4vw,40px)}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
+.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.cbody{padding:16px}
+.note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
+  padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.picker-row{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+input[type="color"]#nativeColorInput{
+  width:64px;height:48px;border:1px solid var(--brd);border-radius:8px;
+  background:var(--surf2);cursor:pointer;padding:2px}
+.field{margin-bottom:12px;flex:1}
+.field label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;
+  color:var(--txt2);margin-bottom:5px}
+.field input[type="text"],.field select{
+  width:100%;padding:8px 10px;border:1px solid var(--brd);
+  border-radius:7px;background:var(--surf2);color:var(--txt);font-size:.84rem;
+  font-family:Consolas,Monaco,monospace}
+.field select{font-family:var(--ff)}
+.formats-box{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;
+  padding:14px;display:flex;flex-direction:column;gap:10px}
+.fmt-row{background:var(--surf);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fmt-lbl{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--txt2)}
+.fmt-val{font-size:.86rem;font-weight:800;font-family:Consolas,Monaco,monospace;
+  color:var(--txt);margin-top:2px;word-break:break-all}
+.copy-mini{background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);
+  border-radius:6px;padding:5px 9px;font-family:var(--ff);font-size:.7rem;
+  font-weight:700;cursor:pointer;flex-shrink:0}
+.copy-mini:hover{color:var(--txt);border-color:var(--g)}
+.palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.swatch{border:1px solid var(--brd);border-radius:8px;overflow:hidden;
+  background:var(--surf2);cursor:pointer;transition:transform .12s}
+.swatch:hover{transform:translateY(-2px)}
+.swatch-chip{height:84px;width:100%}
+.swatch-meta{padding:8px 10px}
+.swatch-hex{font-size:.82rem;font-weight:800;font-family:Consolas,Monaco,monospace;color:var(--txt)}
+.swatch-role{font-size:.66rem;color:var(--txt2);margin-top:2px}
+textarea#exportCodeOut{
+  width:100%;min-height:110px;padding:10px;border:1px solid var(--brd);
+  border-radius:8px;background:var(--surf2);color:var(--txt);font-size:.78rem;
+  font-family:Consolas,Monaco,monospace;line-height:1.5;margin-top:12px;resize:vertical}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bp{background:var(--g);color:var(--bk);border:none;border-radius:8px;padding:10px 16px;
+  font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp:hover{background:var(--gd)}
+.bs{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 14px;font-family:var(--ff);font-size:.78rem;font-weight:700;cursor:pointer;min-height:40px}
+.bs:hover{background:var(--surf2);color:var(--txt)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ch);color:#fff;padding:9px 18px;border-radius:8px;font-size:.76rem;
+  font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="colour-picker-palette-generator.html" class="logo">
+    <div class="dot"></div>
+    <span class="ltxt">Utilities <em>| Colour Palette</em></span>
+  </a>
+  <a href="index.html" class="back-hub">&larr; All Tools</a>
+  <span class="hpill">100% In-Browser</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chd"><h2>Tool #50 — Colour Picker &amp; Palette Generator (HEX, RGB, HSL &amp; Harmonies)</h2></div>
+    <div class="cbody">
+      <p class="note">Pick any color or paste a HEX value to inspect HEX, RGB, and HSL codes, generate harmonious 5-color palettes, and export CSS variables or JSON locally in your browser.</p>
+
+      <div class="grid2">
+        <div>
+          <div class="picker-row">
+            <input type="color" id="nativeColorInput" value="#86BC25" aria-label="Color Picker"/>
+            <div class="field" style="margin-bottom:0;">
+              <label for="hexInput">HEX Color Code</label>
+              <input type="text" id="hexInput" value="#86BC25" maxlength="7" placeholder="#86BC25"/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="harmonySelect">Palette Harmony Rule</label>
+            <select id="harmonySelect">
+              <option value="analogous" selected>Analogous (±30°)</option>
+              <option value="complementary">Complementary &amp; Tones</option>
+              <option value="triadic">Triadic (120°)</option>
+              <option value="split">Split-Complementary (150° / 210°)</option>
+              <option value="shades">Monochromatic Shades &amp; Tints</option>
+            </select>
+          </div>
+
+          <div class="brow">
+            <button type="button" class="bp" id="randomColorBtn">Random Colour</button>
+            <button type="button" class="bs" id="exportCssBtn">Export CSS Variables</button>
+            <button type="button" class="bs" id="exportJsonBtn">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="formats-box">
+          <div class="fmt-row">
+            <div>
+              <div class="fmt-lbl">HEX</div>
+              <div class="fmt-val" id="outHex">#86BC25</div>
+            </div>
+            <button type="button" class="copy-mini" data-copy="outHex">Copy</button>
+          </div>
+
+          <div class="fmt-row">
+            <div>
+              <div class="fmt-lbl">RGB</div>
+              <div class="fmt-val" id="outRgb">rgb(134, 188, 37)</div>
+            </div>
+            <button type="button" class="copy-mini" data-copy="outRgb">Copy</button>
+          </div>
+
+          <div class="fmt-row">
+            <div>
+              <div class="fmt-lbl">HSL</div>
+              <div class="fmt-val" id="outHsl">hsl(82°, 67%, 44%)</div>
+            </div>
+            <button type="button" class="copy-mini" data-copy="outHsl">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-grid" id="paletteMount"></div>
+
+      <textarea id="exportCodeOut" readonly aria-label="Exported Palette Code"></textarea>
+      <div class="brow">
+        <button type="button" class="bs" id="copyExportBtn">Copy Export Code</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+$(function () {
+  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+  $(document).on("keydown", function (e) {
+    if (e.keyCode === 123) return false;
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  });
+
+  let currentPalette = [];
+  let toastTimer = null;
+
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    $("#toast").text(msg).addClass("show");
+    toastTimer = setTimeout(function () { $("#toast").removeClass("show"); }, 2100);
+  }
+
+  function normalizeHex(str) {
+    let s = String(str || "").trim();
+    if (!s.startsWith("#")) s = "#" + s;
+    if (/^#[0-9A-Fa-f]{3}$/.test(s)) {
+      s = "#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    }
+    return /^#[0-9A-Fa-f]{6}$/.test(s) ? s.toUpperCase() : null;
+  }
+
+  function hexToRgb(hex) {
+    const clean = normalizeHex(hex) || "#86BC25";
+    return {
+      r: parseInt(clean.slice(1, 3), 16),
+      g: parseInt(clean.slice(3, 5), 16),
+      b: parseInt(clean.slice(5, 7), 16)
+    };
+  }
+
+  function rgbToHex(r, g, b) {
+    const to2 = function (n) {
+      return Math.min(255, Math.max(0, Math.round(n))).toString(16).padStart(2, "0");
+    };
+    return ("#" + to2(r) + to2(g) + to2(b)).toUpperCase();
+  }
+
+  function rgbToHsl(r, g, b) {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+      else if (max === gn) h = (bn - rn) / d + 2;
+      else h = (rn - gn) / d + 4;
+      h *= 60;
+    }
+    return {
+      h: Math.round((h + 360) % 360),
+      s: Math.round(s * 100),
+      l: Math.round(l * 100)
+    };
+  }
+
+  function hslToHex(h, s, l) {
+    const hue = ((h % 360) + 360) % 360;
+    const sat = Math.min(100, Math.max(0, s)) / 100;
+    const lig = Math.min(100, Math.max(0, l)) / 100;
+
+    const c = (1 - Math.abs(2 * lig - 1)) * sat;
+    const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+    const m = lig - c / 2;
+
+    let r1 = 0, g1 = 0, b1 = 0;
+    if (hue < 60) { r1 = c; g1 = x; }
+    else if (hue < 120) { r1 = x; g1 = c; }
+    else if (hue < 180) { g1 = c; b1 = x; }
+    else if (hue < 240) { g1 = x; b1 = c; }
+    else if (hue < 300) { r1 = x; b1 = c; }
+    else { r1 = c; b1 = x; }
+
+    return rgbToHex((r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255);
+  }
+
+  function buildHarmonies(baseHex, mode) {
+    const { r, g, b } = hexToRgb(baseHex);
+    const { h, s, l } = rgbToHsl(r, g, b);
+
+    if (mode === "complementary") {
+      return [
+        { hex: hslToHex(h, s, Math.min(92, l + 18)), role: "Light Tint" },
+        { hex: baseHex, role: "Base" },
+        { hex: hslToHex(h, s, Math.max(12, l - 18)), role: "Dark Shade" },
+        { hex: hslToHex(h + 180, s, l), role: "Complement" },
+        { hex: hslToHex(h + 180, Math.max(15, s - 20), Math.min(88, l + 14)), role: "Soft Accent" }
+      ];
+    }
+    if (mode === "triadic") {
+      return [
+        { hex: hslToHex(h - 120, s, l), role: "Triad -120°" },
+        { hex: hslToHex(h, s, Math.min(90, l + 12)), role: "Base Light" },
+        { hex: baseHex, role: "Base" },
+        { hex: hslToHex(h + 120, s, l), role: "Triad +120°" },
+        { hex: hslToHex(h + 120, s, Math.max(15, l - 14)), role: "Triad Dark" }
+      ];
+    }
+    if (mode === "split") {
+      return [
+        { hex: hslToHex(h + 150, s, l), role: "Split +150°" },
+        { hex: hslToHex(h, s, Math.min(90, l + 14)), role: "Base Tint" },
+        { hex: baseHex, role: "Base" },
+        { hex: hslToHex(h, s, Math.max(15, l - 14)), role: "Base Shade" },
+        { hex: hslToHex(h + 210, s, l), role: "Split +210°" }
+      ];
+    }
+    if (mode === "shades") {
+      const steps = [
+        { l: 86, role: "Tint 86%" },
+        { l: 68, role: "Tint 68%" },
+        { l: l, role: "Base" },
+        { l: 32, role: "Shade 32%" },
+        { l: 16, role: "Shade 16%" }
+      ];
+      return steps.map(function (st) {
+        return { hex: hslToHex(h, s, st.l), role: st.role };
+      });
+    }
+    // analogous default
+    return [
+      { hex: hslToHex(h - 30, s, l), role: "Analogous -30°" },
+      { hex: hslToHex(h - 15, s, Math.min(90, l + 6)), role: "Warm Shift" },
+      { hex: baseHex, role: "Base" },
+      { hex: hslToHex(h + 15, s, Math.min(90, l + 6)), role: "Cool Shift" },
+      { hex: hslToHex(h + 30, s, l), role: "Analogous +30°" }
+    ];
+  }
+
+  function renderExport(formatType) {
+    if (!currentPalette.length) return;
+    if (formatType === "json") {
+      $("#exportCodeOut").val(JSON.stringify(currentPalette, null, 2));
+    } else {
+      const lines = [":root {"];
+      currentPalette.forEach(function (item, idx) {
+        lines.push("  --color-" + (idx + 1) + ": " + item.hex + "; /* " + item.role + " */");
+      });
+      lines.push("}");
+      $("#exportCodeOut").val(lines.join("\n"));
+    }
+  }
+
+  function applyColor(hexVal, syncInputs) {
+    const norm = normalizeHex(hexVal);
+    if (!norm) return;
+
+    if (syncInputs) {
+      $("#nativeColorInput").val(norm);
+      $("#hexInput").val(norm);
+    }
+
+    const { r, g, b } = hexToRgb(norm);
+    const { h, s, l } = rgbToHsl(r, g, b);
+
+    $("#outHex").text(norm);
+    $("#outRgb").text("rgb(" + r + ", " + g + ", " + b + ")");
+    $("#outHsl").text("hsl(" + h + "°, " + s + "%, " + l + "%)");
+
+    const mode = $("#harmonySelect").val() || "analogous";
+    currentPalette = buildHarmonies(norm, mode);
+
+    let html = "";
+    currentPalette.forEach(function (item) {
+      html +=
+        '<div class="swatch" data-hex="' + item.hex + '" title="Click to copy ' + item.hex + '">' +
+          '<div class="swatch-chip" style="background:' + item.hex + ';"></div>' +
+          '<div class="swatch-meta">' +
+            '<div class="swatch-hex">' + item.hex + "</div>" +
+            '<div class="swatch-role">' + item.role + "</div>" +
+          "</div>" +
+        "</div>";
+    });
+    $("#paletteMount").html(html);
+    renderExport("css");
+  }
+
+  function copyValue(txt) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        showToast("Copied: " + txt);
+      }).catch(function () {
+        showToast("Clipboard permission blocked");
+      });
+    } else {
+      showToast("Clipboard API unavailable");
+    }
+  }
+
+  $("#nativeColorInput").on("input change", function () {
+    applyColor($(this).val(), true);
+  });
+
+  $("#hexInput").on("input change", function () {
+    const norm = normalizeHex($(this).val());
+    if (norm) {
+      $("#nativeColorInput").val(norm);
+      applyColor(norm, false);
+    }
+  });
+
+  $("#harmonySelect").on("change", function () {
+    applyColor($("#outHex").text(), false);
+  });
+
+  $("#paletteMount").on("click", ".swatch", function () {
+    const h = $(this).data("hex");
+    copyValue(h);
+  });
+
+  $(".copy-mini").on("click", function () {
+    const id = $(this).data("copy");
+    copyValue($("#" + id).text());
+  });
+
+  $("#randomColorBtn").on("click", function () {
+    const randHex = rgbToHex(
+      Math.floor(Math.random() * 256),
+      Math.floor(Math.random() * 256),
+      Math.floor(Math.random() * 256)
+    );
+    applyColor(randHex, true);
+    showToast("Generated random colour " + randHex);
+  });
+
+  $("#exportCssBtn").on("click", function () {
+    renderExport("css");
+    showToast("Exported CSS variables");
+  });
+
+  $("#exportJsonBtn").on("click", function () {
+    renderExport("json");
+    showToast("Exported palette JSON");
+  });
+
+  $("#copyExportBtn").on("click", function () {
+    copyValue($("#exportCodeOut").val());
+  });
+
+  applyColor("#86BC25", true);
+});
+</script>
+</body>
+</html>
