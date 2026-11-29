@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Binary / Decimal Converter — Binary, Decimal, Octal &amp; Hexadecimal</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
+  --surf:#fff;--surf2:#F5F5F5;--txt:#0A0A0A;
+  --txt2:#53565A;--brd:#E6E6E6;--r:10px;
+  --sh:0 1px 4px rgba(0,0,0,.08);--ff:"Open Sans",Arial,sans-serif;
+  --c-bin:#00BFA5;--c-dec:#2563EB;--c-oct:#D97706;--c-hex:#DC2626;
+}
+@media(prefers-color-scheme:dark){
+  :root{--surf:#1C1C1C;--surf2:#252525;--txt:#F0F0F0;--txt2:#9E9E9E;
+        --brd:#333;--g:#86EB22;--gd:#70C01A;
+        --c-bin:#00F5D4;--c-dec:#60A5FA;--c-oct:#FBBF24;--c-hex:#F87171;}
+}
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;
+}
+body{font-family:var(--ff);background:var(--surf2);color:var(--txt);min-height:100vh}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--g);outline-offset:2px;border-radius:4px;
+}
+header{background:var(--surf);border-bottom:1px solid var(--brd);
+  padding:0 clamp(16px,4vw,48px);height:54px;display:flex;align-items:center;
+  gap:10px;box-shadow:var(--sh);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.ltxt{font-size:.9rem;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.ltxt em{font-style:normal;font-weight:300}
+.back-hub{font-size:.72rem;font-weight:700;text-decoration:none;color:var(--txt2);
+  background:var(--surf2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px}
+.back-hub:hover{color:var(--txt);border-color:var(--g)}
+.hpill{margin-left:auto;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--surf2);border:1px solid var(--brd);
+  color:var(--txt2);padding:3px 10px;border-radius:20px}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(14px,2.5vw,24px) clamp(16px,4vw,40px)}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
+.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.cbody{padding:16px}
+.note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
+  padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;
+  color:var(--txt2);margin-bottom:5px}
+.field input[type="text"],.field select{
+  width:100%;padding:9px 11px;border:1px solid var(--brd);
+  border-radius:7px;background:var(--surf2);color:var(--txt);font-size:.88rem;
+  font-family:Consolas,Monaco,monospace}
+.field select{font-family:var(--ff)}
+.err-msg{font-size:.72rem;color:var(--c-hex);font-weight:700;margin-top:5px;min-height:16px}
+.res-box{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;
+  padding:14px;display:flex;flex-direction:column;gap:10px}
+.kpi{background:var(--surf);border:1px solid var(--brd);border-radius:8px;padding:11px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kpi-left{min-width:0;flex:1}
+.kpi-lbl{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--txt2)}
+.kpi-val{font-size:1.05rem;font-weight:800;color:var(--txt);margin-top:3px;
+  font-family:Consolas,Monaco,monospace;word-break:break-all}
+.kpi-val.bin{color:var(--c-bin)}
+.kpi-val.dec{color:var(--c-dec)}
+.kpi-val.oct{color:var(--c-oct)}
+.kpi-val.hex{color:var(--c-hex)}
+.copy-mini{background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);
+  border-radius:6px;padding:5px 9px;font-family:var(--ff);font-size:.7rem;
+  font-weight:700;cursor:pointer;flex-shrink:0}
+.copy-mini:hover{color:var(--txt);border-color:var(--g)}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bp{background:var(--g);color:var(--bk);border:none;border-radius:8px;padding:10px 16px;
+  font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp:hover{background:var(--gd)}
+.bs{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 14px;font-family:var(--ff);font-size:.78rem;font-weight:700;cursor:pointer;min-height:40px}
+.bs:hover{background:var(--surf2);color:var(--txt)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ch);color:#fff;padding:9px 18px;border-radius:8px;font-size:.76rem;
+  font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="binary-decimal-converter.html" class="logo">
+    <div class="dot"></div>
+    <span class="ltxt">Student Tools <em>| Base Converter</em></span>
+  </a>
+  <a href="index.html" class="back-hub">&larr; All Tools</a>
+  <span class="hpill">100% In-Browser</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chd"><h2>Tool #37 — Binary / Decimal Converter (Binary, Decimal, Octal &amp; Hexadecimal)</h2></div>
+    <div class="cbody">
+      <p class="note">Enter a value in Binary (base-2), Decimal (base-10), Octal (base-8), or Hexadecimal (base-16) to see instant conversions across all four number systems locally in your browser.</p>
+
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label for="baseSelect">Input Number System</label>
+            <select id="baseSelect">
+              <option value="10" selected>Decimal (Base 10: 0–9)</option>
+              <option value="2">Binary (Base 2: 0–1)</option>
+              <option value="8">Octal (Base 8: 0–7)</option>
+              <option value="16">Hexadecimal (Base 16: 0–9, A–F)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="baseInput">Value</label>
+            <input type="text" id="baseInput" value="255" placeholder="Enter value..."/>
+            <div class="err-msg" id="baseError" role="alert"></div>
+          </div>
+
+          <div class="brow">
+            <button type="button" class="bp" id="sampleBaseBtn">Load Sample (255)</button>
+            <button type="button" class="bs" id="clearBaseBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="res-box">
+          <div class="kpi">
+            <div class="kpi-left">
+              <div class="kpi-lbl">Binary (Base 2)</div>
+              <div class="kpi-val bin" id="binOut">11111111</div>
+            </div>
+            <button type="button" class="copy-mini" data-target="binOut">Copy</button>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-left">
+              <div class="kpi-lbl">Decimal (Base 10)</div>
+              <div class="kpi-val dec" id="decOut">255</div>
+            </div>
+            <button type="button" class="copy-mini" data-target="decOut">Copy</button>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-left">
+              <div class="kpi-lbl">Octal (Base 8)</div>
+              <div class="kpi-val oct" id="octOut">377</div>
+            </div>
+            <button type="button" class="copy-mini" data-target="octOut">Copy</button>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-left">
+              <div class="kpi-lbl">Hexadecimal (Base 16)</div>
+              <div class="kpi-val hex" id="hexOut">FF</div>
+            </div>
+            <button type="button" class="copy-mini" data-target="hexOut">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+$(function () {
+  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+  $(document).on("keydown", function (e) {
+    if (e.keyCode === 123) return false;
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  });
+
+  const VALID_PATTERNS = {
+    2: /^[+-]?[01]+$/,
+    8: /^[+-]?[0-7]+$/,
+    10: /^[+-]?[0-9]+$/,
+    16: /^[+-]?[0-9A-Fa-f]+$/
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    $("#toast").text(msg).addClass("show");
+    toastTimer = setTimeout(function () { $("#toast").removeClass("show"); }, 2100);
+  }
+
+  function parseBigIntBase(rawStr, base) {
+    if (typeof BigInt === "undefined") return null;
+    const cleaned = rawStr.trim().replace(/^0[bBoOxX]/, "");
+    if (!cleaned || !VALID_PATTERNS[base].test(cleaned)) return null;
+
+    let sign = "";
+    let digits = cleaned;
+    if (digits.startsWith("+") || digits.startsWith("-")) {
+      sign = digits.startsWith("-") ? "-" : "";
+      digits = digits.slice(1);
+    }
+    digits = digits.replace(/^0+/, "") || "0";
+    if (digits === "0") sign = "";
+
+    const b = BigInt(base);
+    let acc = 0n;
+    for (let i = 0; i < digits.length; i++) {
+      const ch = digits[i];
+      let dVal = 0;
+      if (ch >= "0" && ch <= "9") dVal = ch.charCodeAt(0) - 48;
+      else dVal = ch.toUpperCase().charCodeAt(0) - 55;
+      acc = acc * b + BigInt(dVal);
+    }
+    return sign === "-" ? -acc : acc;
+  }
+
+  function formatBigInt(val, base) {
+    const neg = val < 0n;
+    const absVal = neg ? -val : val;
+    const str = absVal.toString(base).toUpperCase();
+    return (neg ? "-" : "") + str;
+  }
+
+  function setEmptyOutputs() {
+    $("#binOut, #decOut, #octOut, #hexOut").text("—");
+  }
+
+  function updateBases() {
+    const base = parseInt($("#baseSelect").val(), 10) || 10;
+    const raw = ($("#baseInput").val() || "").trim();
+
+    if (!raw) {
+      $("#baseError").text("");
+      setEmptyOutputs();
+      return;
+    }
+
+    const bigVal = parseBigIntBase(raw, base);
+    if (bigVal === null) {
+      const labels = {
+        2: "binary digits (0 or 1)",
+        8: "octal digits (0–7)",
+        10: "decimal digits (0–9)",
+        16: "hexadecimal characters (0–9, A–F)"
+      };
+      $("#baseError").text("Enter valid " + labels[base] + ".");
+      setEmptyOutputs();
+      return;
+    }
+
+    $("#baseError").text("");
+    $("#binOut").text(formatBigInt(bigVal, 2));
+    $("#decOut").text(formatBigInt(bigVal, 10));
+    $("#octOut").text(formatBigInt(bigVal, 8));
+    $("#hexOut").text(formatBigInt(bigVal, 16));
+  }
+
+  $("#baseSelect").on("change", function () {
+    const newBase = parseInt($(this).val(), 10) || 10;
+    const curDec = $("#decOut").text();
+    if (curDec && curDec !== "—") {
+      try {
+        const bi = BigInt(curDec);
+        $("#baseInput").val(formatBigInt(bi, newBase));
+      } catch (_) {}
+    }
+    updateBases();
+  });
+
+  $("#baseInput").on("input change", updateBases);
+
+  $(".copy-mini").on("click", function () {
+    const targetId = $(this).data("target");
+    const text = $("#" + targetId).text();
+    if (!text || text === "—") {
+      showToast("Nothing to copy");
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied: " + text);
+      }).catch(function () {
+        showToast("Clipboard permission blocked");
+      });
+    } else {
+      showToast("Clipboard API unavailable");
+    }
+  });
+
+  $("#sampleBaseBtn").on("click", function () {
+    $("#baseSelect").val("10");
+    $("#baseInput").val("255");
+    updateBases();
+    showToast("Loaded sample: 255");
+  });
+
+  $("#clearBaseBtn").on("click", function () {
+    $("#baseInput").val("");
+    updateBases();
+    showToast("Cleared input");
+  });
+
+  updateBases();
+});
+</script>
+</body>
+</html>
