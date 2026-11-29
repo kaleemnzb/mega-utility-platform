@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Typing Speed Test — WPM, Accuracy &amp; Keystroke Errors</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
+  --surf:#fff;--surf2:#F5F5F5;--txt:#0A0A0A;
+  --txt2:#53565A;--brd:#E6E6E6;--r:10px;
+  --sh:0 1px 4px rgba(0,0,0,.08);--ff:"Open Sans",Arial,sans-serif;
+  --c-wpm:#00BFA5;--c-acc:#2563EB;--c-err:#DC2626;
+}
+@media(prefers-color-scheme:dark){
+  :root{--surf:#1C1C1C;--surf2:#252525;--txt:#F0F0F0;--txt2:#9E9E9E;
+        --brd:#333;--g:#86EB22;--gd:#70C01A;
+        --c-wpm:#00F5D4;--c-acc:#60A5FA;--c-err:#F87171;}
+}
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;
+}
+body{font-family:var(--ff);background:var(--surf2);color:var(--txt);min-height:100vh}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--g);outline-offset:2px;border-radius:4px;
+}
+header{background:var(--surf);border-bottom:1px solid var(--brd);
+  padding:0 clamp(16px,4vw,48px);height:54px;display:flex;align-items:center;
+  gap:10px;box-shadow:var(--sh);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.ltxt{font-size:.9rem;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.ltxt em{font-style:normal;font-weight:300}
+.back-hub{font-size:.72rem;font-weight:700;text-decoration:none;color:var(--txt2);
+  background:var(--surf2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px}
+.back-hub:hover{color:var(--txt);border-color:var(--g)}
+.hpill{margin-left:auto;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--surf2);border:1px solid var(--brd);
+  color:var(--txt2);padding:3px 10px;border-radius:20px}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(14px,2.5vw,24px) clamp(16px,4vw,40px)}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
+.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.cbody{padding:16px}
+.note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
+  padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
+.top-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.top-controls label{font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--txt2)}
+.top-controls select{padding:7px 10px;border:1px solid var(--brd);border-radius:7px;
+  background:var(--surf2);color:var(--txt);font-size:.8rem;font-family:var(--ff)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:720px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;padding:11px}
+.kpi-lbl{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--txt2)}
+.kpi-val{font-size:1.25rem;font-weight:800;color:var(--txt);margin-top:3px}
+.kpi-val.wpm{color:var(--c-wpm)}
+.kpi-val.acc{color:var(--c-acc)}
+.kpi-val.err{color:var(--c-err)}
+.quote-box{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;
+  padding:14px;font-size:.96rem;line-height:1.7;letter-spacing:.01em;margin-bottom:12px}
+.ch-ok{color:var(--gd);font-weight:700}
+@media(prefers-color-scheme:dark){.ch-ok{color:var(--g)}}
+.ch-err{color:#fff;background:var(--c-err);border-radius:2px;padding:0 1px}
+.ch-cur{border-bottom:2px solid var(--g);background:rgba(134,188,37,.18)}
+textarea#typeInput{
+  width:100%;min-height:125px;padding:12px;border:1px solid var(--brd);
+  border-radius:8px;background:var(--surf);color:var(--txt);font-size:.9rem;
+  font-family:var(--ff);line-height:1.6;resize:vertical}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bp{background:var(--g);color:var(--bk);border:none;border-radius:8px;padding:10px 16px;
+  font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp:hover{background:var(--gd)}
+.bs{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 14px;font-family:var(--ff);font-size:.78rem;font-weight:700;cursor:pointer;min-height:40px}
+.bs:hover{background:var(--surf2);color:var(--txt)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ch);color:#fff;padding:9px 18px;border-radius:8px;font-size:.76rem;
+  font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="typing-speed-test.html" class="logo">
+    <div class="dot"></div>
+    <span class="ltxt">Student Tools <em>| Typing Test</em></span>
+  </a>
+  <a href="index.html" class="back-hub">&larr; All Tools</a>
+  <span class="hpill">100% In-Browser</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chd"><h2>Tool #34 — Typing Speed Test (WPM, Accuracy &amp; Keystroke Errors)</h2></div>
+    <div class="cbody">
+      <p class="note">Start typing in the box below to begin the timer automatically. Measure gross/net WPM, character accuracy, and keystroke errors locally in your browser.</p>
+
+      <div class="top-controls">
+        <label for="durationSelect">Timer:</label>
+        <select id="durationSelect">
+          <option value="30">30 Seconds</option>
+          <option value="60" selected>60 Seconds</option>
+          <option value="120">120 Seconds</option>
+        </select>
+
+        <label for="passageSelect">Passage:</label>
+        <select id="passageSelect">
+          <option value="0" selected>Everyday Productivity</option>
+          <option value="1">Programming &amp; Logic</option>
+          <option value="2">Focus &amp; Practice</option>
+        </select>
+      </div>
+
+      <div class="stats-row">
+        <div class="kpi">
+          <div class="kpi-lbl">Time Left</div>
+          <div class="kpi-val" id="timeLeftOut">60s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Net WPM</div>
+          <div class="kpi-val wpm" id="wpmOut">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Accuracy</div>
+          <div class="kpi-val acc" id="accOut">100%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Errors</div>
+          <div class="kpi-val err" id="errOut">0</div>
+        </div>
+      </div>
+
+      <div class="quote-box" id="quoteDisplay"></div>
+
+      <textarea id="typeInput" placeholder="Click here and start typing the passage above..."></textarea>
+
+      <div class="brow">
+        <button type="button" class="bp" id="restartTestBtn">Restart Test</button>
+        <button type="button" class="bs" id="nextPassageBtn">New Passage</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+$(function () {
+  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+  $(document).on("keydown", function (e) {
+    if (e.keyCode === 123) return false;
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  });
+
+  const PASSAGES = [
+    "Consistent daily practice builds speed and clarity without rushing. Keep your wrists relaxed, look ahead at upcoming words, and focus on steady rhythm rather than raw bursts.",
+    "Clean code is easy to read, simple to test, and quick to maintain. Breaking a large problem into small, well-named steps prevents subtle bugs and saves hours of debugging.",
+    "Quiet focus turns ordinary minutes into real progress. Whether writing notes, solving math problems, or drafting a report, accuracy early on saves time at the end."
+  ];
+
+  let durationSec = 60;
+  let timeLeft = 60;
+  let timerId = null;
+  let started = false;
+  let finished = false;
+  let keystrokeErrors = 0;
+  let prevLen = 0;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    $("#toast").text(msg).addClass("show");
+    toastTimer = setTimeout(function () { $("#toast").removeClass("show"); }, 2100);
+  }
+
+  function escapeHtml(ch) {
+    if (ch === " ") return "&nbsp;";
+    return ch
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderHighlightedPassage(typed) {
+    const target = PASSAGES[parseInt($("#passageSelect").val(), 10) || 0];
+    let html = "";
+    for (let i = 0; i < target.length; i++) {
+      const expected = target[i];
+      const safeCh = escapeHtml(expected);
+      if (i < typed.length) {
+        if (typed[i] === expected) {
+          html += '<span class="ch-ok">' + safeCh + "</span>";
+        } else {
+          html += '<span class="ch-err">' + safeCh + "</span>";
+        }
+      } else if (i === typed.length && !finished) {
+        html += '<span class="ch-cur">' + safeCh + "</span>";
+      } else {
+        html += safeCh;
+      }
+    }
+    $("#quoteDisplay").html(html);
+  }
+
+  function updateMetrics() {
+    const target = PASSAGES[parseInt($("#passageSelect").val(), 10) || 0];
+    const typed = $("#typeInput").val() || "";
+
+    let correctChars = 0;
+    let activeMismatches = 0;
+    for (let i = 0; i < typed.length; i++) {
+      if (i < target.length && typed[i] === target[i]) {
+        correctChars++;
+      } else {
+        activeMismatches++;
+      }
+    }
+
+    const elapsedSec = Math.max(1, durationSec - timeLeft);
+    const minutes = elapsedSec / 60;
+    const grossWpm = typed.length / 5 / minutes;
+    const netWpm = started ? Math.max(0, Math.round((correctChars / 5 - activeMismatches) / minutes)) : 0;
+    const totalAttempts = typed.length;
+    const acc = totalAttempts > 0
+      ? Math.max(0, Math.min(100, Math.round((correctChars / totalAttempts) * 100)))
+      : 100;
+
+    $("#wpmOut").text(netWpm.toLocaleString("en-IN"));
+    $("#accOut").text(acc + "%");
+    $("#errOut").text(keystrokeErrors.toLocaleString("en-IN"));
+    renderHighlightedPassage(typed);
+
+    if (typed.length >= target.length && !finished) {
+      finishTest("Passage completed! Net WPM: " + netWpm);
+    }
+  }
+
+  function finishTest(message) {
+    if (finished) return;
+    finished = true;
+    clearInterval(timerId);
+    timerId = null;
+    $("#typeInput").prop("disabled", true);
+    updateMetrics();
+    showToast(message || "Time's up!");
+  }
+
+  function startTimerIfNeeded() {
+    if (started || finished) return;
+    started = true;
+    timerId = setInterval(function () {
+      timeLeft -= 1;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        $("#timeLeftOut").text("0s");
+        finishTest("Time's up!");
+      } else {
+        $("#timeLeftOut").text(timeLeft + "s");
+        updateMetrics();
+      }
+    }, 1000);
+  }
+
+  function resetTest(keepPassage) {
+    clearInterval(timerId);
+    timerId = null;
+    started = false;
+    finished = false;
+    keystrokeErrors = 0;
+    prevLen = 0;
+
+    if (!keepPassage) {
+      const nextIdx = ((parseInt($("#passageSelect").val(), 10) || 0) + 1) % PASSAGES.length;
+      $("#passageSelect").val(String(nextIdx));
+    }
+
+    durationSec = parseInt($("#durationSelect").val(), 10) || 60;
+    timeLeft = durationSec;
+    $("#timeLeftOut").text(timeLeft + "s");
+    $("#typeInput").prop("disabled", false).val("").focus();
+    updateMetrics();
+  }
+
+  $("#typeInput").on("input", function () {
+    if (finished) return;
+    startTimerIfNeeded();
+
+    const target = PASSAGES[parseInt($("#passageSelect").val(), 10) || 0];
+    const typed = $(this).val() || "";
+
+    if (typed.length > prevLen) {
+      const idx = typed.length - 1;
+      if (idx >= target.length || typed[idx] !== target[idx]) {
+        keystrokeErrors++;
+      }
+    }
+    prevLen = typed.length;
+    updateMetrics();
+  });
+
+  $("#durationSelect, #passageSelect").on("change", function () {
+    resetTest(true);
+    showToast("Updated typing test settings");
+  });
+
+  $("#restartTestBtn").on("click", function () {
+    resetTest(true);
+    showToast("Test restarted");
+  });
+
+  $("#nextPassageBtn").on("click", function () {
+    resetTest(false);
+    showToast("Loaded new passage");
+  });
+
+  resetTest(true);
+});
+</script>
+</body>
+</html>
