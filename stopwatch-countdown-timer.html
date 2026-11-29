@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stopwatch &amp; Countdown Timer — Precision Laps &amp; Audible Alarm</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
+  --surf:#fff;--surf2:#F5F5F5;--txt:#0A0A0A;
+  --txt2:#53565A;--brd:#E6E6E6;--r:10px;
+  --sh:0 1px 4px rgba(0,0,0,.08);--ff:"Open Sans",Arial,sans-serif;
+  --c-time:#00BFA5;--c-lap:#2563EB;--c-warn:#DC2626;
+}
+@media(prefers-color-scheme:dark){
+  :root{--surf:#1C1C1C;--surf2:#252525;--txt:#F0F0F0;--txt2:#9E9E9E;
+        --brd:#333;--g:#86EB22;--gd:#70C01A;
+        --c-time:#00F5D4;--c-lap:#60A5FA;--c-warn:#F87171;}
+}
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;
+}
+body{font-family:var(--ff);background:var(--surf2);color:var(--txt);min-height:100vh}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--g);outline-offset:2px;border-radius:4px;
+}
+header{background:var(--surf);border-bottom:1px solid var(--brd);
+  padding:0 clamp(16px,4vw,48px);height:54px;display:flex;align-items:center;
+  gap:10px;box-shadow:var(--sh);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.ltxt{font-size:.9rem;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.ltxt em{font-style:normal;font-weight:300}
+.back-hub{font-size:.72rem;font-weight:700;text-decoration:none;color:var(--txt2);
+  background:var(--surf2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px}
+.back-hub:hover{color:var(--txt);border-color:var(--g)}
+.hpill{margin-left:auto;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--surf2);border:1px solid var(--brd);
+  color:var(--txt2);padding:3px 10px;border-radius:20px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(14px,2.5vw,24px) clamp(16px,4vw,40px)}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
+.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.cbody{padding:16px}
+.note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
+  padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{background:var(--surf2);color:var(--txt2);border:1px solid var(--brd);
+  border-radius:8px;padding:7px 14px;font-family:var(--ff);font-size:.76rem;
+  font-weight:700;cursor:pointer}
+.tab-btn.active{background:rgba(134,188,37,.16);border-color:var(--g);color:var(--txt)}
+.clock-panel{background:var(--surf2);border:1px solid var(--brd);border-radius:10px;
+  padding:20px 16px;text-align:center;margin-bottom:14px}
+.clock-readout{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;
+  font-family:Consolas,Monaco,monospace;color:var(--c-time);letter-spacing:.03em}
+.clock-readout.done{color:var(--c-warn)}
+.clock-sub{font-size:.76rem;color:var(--txt2);margin-top:6px;font-weight:600}
+.timer-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  max-width:420px;margin:14px auto 0}
+.field label{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;
+  color:var(--txt2);margin-bottom:4px;text-align:left}
+.field input[type="number"]{width:100%;padding:8px 10px;border:1px solid var(--brd);
+  border-radius:7px;background:var(--surf);color:var(--txt);font-size:.86rem;
+  font-family:Consolas,Monaco,monospace;text-align:center}
+.presets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.preset-btn{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);
+  border-radius:6px;padding:5px 10px;font-family:var(--ff);font-size:.72rem;
+  font-weight:700;cursor:pointer}
+.preset-btn:hover{border-color:var(--g);color:var(--txt)}
+.chk-row{display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:.76rem;color:var(--txt2);margin-top:12px}
+.chk-row input{accent-color:var(--g);cursor:pointer}
+.brow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.bp{background:var(--g);color:var(--bk);border:none;border-radius:8px;padding:10px 18px;
+  font-family:var(--ff);font-size:.82rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp:hover{background:var(--gd)}
+.bs{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 14px;font-family:var(--ff);font-size:.78rem;font-weight:700;cursor:pointer;min-height:40px}
+.bs:hover{background:var(--surf2);color:var(--txt)}
+.laps-card{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;padding:12px 14px}
+.laps-hd{font-size:.7rem;font-weight:800;text-transform:uppercase;color:var(--txt2);margin-bottom:8px}
+.lap-list{list-style:none;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.lap-item{background:var(--surf);border:1px solid var(--brd);border-radius:6px;
+  padding:7px 10px;display:flex;justify-content:space-between;align-items:center;
+  font-size:.78rem;font-family:Consolas,Monaco,monospace}
+.lap-num{font-weight:800;color:var(--c-lap)}
+.lap-empty{font-size:.75rem;color:var(--txt2);text-align:center;padding:10px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ch);color:#fff;padding:9px 18px;border-radius:8px;font-size:.76rem;
+  font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="stopwatch-countdown-timer.html" class="logo">
+    <div class="dot"></div>
+    <span class="ltxt">Utilities <em>| Timer &amp; Stopwatch</em></span>
+  </a>
+  <a href="index.html" class="back-hub">&larr; All Tools</a>
+  <span class="hpill">100% In-Browser</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chd"><h2>Tool #49 — Stopwatch &amp; Countdown Timer (Precision Laps &amp; Audible Alarm)</h2></div>
+    <div class="cbody">
+      <p class="note">Track split/lap times with a millisecond stopwatch or run a countdown timer with a built-in Web Audio chime locally in your browser.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tool="stopwatch">Stopwatch</button>
+        <button type="button" class="tab-btn" data-tool="countdown">Countdown Timer</button>
+      </div>
+
+      <!-- Stopwatch Mode -->
+      <div class="mode-section" data-tool="stopwatch">
+        <div class="clock-panel">
+          <div class="clock-readout" id="swDisplay">00:00.00</div>
+          <div class="clock-sub" id="swStatus">Ready</div>
+          <div class="brow">
+            <button type="button" class="bp" id="swStartBtn">Start</button>
+            <button type="button" class="bs" id="swLapBtn" disabled>Lap</button>
+            <button type="button" class="bs" id="swResetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="laps-card">
+          <div class="laps-hd">Recorded Laps</div>
+          <ul class="lap-list" id="lapsList">
+            <li class="lap-empty">No laps recorded yet. Press <strong>Lap</strong> while running.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Countdown Mode -->
+      <div class="mode-section" data-tool="countdown" style="display:none;">
+        <div class="clock-panel">
+          <div class="clock-readout" id="cdDisplay">05:00</div>
+          <div class="clock-sub" id="cdStatus">Set hours, minutes, or seconds and press Start</div>
+
+          <div class="timer-inputs">
+            <div class="field">
+              <label for="cdHoursInput">Hours</label>
+              <input type="number" id="cdHoursInput" min="0" max="99" step="1" value="0"/>
+            </div>
+            <div class="field">
+              <label for="cdMinsInput">Minutes</label>
+              <input type="number" id="cdMinsInput" min="0" max="59" step="1" value="5"/>
+            </div>
+            <div class="field">
+              <label for="cdSecsInput">Seconds</label>
+              <input type="number" id="cdSecsInput" min="0" max="59" step="1" value="0"/>
+            </div>
+          </div>
+
+          <div class="presets">
+            <button type="button" class="preset-btn" data-sec="60">1 min</button>
+            <button type="button" class="preset-btn" data-sec="300">5 min</button>
+            <button type="button" class="preset-btn" data-sec="600">10 min</button>
+            <button type="button" class="preset-btn" data-sec="1500">25 min (Pomodoro)</button>
+          </div>
+
+          <label class="chk-row">
+            <input type="checkbox" id="cdSoundChk" checked/>
+            <span>Play audible chime when timer finishes</span>
+          </label>
+
+          <div class="brow">
+            <button type="button" class="bp" id="cdStartBtn">Start</button>
+            <button type="button" class="bs" id="cdResetBtn">Reset</button>
+            <button type="button" class="bs" id="cdTestChimeBtn">Test Sound</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+$(function () {
+  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+  $(document).on("keydown", function (e) {
+    if (e.keyCode === 123) return false;
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  });
+
+  let toastTimer = null;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    $("#toast").text(msg).addClass("show");
+    toastTimer = setTimeout(function () { $("#toast").removeClass("show"); }, 2100);
+  }
+
+  // Web Audio chime helper
+  let audioCtx = null;
+  function playAlarmChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = [880, 1174.66, 880];
+      notes.forEach(function (freq, idx) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.22 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.22);
+        osc.stop(now + idx * 0.22 + 0.21);
+      });
+    } catch (_) {}
+  }
+
+  // --- Stopwatch State ---
+  let swRunning = false;
+  let swStartPerf = 0;
+  let swAccumMs = 0;
+  let swRafId = null;
+  let laps = [];
+  let lastLapTotalMs = 0;
+
+  function formatStopwatch(ms) {
+    const totalCs = Math.floor(ms / 10);
+    const cs = totalCs % 100;
+    const totalSec = Math.floor(totalCs / 100);
+    const sec = totalSec % 60;
+    const mins = Math.floor(totalSec / 60);
+    return String(mins).padStart(2, "0") + ":" +
+      String(sec).padStart(2, "0") + "." +
+      String(cs).padStart(2, "0");
+  }
+
+  function getSwElapsedMs() {
+    return swAccumMs + (swRunning ? performance.now() - swStartPerf : 0);
+  }
+
+  function renderLaps() {
+    if (!laps.length) {
+      $("#lapsList").html('<li class="lap-empty">No laps recorded yet. Press <strong>Lap</strong> while running.</li>');
+      return;
+    }
+    let html = "";
+    for (let i = laps.length - 1; i >= 0; i--) {
+      const item = laps[i];
+      html += '<li class="lap-item">' +
+        '<span class="lap-num">Lap #' + item.num + "</span>" +
+        "<span>Split: <strong>" + formatStopwatch(item.splitMs) + "</strong></span>" +
+        "<span>Total: " + formatStopwatch(item.totalMs) + "</span>" +
+        "</li>";
+    }
+    $("#lapsList").html(html);
+  }
+
+  function swTick() {
+    $("#swDisplay").text(formatStopwatch(getSwElapsedMs()));
+    if (swRunning) {
+      swRafId = requestAnimationFrame(swTick);
+    }
+  }
+
+  $("#swStartBtn").on("click", function () {
+    if (!swRunning) {
+      swRunning = true;
+      swStartPerf = performance.now();
+      $(this).text("Pause");
+      $("#swLapBtn").prop("disabled", false);
+      $("#swStatus").text("Running");
+      swRafId = requestAnimationFrame(swTick);
+    } else {
+      swAccumMs += performance.now() - swStartPerf;
+      swRunning = false;
+      cancelAnimationFrame(swRafId);
+      $(this).text("Resume");
+      $("#swLapBtn").prop("disabled", true);
+      $("#swStatus").text("Paused");
+      $("#swDisplay").text(formatStopwatch(swAccumMs));
+    }
+  });
+
+  $("#swLapBtn").on("click", function () {
+    if (!swRunning) return;
+    const totalMs = getSwElapsedMs();
+    const splitMs = Math.max(0, totalMs - lastLapTotalMs);
+    lastLapTotalMs = totalMs;
+    laps.push({ num: laps.length + 1, splitMs: splitMs, totalMs: totalMs });
+    renderLaps();
+    showToast("Recorded Lap #" + laps.length);
+  });
+
+  $("#swResetBtn").on("click", function () {
+    swRunning = false;
+    cancelAnimationFrame(swRafId);
+    swAccumMs = 0;
+    lastLapTotalMs = 0;
+    laps = [];
+    $("#swStartBtn").text("Start");
+    $("#swLapBtn").prop("disabled", true);
+    $("#swStatus").text("Ready");
+    $("#swDisplay").text("00:00.00");
+    renderLaps();
+    showToast("Stopwatch reset");
+  });
+
+  // --- Countdown State ---
+  let cdRunning = false;
+  let cdEndPerf = 0;
+  let cdRemainingSec = 300;
+  let cdIntervalId = null;
+
+  function readConfiguredSeconds() {
+    const h = Math.min(99, Math.max(0, parseInt($("#cdHoursInput").val(), 10) || 0));
+    const m = Math.min(59, Math.max(0, parseInt($("#cdMinsInput").val(), 10) || 0));
+    const s = Math.min(59, Math.max(0, parseInt($("#cdSecsInput").val(), 10) || 0));
+    return h * 3600 + m * 60 + s;
+  }
+
+  function formatCountdown(totalSec) {
+    const secClamped = Math.max(0, Math.ceil(totalSec));
+    const h = Math.floor(secClamped / 3600);
+    const m = Math.floor((secClamped % 3600) / 60);
+    const s = secClamped % 60;
+    if (h > 0) {
+      return String(h).padStart(2, "0") + ":" +
+        String(m).padStart(2, "0") + ":" +
+        String(s).padStart(2, "0");
+    }
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function syncCountdownFromInputs() {
+    if (cdRunning) return;
+    cdRemainingSec = readConfiguredSeconds();
+    $("#cdDisplay").removeClass("done").text(formatCountdown(cdRemainingSec));
+    $("#cdStatus").text(cdRemainingSec > 0 ? "Ready to start" : "Set time above 0 seconds");
+  }
+
+  function stopCountdownInterval() {
+    clearInterval(cdIntervalId);
+    cdIntervalId = null;
+    cdRunning = false;
+    $("#cdStartBtn").text("Start");
+    $("#cdHoursInput, #cdMinsInput, #cdSecsInput").prop("disabled", false);
+  }
+
+  $("#cdHoursInput, #cdMinsInput, #cdSecsInput").on("input change", syncCountdownFromInputs);
+
+  $(".preset-btn").on("click", function () {
+    if (cdRunning) return;
+    const total = parseInt($(this).data("sec"), 10) || 60;
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    $("#cdHoursInput").val(h);
+    $("#cdMinsInput").val(m);
+    $("#cdSecsInput").val(s);
+    syncCountdownFromInputs();
+    showToast("Set timer preset");
+  });
+
+  $("#cdStartBtn").on("click", function () {
+    if (!cdRunning) {
+      if (cdRemainingSec <= 0) {
+        cdRemainingSec = readConfiguredSeconds();
+      }
+      if (cdRemainingSec <= 0) {
+        showToast("Enter a duration greater than 0");
+        return;
+      }
+      cdRunning = true;
+      cdEndPerf = performance.now() + cdRemainingSec * 1000;
+      $(this).text("Pause");
+      $("#cdHoursInput, #cdMinsInput, #cdSecsInput").prop("disabled", true);
+      $("#cdDisplay").removeClass("done");
+      $("#cdStatus").text("Counting down...");
+
+      cdIntervalId = setInterval(function () {
+        const leftMs = cdEndPerf - performance.now();
+        if (leftMs <= 0) {
+          cdRemainingSec = 0;
+          $("#cdDisplay").addClass("done").text("00:00");
+          $("#cdStatus").text("Time's up!");
+          stopCountdownInterval();
+          if ($("#cdSoundChk").is(":checked")) {
+            playAlarmChime();
+          }
+          showToast("Countdown finished!");
+        } else {
+          cdRemainingSec = leftMs / 1000;
+          $("#cdDisplay").text(formatCountdown(cdRemainingSec));
+        }
+      }, 100);
+    } else {
+      cdRemainingSec = Math.max(0, (cdEndPerf - performance.now()) / 1000);
+      stopCountdownInterval();
+      $("#cdStatus").text("Paused");
+      $("#cdDisplay").text(formatCountdown(cdRemainingSec));
+    }
+  });
+
+  $("#cdResetBtn").on("click", function () {
+    stopCountdownInterval();
+    cdRemainingSec = readConfiguredSeconds();
+    $("#cdDisplay").removeClass("done").text(formatCountdown(cdRemainingSec));
+    $("#cdStatus").text("Reset");
+    showToast("Timer reset");
+  });
+
+  $("#cdTestChimeBtn").on("click", function () {
+    playAlarmChime();
+    showToast("Playing test chime");
+  });
+
+  // Tab switch
+  $(".tab-btn").on("click", function () {
+    const tool = $(this).data("tool");
+    $(".tab-btn").removeClass("active");
+    $(this).addClass("active");
+    $(".mode-section").hide();
+    $('.mode-section[data-tool="' + tool + '"]').show();
+  });
+
+  syncCountdownFromInputs();
+});
+</script>
+</body>
+</html>
