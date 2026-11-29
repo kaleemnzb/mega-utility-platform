@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#86BC25">
+<title>Number to Words Converter | Student Tools</title>
+
+<style>
+:root {
+  --green:#86BC25;
+  --green-dark:#6B9A1E;
+  --bg:#F4F6F2;
+  --surface:#FFFFFF;
+  --surface2:#F5F7F3;
+  --text:#20251D;
+  --muted:#687064;
+  --border:#E1E6DC;
+  --output:#087E6E;
+  --blue:#2563EB;
+  --shadow:0 3px 15px rgba(0,0,0,.06);
+}
+
+[data-theme="dark"] {
+  --bg:#151915;
+  --surface:#202620;
+  --surface2:#292F29;
+  --text:#F1F5ED;
+  --muted:#A6B0A0;
+  --border:#394239;
+  --green:#9BD83C;
+  --green-dark:#86BC25;
+  --output:#42D9B8;
+  --blue:#7CA9FF;
+  --shadow:0 3px 15px rgba(0,0,0,.2);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .2s,color .2s;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline:2px solid var(--green);
+  outline-offset:3px;
+}
+
+header {
+  height:60px;
+  padding:0 clamp(15px,4vw,45px);
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:var(--shadow);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:15px;
+  font-weight:800;
+}
+
+.logo-dot {
+  height:12px;
+  width:12px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+.logo span:last-child {
+  font-weight:400;
+}
+
+.header-right {
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.header-pill {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--muted);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:6px 11px;
+}
+
+.theme-btn {
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:7px;
+  padding:7px 10px;
+  cursor:pointer;
+}
+
+.container {
+  width:min(950px,94%);
+  margin:32px auto;
+}
+
+.page-heading {
+  margin-bottom:20px;
+}
+
+.page-heading h1 {
+  font-size:clamp(22px,4vw,30px);
+  margin-bottom:8px;
+  letter-spacing:-.7px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.card-heading {
+  padding:15px 20px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.card-body {
+  padding:20px;
+}
+
+.info-note {
+  background:var(--surface2);
+  border-left:3px solid var(--green);
+  padding:12px 14px;
+  border-radius:4px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.main-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.field {
+  margin-bottom:17px;
+}
+
+.field label {
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+.field input,
+.field select {
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:8px;
+  font-size:14px;
+}
+
+.field input {
+  font-size:17px;
+  font-weight:600;
+}
+
+.field input::placeholder {
+  color:var(--muted);
+  opacity:.65;
+}
+
+.input-help {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+.button-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:22px;
+}
+
+.btn {
+  border:0;
+  border-radius:8px;
+  min-height:42px;
+  padding:10px 17px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .15s,transform .15s;
+}
+
+.btn:active {
+  transform:scale(.97);
+}
+
+.btn-primary {
+  background:var(--green);
+  color:#15200D;
+}
+
+.btn-primary:hover {
+  background:var(--green-dark);
+}
+
+.btn-secondary {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.btn-secondary:hover {
+  border-color:var(--green);
+}
+
+.result-panel {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.result-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  min-height:95px;
+}
+
+.result-label {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.result-value {
+  font-size:15px;
+  line-height:1.7;
+  font-weight:700;
+  color:var(--output);
+  overflow-wrap:anywhere;
+}
+
+.result-value.formatted {
+  font-size:14px;
+  color:var(--blue);
+  font-weight:700;
+}
+
+.status {
+  font-size:11px;
+  color:var(--muted);
+  min-height:16px;
+  margin-top:10px;
+}
+
+.error {
+  color:#DC4444;
+}
+
+.extra-info {
+  margin-top:22px;
+  border-top:1px solid var(--border);
+  padding-top:18px;
+}
+
+.extra-info h3 {
+  font-size:13px;
+  margin-bottom:9px;
+}
+
+.extra-info p {
+  font-size:12px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:700px) {
+  .main-grid {
+    grid-template-columns:1fr;
+  }
+
+  .container {
+    margin:20px auto;
+  }
+
+  .card-body {
+    padding:15px;
+  }
+
+  .result-value {
+    font-size:14px;
+  }
+}
+
+@media(max-width:400px) {
+  .header-pill {
+    display:none;
+  }
+
+  .logo {
+    font-size:13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    <span>Student Tools <span>| Number to Words</span></span>
+  </a>
+
+  <div class="header-right">
+    <span class="header-pill">100% IN-BROWSER</span>
+    <button class="theme-btn" id="themeBtn" type="button"
+            aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="page-heading">
+    <h1>Number to Words Converter</h1>
+    <p>Convert numbers into words instantly using Indian and International numbering systems.</p>
+  </div>
+
+  <section class="card">
+    <div class="card-heading">
+      Tool #35 — Number to Words Converter
+    </div>
+
+    <div class="card-body">
+
+      <div class="info-note">
+        Convert numbers into Indian (Crores, Lakhs, Thousands) or
+        International (Billions, Millions, Thousands) words.
+        You can also convert amounts into Indian Rupees and Paise.
+      </div>
+
+      <div class="main-grid">
+
+        <!-- INPUT SECTION -->
+
+        <div>
+
+          <div class="field">
+            <label for="numberInput">Enter Number</label>
+            <input
+              type="text"
+              id="numberInput"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              value="1250000"
+              placeholder="e.g. 1250000 or 45250.75"
+              aria-describedby="inputHelp"
+            >
+            <span class="input-help" id="inputHelp">
+              Enter a whole number or decimal. Commas are optional.
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="systemSelect">Numbering System</label>
+            <select id="systemSelect">
+              <option value="indian">Indian System (Crore / Lakh)</option>
+              <option value="international">International System (Million / Billion)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="formatSelect">Output Format</label>
+            <select id="formatSelect">
+              <option value="number">Standard Number Words</option>
+              <option value="inr">Indian Rupees &amp; Paise (₹)</option>
+            </select>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" id="copyBtn" type="button">
+              Copy Words
+            </button>
+
+            <button class="btn btn-secondary" id="copyNumberBtn" type="button">
+              Copy Number
+            </button>
+
+            <button class="btn btn-secondary" id="clearBtn" type="button">
+              Clear
+            </button>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        </div>
+
+        <!-- OUTPUT SECTION -->
+
+        <div class="result-panel">
+
+          <div class="result-box">
+            <div class="result-label">Number in Words</div>
+            <div class="result-value" id="wordsOutput">
+              Twelve Lakh Fifty Thousand
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-label">Formatted Number</div>
+            <div class="result-value formatted" id="formattedOutput">
+              12,50,000
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-label">Selected Numbering System</div>
+            <div class="result-value formatted" id="systemOutput">
+              Indian System
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="extra-info">
+        <h3>Supported Numbering Systems</h3>
+        <p>
+          <strong>Indian:</strong> Thousand, Lakh, Crore, Arab, Kharab,
+          Neel, Padma and Shankh.
+        </p>
+        <p>
+          <strong>International:</strong> Thousand, Million, Billion,
+          Trillion, Quadrillion, Quintillion and higher.
+        </p>
+        <p>
+          <strong>Currency:</strong> Indian Rupees and Paise.
+          Currency conversion always uses the Indian numbering system.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Student Tools | Free Online Utilities | All conversions happen in your browser.
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================
+   NUMBER TO WORDS CONVERSION ENGINE
+========================================= */
+
+const ones = [
+  "Zero", "One", "Two", "Three", "Four",
+  "Five", "Six", "Seven", "Eight", "Nine",
+  "Ten", "Eleven", "Twelve", "Thirteen",
+  "Fourteen", "Fifteen", "Sixteen",
+  "Seventeen", "Eighteen", "Nineteen"
+];
+
+const tens = [
+  "", "", "Twenty", "Thirty", "Forty",
+  "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"
+];
+
+const indianScales = [
+  "", "Thousand", "Lakh", "Crore",
+  "Arab", "Kharab", "Neel", "Padma", "Shankh"
+];
+
+const internationalScales = [
+  "", "Thousand", "Million", "Billion",
+  "Trillion", "Quadrillion", "Quintillion",
+  "Sextillion", "Septillion", "Octillion",
+  "Nonillion", "Decillion"
+];
+
+
+/* Convert a number from 0 to 999 into words */
+
+function threeDigitWords(number) {
+
+  if (number === 0) return "";
+
+  let result = [];
+
+  if (number >= 100) {
+    result.push(ones[Math.floor(number / 100)]);
+    result.push("Hundred");
+    number %= 100;
+  }
+
+  if (number >= 20) {
+    result.push(tens[Math.floor(number / 10)]);
+
+    if (number % 10 !== 0) {
+      result.push(ones[number % 10]);
+    }
+
+  } else if (number > 0) {
+    result.push(ones[number]);
+  }
+
+  return result.join(" ");
+}
+
+
+/* Convert integer strings without using floating point arithmetic */
+
+function integerToWords(value, system) {
+
+  let digits = value.replace(/^0+/, "") || "0";
+
+  if (digits === "0") return "Zero";
+
+  const scales = system === "indian"
+    ? indianScales
+    : internationalScales;
+
+  let groups = [];
+
+  if (system === "indian") {
+
+    // Indian system: last 3 digits, then groups of 2.
+
+    groups.push(digits.slice(-3));
+    digits = digits.slice(0, -3);
+
+    while (digits.length > 0) {
+      groups.push(digits.slice(-2));
+      digits = digits.slice(0, -2);
+    }
+
+  } else {
+
+    // International system: groups of 3 digits.
+
+    while (digits.length > 0) {
+      groups.push(digits.slice(-3));
+      digits = digits.slice(0, -3);
+    }
+
+  }
+
+  if (groups.length > scales.length) {
+    throw new Error("Number is too large for the selected numbering system.");
+  }
+
+  const result = [];
+
+  for (let i = groups.length - 1; i >= 0; i--) {
+
+    const groupNumber = Number(groups[i]);
+
+    if (groupNumber === 0) continue;
+
+    const words = threeDigitWords(groupNumber);
+
+    if (scales[i]) {
+      result.push(words + " " + scales[i]);
+    } else {
+      result.push(words);
+    }
+  }
+
+  return result.join(" ");
+}
+
+
+/* Convert decimal digits individually */
+
+function decimalToWords(decimal) {
+
+  return decimal
+    .split("")
+    .map(digit => ones[Number(digit)])
+    .join(" ");
+}
+
+
+/* Format number using Indian or International comma placement */
+
+function formatNumber(integer, decimal, system) {
+
+  let formatted;
+
+  if (system === "indian") {
+
+    if (integer.length <= 3) {
+      formatted = integer;
+    } else {
+
+      const lastThree = integer.slice(-3);
+      let remaining = integer.slice(0, -3);
+
+      const parts = [];
+
+      while (remaining.length > 2) {
+        parts.unshift(remaining.slice(-2));
+        remaining = remaining.slice(0, -2);
+      }
+
+      if (remaining) parts.unshift(remaining);
+
+      formatted = parts.join(",") + "," + lastThree;
+    }
+
+  } else {
+
+    formatted = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  return formatted + (decimal !== null ? "." + decimal : "");
+}
+
+
+/* Convert input into a structured value */
+
+function parseNumber(raw) {
+
+  let value = raw.trim().replace(/,/g, "");
+
+  if (!value) {
+    throw new Error("Please enter a number.");
+  }
+
+  if (!/^-?\d+(?:\.\d*)?$/.test(value)) {
+    throw new Error("Please enter a valid number.");
+  }
+
+  let negative = value.startsWith("-");
+
+  if (negative) {
+    value = value.slice(1);
+  }
+
+  let parts = value.split(".");
+
+  let integer = parts[0].replace(/^0+(?=\d)/, "");
+  let decimal = parts.length > 1 ? parts[1] : null;
+
+  if (!integer) integer = "0";
+
+  // Avoid unnecessary negative zero.
+  const isZero = /^0+$/.test(integer) &&
+    (decimal === null || /^0*$/.test(decimal));
+
+  if (isZero) negative = false;
+
+  return {
+    integer,
+    decimal,
+    negative
+  };
+}
+
+
+/* Standard number conversion */
+
+function standardConversion(data, system) {
+
+  let result = integerToWords(data.integer, system);
+
+  if (data.decimal !== null && data.decimal.length > 0) {
+    result += " Point " + decimalToWords(data.decimal);
+  }
+
+  if (data.negative) {
+    result = "Negative " + result;
+  }
+
+  return result;
+}
+
+
+/* Indian Rupees and Paise conversion */
+
+function rupeeConversion(data) {
+
+  if (data.decimal !== null) {
+
+    // Currency is limited to two decimal places.
+    // Extra zeroes are accepted; non-zero extra digits are rejected.
+
+    if (data.decimal.length > 2 &&
+        /[1-9]/.test(data.decimal.slice(2))) {
+      throw new Error(
+        "Rupee conversion supports up to two decimal places. Please round the amount first."
+      );
+    }
+  }
+
+  const rupeeWords = integerToWords(data.integer, "indian");
+
+  let paise = 0;
+
+  if (data.decimal !== null) {
+    paise = Number((data.decimal + "00").slice(0, 2));
+  }
+
+  let result = rupeeWords + (data.integer === "1"
+    ? " Rupee"
+    : " Rupees");
+
+  if (paise > 0) {
+
+    result += " and " +
+      integerToWords(String(paise), "indian") +
+      (paise === 1 ? " Paisa" : " Paise");
+
+  }
+
+  result += " Only";
+
+  if (data.negative) {
+    result = "Negative " + result;
+  }
+
+  return result;
+}
+
+
+/* =========================================
+   USER INTERFACE
+========================================= */
+
+const numberInput = document.getElementById("numberInput");
+const systemSelect = document.getElementById("systemSelect");
+const formatSelect = document.getElementById("formatSelect");
+
+const wordsOutput = document.getElementById("wordsOutput");
+const formattedOutput = document.getElementById("formattedOutput");
+const systemOutput = document.getElementById("systemOutput");
+const status = document.getElementById("status");
+
+
+function convertNumber() {
+
+  status.textContent = "";
+  status.className = "status";
+
+  try {
+
+    const data = parseNumber(numberInput.value);
+
+    const system = systemSelect.value;
+    const format = formatSelect.value;
+
+    let words;
+
+    if (format === "inr") {
+      words = rupeeConversion(data);
+    } else {
+      words = standardConversion(data, system);
+    }
+
+    const displaySystem = format === "inr"
+      ? "Indian System (Currency)"
+      : system === "indian"
+        ? "Indian System"
+        : "International System";
+
+    const displayNumber = formatNumber(
+      data.integer,
+      data.decimal,
+      format === "inr" ? "indian" : system
+    );
+
+    wordsOutput.textContent = words;
+    formattedOutput.textContent =
+      (data.negative ? "-" : "") + displayNumber;
+    systemOutput.textContent = displaySystem;
+
+  } catch (error) {
+
+    wordsOutput.textContent = "Unable to convert";
+    formattedOutput.textContent = "—";
+    systemOutput.textContent = "—";
+
+    status.textContent = error.message;
+    status.classList.add("error");
+  }
+
+}
+
+
+/* Copy text */
+
+async function copyText(text) {
+
+  if (!text || text === "Unable to convert" || text === "—") {
+    status.textContent = "Nothing to copy.";
+    return;
+  }
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+
+      document.body.appendChild(temp);
+      temp.select();
+
+      const copied = document.execCommand("copy");
+      temp.remove();
+
+      if (!copied) throw new Error("Copy failed");
+    }
+
+    status.textContent = "Copied successfully!";
+
+  } catch (error) {
+    status.textContent = "Unable to copy. Please select and copy manually.";
+  }
+}
+
+
+/* Event listeners */
+
+numberInput.addEventListener("input", convertNumber);
+systemSelect.addEventListener("change", convertNumber);
+formatSelect.addEventListener("change", convertNumber);
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  copyText(wordsOutput.textContent);
+});
+
+document.getElementById("copyNumberBtn").addEventListener("click", () => {
+  copyText(formattedOutput.textContent);
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+
+  numberInput.value = "";
+  wordsOutput.textContent = "Enter a number to begin.";
+  formattedOutput.textContent = "—";
+  systemOutput.textContent = "—";
+  status.textContent = "";
+
+  numberInput.focus();
+});
+
+
+/* Dark mode toggle */
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+
+  const current = document.documentElement.getAttribute("data-theme");
+
+  const next = current === "dark" ? "light" : "dark";
+
+  document.documentElement.setAttribute("data-theme", next);
+
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+
+});
+
+
+/* Initial conversion */
+
+convertNumber();
+
+</script>
+
+</body>
+</html>
