@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Calendar Generator — Monthly, Yearly &amp; Hijri Date Converter</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
+  --surf:#fff;--surf2:#F5F5F5;--txt:#0A0A0A;
+  --txt2:#53565A;--brd:#E6E6E6;--r:10px;
+  --sh:0 1px 4px rgba(0,0,0,.08);--ff:"Open Sans",Arial,sans-serif;
+  --c-acc:#2563EB;--c-hij:#00BFA5;
+}
+@media(prefers-color-scheme:dark){
+  :root{--surf:#1C1C1C;--surf2:#252525;--txt:#F0F0F0;--txt2:#9E9E9E;
+        --brd:#333;--g:#86EB22;--gd:#70C01A;
+        --c-acc:#60A5FA;--c-hij:#00F5D4;}
+}
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+}
+input,textarea,select{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;
+}
+body{font-family:var(--ff);background:var(--surf2);color:var(--txt);min-height:100vh}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--g);outline-offset:2px;border-radius:4px;
+}
+header{background:var(--surf);border-bottom:1px solid var(--brd);
+  padding:0 clamp(16px,4vw,48px);height:54px;display:flex;align-items:center;
+  gap:10px;box-shadow:var(--sh);position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.ltxt{font-size:.9rem;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.ltxt em{font-style:normal;font-weight:300}
+.back-hub{font-size:.72rem;font-weight:700;text-decoration:none;color:var(--txt2);
+  background:var(--surf2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px}
+.back-hub:hover{color:var(--txt);border-color:var(--g)}
+.hpill{margin-left:auto;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--surf2);border:1px solid var(--brd);
+  color:var(--txt2);padding:3px 10px;border-radius:20px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(14px,2.5vw,24px) clamp(16px,4vw,40px)}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
+.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.cbody{padding:16px}
+.note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
+  padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
+.controls-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:780px){.controls-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field label{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;
+  color:var(--txt2);margin-bottom:4px}
+.field select,.field input[type="number"],.field input[type="date"]{
+  width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:7px;
+  background:var(--surf2);color:var(--txt);font-size:.82rem;font-family:var(--ff)}
+.hijri-banner{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;
+  padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:14px}
+.hijri-title{font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--txt2)}
+.hijri-val{font-size:.96rem;font-weight:800;color:var(--c-hij);margin-top:2px}
+.hijri-sub{font-size:.74rem;color:var(--txt2);font-weight:600}
+.cal-grid-wrap{background:var(--surf2);border:1px solid var(--brd);border-radius:10px;padding:14px}
+.year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.year-grid{grid-template-columns:1fr}}
+.month-card{background:var(--surf);border:1px solid var(--brd);border-radius:8px;padding:10px}
+.month-title{font-size:.82rem;font-weight:800;text-align:center;margin-bottom:8px;color:var(--txt)}
+.month-card.single .month-title{font-size:1rem;margin-bottom:10px}
+.dow-row,.days-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dow{font-size:.64rem;font-weight:800;text-transform:uppercase;color:var(--txt2);padding:4px 0}
+.dow.sun{color:#DC2626}
+.day-cell{min-height:30px;border-radius:6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:.78rem;font-weight:700;
+  background:var(--surf2);color:var(--txt);padding:2px}
+.month-card.single .day-cell{min-height:46px;font-size:.88rem}
+.day-cell.empty{background:transparent}
+.day-cell.sun{color:#DC2626}
+.day-cell.today{background:rgba(134,188,37,.22);border:1.5px solid var(--g);color:var(--txt)}
+.day-hijri{font-size:.58rem;font-weight:600;color:var(--txt2);line-height:1.1;margin-top:1px}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bp{background:var(--g);color:var(--bk);border:none;border-radius:8px;padding:10px 16px;
+  font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp:hover{background:var(--gd)}
+.bs{background:var(--surf);color:var(--txt2);border:1px solid var(--brd);border-radius:8px;
+  padding:10px 14px;font-family:var(--ff);font-size:.78rem;font-weight:700;cursor:pointer;min-height:40px}
+.bs:hover{background:var(--surf2);color:var(--txt)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ch);color:#fff;padding:9px 18px;border-radius:8px;font-size:.76rem;
+  font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  header,.note,.controls-bar,.hijri-banner,.brow,.toast{display:none!important}
+  body,.wrap,.card,.cbody,.cal-grid-wrap{background:#fff!important;padding:0!important;margin:0!important;border:none!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="calendar-generator.html" class="logo">
+    <div class="dot"></div>
+    <span class="ltxt">Utilities <em>| Calendar Generator</em></span>
+  </a>
+  <a href="index.html" class="back-hub">&larr; All Tools</a>
+  <span class="hpill">100% In-Browser</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chd"><h2>Tool #47 — Calendar Generator (Monthly, Yearly &amp; Hijri Date Converter)</h2></div>
+    <div class="cbody">
+      <p class="note">Generate printable monthly or full-year calendars and inspect Gregorian-to-Hijri date equivalents locally in your browser.</p>
+
+      <div class="controls-bar">
+        <div class="field">
+          <label for="calViewSelect">Calendar View</label>
+          <select id="calViewSelect">
+            <option value="month" selected>Monthly View</option>
+            <option value="year">Full Year (12 Months)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="calMonthSelect">Month</label>
+          <select id="calMonthSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="calYearInput">Year (Gregorian)</label>
+          <input type="number" id="calYearInput" min="1900" max="2100" step="1"/>
+        </div>
+
+        <div class="field">
+          <label for="hijriDateInput">Hijri Converter (Pick Date)</label>
+          <input type="date" id="hijriDateInput"/>
+        </div>
+      </div>
+
+      <div class="hijri-banner">
+        <div>
+          <div class="hijri-title">Hijri Date Equivalent</div>
+          <div class="hijri-val" id="hijriOut">—</div>
+        </div>
+        <div class="hijri-sub" id="gregorianRefOut">—</div>
+      </div>
+
+      <div class="cal-grid-wrap">
+        <div id="calendarMount"></div>
+      </div>
+
+      <div class="brow">
+        <button type="button" class="bp" id="printCalBtn">Print Calendar</button>
+        <button type="button" class="bs" id="jumpTodayBtn">Jump to Today</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+$(function () {
+  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+  $(document).on("keydown", function (e) {
+    if (e.keyCode === 123) return false;
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  });
+
+  const MONTH_NAMES = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  const DOW_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  let toastTimer = null;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    $("#toast").text(msg).addClass("show");
+    toastTimer = setTimeout(function () { $("#toast").removeClass("show"); }, 2100);
+  }
+
+  function toIso(d) {
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  function formatHijri(dateObj) {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      return fmt.format(dateObj) + " AH";
+    } catch (_) {
+      return "Hijri calendar unavailable in this browser";
+    }
+  }
+
+  function formatHijriShortDay(dateObj) {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura", {
+        day: "numeric"
+      });
+      return fmt.format(dateObj);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function updateHijriBanner() {
+    const raw = $("#hijriDateInput").val();
+    const parts = (raw || "").split("-");
+    if (parts.length !== 3) return;
+    const dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    if (isNaN(dt.getTime())) return;
+
+    $("#hijriOut").text(formatHijri(dt));
+    $("#gregorianRefOut").text(
+      "Gregorian: " + dt.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      })
+    );
+  }
+
+  function buildMonthCard(year, monthIndex, isSingle) {
+    const firstDay = new Date(year, monthIndex, 1).getDay();
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+    const today = new Date();
+    const isSameMonthAsToday = today.getFullYear() === year && today.getMonth() === monthIndex;
+
+    let html = '<div class="month-card' + (isSingle ? " single" : "") + '">';
+    html += '<div class="month-title">' + MONTH_NAMES[monthIndex] + " " + year + "</div>";
+    html += '<div class="dow-row">';
+    DOW_LABELS.forEach(function (d, idx) {
+      html += '<div class="dow' + (idx === 0 ? " sun" : "") + '">' + d + "</div>";
+    });
+    html += '</div><div class="days-grid">';
+
+    for (let i = 0; i < firstDay; i++) {
+      html += '<div class="day-cell empty"></div>';
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const curDate = new Date(year, monthIndex, day);
+      const dow = curDate.getDay();
+      const isToday = isSameMonthAsToday && today.getDate() === day;
+      const cls = ["day-cell"];
+      if (dow === 0) cls.push("sun");
+      if (isToday) cls.push("today");
+
+      const hDay = isSingle ? formatHijriShortDay(curDate) : "";
+      html += '<div class="' + cls.join(" ") + '">';
+      html += "<span>" + day + "</span>";
+      if (isSingle && hDay) {
+        html += '<span class="day-hijri">' + hDay + " H</span>";
+      }
+      html += "</div>";
+    }
+
+    html += "</div></div>";
+    return html;
+  }
+
+  function renderCalendar() {
+    const view = $("#calViewSelect").val() || "month";
+    const year = Math.min(2100, Math.max(1900, parseInt($("#calYearInput").val(), 10) || new Date().getFullYear()));
+    const month = Math.min(11, Math.max(0, parseInt($("#calMonthSelect").val(), 10) || 0));
+
+    if (view === "year") {
+      $("#calMonthSelect").prop("disabled", true);
+      let gridHtml = '<div class="year-grid">';
+      for (let m = 0; m < 12; m++) {
+        gridHtml += buildMonthCard(year, m, false);
+      }
+      gridHtml += "</div>";
+      $("#calendarMount").html(gridHtml);
+    } else {
+      $("#calMonthSelect").prop("disabled", false);
+      $("#calendarMount").html(buildMonthCard(year, month, true));
+    }
+  }
+
+  // Populate month select
+  let mOpts = "";
+  MONTH_NAMES.forEach(function (name, idx) {
+    mOpts += '<option value="' + idx + '">' + name + "</option>";
+  });
+  $("#calMonthSelect").html(mOpts);
+
+  const now = new Date();
+  $("#calMonthSelect").val(String(now.getMonth()));
+  $("#calYearInput").val(now.getFullYear());
+  $("#hijriDateInput").val(toIso(now));
+
+  $("#calViewSelect, #calMonthSelect, #calYearInput").on("input change", renderCalendar);
+  $("#hijriDateInput").on("input change", updateHijriBanner);
+
+  $("#jumpTodayBtn").on("click", function () {
+    const t = new Date();
+    $("#calViewSelect").val("month");
+    $("#calMonthSelect").val(String(t.getMonth()));
+    $("#calYearInput").val(t.getFullYear());
+    $("#hijriDateInput").val(toIso(t));
+    renderCalendar();
+    updateHijriBanner();
+    showToast("Jumped to today's calendar & Hijri date");
+  });
+
+  $("#printCalBtn").on("click", function () {
+    window.print();
+  });
+
+  renderCalendar();
+  updateHijriBanner();
+});
+</script>
+</body>
+</html>
