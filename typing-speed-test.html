@@ -62,8 +62,19 @@ header{background:var(--surf);border-bottom:1px solid var(--brd);
 .kpi-val.wpm{color:var(--c-wpm)}
 .kpi-val.acc{color:var(--c-acc)}
 .kpi-val.err{color:var(--c-err)}
-.quote-box{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;
-  padding:14px;font-size:.96rem;line-height:1.7;letter-spacing:.01em;margin-bottom:12px}
+.quote-box {
+  background: var(--surf2);
+  border: 1px solid var(--brd);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: .96rem;
+  line-height: 1.7;
+  letter-spacing: .01em;
+  margin-bottom: 12px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
 .ch-ok{color:var(--gd);font-weight:700}
 @media(prefers-color-scheme:dark){.ch-ok{color:var(--g)}}
 .ch-err{color:#fff;background:var(--c-err);border-radius:2px;padding:0 1px}
@@ -182,7 +193,7 @@ $(function () {
   }
 
   function escapeHtml(ch) {
-    if (ch === " ") return "&nbsp;";
+    if (ch === " ") return " ";
     return ch
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
