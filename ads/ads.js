@@ -86,6 +86,10 @@
     });
   }
 
+  // A real CMP may update GyanGemConsent and dispatch this event after a
+  // visitor grants permission. No consent UI or provider is implemented here.
+  document.addEventListener("gyangem:consentchange", initializeAds);
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeAds, { once: true });
   } else {
