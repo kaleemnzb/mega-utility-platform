@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prepare smarter with GyanGem: Hindi Sahitya, Telangana DSC, Telangana history and geography, computer science notes, plus free PDF and photo tools."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="Free Online Utility Tools | GyanGem"><meta property="og:description" content="Browse free photo, PDF, calculator and student tools by category."><meta property="og:url" content="https://gyangem.com/utility-tools.html"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10234a">
+<title>Free Online Utility Tools | GyanGem</title>
+<script type="application/ld+json">{ "@context":"https://schema.org", "@type":"WebSite", "name":"GyanGem", "url":"https://gyangem.com/utility-tools.html", "description":"Exam preparation resources and free online utility tools." }</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link rel="canonical" href="https://gyangem.com/utility-tools.html">
+<style>
+:root{
+  --navy:#10234a;--navy2:#172f5e;--blue:#2563eb;--blue2:#1d4ed8;
+  --orange:#f28a18;--green:#16834a;--ink:#17233f;--muted:#5c6b85;
+  --line:#dce5f2;--page:#f5f8fe;--white:#fff;--soft:#eef4ff;
+  --shadow:0 8px 28px rgba(24,48,91,.07);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+a{color:inherit}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6ad55;outline-offset:3px}
+.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.header-inner{min-height:76px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#e9f2ff,#fff1df);display:grid;place-items:center;font-size:24px}
+.brand-name{font-size:23px;font-weight:850;letter-spacing:-.8px;color:var(--navy);line-height:1.1}
+.brand-name span{color:var(--orange)}
+.brand-tag{font-size:11px;color:var(--muted);margin-top:3px}
+.main-nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.main-nav a{text-decoration:none;font-size:13px;font-weight:700;color:#41516d;padding:9px 0}
+.main-nav a:hover,.main-nav a.active{color:var(--blue)}
+.header-search{width:280px;position:relative}
+.header-search input{width:100%;height:42px;border:1px solid #d4deed;border-radius:12px;padding:0 14px 0 39px;background:#f9fbff;color:var(--ink);font-size:12px}
+.search-icon{position:absolute;left:13px;top:10px;color:#63738d}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;color:var(--navy)}
+.hero{background:linear-gradient(115deg,#edf5ff 0%,#f8fbff 55%,#fff5e9 100%);overflow:hidden;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:430px;height:430px;right:-100px;top:-250px;border:1px solid rgba(37,99,235,.10);box-shadow:0 0 0 45px rgba(37,99,235,.025),0 0 0 90px rgba(37,99,235,.02)}
+.hero:after{width:300px;height:300px;left:-190px;bottom:-220px;background:rgba(37,99,235,.06)}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:58px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #dbe7fb;color:var(--blue);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-1.8px;color:var(--navy);margin:17px 0 13px;max-width:650px}
+.hero h1 .orange{color:var(--orange)}
+.hero-copy{max-width:610px;color:#53637d;font-size:15px;line-height:1.75;margin:0}
+.trust-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}
+.trust{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e4ebf6;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:750;color:#354562;box-shadow:0 3px 10px rgba(28,57,102,.04)}
+.trust b{font-size:15px}
+.hero-art{min-height:240px;display:grid;place-items:center;position:relative}
+.art-glow{width:min(100%,390px);height:235px;border-radius:46% 54% 42% 58%;background:linear-gradient(140deg,#dceaff,#eaf3ff 55%,#fff0dc);display:grid;place-items:center;position:relative}
+.laptop{width:265px;height:175px;background:#1c2c48;border:7px solid #243957;border-radius:15px 15px 9px 9px;padding:10px;box-shadow:0 15px 28px rgba(21,43,80,.18);transform:rotate(-3deg)}
+.laptop-screen{height:100%;background:#f7faff;border-radius:5px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-tool{background:#fff;border:1px solid #e4eaf4;border-radius:8px;display:grid;place-items:center;font-size:21px;box-shadow:0 2px 4px #dce5f2}
+.laptop-base{position:absolute;bottom:26px;width:315px;height:12px;background:linear-gradient(#aebed2,#6f829d);border-radius:3px 3px 18px 18px;transform:rotate(-3deg);box-shadow:0 10px 14px rgba(20,43,82,.12)}
+.plant{position:absolute;right:0;bottom:31px;font-size:57px;filter:drop-shadow(0 7px 6px #9bb3c5)}
+.cup{position:absolute;left:4px;bottom:35px;font-size:42px}
+.hero-search{padding:0 0 28px;position:relative;z-index:2}
+.big-search{max-width:820px;margin:auto;display:flex;gap:9px;background:#fff;padding:7px;border:1px solid #d7e2f2;border-radius:16px;box-shadow:0 9px 25px rgba(35,69,125,.10)}
+.big-search input{min-width:0;flex:1;border:0;outline:0;padding:0 14px;color:var(--ink);font-size:14px;background:transparent}
+.big-search button,.primary-btn{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:12px 22px;font-weight:800;font-size:13px;cursor:pointer}
+.big-search button:hover,.primary-btn:hover{background:var(--blue2)}
+.section{padding:34px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.section-title{font-size:23px;letter-spacing:-.6px;color:var(--navy);margin:0}
+.section-sub{font-size:12px;color:var(--muted);margin:4px 0 0}
+.text-link{font-size:12px;font-weight:800;color:var(--blue);text-decoration:none;white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.category-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:17px 10px;text-align:center;text-decoration:none;transition:.18s ease;box-shadow:0 3px 12px rgba(24,48,91,.035)}
+.category-card:hover,.category-card.selected,.category-card.active{transform:translateY(-3px);border-color:#8db5ff;box-shadow:var(--shadow)}
+.cat-icon{width:48px;height:48px;border-radius:14px;margin:0 auto 9px;display:grid;place-items:center;font-size:25px}
+.category-card strong{display:block;font-size:13px;color:var(--navy)}
+.category-card small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.cat-photo{background:#eaf2ff}.cat-pdf{background:#fff0f0}.cat-calc{background:#eaf9f0}.cat-student{background:#fff5e8}.cat-games{background:#f3edff}.cat-utils{background:#e8f9fb}
+.ad-slot{min-height:106px;border:1.5px dashed #a8a6ee;border-radius:13px;background:linear-gradient(100deg,#f5f3ff,#f8faff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#59627c;margin:12px 0 24px;padding:14px}
+.ad-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4b4d86}
+.ad-tag{background:#e7e5ff;border:1px solid #c8c4ff;border-radius:5px;padding:2px 6px;font-size:10px}
+.ad-slot small{font-size:10px;color:#8992aa;margin-top:4px}
+.popular-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:218px;box-shadow:0 4px 14px rgba(24,48,91,.035);transition:.18s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b7cdf5}
+.tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tool-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#eaf2ff}
+.popular-badge{font-size:10px;font-weight:800;color:#14753c;background:#dcfce7;border-radius:99px;padding:4px 9px}
+.tool-card h3{font-size:15px;line-height:1.3;margin:0 0 7px;color:var(--navy)}
+.tool-card p{font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 15px;flex:1}
+.tool-card a{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800}
+.tool-card a:hover{background:var(--blue2)}
+.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.feature{display:flex;gap:12px;align-items:flex-start;padding:17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.feature-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.feature h3{font-size:13px;margin:1px 0 5px;color:var(--navy)}
+.feature p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
+.feature.green .feature-icon{background:#e4f8eb}.feature.blue .feature-icon{background:#e6f1ff}.feature.purple .feature-icon{background:#f1eaff}.feature.orange .feature-icon{background:#fff1df}
+.directory{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.directory-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.directory-controls input,.directory-controls select{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 11px;background:#fbfcff;color:var(--ink);font-size:12px}
+.directory-controls input{flex:1;min-width:190px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.directory-item{border:1px solid #e7edf6;border-radius:10px;padding:11px 12px;text-decoration:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.directory-item:hover{border-color:#a9c4f6;background:#f8fbff}
+.directory-item strong{font-size:12px;display:block;color:var(--navy)}
+.directory-item small{font-size:10px;color:var(--muted)}
+.status{font-size:9px;font-weight:800;color:#167340;background:#e4f8eb;padding:4px 7px;border-radius:99px;white-space:nowrap}
+.status.soon{color:#7b5a1a;background:#fff3d9}
+.no-results{grid-column:1/-1;color:var(--muted);font-size:13px;padding:20px;text-align:center}
+.about-strip{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:#edf8f1;border:1px solid #c9efd7;border-radius:16px;padding:22px;margin:34px 0}
+.about-strip h2{font-size:18px;color:var(--navy);margin:0 0 6px}
+.about-strip p{font-size:12px;color:#536b60;margin:0}
+.about-points{display:flex;gap:8px;flex-wrap:wrap}
+.about-points span{font-size:10px;font-weight:750;background:#fff;border:1px solid #d7eee0;border-radius:99px;padding:7px 10px;color:#28633f}
+.site-footer{background:linear-gradient(120deg,#10213f,#172e55);color:#fff;margin-top:28px;padding:34px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:24px}
+.footer-brand .brand-name{color:#fff}.footer-brand .brand-tag{color:#c4d0e3}
+.footer-col h3{font-size:12px;margin:2px 0 11px;color:#fff}
+.footer-col a,.footer-col span{display:block;text-decoration:none;color:#c6d2e4;font-size:11px;margin:7px 0}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:25px;padding-top:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#c6d2e4;font-size:10px}
+.mobile-nav{display:none}
+@media(max-width:1000px){
+ .main-nav{gap:13px}.header-search{width:230px}
+ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+}
+@media(max-width:700px){
+ .container{width:min(100% - 28px,560px)}
+ .header-inner{min-height:66px;gap:10px;flex-wrap:wrap;padding:10px 0}
+ .brand-mark{width:38px;height:38px}.brand-name{font-size:20px}
+ .brand-tag{font-size:10px}
+ .main-nav{display:none;order:4;width:100%;margin:0;padding:8px 0 3px;border-top:1px solid var(--line);justify-content:space-between}
+ .main-nav.open{display:flex}
+ .main-nav a{font-size:12px}
+ .header-search{margin-left:auto;width:min(44%,230px)}
+ .header-search input{height:38px;font-size:10px;padding-left:32px}
+ .search-icon{top:8px;left:10px}
+ .menu-toggle{display:block}
+ .hero-inner{grid-template-columns:1fr;padding:38px 0 20px;gap:5px}
+ .hero h1{font-size:36px;letter-spacing:-1.2px}
+ .hero-copy{font-size:13px}
+ .hero-art{min-height:190px}
+ .art-glow{height:175px;width:290px}
+ .laptop{transform:scale(.82) rotate(-3deg)}
+ .laptop-base{transform:scale(.82) rotate(-3deg);bottom:18px}
+ .plant{font-size:42px;right:-4px;bottom:20px}.cup{font-size:32px;bottom:25px}
+ .hero-search{padding-bottom:24px}
+ .big-search{border-radius:13px}.big-search input{font-size:11px;padding:0 7px}.big-search button{padding:10px 13px;font-size:11px}
+ .section{padding:25px 0}
+ .section-title{font-size:20px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .category-card{padding:13px 8px}
+ .popular-grid{gap:10px}
+ .tool-card{padding:13px;min-height:220px}
+ .tool-card h3{font-size:13px}.tool-card p{font-size:10.5px}
+ .features{grid-template-columns:1fr 1fr;gap:9px}
+ .feature{padding:12px;gap:9px}.feature-icon{width:34px;height:34px;font-size:17px}
+ .feature h3{font-size:11px}.feature p{font-size:10px}
+ .directory{padding:14px}.directory-grid{grid-template-columns:1fr}
+ .about-strip{grid-template-columns:1fr;padding:17px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .footer-brand{grid-column:1/-1}
+}
+@media(max-width:390px){
+ .header-search{order:3;width:100%;margin:0}
+ .menu-toggle{margin-left:auto}
+ .hero h1{font-size:31px}
+ .trust{font-size:10px;padding:7px 9px}
+ .popular-grid{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Existing Passport Photo Maker modal styles retained */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(16,27,59,.55);z-index:999;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.modal-box{max-width:760px;margin:20px auto;background:#fff;color:#17233f;border-radius:20px;padding:22px;border:1px solid #dce5f2;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;gap:12px}
+.passport-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.control-group label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#52607a;margin-bottom:4px}
+.control-group select,.control-group input[type=file],.control-group input[type=color]{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#f8fafc}
+.canvas-preview-wrap{background:#f1f5f9;border:1px dashed #94a3b8;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;overflow-x:auto}
+canvas#passportCanvas{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.1);max-width:100%;height:auto}
+.tool-launch-btn{align-self:flex-start;background:var(--blue);color:#fff;border:0;padding:8px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer}
+.tool-launch-btn:hover{background:var(--blue2)}
+.tool-launch-btn:disabled{opacity:.55;cursor:not-allowed}
+
+
+/* Integrated catalogue card and original status badge styling */
+#toolsListGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#toolsListGrid .tool-card{min-width:0}
+.tool-status{font-size:10px;font-weight:800;color:#14753c;background:#dcfce7;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.tool-status.planned{color:#53627a;background:#eef2f7}
+#directorySearch{flex:1;min-width:190px}
+#categoryFilter{min-width:150px}
+@media(max-width:1000px){#toolsListGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#toolsListGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){#toolsListGrid{grid-template-columns:1fr}}
+
+
+/* Warm editorial education homepage */
+:root{--navy:#493326;--navy2:#624630;--blue:#8b5e3c;--blue2:#6f472d;--orange:#b57a48;--green:#64805d;--ink:#342820;--muted:#796b60;--line:#e7d9ca;--page:#faf6f0;--white:#fffdf9;--soft:#f4eadf;--shadow:0 12px 32px rgba(78,52,31,.09);--radius:22px}
+body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var(--page);color:var(--ink)}
+.site-header{background:rgba(255,253,249,.9);border-color:#eadfd2}
+.brand-mark{background:linear-gradient(145deg,#e9d4bb,#fff7eb);box-shadow:inset 0 1px 0 #fff}
+.brand-name,.section-title,.tool-card h3,.category-card strong{color:#493326}
+.main-nav a:hover,.main-nav a.active,.text-link{color:#8b5e3c}
+.header-search input,.directory-controls input,.directory-controls select{background:#fffdf9;border-color:#e5d8ca}
+.hero{background:linear-gradient(118deg,#f3e6d7 0%,#fbf7f0 55%,#efe1d0 100%)}
+.hero:before{border-color:rgba(139,94,60,.12);box-shadow:0 0 0 45px rgba(139,94,60,.025),0 0 0 90px rgba(139,94,60,.02)}
+.hero:after{background:rgba(181,122,72,.08)}
+.hero h1{color:#493326}
+.hero h1 .orange{color:#a76e40}
+.eyebrow{color:#8b5e3c;border-color:#e7d8c7}
+.hero-copy{color:#6c5a4c}
+.trust b{color:#64805d!important}
+.trust{color:#59483b}
+.art-glow{background:linear-gradient(140deg,#ead5bd,#f7ead9 55%,#fff9ef)}
+.big-search button,.primary-btn,.tool-card a{background:#8b5e3c}
+.big-search button:hover,.primary-btn:hover,.tool-card a:hover{background:#6f472d}
+.category-card,.tool-card,.feature,.directory{background:#fffdf9;border-color:#e7d9ca}
+.category-card:hover,.category-card.selected,.category-card.active,.tool-card:hover{border-color:#c9a782}
+.ad-slot{border-color:#d8c5af;background:linear-gradient(100deg,#f6eee4,#fcf8f2)}
+.ad-tag{background:#eee1d1;border-color:#dcc7ae;color:#71543b}
+.about-strip{background:#f0f3e9;border-color:#d9e0ca}
+.site-footer{background:linear-gradient(120deg,#402d22,#5b4030)}
+.education-hero{padding:25px 0 14px}
+.education-hero .hero-inner{padding-top:40px;padding-bottom:25px}
+.eyebrow{letter-spacing:.08em}
+.hero h1{max-width:720px}
+.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.study-card{position:relative;overflow:hidden;min-height:218px;border:1px solid #e7d9ca;border-radius:22px;padding:22px;background:linear-gradient(135deg,#fffdf9,#f5ecdf);box-shadow:0 8px 25px rgba(73,51,38,.06);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.study-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(73,51,38,.12)}
+.study-card:after{content:"";position:absolute;width:190px;height:190px;right:-42px;top:-52px;border-radius:50%;background:rgba(181,122,72,.09)}
+.study-card:nth-child(2){background:linear-gradient(135deg,#fffdf9,#edf1e6)}
+.study-card:nth-child(2):after{background:rgba(100,128,93,.1)}
+.study-card:nth-child(3){background:linear-gradient(135deg,#fffdf9,#f4e8d8)}
+.study-card:nth-child(4){background:linear-gradient(135deg,#fffdf9,#e9eef1)}
+.study-card:nth-child(4):after{background:rgba(105,132,148,.1)}
+.study-content{position:relative;z-index:1;max-width:82%}
+.study-icon{font-size:32px;margin-bottom:12px;filter:drop-shadow(0 4px 5px rgba(71,48,30,.1))}
+.study-card h3{font-size:21px;line-height:1.25;letter-spacing:-.4px;color:#493326;margin:0 0 8px}
+.study-card p{font-size:13px;line-height:1.65;color:#766455;margin:0}
+.study-cta{position:relative;z-index:1;margin-top:17px;color:#8b5e3c;font-size:12px;font-weight:850}
+.study-label{display:inline-flex;margin-top:10px;padding:5px 9px;background:rgba(255,255,255,.72);border:1px solid #e9ddce;border-radius:99px;color:#73583f;font-size:10px;font-weight:800}
+.utility-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;border:1px solid #e5d7c7;border-radius:24px;padding:26px;background:linear-gradient(120deg,#fffdf9,#f1e5d6);box-shadow:var(--shadow)}
+.utility-feature h2{font-size:25px;line-height:1.2;color:#493326;margin:0 0 9px;letter-spacing:-.7px}
+.utility-feature p{font-size:13px;line-height:1.7;color:#766455;margin:0}
+.utility-art{height:170px;position:relative;display:flex;align-items:center;justify-content:center;gap:16px}
+.art-tile{width:116px;height:134px;border-radius:16px;background:#fffdf9;border:1px solid #e4d5c3;box-shadow:0 10px 25px rgba(73,51,38,.12);display:grid;place-items:center;font-size:52px;transform:rotate(-7deg)}
+.art-tile:last-child{transform:rotate(7deg);background:#f8f1e8}
+.utility-link{display:inline-flex;margin-top:16px;padding:11px 16px;border-radius:11px;background:#8b5e3c;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+@media(max-width:700px){.study-grid{grid-template-columns:1fr}.study-card{min-height:190px;padding:19px}.study-card h3{font-size:19px}.utility-feature{grid-template-columns:1fr;padding:20px}.utility-feature h2{font-size:22px}.utility-art{height:145px}.education-hero .hero-inner{padding-top:30px}}
+
+
+/* Search-first layout refinements */
+.education-hero .hero-inner{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:24px;padding:10px 0 14px;min-height:235px;align-items:center}
+.education-hero .big-search{width:100%;max-width:none;grid-column:1;grid-row:1;margin:0}
+.education-hero .hero-art{grid-column:2;grid-row:1;min-height:215px;justify-self:end;width:100%;max-width:390px}
+.education-hero .art-glow{width:min(100%,360px);height:205px}
+#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#subjects .study-card{min-height:220px}
+.utility-feature{margin-top:8px}
+@media(max-width:700px){.education-hero .hero-inner{grid-template-columns:1fr;gap:0;padding:14px 0 10px;min-height:0}.education-hero .big-search{grid-column:1;grid-row:1}.education-hero .hero-art{grid-column:1;grid-row:2;justify-self:center;min-height:165px;max-width:290px}.education-hero .art-glow{height:150px;width:260px}.education-hero .laptop{transform:scale(.78) rotate(-3deg)}.education-hero .laptop-base{transform:scale(.78) rotate(-3deg);bottom:14px}.education-hero .cup{bottom:18px}.education-hero .plant{bottom:15px}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:185px}}
+
+/* Subjects lead directly from the navigation; the utility search stays in the header. */
+.subjects-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.75fr);gap:24px;align-items:center}
+.subjects-content{min-width:0}
+#subjects.section{padding-top:28px;padding-bottom:30px}
+#subjects .section-head{margin-bottom:16px}
+#subjects .section-title{font-size:25px}
+#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#subjects .study-card{min-height:205px;padding:18px}
+#subjects .study-card h2{font-size:18px;line-height:1.28;letter-spacing:-.3px;color:#493326;margin:0 0 8px}
+.subjects-layout>.hero-art{min-height:270px}
+.subjects-layout .art-glow{height:215px;width:min(100%,370px)}
+@media(max-width:850px){.subjects-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);gap:14px}#subjects .study-card{padding:15px;min-height:200px}#subjects .study-card h2{font-size:16px}}
+@media(max-width:700px){.subjects-layout{grid-template-columns:1fr}.subjects-layout>.hero-art{grid-row:1;min-height:150px;max-width:290px;justify-self:center}.subjects-layout .art-glow{height:145px;width:250px}#subjects.section{padding-top:15px}.subjects-content{grid-row:2}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:172px}}
+
+/* Use the full subject area for the card grid. */
+.subjects-layout{display:block;}
+.subjects-content{width:100%;}
+#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+#subjects .study-card{min-height:200px;}
+@media(max-width:700px){.subjects-layout{display:block;}#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr;}}
+
+/* Polished subject cards and clearer transition into utilities */
+#subjects.section{padding-top:18px;padding-bottom:22px}
+#subjects .section-head{margin-bottom:13px}
+#subjects .section-title{font-size:27px;letter-spacing:-.75px}
+#subjects .study-grid{gap:14px}
+#subjects .study-card{min-height:188px;padding:20px 21px;border-radius:20px;box-shadow:0 5px 18px rgba(73,51,38,.045);cursor:default;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#subjects .study-card:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(73,51,38,.09);border-color:#d6bea3}
+#subjects .study-icon{width:43px;height:43px;border-radius:13px;background:rgba(255,255,255,.68);display:grid;place-items:center;margin-bottom:8px;font-size:24px}
+#subjects .study-card h2{font-size:18px;margin-bottom:6px}
+#subjects .study-card p{font-size:12.5px;line-height:1.55;margin-bottom:10px}
+#subjects .study-label{margin-top:0}
+#subjects .study-cta{margin-top:12px;color:#725039;font-size:11px;font-weight:750}
+.container>section[aria-labelledby="categoriesTitle"]{margin-top:19px;padding:22px 20px 20px;border:1px solid #eadcc9;border-radius:22px;background:linear-gradient(135deg,rgba(255,253,249,.84),rgba(244,234,220,.7))}
+.container>section[aria-labelledby="categoriesTitle"] .section-head{margin-bottom:14px}
+@media(max-width:700px){#subjects.section{padding-top:14px}#subjects .study-card{min-height:175px;padding:17px}.container>section[aria-labelledby="categoriesTitle"]{padding:18px 14px;margin-top:15px}}
+</style>
+<style>
+.utility-page-intro{padding:27px 0 8px;background:linear-gradient(115deg,#f3e6d7,#fbf7f0 55%,#efe1d0)}
+.utility-page-intro h1{margin:10px 0 6px;font-size:clamp(28px,3vw,38px);letter-spacing:-1px;color:#493326}
+.utility-page-intro p{margin:0;color:#766455;font-size:14px}
+.utility-page-intro+.container .section[aria-labelledby="categoriesTitle"]{padding-top:22px}
+#toolsListGrid{display:block}
+.tool-category-group{margin:0 0 28px;scroll-margin-top:96px}
+.tool-category-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 13px;padding-bottom:9px;border-bottom:1px solid #e7d9ca}
+.tool-category-head h3{margin:0;color:#493326;font-size:19px;letter-spacing:-.3px}
+.tool-category-head span{color:#796b60;font-size:11px;font-weight:700;white-space:nowrap}
+.tools-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#all-tools.section{scroll-margin-top:95px}
+@media(max-width:1000px){.tools-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tools-category-grid{grid-template-columns:1fr}.tool-category-head{align-items:flex-start;flex-direction:column;gap:3px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="container header-inner">
+  <a class="brand" href="index.html" aria-label="GyanGem.com home">
+   <span class="brand-mark" aria-hidden="true">🎓</span>
+   <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Get things done.</span></span>
+  </a>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+   <a href="index.html">Home</a><a href="index.html#subjects">Subjects</a><a class="active" href="#all-tools">Utility Tools</a><a href="#contact">About</a>
+  </nav>
+  <form class="header-search" action="utility-tools.html" method="get" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" name="q" type="search" placeholder="Search tools..." aria-label="Search utility tools"></form>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main><section class="utility-page-intro"><div class="container"><span class="eyebrow">✦ GYANGEM TOOL DIRECTORY</span><h1>Free Online Utility Tools</h1><p>Browse the complete collection by category, or search for a tool by name or task.</p></div></section><div class="container"><section class="section" aria-labelledby="categoriesTitle">
+  <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
+  <div class="category-grid" id="categoryGrid">
+   <a class="category-card cat-pill" href="#all-tools" data-category="photo"><span class="cat-icon cat-photo">📷</span><strong>Photo Tools</strong><small>10 Tools</small></a>
+   <a class="category-card cat-pill" href="#all-tools" data-category="pdf"><span class="cat-icon cat-pdf">📄</span><strong>PDF Tools</strong><small>9 Tools</small></a>
+   <a class="category-card cat-pill" href="#all-tools" data-category="calculators"><span class="cat-icon cat-calc">🧮</span><strong>Calculators</strong><small>10 Tools</small></a>
+   <a class="category-card cat-pill" href="#all-tools" data-category="student"><span class="cat-icon cat-student">🎓</span><strong>Student Tools</strong><small>8 Tools</small></a>
+   <a class="category-card cat-pill" href="#all-tools" data-category="games"><span class="cat-icon cat-games">🎮</span><strong>Mini Games</strong><small>8 Games</small></a>
+   <a class="category-card cat-pill" href="#all-tools" data-category="utilities"><span class="cat-icon cat-utils">🔧</span><strong>Utilities</strong><small>4 Tools</small></a>
+  </div>
+ </section>
+<section class="section" aria-labelledby="allToolsTitle" id="all-tools">
+ <div class="section-head"><div><h2 class="section-title" id="drawerTitle">All Utility Tools</h2><p class="section-sub">Choose a category or search the full collection.</p></div></div>
+ <div class="directory"><div class="directory-controls">
+  <input id="directorySearch" type="search" placeholder="Search all tools..." aria-label="Search all tools">
+  <select id="categoryFilter" aria-label="Filter by category">
+   <option value="all">All categories</option><option value="photo">Photo Tools</option><option value="pdf">PDF Tools</option><option value="calculators">Calculators</option><option value="student">Student Tools</option><option value="games">Mini Games</option><option value="utilities">Utilities</option>
+  </select>
+ </div><div class="directory-grid" id="toolsListGrid" aria-live="polite"></div></div>
+</section>
+</div></main>
+
+  <!-- Live Flagship Tool Modal: Passport Photo Maker -->
+  <div class="modal-backdrop" id="passportModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:18px; font-weight:800;">Passport Photo Maker (35×45mm &amp; A4 / 4×6 Sheet)</h3>
+          <p style="font-size:12px; color:#52607A;">100% Local Browser Processing — Your photo never leaves your device.</p>
+        </div>
+        <button type="button" class="btn-close-drawer" id="closePassportModal">Close &times;</button>
+      </div>
+
+      <div class="passport-controls">
+        <div class="control-group">
+          <label for="photoUpload">1. Upload Photo</label>
+          <input type="file" id="photoUpload" accept="image/*" />
+        </div>
+        <div class="control-group">
+          <label for="photoSizePreset">2. Photo Size Standard</label>
+          <select id="photoSizePreset">
+            <option value="35x45">India / UK / EU (35 × 45 mm)</option>
+            <option value="51x51">USA / OCI (2 × 2 inch / 51 × 51 mm)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sheetLayout">3. Print Sheet Layout</label>
+          <select id="sheetLayout">
+            <option value="4x6">4 × 6 inch Sheet (6 Photos)</option>
+            <option value="a4">A4 Sheet (30 Photos)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="bgColorPicker">4. Background Tint</label>
+          <input type="color" id="bgColorPicker" value="#FFFFFF" />
+        </div>
+      </div>
+
+      <div class="canvas-preview-wrap">
+        <canvas id="passportCanvas" width="600" height="400"></canvas>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="tool-launch-btn" id="downloadSheetBtn" style="background:#16A34A; padding:9px 16px; font-size:13px;">
+          Download Print Sheet (JPG)
+        </button>
+        <button type="button" class="tool-launch-btn" id="printSheetBtn" style="padding:9px 16px; font-size:13px;">
+          Print Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+<footer class="site-footer" id="contact">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand"><a class="brand" href="#" style="margin-bottom:8px"><span class="brand-mark">🎓</span><span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Free Online Utility Tools</span></span></a><p style="font-size:11px;color:#c6d2e4;max-width:220px">Simple, helpful browser tools for everyday needs.</p></div>
+   <div class="footer-col"><h3>Explore Tools</h3><a href="#categoryGrid">Photo Tools</a><a href="#categoryGrid">PDF Tools</a><a href="#categoryGrid">Calculators</a><a href="#categoryGrid">Student Tools</a><a href="#categoryGrid">Mini Games</a><a href="#categoryGrid">Utilities</a></div>
+   <div class="footer-col"><h3>Information</h3><a href="#about">About Us</a><a href="#contact">Contact information</a></div>
+   <div class="footer-col"><h3>Legal</h3><span>Privacy Policy — to be added</span><span>Terms — to be added</span><span>Disclaimer — to be added</span></div>
+   <div class="footer-col"><h3>Connect</h3><a href="#contact">Follow GyanGem</a><a href="#contact">Contact details coming soon</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> GyanGem.com. All rights reserved.</span><span>🌿 Browser-based tools &nbsp;|&nbsp; No sign-up &nbsp;|&nbsp; Free to use</span></div>
+ </div>
+</footer>
+
+<script>
+$(document).ready(function () {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (menuToggle && mainNav) menuToggle.addEventListener("click", function(){ const expanded = menuToggle.getAttribute("aria-expanded") === "true"; menuToggle.setAttribute("aria-expanded", String(!expanded)); mainNav.classList.toggle("open", !expanded); });
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+  document.addEventListener("contextmenu", function(event){ event.preventDefault(); });
+  document.addEventListener("keydown", function(event){ if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "u") event.preventDefault(); });
+  // Existing tool catalogue retained from the original index.html.
+      const catalog = {
+        photo: {
+          title: "Photo & Image Utilities (10 Tools — Flagship Category)",
+          tools: [
+            { num: 1, name: "Passport Photo Maker", desc: "35×45mm & 2×2 inch presets, 4×6 & A4 sheets, crop, print & download.", status: "Flagship Ready", action: "passport" },
+            { num: 2, name: "Photo & Signature Resizer", desc: "Exact pixel dimensions, KB limits & Indian exam signature presets.", status: "Module Ready" },
+            { num: 3, name: "Image Compressor", desc: "Compress JPG, PNG and WebP with target KB size & quality controls.", status: "Module Ready" },
+            { num: 4, name: "Image Format Converter", desc: "Batch convert between JPG, PNG and WebP directly in browser.", status: "Module Ready" },
+            { num: 5, name: "Photo Collage Maker", desc: "2, 4, 6, 9 and 12-photo arrangements with custom borders.", status: "Planned" },
+            { num: 6, name: "Photo Background Changer", desc: "Client-side background removal with white/blue replacement.", status: "Planned" },
+            { num: 7, name: "Image Cropper", desc: "Free crop, fixed aspect ratios, circular crop and rotation.", status: "Module Ready" },
+            { num: 8, name: "Image Resizer", desc: "Resize images by pixels, percentage, centimetres and inches.", status: "Module Ready" },
+            { num: 9, name: "Image Rotator & Flipper", desc: "Rotate 90°, 180°, 270°, horizontal flip and vertical flip.", status: "Module Ready" },
+            { num: 10, name: "Photo Contact Sheet Maker", desc: "Arrange multiple photographs on A4, 4×6 and custom print sheets.", status: "Planned" }
+          ]
+        },
+        pdf: {
+          title: "PDF & Document Utilities (9 Tools — PDF-lib & PDF.js Powered)",
+          tools: [
+            { num: 11, name: "PDF Merger", desc: "Combine multiple PDF documents in order with zero server uploads.", status: "Priority 1" },
+            { num: 12, name: "PDF Splitter", desc: "Split a PDF into individual pages or custom page ranges.", status: "Planned" },
+            { num: 13, name: "PDF Page Rotator", desc: "Rotate specific or all pages in a PDF permanently.", status: "Planned" },
+            { num: 14, name: "PDF Page Reorderer", desc: "Drag and rearrange PDF pages visually before exporting.", status: "Planned" },
+            { num: 15, name: "PDF Page Deleter", desc: "Remove unwanted pages from any PDF file locally.", status: "Planned" },
+            { num: 16, name: "PDF to Image Converter", desc: "Render PDF pages and export as high-res JPG or PNG.", status: "Planned" },
+            { num: 17, name: "Image to PDF Converter", desc: "Convert JPG/PNG photos into a single print-ready PDF.", status: "Priority 1" },
+            { num: 18, name: "PDF Page Extractor", desc: "Extract selected pages into a brand-new PDF document.", status: "Planned" },
+            { num: 19, name: "PDF Metadata Viewer", desc: "Inspect author, creation date, page size and PDF properties.", status: "Planned" }
+          ]
+        },
+        calculators: {
+          title: "Calculators & Converters (10 Tools — India & Global)",
+          tools: [
+            { num: 21, name: "Age Calculator", desc: "Exact age in years, months, days, weeks and next birthday countdown.", status: "Ready" },
+            { num: 22, name: "EMI Calculator", desc: "Home/car/personal loan EMI with Indian Rupee (₹) formatting.", status: "Ready" },
+            { num: 23, name: "Percentage Calculator", desc: "Quick percentage increase, decrease, marks and ratio calculations.", status: "Planned" },
+            { num: 24, name: "GST Calculator", desc: "Inclusive & exclusive Indian GST breakdown (5%, 12%, 18%, 28%).", status: "Planned" },
+            { num: 25, name: "Discount Calculator", desc: "Calculate final sale price and total savings instantly.", status: "Planned" },
+            { num: 26, name: "Date Difference Calculator", desc: "Exact duration in days, weeks and months between any two dates.", status: "Ready" },
+            { num: 27, name: "Unit Converter", desc: "Convert length, weight, temperature, area, speed and volume.", status: "Planned" },
+            { num: 28, name: "Land Measurement Converter", desc: "Convert Acre, Gunta, Cent, Sq. Yard, Sq. Metre & Sq. Feet.", status: "India Focus" },
+            { num: 29, name: "Salary Calculator", desc: "In-hand take-home pay estimator with configurable PF/tax deductions.", status: "Planned" },
+            { num: 30, name: "Compound Interest Calculator", desc: "Wealth growth & SIP/FD compounding visualizer.", status: "Planned" }
+          ]
+        },
+        student: {
+          title: "Educational & Productivity Utilities (8 Tools)",
+          tools: [
+            { num: 31, name: "Word Counter", desc: "Live count of words, characters, sentences, paragraphs & reading time.", status: "Planned" },
+            { num: 32, name: "Case Converter", desc: "Convert text to UPPERCASE, lowercase, Title Case & Sentence case.", status: "Planned" },
+            { num: 33, name: "QR Code Generator", desc: "Generate downloadable QR codes for URLs, Wi-Fi, text & vCards.", status: "Planned" },
+            { num: 34, name: "Typing Speed Test", desc: "Measure WPM, accuracy percentage and keystroke errors.", status: "Planned" },
+            { num: 35, name: "Number to Words Converter", desc: "Convert numbers into Indian (Lakhs/Crores) & International words.", status: "Planned" },
+            { num: 36, name: "Roman Numeral Converter", desc: "Convert between standard numbers and Roman numerals.", status: "Planned" },
+            { num: 37, name: "Binary / Decimal Converter", desc: "Instant conversion across Binary, Decimal, Octal & Hexadecimal.", status: "Planned" },
+            { num: 38, name: "Graph Paper & Ruled Sheet Generator", desc: "Printable A4 & Letter ruled, grid and dot sheets with custom spacing.", status: "Planned" }
+          ]
+        },
+        games: {
+          title: "Offline Mini-Games (8 Games — Touch & Keyboard Ready)",
+          tools: [
+            { num: 39, name: "2048 Puzzle", desc: "Classic sliding tile number puzzle with local high-score saving.", status: "Planned" },
+            { num: 40, name: "Snake Game", desc: "Retro arcade snake with mobile touch controls and speed levels.", status: "Planned" },
+            { num: 41, name: "Tic Tac Toe", desc: "Play against smart AI or 2-player local mode.", status: "Planned" },
+            { num: 42, name: "Sudoku", desc: "Easy, Medium & Hard logic puzzles with pencil notes and timer.", status: "Planned" },
+            { num: 43, name: "Memory Match", desc: "Card-flip concentration game with move counter and best score.", status: "Planned" },
+            { num: 44, name: "Word Search", desc: "Interactive themed word grids for students and puzzle fans.", status: "Planned" },
+            { num: 45, name: "Reaction Time Test", desc: "Measure visual reflex speed in milliseconds.", status: "Planned" },
+            { num: 46, name: "Minesweeper", desc: "Classic logic mine-clearing grid with Beginner to Expert modes.", status: "Planned" }
+          ]
+        },
+        utilities: {
+          title: "Everyday Utilities (4 Tools)",
+          tools: [
+            { num: 47, name: "Calendar Generator", desc: "Printable monthly & yearly calendars plus Hijri date conversion.", status: "Ready" },
+            { num: 48, name: "Random Number Generator", desc: "Generate custom ranges, dice rolls and lottery/raffle picks.", status: "Planned" },
+            { num: 49, name: "Stopwatch & Countdown Timer", desc: "Precision lap stopwatch and audible countdown timer.", status: "Planned" },
+            { num: 50, name: "Colour Picker & Palette Generator", desc: "HEX, RGB, HSL picker with harmonious palette export.", status: "Planned" }
+          ]
+        }
+      };
+
+
+  const categoryLabels = {
+    photo: "Photo Tools",
+    pdf: "PDF Tools",
+    calculators: "Calculators",
+    student: "Student Tools",
+    games: "Mini Games",
+    utilities: "Utilities"
+  };
+
+  function allTools() {
+    const list = [];
+    $.each(catalog, function (key, category) {
+      $.each(category.tools, function (_, tool) {
+        list.push({...tool, categoryKey:key, categoryName:categoryLabels[key]});
+      });
+    });
+    return list;
+  }
+
+  function appendToolCards($target, toolArray) {
+    $.each(toolArray, function (_, tool) {
+      const isReady = tool.status.includes("Ready") ||
+                      tool.status.includes("Priority") ||
+                      tool.status.includes("Focus");
+      const badgeClass = isReady ? "tool-status" : "tool-status planned";
+      const btnLabel = tool.action === "passport" ? "Open Live Tool" : "View Module";
+      const cardHtml = `
+        <article class="tool-card">
+          <div class="tool-top">
+            <span class="tool-icon">✦</span>
+            <span class="${badgeClass}">${tool.status}</span>
+          </div>
+          <h3>${tool.name}</h3>
+          <p>${tool.desc}</p>
+          <button type="button" class="tool-launch-btn"
+            data-action="${tool.action || ''}" data-name="${tool.name}">
+            ${btnLabel} →
+          </button>
+        </article>`;
+      $target.append(cardHtml);
+    });
+  }
+
+  function renderTools(titleText, toolArray, grouped) {
+    $("#drawerTitle").text(titleText);
+    const $grid = $("#toolsListGrid").empty();
+    if (!toolArray.length) {
+      $grid.append('<div class="no-results">No matching tools found. Try another keyword.</div>');
+      return;
+    }
+
+    if (grouped) {
+      $.each(catalog, function (key, category) {
+        const categoryTools = toolArray.filter(tool => tool.categoryKey === key);
+        if (!categoryTools.length) return;
+        const $group = $('<section class="tool-category-group"></section>').attr("id", "tool-category-" + key);
+        $group.append('<div class="tool-category-head"><h3>' + category.title + '</h3><span>' + categoryTools.length + ' tools</span></div>');
+        const $cards = $('<div class="tools-category-grid"></div>');
+        appendToolCards($cards, categoryTools);
+        $group.append($cards);
+        $grid.append($group);
+      });
+      return;
+    }
+
+    appendToolCards($grid, toolArray);
+  }
+
+  function searchAndRender(query, category) {
+    const q = (query || "").toLowerCase().trim();
+    let matches = allTools();
+
+    if (category && category !== "all") {
+      matches = matches.filter(tool => tool.categoryKey === category);
+    }
+
+    if (q) {
+      matches = matches.filter(tool =>
+        tool.name.toLowerCase().includes(q) ||
+        tool.desc.toLowerCase().includes(q) ||
+        tool.categoryName.toLowerCase().includes(q) ||
+        String(tool.num) === q
+      );
+    }
+
+    let title = "All Tools (" + matches.length + ")";
+    if (category && category !== "all") {
+      title = catalog[category].title;
+    }
+    if (q) {
+      title = `Search Results for "${query}" (${matches.length} found)`;
+    }
+
+    renderTools(title, matches, !q && (!category || category === "all"));
+  }
+
+  // Initial state: show the complete tool directory.
+  const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
+  if (initialQuery) {
+    $("#toolSearchInput, #directorySearch").val(initialQuery);
+    searchAndRender(initialQuery, "all");
+  } else {
+    renderTools("All Utility Tools (" + allTools().length + ")", allTools(), true);
+  }
+
+  // Category navigation: preserve original category keys and catalogue.
+  $(".cat-pill").on("click", function (event) {
+    event.preventDefault();
+    const catKey = $(this).data("category");
+    $(".cat-pill").removeClass("selected");
+    $(this).addClass("selected");
+    $("#toolSearchInput, #directorySearch").val("");
+    $("#categoryFilter").val(catKey);
+    searchAndRender("", catKey);
+    $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // Header and directory searches stay synchronized.
+  $("#toolSearchInput").on("keydown", function (event) {
+    if (event.key === "Enter") { event.preventDefault(); $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"}); }
+  });
+
+  $("#toolSearchInput").on("input", function () {
+    const value = $(this).val();
+    $("#directorySearch").val(value);
+    $("#categoryFilter").val("all");
+    $(".cat-pill").removeClass("selected");
+    searchAndRender(value, "all");
+  });
+
+  $("#directorySearch").on("input", function () {
+    const value = $(this).val();
+    $("#toolSearchInput").val(value);
+    $("#categoryFilter").val("all");
+    $(".cat-pill").removeClass("selected");
+    searchAndRender(value, "all");
+  });
+
+  $("#categoryFilter").on("change", function () {
+    const category = $(this).val();
+    $("#toolSearchInput, #directorySearch").val("");
+    $(".cat-pill").removeClass("selected");
+    if (category !== "all") {
+      $(`.cat-pill[data-category="${category}"]`).addClass("selected");
+    }
+    searchAndRender("", category);
+  });
+
+
+      // Launch Tool Action
+      $(document).on("click", ".tool-launch-btn", function () {
+        const action = $(this).data("action");
+        const toolName = $(this).data("name");
+
+        if (action === "passport") {
+          window.location.href = "passport-photo-studio.html";
+        } else if (toolName === "Photo & Signature Resizer") {
+          window.location.href = "photo-signature-resizer.html";
+        } else if (toolName === "Image Compressor") {
+          window.location.href = "image-compressor.html";
+        } else if (toolName === "Image Format Converter") {
+          window.location.href = "image-format-converter.html";
+        } else if (toolName === "Photo Collage Maker") {
+          window.location.href = "photo-collage-maker.html";
+        } else if (toolName === "Photo Background Changer") {
+          window.location.href = "photo-background-changer.html";
+        } else if (toolName === "Image Cropper") {
+          window.location.href = "image-cropper.html";
+        } else if (toolName === "Image Resizer") {
+          window.location.href = "image-resizer.html";
+        } else if (toolName === "Image Rotator & Flipper") {
+          window.location.href = "image-rotator-flipper.html";
+        } else if (toolName === "Photo Contact Sheet Maker") {
+          window.location.href = "photo-contact-sheet-maker.html";
+        } else if (toolName === "PDF Merger") {
+          window.location.href = "pdf-merger.html";
+        } else if (toolName === "PDF Splitter") {
+          window.location.href = "pdf-splitter.html";
+        } else if (toolName === "PDF Page Rotator") {
+          window.location.href = "pdf-page-rotator.html";
+        } else if (toolName === "PDF Page Reorderer") {
+          window.location.href = "pdf-page-reorderer.html";
+        } else if (toolName === "PDF Page Deleter") {
+          window.location.href = "pdf-page-deleter.html";
+        } else if (toolName === "PDF to Image Converter") {
+          window.location.href = "pdf-to-image-converter.html";
+        } else if (toolName === "Image to PDF Converter") {
+          window.location.href = "image-to-pdf-converter.html";
+        } else if (toolName === "PDF Page Extractor") {
+          window.location.href = "pdf-page-extractor.html";
+        } else if (toolName === "PDF Metadata Viewer") {
+          window.location.href = "pdf-metadata-viewer.html";
+        }
+        else if (toolName === "Age Calculator") {
+          window.location.href = "age-calculator.html";
+        } else if (toolName === "Percentage Calculator") {
+          window.location.href = "percentage-calculator.html";
+        }
+         else if (toolName === "EMI Calculator") {
+          window.location.href = "emi-calculator.html";
+        }
+        else if (toolName === "GST Calculator") {
+          window.location.href = "gst-calculator.html";
+        }
+
+        else if (toolName === "Discount Calculator") {
+          window.location.href = "discount-calculator.html";
+        }
+        else if (toolName === "Date Difference Calculator") {
+          window.location.href = "date-difference-calculator.html";
+        }
+        else if (toolName === "Unit Converter") {
+          window.location.href = "unit-converter.html";
+        }
+        else if (toolName === "Land Measurement Converter") {
+          window.location.href = "land-measurement-converter.html";
+        }
+        else if (toolName === "Salary Calculator") {
+          window.location.href = "salary-calculator.html";
+        }
+        else if (toolName === "Compound Interest Calculator") {
+          window.location.href = "compound-interest-calculator.html";
+        }
+        else if (toolName === "Word Counter") {
+          window.location.href = "word-counter.html";
+        }
+        else if (toolName === "Case Converter") {
+          window.location.href = "case-converter.html";
+        }
+        else if (toolName === "QR Code Generator") {
+          window.location.href = "qr-code-generator.html";
+        }
+
+        else if (toolName === "Typing Speed Test") {
+          window.location.href = "typing-speed-test.html";
+        }
+        
+else if (toolName === "Number to Words Converter") {
+          window.location.href = "number-to-words-converter.html";
+        }
+        else if (toolName === "Roman Numeral Converter") {
+          window.location.href = "roman-numeral-converter.html";
+        }
+        else if (toolName === "Binary / Decimal Converter") {
+          window.location.href = "binary-decimal-converter.html";
+        }
+        else if (toolName === "Graph Paper & Ruled Sheet Generator") {
+          window.location.href = "graph-paper-generator.html";
+        }
+        else if (toolName === "Calendar Generator") {
+          window.location.href = "calendar-generator.html";
+        }
+        else if (toolName === "Random Number Generator") {
+          window.location.href = "random-number-generator.html";
+        }
+        else if (toolName === "Stopwatch & Countdown Timer") {
+          window.location.href = "stopwatch-countdown-timer.html";
+        }
+        else if (toolName === "Colour Picker & Palette Generator") {
+          window.location.href = "colour-picker-palette-generator.html";
+        }
+
+         else {
+          alert(toolName + " - Ready to build next in our modular HTML/jQuery structure!");
+        }
+      });
+
+
+  // Existing Passport Photo Maker canvas engine retained from the original index.html.
+      // 3. Flagship Passport Photo Maker Canvas Engine
+      let uploadedImg = null;
+      const canvas = document.getElementById("passportCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function drawPassportSheet() {
+        const layout = $("#sheetLayout").val();
+        const preset = $("#photoSizePreset").val();
+        const bgColor = $("#bgColorPicker").val();
+
+        if (layout === "a4") {
+          canvas.width = 827;
+          canvas.height = 1169;
+        } else {
+          canvas.width = 600;
+          canvas.height = 400;
+        }
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const photoW = preset === "51x51" ? 170 : 138;
+        const photoH = preset === "51x51" ? 170 : 177;
+        const gap = 18;
+
+        const cols = Math.floor((canvas.width - gap) / (photoW + gap));
+        const rows = Math.floor((canvas.height - gap) / (photoH + gap));
+
+        const startX = Math.floor((canvas.width - (cols * photoW + (cols - 1) * gap)) / 2);
+        const startY = Math.floor((canvas.height - (rows * photoH + (rows - 1) * gap)) / 2);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = startX + c * (photoW + gap);
+            const y = startY + r * (photoH + gap);
+
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(x, y, photoW, photoH);
+
+            if (uploadedImg) {
+              const imgRatio = uploadedImg.width / uploadedImg.height;
+              const boxRatio = photoW / photoH;
+              let sx, sy, sWidth, sHeight;
+
+              if (imgRatio > boxRatio) {
+                sHeight = uploadedImg.height;
+                sWidth = uploadedImg.height * boxRatio;
+                sx = (uploadedImg.width - sWidth) / 2;
+                sy = 0;
+              } else {
+                sWidth = uploadedImg.width;
+                sHeight = uploadedImg.width / boxRatio;
+                sx = 0;
+                sy = (uploadedImg.height - sHeight) / 2;
+              }
+              ctx.drawImage(uploadedImg, sx, sy, sWidth, sHeight, x, y, photoW, photoH);
+            } else {
+              ctx.fillStyle = "#CBD5E1";
+              ctx.beginPath();
+              ctx.arc(x + photoW / 2, y + photoH * 0.38, photoW * 0.22, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(x + photoW / 2, y + photoH * 0.88, photoW * 0.36, Math.PI, 0);
+              ctx.fill();
+            }
+
+            ctx.strokeStyle = "#94A3B8";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, photoW, photoH);
+          }
+        }
+      }
+
+      $("#photoUpload").on("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            uploadedImg = img;
+            drawPassportSheet();
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $("#photoSizePreset, #sheetLayout, #bgColorPicker").on("change input", drawPassportSheet);
+
+      $("#downloadSheetBtn").on("click", function () {
+        const link = document.createElement("a");
+        link.download = "passport-photo-sheet.jpg";
+        link.href = canvas.toDataURL("image/jpeg", 0.95);
+        link.click();
+      });
+
+      $("#printSheetBtn").on("click", function () {
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+        const win = window.open("", "_blank");
+        win.document.write(`<img src="${dataUrl}" style="max-width:100%;" onload="window.print();window.close();" />`);
+        win.document.close();
+      });
+
+      $("#closePassportModal").on("click", function () {
+        $("#passportModal").fadeOut(180);
+      });
+
+});
+</script>
+</body>
+</html>
