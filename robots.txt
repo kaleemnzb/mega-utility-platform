@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /education/dyeo/content/
+Disallow: /education/dyeo/scripts/
+
+Sitemap: https://www.gyangem.com/sitemap.xml
