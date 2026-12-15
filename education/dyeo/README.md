@@ -1,27 +1,68 @@
-# Deputy Educational Officer (DyEO)
+# DyEO preparation programme
 
-The dashboard lives at `education/dyeo/index.html` and reads one JSON file per day from `content/day-NN.json`. No study content has been added or converted from the supplied DOCX.
+This static section provides the 70-day Deputy Educational Officer preparation programme. Day content is stored in `content/day-NN.json`. A day is ready to publish only after its source content has been reviewed and its static page has been generated.
 
-## Content file shape
+## Day content format
 
-Each future day file can use this structure:
+Each JSON file uses `schemaVersion: "2.0"` and retains the original source hierarchy:
 
 ```json
 {
+  "schemaVersion": "2.0",
   "day": 1,
-  "title": "Topic title",
-  "summary": "Short introduction",
-  "sections": {
-    "master-notes": {
-      "title": "Master Notes",
-      "paragraphs": ["Approved note text."],
-      "points": ["Key point"],
-      "questions": []
+  "title": "Growth, Development, Maturation & Maturity",
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "1",
+      "title": "Original part title",
+      "subsections": [
+        {
+          "id": "part-1-main",
+          "number": null,
+          "title": null,
+          "blocks": [
+            {
+              "id": "stable-source-id",
+              "sequence": 1,
+              "type": "paragraph",
+              "source": {
+                "part": "1",
+                "subsection": null,
+                "reference": "Original source heading",
+                "paragraph": "P0001",
+                "elementIndex": 1
+              },
+              "text": "Source wording is retained verbatim.",
+              "tabs": ["master-notes"]
+            }
+          ]
+        }
+      ]
     }
+  ],
+  "tabs": {
+    "master-notes": { "title": "Master Notes", "blockRefs": ["stable-source-id"] }
   }
 }
 ```
 
-Supported section IDs are `master-notes`, `pyqs`, `analytical-questions`, `mcq-practice`, `revision-points`, and `mock-test`. The dashboard renders text as text nodes rather than HTML.
+Blocks can be headings, paragraphs, source spacing, list items with Word numbering metadata, tables with rows and cells, or question groups that reference their original blocks. Question groups may identify a source-labelled PYQ, MCQ, analytical question, assertion–reason question, statement-based question, matching set, fill-in-the-blank, active recall item or short-answer question. The source block text remains the only copy; tabs point to block IDs. A question group never creates an answer or explanation.
 
-The original Day 1 DOCX remains outside the public repository. `source/` is ignored by Git for local/private copies.
+The dashboard tabs are `master-notes`, `pyqs`, `analytical-questions`, `mcq-practice`, `revision-points`, `mock-test` and `practice-recall`. Only material explicitly labelled as PYQs by its source belongs in the PYQs tab. “PYQ-style” material remains practice content.
+
+## Static page generation and indexing
+
+The dashboard uses JavaScript for interactive tab and day selection. The script at `scripts/render_day_page.py` generates an HTML page at `day-NN/index.html` from a complete JSON file. It refuses to generate a page unless `source.contentStatus` is `source-complete` and the day has non-empty source blocks. The generated page contains the day’s educational content in its initial HTML response, with day-specific title, description, canonical URL and Open Graph metadata. It is linked from the dashboard and added to `sitemap.xml` only when the content is ready. Do not generate or index empty placeholder days.
+
+Example:
+
+```powershell
+python education/dyeo/scripts/render_day_page.py --data education/dyeo/content/day-01.json
+```
+
+The project is hosted as a static site. Search pages must therefore be generated before publication; there is no server-side rendering service. Update the root sitemap and robots file carefully when new public pages are eligible. Keep the homepage and root utility tools independent of the DyEO programme.
+
+## Source document privacy
+
+Keep original DOCX sources in private/local project storage. The repository is public, and the ignored path `education/dyeo/source/` must not contain published copies of source documents.
