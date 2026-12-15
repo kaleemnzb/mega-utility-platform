@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#10234a">
 <title>GyanGem — Exam Preparation Notes & Free Online Tools</title>
 <script type="application/ld+json">{ "@context":"https://schema.org", "@type":"WebSite", "name":"GyanGem", "url":"https://gyangem.com/", "description":"Exam preparation resources and free online utility tools." }</script>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <link rel="canonical" href="https://gyangem.com/">
 <style>
 :root{
@@ -305,147 +305,43 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 .container>section[aria-labelledby="categoriesTitle"] .section-head{margin-bottom:14px}
 @media(max-width:700px){#subjects.section{padding-top:14px}#subjects .study-card{min-height:175px;padding:17px}.container>section[aria-labelledby="categoriesTitle"]{padding:18px 14px;margin-top:15px}}
 </style>
+<style>
+#subjects.section{padding:20px 0 30px}
+#subjects .study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#subjects .study-card{min-height:215px}
+.utility-subject-card{background:linear-gradient(135deg,#fffdf9,#eee4d7);border-color:#d8c2a8}
+.utility-subject-card:hover{border-color:#b68d64}
+.utility-card-icons{display:flex;gap:0!important;width:auto!important;height:48px!important;background:transparent!important}
+.utility-card-icons span{display:grid;place-items:center;width:42px;height:42px;margin-right:-8px;border:2px solid #fffdf9;border-radius:12px;background:#fff;box-shadow:0 4px 10px rgba(73,51,38,.08);font-size:22px}
+@media(max-width:900px){#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:175px}}
+</style>
 </head>
 <body>
 <header class="site-header">
  <div class="container header-inner">
-  <a class="brand" href="#" aria-label="GyanGem.com home">
+  <a class="brand" href="index.html" aria-label="GyanGem.com home">
    <span class="brand-mark" aria-hidden="true">🎓</span>
    <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Get things done.</span></span>
   </a>
   <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-   <a class="active" href="#">Home</a><a href="#subjects">Subjects</a><a href="#all-tools">Utility Tools</a><a href="#about">About</a>
+   <a class="active" href="index.html">Home</a><a href="#subjects">Subjects</a><a href="utility-tools.html">Utility Tools</a><a href="#contact">About</a>
   </nav>
-  <label class="header-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" type="search" placeholder="Search tools..." aria-label="Search utility tools"></label>
+  <form class="header-search" action="utility-tools.html" method="get" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" name="q" type="search" placeholder="Search tools..." aria-label="Search utility tools"></form>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
  </div>
 </header>
-
-<main>
-
-
-<div class="container">
- <section class="section" id="subjects" aria-labelledby="subjectsTitle"><div class="subjects-layout"><div class="subjects-content"><div class="section-head"><div><h1 class="section-title" id="subjectsTitle">Explore Subjects</h1><p class="section-sub">Choose a preparation path to find focused notes and learning resources.</p></div></div><div class="study-grid">
+<main><div class="container"><section class="section" id="subjects" aria-labelledby="subjectsTitle"><div class="subjects-layout"><div class="subjects-content"><div class="section-head"><div><h1 class="section-title" id="subjectsTitle">Explore Subjects</h1><p class="section-sub">Choose a preparation path to find focused notes and learning resources.</p></div></div><div class="study-grid">
 <article class="study-card" lang="hi"><div class="study-content"><div class="study-icon" aria-hidden="true">📚</div><h2>हिंदी साहित्य</h2><p>यूजीसी नेट और सरकारी परीक्षाओं के लिए साहित्य के नोट्स और परीक्षा-केंद्रित तैयारी।</p><span class="study-label">यूजीसी नेट · सरकारी परीक्षाएँ</span></div><span class="study-cta">हिंदी साहित्य</span></article>
 <article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h2>Telangana DSC Preparation</h2><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Preparation resources</span></article>
 <article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h2>Telangana History &amp; Geography</h2><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">History and geography resources</span></article>
 <article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h2>Computer Science</h2><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Computer Science resources</span></article>
-</div></div></div></section>
- <section class="section" aria-labelledby="categoriesTitle">
-  <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
-  <div class="category-grid" id="categoryGrid">
-   <a class="category-card cat-pill" href="#all-tools" data-category="photo"><span class="cat-icon cat-photo">📷</span><strong>Photo Tools</strong><small>10 Tools</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="pdf"><span class="cat-icon cat-pdf">📄</span><strong>PDF Tools</strong><small>9 Tools</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="calculators"><span class="cat-icon cat-calc">🧮</span><strong>Calculators</strong><small>10 Tools</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="student"><span class="cat-icon cat-student">🎓</span><strong>Student Tools</strong><small>8 Tools</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="games"><span class="cat-icon cat-games">🎮</span><strong>Mini Games</strong><small>8 Games</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="utilities"><span class="cat-icon cat-utils">🔧</span><strong>Utilities</strong><small>4 Tools</small></a>
-  </div>
- </section>
-
- <div class="ad-slot" aria-label="Advertisement placeholder"><span class="ad-label"><span class="ad-tag">Ad</span> Advertisement</span><small>Responsive Google AdSense placement · Adaptive width</small></div>
-
- <section class="section" aria-labelledby="popularTitle">
-  <div class="section-head"><div><h2 class="section-title" id="popularTitle">🔥 Popular Tools</h2><p class="section-sub">Quick access to useful tools visitors often need.</p></div><a class="text-link" href="#all-tools">Explore All Tools →</a></div>
-  <div class="popular-grid">
-   <article class="tool-card"><div class="tool-top"><span class="tool-icon">📷</span><span class="popular-badge">Popular</span></div><h3>Passport Photo Maker</h3><p>Create passport-size photos (35 × 45 mm, 2 × 2 inch) and print on A4 or 4 × 6 sheets.</p><button type="button" class="tool-launch-btn" data-action="passport" data-name="Passport Photo Maker">Open Tool →</button></article>
-   <article class="tool-card"><div class="tool-top"><span class="tool-icon" style="background:#fff0f0">📄</span><span class="popular-badge">Popular</span></div><h3>PDF Merger</h3><p>Combine multiple PDF files into a single PDF document instantly in your browser.</p><button type="button" class="tool-launch-btn" data-name="PDF Merger">Open Tool →</button></article>
-   <article class="tool-card"><div class="tool-top"><span class="tool-icon" style="background:#e7f8ed">🧮</span><span class="popular-badge">Popular</span></div><h3>EMI Calculator</h3><p>Calculate loan EMI, total interest and repayment schedule with clear results.</p><button type="button" class="tool-launch-btn" data-name="EMI Calculator">Open Tool →</button></article>
-   <article class="tool-card"><div class="tool-top"><span class="tool-icon" style="background:#f0eaff">🖼️</span><span class="popular-badge">Popular</span></div><h3>Image Compressor</h3><p>Reduce JPG, PNG and WebP image file sizes while controlling output quality.</p><button type="button" class="tool-launch-btn" data-name="Image Compressor">Open Tool →</button></article>
-  </div>
- </section>
-
- <div class="ad-slot" aria-label="Advertisement placeholder"><span class="ad-label"><span class="ad-tag">Ad</span> Advertisement</span><small>Responsive Google AdSense placement · Adaptive width</small></div>
-
- <section class="section" aria-labelledby="allToolsTitle" id="all-tools">
-  <div class="section-head"><div><h2 class="section-title" id="drawerTitle">Explore All Tools</h2><p class="section-sub">Browse the directory or search by tool name or task.</p></div></div>
-  <div class="directory">
-   <div class="directory-controls">
-    <input id="directorySearch" type="search" placeholder="Search all tools..." aria-label="Search all tools">
-    <select id="categoryFilter" aria-label="Filter by category">
-     <option value="all">All categories</option><option value="photo">Photo Tools</option><option value="pdf">PDF Tools</option><option value="calculators">Calculators</option><option value="student">Student Tools</option><option value="games">Mini Games</option><option value="utilities">Utilities</option>
-    </select>
-   </div>
-   <div class="directory-grid" id="toolsListGrid" aria-live="polite"></div>
-  </div>
- </section>
-
- <section class="section" aria-labelledby="utilityTitle"><div class="utility-feature"><div><span class="eyebrow">✦ PRACTICAL TOOLS, READY WHEN YOU ARE</span><h2 id="utilityTitle" style="margin-top:13px">Small tasks, made simpler.</h2><p>Merge or split PDFs, prepare passport-size photo sheets, resize images, calculate and convert—all with the utility tools already available on GyanGem.</p><a class="utility-link" href="#all-tools">Explore free utility tools →</a></div><div class="utility-art" aria-label="Illustrations of PDF tools and passport photo maker"><div class="art-tile" aria-hidden="true">📄</div><div class="art-tile" aria-hidden="true">🪪</div><div class="art-tile" aria-hidden="true">✂️</div></div></div></section>
-
- <section class="about-strip" id="about">
-  <div><h2>Useful tools. Less hassle.</h2><p>GyanGem brings everyday browser utilities together in one convenient place. Many tools are designed to process files locally in your browser, without uploading them to a server. Check each tool's privacy information for its exact behaviour.</p></div>
-  <div class="about-points"><span>✓ Simple to use</span><span>✓ No account required</span><span>✓ Mobile-friendly</span><span>✓ Useful every day</span></div>
- </section>
-
- <section class="section" aria-labelledby="whyTitle">
-  <div class="section-head"><div><h2 class="section-title" id="whyTitle">Why Use GyanGem.com?</h2><p class="section-sub">Designed to make everyday tasks easier.</p></div></div>
-  <div class="features">
-   <article class="feature green"><span class="feature-icon">🛡️</span><div><h3>Simple &amp; Private</h3><p>Browser-based processing for supported tools. No unnecessary account creation.</p></div></article>
-   <article class="feature blue"><span class="feature-icon">⚡</span><div><h3>Fast &amp; Free</h3><p>Lightweight utilities designed to work quickly and simply.</p></div></article>
-   <article class="feature purple"><span class="feature-icon">📱</span><div><h3>Works on All Devices</h3><p>Responsive layouts for mobile phones, tablets and desktop computers.</p></div></article>
-   <article class="feature orange"><span class="feature-icon">💡</span><div><h3>A Growing Collection</h3><p>Useful tools for students, professionals and everyday tasks.</p></div></article>
-  </div>
- </section>
-</div>
-</main>
-
-  <!-- Live Flagship Tool Modal: Passport Photo Maker -->
-  <div class="modal-backdrop" id="passportModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3 style="font-size:18px; font-weight:800;">Passport Photo Maker (35×45mm &amp; A4 / 4×6 Sheet)</h3>
-          <p style="font-size:12px; color:#52607A;">100% Local Browser Processing — Your photo never leaves your device.</p>
-        </div>
-        <button type="button" class="btn-close-drawer" id="closePassportModal">Close &times;</button>
-      </div>
-
-      <div class="passport-controls">
-        <div class="control-group">
-          <label for="photoUpload">1. Upload Photo</label>
-          <input type="file" id="photoUpload" accept="image/*" />
-        </div>
-        <div class="control-group">
-          <label for="photoSizePreset">2. Photo Size Standard</label>
-          <select id="photoSizePreset">
-            <option value="35x45">India / UK / EU (35 × 45 mm)</option>
-            <option value="51x51">USA / OCI (2 × 2 inch / 51 × 51 mm)</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="sheetLayout">3. Print Sheet Layout</label>
-          <select id="sheetLayout">
-            <option value="4x6">4 × 6 inch Sheet (6 Photos)</option>
-            <option value="a4">A4 Sheet (30 Photos)</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="bgColorPicker">4. Background Tint</label>
-          <input type="color" id="bgColorPicker" value="#FFFFFF" />
-        </div>
-      </div>
-
-      <div class="canvas-preview-wrap">
-        <canvas id="passportCanvas" width="600" height="400"></canvas>
-      </div>
-
-      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" class="tool-launch-btn" id="downloadSheetBtn" style="background:#16A34A; padding:9px 16px; font-size:13px;">
-          Download Print Sheet (JPG)
-        </button>
-        <button type="button" class="tool-launch-btn" id="printSheetBtn" style="padding:9px 16px; font-size:13px;">
-          Print Sheet
-        </button>
-      </div>
-    </div>
-  </div>
-
-
+<a class="study-card utility-subject-card" href="utility-tools.html" aria-label="Browse all utility tools"><div class="study-content"><div class="study-icon utility-card-icons" aria-hidden="true"><span>📄</span><span>🪪</span><span>✂️</span></div><h2>Free Utility Tools</h2><p>Merge PDFs, make passport photo sheets, resize images, calculate and convert—all in one place.</p><span class="study-label">Photo · PDF · Calculators · More</span></div><span class="study-cta">Browse all utility tools <span aria-hidden="true">→</span></span></a></div></div></div></section></div></main>
 <footer class="site-footer" id="contact">
  <div class="container">
   <div class="footer-grid">
-   <div class="footer-brand"><a class="brand" href="#" style="margin-bottom:8px"><span class="brand-mark">🎓</span><span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Free Online Utility Tools</span></span></a><p style="font-size:11px;color:#c6d2e4;max-width:220px">Simple, helpful browser tools for everyday needs.</p></div>
-   <div class="footer-col"><h3>Explore Tools</h3><a href="#categoryGrid">Photo Tools</a><a href="#categoryGrid">PDF Tools</a><a href="#categoryGrid">Calculators</a><a href="#categoryGrid">Student Tools</a><a href="#categoryGrid">Mini Games</a><a href="#categoryGrid">Utilities</a></div>
+   <div class="footer-brand"><a class="brand" href="index.html" style="margin-bottom:8px"><span class="brand-mark">🎓</span><span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Free Online Utility Tools</span></span></a><p style="font-size:11px;color:#c6d2e4;max-width:220px">Simple, helpful browser tools for everyday needs.</p></div>
+   <div class="footer-col"><h3>Explore Tools</h3><a href="utility-tools.html#categoryGrid">Photo Tools</a><a href="utility-tools.html#categoryGrid">PDF Tools</a><a href="utility-tools.html#categoryGrid">Calculators</a><a href="utility-tools.html#categoryGrid">Student Tools</a><a href="utility-tools.html#categoryGrid">Mini Games</a><a href="utility-tools.html#categoryGrid">Utilities</a></div>
    <div class="footer-col"><h3>Information</h3><a href="#about">About Us</a><a href="#contact">Contact information</a></div>
    <div class="footer-col"><h3>Legal</h3><span>Privacy Policy — to be added</span><span>Terms — to be added</span><span>Disclaimer — to be added</span></div>
    <div class="footer-col"><h3>Connect</h3><a href="#contact">Follow GyanGem</a><a href="#contact">Contact details coming soon</a></div>
@@ -453,446 +349,22 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
   <div class="footer-bottom"><span>© <span id="year"></span> GyanGem.com. All rights reserved.</span><span>🌿 Browser-based tools &nbsp;|&nbsp; No sign-up &nbsp;|&nbsp; Free to use</span></div>
  </div>
 </footer>
-
 <script>
-$(document).ready(function () {\n  document.addEventListener("contextmenu", function(event){ event.preventDefault(); });
-  document.addEventListener("keydown", function(event){ if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "u") event.preventDefault(); });
-  // Existing tool catalogue retained from the original index.html.
-      const catalog = {
-        photo: {
-          title: "Photo & Image Utilities (10 Tools — Flagship Category)",
-          tools: [
-            { num: 1, name: "Passport Photo Maker", desc: "35×45mm & 2×2 inch presets, 4×6 & A4 sheets, crop, print & download.", status: "Flagship Ready", action: "passport" },
-            { num: 2, name: "Photo & Signature Resizer", desc: "Exact pixel dimensions, KB limits & Indian exam signature presets.", status: "Module Ready" },
-            { num: 3, name: "Image Compressor", desc: "Compress JPG, PNG and WebP with target KB size & quality controls.", status: "Module Ready" },
-            { num: 4, name: "Image Format Converter", desc: "Batch convert between JPG, PNG and WebP directly in browser.", status: "Module Ready" },
-            { num: 5, name: "Photo Collage Maker", desc: "2, 4, 6, 9 and 12-photo arrangements with custom borders.", status: "Planned" },
-            { num: 6, name: "Photo Background Changer", desc: "Client-side background removal with white/blue replacement.", status: "Planned" },
-            { num: 7, name: "Image Cropper", desc: "Free crop, fixed aspect ratios, circular crop and rotation.", status: "Module Ready" },
-            { num: 8, name: "Image Resizer", desc: "Resize images by pixels, percentage, centimetres and inches.", status: "Module Ready" },
-            { num: 9, name: "Image Rotator & Flipper", desc: "Rotate 90°, 180°, 270°, horizontal flip and vertical flip.", status: "Module Ready" },
-            { num: 10, name: "Photo Contact Sheet Maker", desc: "Arrange multiple photographs on A4, 4×6 and custom print sheets.", status: "Planned" }
-          ]
-        },
-        pdf: {
-          title: "PDF & Document Utilities (9 Tools — PDF-lib & PDF.js Powered)",
-          tools: [
-            { num: 11, name: "PDF Merger", desc: "Combine multiple PDF documents in order with zero server uploads.", status: "Priority 1" },
-            { num: 12, name: "PDF Splitter", desc: "Split a PDF into individual pages or custom page ranges.", status: "Planned" },
-            { num: 13, name: "PDF Page Rotator", desc: "Rotate specific or all pages in a PDF permanently.", status: "Planned" },
-            { num: 14, name: "PDF Page Reorderer", desc: "Drag and rearrange PDF pages visually before exporting.", status: "Planned" },
-            { num: 15, name: "PDF Page Deleter", desc: "Remove unwanted pages from any PDF file locally.", status: "Planned" },
-            { num: 16, name: "PDF to Image Converter", desc: "Render PDF pages and export as high-res JPG or PNG.", status: "Planned" },
-            { num: 17, name: "Image to PDF Converter", desc: "Convert JPG/PNG photos into a single print-ready PDF.", status: "Priority 1" },
-            { num: 18, name: "PDF Page Extractor", desc: "Extract selected pages into a brand-new PDF document.", status: "Planned" },
-            { num: 19, name: "PDF Metadata Viewer", desc: "Inspect author, creation date, page size and PDF properties.", status: "Planned" }
-          ]
-        },
-        calculators: {
-          title: "Calculators & Converters (10 Tools — India & Global)",
-          tools: [
-            { num: 21, name: "Age Calculator", desc: "Exact age in years, months, days, weeks and next birthday countdown.", status: "Ready" },
-            { num: 22, name: "EMI Calculator", desc: "Home/car/personal loan EMI with Indian Rupee (₹) formatting.", status: "Ready" },
-            { num: 23, name: "Percentage Calculator", desc: "Quick percentage increase, decrease, marks and ratio calculations.", status: "Planned" },
-            { num: 24, name: "GST Calculator", desc: "Inclusive & exclusive Indian GST breakdown (5%, 12%, 18%, 28%).", status: "Planned" },
-            { num: 25, name: "Discount Calculator", desc: "Calculate final sale price and total savings instantly.", status: "Planned" },
-            { num: 26, name: "Date Difference Calculator", desc: "Exact duration in days, weeks and months between any two dates.", status: "Ready" },
-            { num: 27, name: "Unit Converter", desc: "Convert length, weight, temperature, area, speed and volume.", status: "Planned" },
-            { num: 28, name: "Land Measurement Converter", desc: "Convert Acre, Gunta, Cent, Sq. Yard, Sq. Metre & Sq. Feet.", status: "India Focus" },
-            { num: 29, name: "Salary Calculator", desc: "In-hand take-home pay estimator with configurable PF/tax deductions.", status: "Planned" },
-            { num: 30, name: "Compound Interest Calculator", desc: "Wealth growth & SIP/FD compounding visualizer.", status: "Planned" }
-          ]
-        },
-        student: {
-          title: "Educational & Productivity Utilities (8 Tools)",
-          tools: [
-            { num: 31, name: "Word Counter", desc: "Live count of words, characters, sentences, paragraphs & reading time.", status: "Planned" },
-            { num: 32, name: "Case Converter", desc: "Convert text to UPPERCASE, lowercase, Title Case & Sentence case.", status: "Planned" },
-            { num: 33, name: "QR Code Generator", desc: "Generate downloadable QR codes for URLs, Wi-Fi, text & vCards.", status: "Planned" },
-            { num: 34, name: "Typing Speed Test", desc: "Measure WPM, accuracy percentage and keystroke errors.", status: "Planned" },
-            { num: 35, name: "Number to Words Converter", desc: "Convert numbers into Indian (Lakhs/Crores) & International words.", status: "Planned" },
-            { num: 36, name: "Roman Numeral Converter", desc: "Convert between standard numbers and Roman numerals.", status: "Planned" },
-            { num: 37, name: "Binary / Decimal Converter", desc: "Instant conversion across Binary, Decimal, Octal & Hexadecimal.", status: "Planned" },
-            { num: 38, name: "Graph Paper & Ruled Sheet Generator", desc: "Printable A4 & Letter ruled, grid and dot sheets with custom spacing.", status: "Planned" }
-          ]
-        },
-        games: {
-          title: "Offline Mini-Games (8 Games — Touch & Keyboard Ready)",
-          tools: [
-            { num: 39, name: "2048 Puzzle", desc: "Classic sliding tile number puzzle with local high-score saving.", status: "Planned" },
-            { num: 40, name: "Snake Game", desc: "Retro arcade snake with mobile touch controls and speed levels.", status: "Planned" },
-            { num: 41, name: "Tic Tac Toe", desc: "Play against smart AI or 2-player local mode.", status: "Planned" },
-            { num: 42, name: "Sudoku", desc: "Easy, Medium & Hard logic puzzles with pencil notes and timer.", status: "Planned" },
-            { num: 43, name: "Memory Match", desc: "Card-flip concentration game with move counter and best score.", status: "Planned" },
-            { num: 44, name: "Word Search", desc: "Interactive themed word grids for students and puzzle fans.", status: "Planned" },
-            { num: 45, name: "Reaction Time Test", desc: "Measure visual reflex speed in milliseconds.", status: "Planned" },
-            { num: 46, name: "Minesweeper", desc: "Classic logic mine-clearing grid with Beginner to Expert modes.", status: "Planned" }
-          ]
-        },
-        utilities: {
-          title: "Everyday Utilities (4 Tools)",
-          tools: [
-            { num: 47, name: "Calendar Generator", desc: "Printable monthly & yearly calendars plus Hijri date conversion.", status: "Ready" },
-            { num: 48, name: "Random Number Generator", desc: "Generate custom ranges, dice rolls and lottery/raffle picks.", status: "Planned" },
-            { num: 49, name: "Stopwatch & Countdown Timer", desc: "Precision lap stopwatch and audible countdown timer.", status: "Planned" },
-            { num: 50, name: "Colour Picker & Palette Generator", desc: "HEX, RGB, HSL picker with harmonious palette export.", status: "Planned" }
-          ]
-        }
-      };
-
-
-  const categoryLabels = {
-    photo: "Photo Tools",
-    pdf: "PDF Tools",
-    calculators: "Calculators",
-    student: "Student Tools",
-    games: "Mini Games",
-    utilities: "Utilities"
-  };
-
-  function allTools() {
-    const list = [];
-    $.each(catalog, function (key, category) {
-      $.each(category.tools, function (_, tool) {
-        list.push({...tool, categoryKey:key, categoryName:categoryLabels[key]});
-      });
-    });
-    return list;
-  }
-
-  function renderTools(titleText, toolArray) {
-    $("#drawerTitle").text(titleText);
-    const $grid = $("#toolsListGrid").empty();
-
-    if (!toolArray.length) {
-      $grid.append('<div class="no-results">No matching tools found. Try another keyword.</div>');
-      return;
-    }
-
-    $.each(toolArray, function (_, tool) {
-      const isReady = tool.status.includes("Ready") ||
-                      tool.status.includes("Priority") ||
-                      tool.status.includes("Focus");
-      const badgeClass = isReady ? "tool-status" : "tool-status planned";
-      const btnLabel = tool.action === "passport" ? "Open Live Tool" : "View Module";
-
-      const cardHtml = `
-        <article class="tool-card">
-          <div class="tool-top">
-            <span class="tool-icon">✦</span>
-            <span class="${badgeClass}">${tool.status}</span>
-          </div>
-          <h3>${tool.name}</h3>
-          <p>${tool.desc}</p>
-          <button type="button" class="tool-launch-btn"
-            data-action="${tool.action || ''}" data-name="${tool.name}">
-            ${btnLabel} →
-          </button>
-        </article>`;
-      $grid.append(cardHtml);
-    });
-  }
-
-  function searchAndRender(query, category) {
-    const q = (query || "").toLowerCase().trim();
-    let matches = allTools();
-
-    if (category && category !== "all") {
-      matches = matches.filter(tool => tool.categoryKey === category);
-    }
-
-    if (q) {
-      matches = matches.filter(tool =>
-        tool.name.toLowerCase().includes(q) ||
-        tool.desc.toLowerCase().includes(q) ||
-        tool.categoryName.toLowerCase().includes(q) ||
-        String(tool.num) === q
-      );
-    }
-
-    let title = "All Tools (" + matches.length + ")";
-    if (category && category !== "all") {
-      title = catalog[category].title;
-    }
-    if (q) {
-      title = `Search Results for "${query}" (${matches.length} found)`;
-    }
-
-    renderTools(title, matches);
-  }
-
-  // Initial state: show the complete tool directory.
-  renderTools("All Tools (" + allTools().length + ")", allTools());
-
-  // Category navigation: preserve original category keys and catalogue.
-  $(".cat-pill").on("click", function (event) {
-    event.preventDefault();
-    const catKey = $(this).data("category");
-    $(".cat-pill").removeClass("selected");
-    $(this).addClass("selected");
-    $("#toolSearchInput, #directorySearch").val("");
-    $("#categoryFilter").val(catKey);
-    searchAndRender("", catKey);
-    $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"});
-  });
-
-  // Existing header search ID retained; hero and directory search stay in sync.
-  $("#toolSearchInput").on("keydown", function (event) {\n    if (event.key === "Enter") { event.preventDefault(); $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"}); }\n  });\n\n  $("#toolSearchInput").on("input", function () {
-    const value = $(this).val();
-    $("#directorySearch").val(value);
-    $("#categoryFilter").val("all");
-    $(".cat-pill").removeClass("selected");
-    searchAndRender(value, "all");
-  });
-
-  $("#directorySearch").on("input", function () {
-    const value = $(this).val();
-    $("#toolSearchInput").val(value);
-    $("#categoryFilter").val("all");
-    $(".cat-pill").removeClass("selected");
-    searchAndRender(value, "all");
-  });
-
-  $("#categoryFilter").on("change", function () {
-    const category = $(this).val();
-    $("#toolSearchInput, #directorySearch").val("");
-    $(".cat-pill").removeClass("selected");
-    if (category !== "all") {
-      $(`.cat-pill[data-category="${category}"]`).addClass("selected");
-    }
-    searchAndRender("", category);
-  });
-
-
-      // Launch Tool Action
-      $(document).on("click", ".tool-launch-btn", function () {
-        const action = $(this).data("action");
-        const toolName = $(this).data("name");
-
-        if (action === "passport") {
-          window.location.href = "passport-photo-studio.html";
-        } else if (toolName === "Photo & Signature Resizer") {
-          window.location.href = "photo-signature-resizer.html";
-        } else if (toolName === "Image Compressor") {
-          window.location.href = "image-compressor.html";
-        } else if (toolName === "Image Format Converter") {
-          window.location.href = "image-format-converter.html";
-        } else if (toolName === "Photo Collage Maker") {
-          window.location.href = "photo-collage-maker.html";
-        } else if (toolName === "Photo Background Changer") {
-          window.location.href = "photo-background-changer.html";
-        } else if (toolName === "Image Cropper") {
-          window.location.href = "image-cropper.html";
-        } else if (toolName === "Image Resizer") {
-          window.location.href = "image-resizer.html";
-        } else if (toolName === "Image Rotator & Flipper") {
-          window.location.href = "image-rotator-flipper.html";
-        } else if (toolName === "Photo Contact Sheet Maker") {
-          window.location.href = "photo-contact-sheet-maker.html";
-        } else if (toolName === "PDF Merger") {
-          window.location.href = "pdf-merger.html";
-        } else if (toolName === "PDF Splitter") {
-          window.location.href = "pdf-splitter.html";
-        } else if (toolName === "PDF Page Rotator") {
-          window.location.href = "pdf-page-rotator.html";
-        } else if (toolName === "PDF Page Reorderer") {
-          window.location.href = "pdf-page-reorderer.html";
-        } else if (toolName === "PDF Page Deleter") {
-          window.location.href = "pdf-page-deleter.html";
-        } else if (toolName === "PDF to Image Converter") {
-          window.location.href = "pdf-to-image-converter.html";
-        } else if (toolName === "Image to PDF Converter") {
-          window.location.href = "image-to-pdf-converter.html";
-        } else if (toolName === "PDF Page Extractor") {
-          window.location.href = "pdf-page-extractor.html";
-        } else if (toolName === "PDF Metadata Viewer") {
-          window.location.href = "pdf-metadata-viewer.html";
-        }
-        else if (toolName === "Age Calculator") {
-          window.location.href = "age-calculator.html";
-        } else if (toolName === "Percentage Calculator") {
-          window.location.href = "percentage-calculator.html";
-        }
-         else if (toolName === "EMI Calculator") {
-          window.location.href = "emi-calculator.html";
-        }
-        else if (toolName === "GST Calculator") {
-          window.location.href = "gst-calculator.html";
-        }
-
-        else if (toolName === "Discount Calculator") {
-          window.location.href = "discount-calculator.html";
-        }
-        else if (toolName === "Date Difference Calculator") {
-          window.location.href = "date-difference-calculator.html";
-        }
-        else if (toolName === "Unit Converter") {
-          window.location.href = "unit-converter.html";
-        }
-        else if (toolName === "Land Measurement Converter") {
-          window.location.href = "land-measurement-converter.html";
-        }
-        else if (toolName === "Salary Calculator") {
-          window.location.href = "salary-calculator.html";
-        }
-        else if (toolName === "Compound Interest Calculator") {
-          window.location.href = "compound-interest-calculator.html";
-        }
-        else if (toolName === "Word Counter") {
-          window.location.href = "word-counter.html";
-        }
-        else if (toolName === "Case Converter") {
-          window.location.href = "case-converter.html";
-        }
-        else if (toolName === "QR Code Generator") {
-          window.location.href = "qr-code-generator.html";
-        }
-
-        else if (toolName === "Typing Speed Test") {
-          window.location.href = "typing-speed-test.html";
-        }
-        
-else if (toolName === "Number to Words Converter") {
-          window.location.href = "number-to-words-converter.html";
-        }
-        else if (toolName === "Roman Numeral Converter") {
-          window.location.href = "roman-numeral-converter.html";
-        }
-        else if (toolName === "Binary / Decimal Converter") {
-          window.location.href = "binary-decimal-converter.html";
-        }
-        else if (toolName === "Graph Paper & Ruled Sheet Generator") {
-          window.location.href = "graph-paper-generator.html";
-        }
-        else if (toolName === "Calendar Generator") {
-          window.location.href = "calendar-generator.html";
-        }
-        else if (toolName === "Random Number Generator") {
-          window.location.href = "random-number-generator.html";
-        }
-        else if (toolName === "Stopwatch & Countdown Timer") {
-          window.location.href = "stopwatch-countdown-timer.html";
-        }
-        else if (toolName === "Colour Picker & Palette Generator") {
-          window.location.href = "colour-picker-palette-generator.html";
-        }
-
-         else {
-          alert(toolName + " - Ready to build next in our modular HTML/jQuery structure!");
-        }
-      });
-
-
-  // Existing Passport Photo Maker canvas engine retained from the original index.html.
-      // 3. Flagship Passport Photo Maker Canvas Engine
-      let uploadedImg = null;
-      const canvas = document.getElementById("passportCanvas");
-      const ctx = canvas.getContext("2d");
-
-      function drawPassportSheet() {
-        const layout = $("#sheetLayout").val();
-        const preset = $("#photoSizePreset").val();
-        const bgColor = $("#bgColorPicker").val();
-
-        if (layout === "a4") {
-          canvas.width = 827;
-          canvas.height = 1169;
-        } else {
-          canvas.width = 600;
-          canvas.height = 400;
-        }
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const photoW = preset === "51x51" ? 170 : 138;
-        const photoH = preset === "51x51" ? 170 : 177;
-        const gap = 18;
-
-        const cols = Math.floor((canvas.width - gap) / (photoW + gap));
-        const rows = Math.floor((canvas.height - gap) / (photoH + gap));
-
-        const startX = Math.floor((canvas.width - (cols * photoW + (cols - 1) * gap)) / 2);
-        const startY = Math.floor((canvas.height - (rows * photoH + (rows - 1) * gap)) / 2);
-
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const x = startX + c * (photoW + gap);
-            const y = startY + r * (photoH + gap);
-
-            ctx.fillStyle = bgColor;
-            ctx.fillRect(x, y, photoW, photoH);
-
-            if (uploadedImg) {
-              const imgRatio = uploadedImg.width / uploadedImg.height;
-              const boxRatio = photoW / photoH;
-              let sx, sy, sWidth, sHeight;
-
-              if (imgRatio > boxRatio) {
-                sHeight = uploadedImg.height;
-                sWidth = uploadedImg.height * boxRatio;
-                sx = (uploadedImg.width - sWidth) / 2;
-                sy = 0;
-              } else {
-                sWidth = uploadedImg.width;
-                sHeight = uploadedImg.width / boxRatio;
-                sx = 0;
-                sy = (uploadedImg.height - sHeight) / 2;
-              }
-              ctx.drawImage(uploadedImg, sx, sy, sWidth, sHeight, x, y, photoW, photoH);
-            } else {
-              ctx.fillStyle = "#CBD5E1";
-              ctx.beginPath();
-              ctx.arc(x + photoW / 2, y + photoH * 0.38, photoW * 0.22, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.beginPath();
-              ctx.arc(x + photoW / 2, y + photoH * 0.88, photoW * 0.36, Math.PI, 0);
-              ctx.fill();
-            }
-
-            ctx.strokeStyle = "#94A3B8";
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x, y, photoW, photoH);
-          }
-        }
-      }
-
-      $("#photoUpload").on("change", function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (event) {
-          const img = new Image();
-          img.onload = function () {
-            uploadedImg = img;
-            drawPassportSheet();
-          };
-          img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      $("#photoSizePreset, #sheetLayout, #bgColorPicker").on("change input", drawPassportSheet);
-
-      $("#downloadSheetBtn").on("click", function () {
-        const link = document.createElement("a");
-        link.download = "passport-photo-sheet.jpg";
-        link.href = canvas.toDataURL("image/jpeg", 0.95);
-        link.click();
-      });
-
-      $("#printSheetBtn").on("click", function () {
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
-        const win = window.open("", "_blank");
-        win.document.write(`<img src="${dataUrl}" style="max-width:100%;" onload="window.print();window.close();" />`);
-        win.document.close();
-      });
-
-      $("#closePassportModal").on("click", function () {
-        $("#passportModal").fadeOut(180);
-      });
-
+document.addEventListener("contextmenu", function(event){ event.preventDefault(); });
+document.addEventListener("keydown", function(event){
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "u") event.preventDefault();
 });
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", function(){
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+    mainNav.classList.toggle("open", !expanded);
+  });
+}
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
