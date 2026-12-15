@@ -85,6 +85,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 @media(max-width:780px){.dashboard{grid-template-columns:1fr}.days-panel{position:static}.days-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:220px}.day-button{text-align:center;padding:8px 5px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+ .key-term{font-weight:750;color:#493326}.concept-highlight{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style>
 </head>
 <body>
@@ -173,6 +174,42 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
   parent.appendChild(node);
   return node;
  }
+ function addEmphasizedText(parent,tag,text){
+  const node=document.createElement(tag);
+  const value=String(text??"");
+  const presentation=dayData&&dayData.presentation?dayData.presentation:{};
+  const kinds=new Map();
+  (presentation.highlightTerms||[]).forEach(term=>kinds.set(term.toLocaleLowerCase(),"mark"));
+  (presentation.boldTerms||[]).forEach(term=>{if(!kinds.has(term.toLocaleLowerCase()))kinds.set(term.toLocaleLowerCase(),"strong")});
+  const terms=[...kinds.keys()].sort((a,b)=>b.length-a.length);
+  if(!terms.length){node.textContent=value;parent.appendChild(node);return node}
+  const lower=value.toLocaleLowerCase();
+  const isWord=char=>!!char&&/[A-Za-z0-9]/.test(char);
+  let cursor=0;
+  while(cursor<value.length){
+   let best=null;
+   for(const term of terms){
+    let start=lower.indexOf(term,cursor);
+    while(start>=0){
+     const end=start+term.length;
+     if(!isWord(value[start-1])&&!isWord(value[end])){
+      if(!best||start<best.start||(start===best.start&&term.length>best.term.length))best={start,end,term};
+      break;
+     }
+     start=lower.indexOf(term,start+1);
+    }
+   }
+   if(!best)break;
+   node.appendChild(document.createTextNode(value.slice(cursor,best.start)));
+   const tagName=kinds.get(best.term);
+   const emphasis=document.createElement(tagName);
+   emphasis.className=tagName==="mark"?"concept-highlight":"key-term";
+   emphasis.textContent=value.slice(best.start,best.end);
+   node.appendChild(emphasis);cursor=best.end;
+  }
+  node.appendChild(document.createTextNode(value.slice(cursor)));
+  parent.appendChild(node);return node;
+ }
  function collectBlocks(){
   const byId=new Map();
   if(!dayData||!Array.isArray(dayData.parts))return byId;
@@ -182,11 +219,11 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  function renderSourceBlock(parent,block){
   if(block.type==="sourceSpacing")return;
   if(block.type==="heading"){
-   addText(parent,"h6",block.text||"");
+   addEmphasizedText(parent,"h6",block.text||"");
    return;
   }
   if(block.type==="paragraph"){
-   const p=addText(parent,"p",block.text||"");
+   const p=addEmphasizedText(parent,"p",block.text||"");
    p.style.whiteSpace="pre-wrap";
    return;
   }
@@ -194,7 +231,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
    const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
    list.className="source-list";
    if(block.questionType)list.dataset.questionType=block.questionType;
-   const li=addText(list,"li",block.text||"");
+   const li=addEmphasizedText(list,"li",block.text||"");
    if(block.list&&block.list.level)li.style.marginLeft=(block.list.level*18)+"px";
    parent.appendChild(list);
    return;
@@ -208,7 +245,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
     row.forEach(cell=>{
      const td=document.createElement(rowIndex===0?"th":"td");
      if(rowIndex===0)td.scope="col";
-     td.textContent=cell||"";td.style.whiteSpace="pre-wrap";tr.appendChild(td);
+     td.style.whiteSpace="pre-wrap";addEmphasizedText(td,"span",cell||"");tr.appendChild(td);
     });
     body.appendChild(tr);
    });
@@ -216,6 +253,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
   }
  }
  function renderDayBlocks(parent,refs,byId){
+  refs=refs.filter(ref=>{const found=byId.get(ref);return !found||found.block.studentFacing!==false});
   const used=new Set();
   let lastPart=null,lastSub=null;
   for(let refIndex=0;refIndex<refs.length;refIndex++){
@@ -235,7 +273,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
     const article=document.createElement("article");article.className="question-item";article.dataset.questionType=block.questionGroup.questionType||"question";
     (block.questionGroup.sourceBlockRefs||[ref]).forEach(childRef=>{
      const child=byId.get(childRef);
-     if(child)renderSourceBlock(article,child.block);
+     if(child&&child.block.studentFacing!==false)renderSourceBlock(article,child.block);
      used.add(childRef);
     });
     parent.appendChild(article);continue;
@@ -253,7 +291,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
       used.add(refs[refIndex]);refIndex++;continue;
      }
      if(next.block.type!=="listItem"||!next.block.list||next.block.list.listId!==listId)break;
-     const li=addText(list,"li",next.block.text||"");
+     const li=addEmphasizedText(list,"li",next.block.text||"");
      if(next.block.list.level)li.style.marginLeft=(next.block.list.level*18)+"px";
      used.add(refs[refIndex]);refIndex++;
     }
