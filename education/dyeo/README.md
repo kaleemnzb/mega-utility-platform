@@ -2,6 +2,8 @@
 
 This static section provides the 70-day Deputy Educational Officer preparation programme. Day content is stored in `content/day-NN.json`. A day is ready to publish only after its source content has been reviewed and its static page has been generated.
 
+The reusable typography rules for all GyanGem educational sections are documented in [`education/_internal/EDUCATIONAL-DESIGN-STANDARDS.md`](../_internal/EDUCATIONAL-DESIGN-STANDARDS.md). Apply these rules when adding future subjects or DyEO days.
+
 ## Day content format
 
 Each JSON file uses `schemaVersion: "2.0"` and retains the original source hierarchy:
