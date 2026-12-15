@@ -288,6 +288,22 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 #subjects .study-card{min-height:200px;}
 @media(max-width:700px){.subjects-layout{display:block;}#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}}
 @media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr;}}
+
+/* Polished subject cards and clearer transition into utilities */
+#subjects.section{padding-top:18px;padding-bottom:22px}
+#subjects .section-head{margin-bottom:13px}
+#subjects .section-title{font-size:27px;letter-spacing:-.75px}
+#subjects .study-grid{gap:14px}
+#subjects .study-card{min-height:188px;padding:20px 21px;border-radius:20px;box-shadow:0 5px 18px rgba(73,51,38,.045);cursor:default;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#subjects .study-card:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(73,51,38,.09);border-color:#d6bea3}
+#subjects .study-icon{width:43px;height:43px;border-radius:13px;background:rgba(255,255,255,.68);display:grid;place-items:center;margin-bottom:8px;font-size:24px}
+#subjects .study-card h2{font-size:18px;margin-bottom:6px}
+#subjects .study-card p{font-size:12.5px;line-height:1.55;margin-bottom:10px}
+#subjects .study-label{margin-top:0}
+#subjects .study-cta{margin-top:12px;color:#725039;font-size:11px;font-weight:750}
+.container>section[aria-labelledby="categoriesTitle"]{margin-top:19px;padding:22px 20px 20px;border:1px solid #eadcc9;border-radius:22px;background:linear-gradient(135deg,rgba(255,253,249,.84),rgba(244,234,220,.7))}
+.container>section[aria-labelledby="categoriesTitle"] .section-head{margin-bottom:14px}
+@media(max-width:700px){#subjects.section{padding-top:14px}#subjects .study-card{min-height:175px;padding:17px}.container>section[aria-labelledby="categoriesTitle"]{padding:18px 14px;margin-top:15px}}
 </style>
 </head>
 <body>
@@ -310,10 +326,10 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 
 <div class="container">
  <section class="section" id="subjects" aria-labelledby="subjectsTitle"><div class="subjects-layout"><div class="subjects-content"><div class="section-head"><div><h1 class="section-title" id="subjectsTitle">Explore Subjects</h1><p class="section-sub">Choose a preparation path to find focused notes and learning resources.</p></div></div><div class="study-grid">
-<a class="study-card" href="#subjects" aria-label="Hindi Sahitya preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">📚</div><h2>Hindi Sahitya</h2><p>Literature notes and exam-focused preparation for UGC NET and government examinations.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Hindi Sahitya <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Telangana DSC preparation for SGT and School Assistant"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h2>Telangana DSC Preparation</h2><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Explore DSC resources <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Telangana history and geography notes"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h2>Telangana History &amp; Geography</h2><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">Explore Telangana studies <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Computer Science preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h2>Computer Science</h2><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Computer Science <span aria-hidden="true">→</span></span></a>
+<article class="study-card" lang="hi"><div class="study-content"><div class="study-icon" aria-hidden="true">📚</div><h2>हिंदी साहित्य</h2><p>यूजीसी नेट और सरकारी परीक्षाओं के लिए साहित्य के नोट्स और परीक्षा-केंद्रित तैयारी।</p><span class="study-label">यूजीसी नेट · सरकारी परीक्षाएँ</span></div><span class="study-cta">हिंदी साहित्य</span></article>
+<article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h2>Telangana DSC Preparation</h2><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Preparation resources</span></article>
+<article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h2>Telangana History &amp; Geography</h2><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">History and geography resources</span></article>
+<article class="study-card"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h2>Computer Science</h2><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Computer Science resources</span></article>
 </div></div></div></section>
  <section class="section" aria-labelledby="categoriesTitle">
   <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
