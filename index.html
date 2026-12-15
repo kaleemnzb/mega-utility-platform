@@ -265,6 +265,21 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 .utility-feature{margin-top:8px}
 @media(max-width:700px){.education-hero .hero-inner{grid-template-columns:1fr;gap:0;padding:14px 0 10px;min-height:0}.education-hero .big-search{grid-column:1;grid-row:1}.education-hero .hero-art{grid-column:1;grid-row:2;justify-self:center;min-height:165px;max-width:290px}.education-hero .art-glow{height:150px;width:260px}.education-hero .laptop{transform:scale(.78) rotate(-3deg)}.education-hero .laptop-base{transform:scale(.78) rotate(-3deg);bottom:14px}.education-hero .cup{bottom:18px}.education-hero .plant{bottom:15px}}
 @media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:185px}}
+
+/* Subjects lead directly from the navigation; the utility search stays in the header. */
+.subjects-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.75fr);gap:24px;align-items:center}
+.subjects-content{min-width:0}
+#subjects.section{padding-top:28px;padding-bottom:30px}
+#subjects .section-head{margin-bottom:16px}
+#subjects .section-title{font-size:25px}
+#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#subjects .study-card{min-height:205px;padding:18px}
+#subjects .study-card h2{font-size:18px;line-height:1.28;letter-spacing:-.3px;color:#493326;margin:0 0 8px}
+.subjects-layout>.hero-art{min-height:270px}
+.subjects-layout .art-glow{height:215px;width:min(100%,370px)}
+@media(max-width:850px){.subjects-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);gap:14px}#subjects .study-card{padding:15px;min-height:200px}#subjects .study-card h2{font-size:16px}}
+@media(max-width:700px){.subjects-layout{grid-template-columns:1fr}.subjects-layout>.hero-art{grid-row:1;min-height:150px;max-width:290px;justify-self:center}.subjects-layout .art-glow{height:145px;width:250px}#subjects.section{padding-top:15px}.subjects-content{grid-row:2}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:172px}}
 </style>
 </head>
 <body>
@@ -277,39 +292,30 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
   <nav class="main-nav" id="mainNav" aria-label="Main navigation">
    <a class="active" href="#">Home</a><a href="#subjects">Subjects</a><a href="#all-tools">Utility Tools</a><a href="#about">About</a>
   </nav>
-  <label class="header-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" type="search" placeholder="Search tools..." aria-label="Search tools"></label>
+  <label class="header-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" type="search" placeholder="Search tools..." aria-label="Search utility tools"></label>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
  </div>
 </header>
 
 <main>
-<section class="hero education-hero" aria-label="Search GyanGem">
- <div class="container hero-inner">
-  <form class="big-search" id="heroSearchForm" role="search" aria-label="Search online tools">
-   <span class="search-icon" aria-hidden="true" style="position:static;font-size:20px;padding:0 5px">⌕</span>
-   <input id="heroSearch" type="search" placeholder="Search tools, notes and study resources..." aria-label="Search tools and resources">
-   <button type="submit">Search</button>
-  </form>
-  <div class="hero-art" role="img" aria-label="Laptop displaying study and utility tools, with a coffee cup and a small plant">
-   <div class="art-glow">
-    <span class="cup" aria-hidden="true">☕</span>
-    <div class="laptop"><div class="laptop-screen">
-     <span class="mini-tool" aria-hidden="true">📚</span><span class="mini-tool" aria-hidden="true">📄</span><span class="mini-tool" aria-hidden="true">🧮</span>
-     <span class="mini-tool" aria-hidden="true">🎓</span><span class="mini-tool" aria-hidden="true">🎮</span><span class="mini-tool" aria-hidden="true">🔧</span>
-    </div></div>
-    <div class="laptop-base"></div><span class="plant" aria-hidden="true">🪴</span>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <div class="container">
- <section class="section" id="subjects" aria-labelledby="subjectsTitle"><div class="section-head"><div><h2 class="section-title" id="subjectsTitle">Explore Subjects</h2><p class="section-sub">Choose a preparation path to find focused notes and learning resources.</p></div></div><div class="study-grid">
-<a class="study-card" href="#subjects" aria-label="Hindi Sahitya preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">📚</div><h3>Hindi Sahitya</h3><p>Literature notes and exam-focused preparation for UGC NET and government examinations.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Hindi Sahitya <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Telangana DSC preparation for SGT and School Assistant"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h3>Telangana DSC Preparation</h3><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Explore DSC resources <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Telangana history and geography notes"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h3>Telangana History &amp; Geography</h3><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">Explore Telangana studies <span aria-hidden="true">→</span></span></a>
-<a class="study-card" href="#subjects" aria-label="Computer Science preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h3>Computer Science</h3><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Computer Science <span aria-hidden="true">→</span></span></a>
-</div></section>
+ <section class="section" id="subjects" aria-labelledby="subjectsTitle"><div class="subjects-layout"><div class="subjects-content"><div class="section-head"><div><h1 class="section-title" id="subjectsTitle">Explore Subjects</h1><p class="section-sub">Choose a preparation path to find focused notes and learning resources.</p></div></div><div class="study-grid">
+<a class="study-card" href="#subjects" aria-label="Hindi Sahitya preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">📚</div><h2>Hindi Sahitya</h2><p>Literature notes and exam-focused preparation for UGC NET and government examinations.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Hindi Sahitya <span aria-hidden="true">→</span></span></a>
+<a class="study-card" href="#subjects" aria-label="Telangana DSC preparation for SGT and School Assistant"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h2>Telangana DSC Preparation</h2><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Explore DSC resources <span aria-hidden="true">→</span></span></a>
+<a class="study-card" href="#subjects" aria-label="Telangana history and geography notes"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h2>Telangana History &amp; Geography</h2><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">Explore Telangana studies <span aria-hidden="true">→</span></span></a>
+<a class="study-card" href="#subjects" aria-label="Computer Science preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h2>Computer Science</h2><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Computer Science <span aria-hidden="true">→</span></span></a>
+</div></div><div class="hero-art" role="img" aria-label="Laptop displaying study and utility tools, with a coffee cup and a small plant">
+ <div class="art-glow">
+  <span class="cup" aria-hidden="true">☕</span>
+  <div class="laptop"><div class="laptop-screen">
+   <span class="mini-tool" aria-hidden="true">📚</span><span class="mini-tool" aria-hidden="true">📄</span><span class="mini-tool" aria-hidden="true">🧮</span>
+   <span class="mini-tool" aria-hidden="true">🎓</span><span class="mini-tool" aria-hidden="true">🎮</span><span class="mini-tool" aria-hidden="true">🔧</span>
+  </div></div>
+  <div class="laptop-base"></div><span class="plant" aria-hidden="true">🪴</span>
+ </div>
+</div></div></section>
  <section class="section" aria-labelledby="categoriesTitle">
   <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
   <div class="category-grid" id="categoryGrid">
@@ -609,16 +615,16 @@ $(document).ready(function () {\n  document.addEventListener("contextmenu", func
     const catKey = $(this).data("category");
     $(".cat-pill").removeClass("selected");
     $(this).addClass("selected");
-    $("#toolSearchInput, #directorySearch, #heroSearch").val("");
+    $("#toolSearchInput, #directorySearch").val("");
     $("#categoryFilter").val(catKey);
     searchAndRender("", catKey);
     $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   // Existing header search ID retained; hero and directory search stay in sync.
-  $("#toolSearchInput").on("input", function () {
+  $("#toolSearchInput").on("keydown", function (event) {\n    if (event.key === "Enter") { event.preventDefault(); $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"}); }\n  });\n\n  $("#toolSearchInput").on("input", function () {
     const value = $(this).val();
-    $("#directorySearch, #heroSearch").val(value);
+    $("#directorySearch").val(value);
     $("#categoryFilter").val("all");
     $(".cat-pill").removeClass("selected");
     searchAndRender(value, "all");
@@ -626,7 +632,7 @@ $(document).ready(function () {\n  document.addEventListener("contextmenu", func
 
   $("#directorySearch").on("input", function () {
     const value = $(this).val();
-    $("#toolSearchInput, #heroSearch").val(value);
+    $("#toolSearchInput").val(value);
     $("#categoryFilter").val("all");
     $(".cat-pill").removeClass("selected");
     searchAndRender(value, "all");
@@ -634,7 +640,7 @@ $(document).ready(function () {\n  document.addEventListener("contextmenu", func
 
   $("#categoryFilter").on("change", function () {
     const category = $(this).val();
-    $("#toolSearchInput, #directorySearch, #heroSearch").val("");
+    $("#toolSearchInput, #directorySearch").val("");
     $(".cat-pill").removeClass("selected");
     if (category !== "all") {
       $(`.cat-pill[data-category="${category}"]`).addClass("selected");
@@ -642,17 +648,7 @@ $(document).ready(function () {\n  document.addEventListener("contextmenu", func
     searchAndRender("", category);
   });
 
-  $("#heroSearchForm").on("submit", function (event) {
-    event.preventDefault();
-    const value = $("#heroSearch").val();
-    $("#toolSearchInput, #directorySearch").val(value);
-    $("#categoryFilter").val("all");
-    $(".cat-pill").removeClass("selected");
-    searchAndRender(value, "all");
-    $("#all-tools")[0].scrollIntoView({behavior:"smooth", block:"start"});
-  });
 
-  // Existing tool-launch routing retained verbatim from the original index.html.
       // Launch Tool Action
       $(document).on("click", ".tool-launch-btn", function () {
         const action = $(this).data("action");
