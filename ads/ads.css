@@ -1,8 +1,9 @@
 /* Central responsive AdSense placements. Empty slots remain hidden. */
 .gg-ad-slot[hidden] { display: none !important; }
 
-.gg-ad-slot:not([hidden]) {
+ .gg-ad-slot:not([hidden]) {
   display: block;
+  box-sizing: border-box;
   clear: both;
   width: min(100%, 970px);
   min-width: 0;
