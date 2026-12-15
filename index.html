@@ -280,6 +280,14 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 @media(max-width:850px){.subjects-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);gap:14px}#subjects .study-card{padding:15px;min-height:200px}#subjects .study-card h2{font-size:16px}}
 @media(max-width:700px){.subjects-layout{grid-template-columns:1fr}.subjects-layout>.hero-art{grid-row:1;min-height:150px;max-width:290px;justify-self:center}.subjects-layout .art-glow{height:145px;width:250px}#subjects.section{padding-top:15px}.subjects-content{grid-row:2}}
 @media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr}#subjects .study-card{min-height:172px}}
+
+/* Use the full subject area for the card grid. */
+.subjects-layout{display:block;}
+.subjects-content{width:100%;}
+#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+#subjects .study-card{min-height:200px;}
+@media(max-width:700px){.subjects-layout{display:block;}#subjects .study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}}
+@media(max-width:520px){#subjects .study-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -306,16 +314,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 <a class="study-card" href="#subjects" aria-label="Telangana DSC preparation for SGT and School Assistant"><div class="study-content"><div class="study-icon" aria-hidden="true">✏️</div><h2>Telangana DSC Preparation</h2><p>Build your preparation for SGT and School Assistant examinations with organized study material.</p><span class="study-label">SGT · School Assistant</span></div><span class="study-cta">Explore DSC resources <span aria-hidden="true">→</span></span></a>
 <a class="study-card" href="#subjects" aria-label="Telangana history and geography notes"><div class="study-content"><div class="study-icon" aria-hidden="true">🏛️</div><h2>Telangana History &amp; Geography</h2><p>Explore regional history, places, geography and key facts in one dedicated learning area.</p><span class="study-label">History · Geography</span></div><span class="study-cta">Explore Telangana studies <span aria-hidden="true">→</span></span></a>
 <a class="study-card" href="#subjects" aria-label="Computer Science preparation for UGC NET and government exams"><div class="study-content"><div class="study-icon" aria-hidden="true">💻</div><h2>Computer Science</h2><p>Structured concepts and revision resources for UGC NET and government exam preparation.</p><span class="study-label">UGC NET · Government Exams</span></div><span class="study-cta">Explore Computer Science <span aria-hidden="true">→</span></span></a>
-</div></div><div class="hero-art" role="img" aria-label="Laptop displaying study and utility tools, with a coffee cup and a small plant">
- <div class="art-glow">
-  <span class="cup" aria-hidden="true">☕</span>
-  <div class="laptop"><div class="laptop-screen">
-   <span class="mini-tool" aria-hidden="true">📚</span><span class="mini-tool" aria-hidden="true">📄</span><span class="mini-tool" aria-hidden="true">🧮</span>
-   <span class="mini-tool" aria-hidden="true">🎓</span><span class="mini-tool" aria-hidden="true">🎮</span><span class="mini-tool" aria-hidden="true">🔧</span>
-  </div></div>
-  <div class="laptop-base"></div><span class="plant" aria-hidden="true">🪴</span>
- </div>
-</div></div></section>
+</div></div></div></section>
  <section class="section" aria-labelledby="categoriesTitle">
   <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
   <div class="category-grid" id="categoryGrid">
