@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Keep original DyEO source documents local and out of the public site.
+/education/dyeo/source/
