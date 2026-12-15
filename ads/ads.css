@@ -1,0 +1,37 @@
+/* Central responsive AdSense placements. Empty slots remain hidden. */
+.gg-ad-slot[hidden] { display: none !important; }
+
+.gg-ad-slot:not([hidden]) {
+  display: block;
+  clear: both;
+  width: min(100%, 970px);
+  min-width: 0;
+  margin: clamp(2.25rem, 5vw, 3.75rem) auto;
+  padding: 0.85rem 0.5rem 0;
+  text-align: center;
+  color: #70665d;
+  border-top: 1px solid rgba(128, 112, 96, 0.18);
+}
+
+.gg-ad-label {
+  display: block;
+  margin: 0 auto 0.45rem;
+  color: #736b63;
+  font: 500 0.72rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gg-ad-slot .adsbygoogle {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .gg-ad-slot:not([hidden]) {
+    margin: 2rem auto;
+    padding: 0.75rem 0.25rem 0;
+  }
+}
