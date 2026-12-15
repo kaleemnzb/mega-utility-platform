@@ -1,0 +1,108 @@
+{
+  "reportType": "internal-content-exclusions",
+  "day": 1,
+  "sourceFile": "DAY 1.docx",
+  "exclusions": [
+    {
+      "blockId": "d1-p1-main-b0167",
+      "part": "1",
+      "partTitle": "DAY 1 – PART 1 (REVISED UGC NET STANDARD VERSION)",
+      "subsection": null,
+      "sourceReference": "OTHER RELEVANT SCHOLARS FOR THIS TOPIC",
+      "sourceParagraph": "P0162",
+      "originalText": "Part 1 (Revised Version) complete. Type \"Proceed to Part 2\" to continue.",
+      "reason": "Content-generation workflow navigation instruction; not educational material or a student exercise direction."
+    },
+    {
+      "blockId": "d1-p2-2a-b0353",
+      "part": "2",
+      "partTitle": "DAY 1 – PART 2 (DETAILED EXPLANATION)",
+      "subsection": "2A",
+      "sourceReference": "Day 1 Coverage Audit (Part 2A)",
+      "sourceParagraph": "P0334",
+      "originalText": "Part 2A complete. Type \"Next\" to continue with Part 2B (Vygotsky, Kohlberg, Language Development, Havighurst, Bronfenbrenner).",
+      "reason": "Content-generation workflow navigation instruction; not educational material or a student exercise direction."
+    },
+    {
+      "blockId": "d1-p2-2c-b0788",
+      "part": "2",
+      "partTitle": "DAY 1 – PART 2 (DETAILED EXPLANATION)",
+      "subsection": "2C",
+      "sourceReference": "DAY 1 COVERAGE AUDIT (PART 2A + 2B + 2C)",
+      "sourceParagraph": "P0737",
+      "originalText": "Part 2 complete. Type \"Proceed to Part 3\" to continue.",
+      "reason": "Content-generation workflow navigation instruction; not educational material or a student exercise direction."
+    },
+    {
+      "blockId": "d1-p3-main-b0969",
+      "part": "3",
+      "partTitle": "DAY 1 – PART 3: EXAM INTELLIGENCE SECTION",
+      "subsection": null,
+      "sourceReference": "DAY 1 EXAM INTELLIGENCE AUDIT",
+      "sourceParagraph": "P0906",
+      "originalText": "Part 3 complete. Type \"Proceed to Part 4\" to continue.",
+      "reason": "Content-generation workflow navigation instruction; not educational material or a student exercise direction."
+    },
+    {
+      "blockId": "d1-p4-main-b1124",
+      "part": "4",
+      "partTitle": "DAY 1 – PART 4: PRACTICE SET",
+      "subsection": null,
+      "sourceReference": "DAY 1 PRACTICE SET AUDIT",
+      "sourceParagraph": "P1059",
+      "originalText": "Part 4 complete. Type \"Proceed to Part 5\" to continue.",
+      "reason": "Content-generation workflow navigation instruction; not educational material or a student exercise direction."
+    },
+    {
+      "blockId": "d1-p1-main-b0168",
+      "part": "1",
+      "partTitle": "DAY 1 – PART 1 (REVISED UGC NET STANDARD VERSION)",
+      "subsection": null,
+      "sourceReference": "Next",
+      "sourceParagraph": "P0163",
+      "originalText": "Next",
+      "reason": "Standalone conversation/workflow heading at the end of a section, immediately adjacent to a content-generation transition and followed by no educational content."
+    },
+    {
+      "blockId": "d1-p2-2a-b0354",
+      "part": "2",
+      "partTitle": "DAY 1 – PART 2 (DETAILED EXPLANATION)",
+      "subsection": "2A",
+      "sourceReference": "Next",
+      "sourceParagraph": "P0335",
+      "originalText": "Next",
+      "reason": "Standalone conversation/workflow heading at the end of a section, immediately adjacent to a content-generation transition and followed by no educational content."
+    },
+    {
+      "blockId": "d1-p2-2c-b0789",
+      "part": "2",
+      "partTitle": "DAY 1 – PART 2 (DETAILED EXPLANATION)",
+      "subsection": "2C",
+      "sourceReference": "Next",
+      "sourceParagraph": "P0738",
+      "originalText": "Next",
+      "reason": "Standalone conversation/workflow heading at the end of a section, immediately adjacent to a content-generation transition and followed by no educational content."
+    },
+    {
+      "blockId": "d1-p3-main-b0970",
+      "part": "3",
+      "partTitle": "DAY 1 – PART 3: EXAM INTELLIGENCE SECTION",
+      "subsection": null,
+      "sourceReference": "Yes",
+      "sourceParagraph": "P0907",
+      "originalText": "Yes",
+      "reason": "Standalone conversation/workflow heading at the end of a section, immediately adjacent to a content-generation transition and followed by no educational content."
+    },
+    {
+      "blockId": "d1-p4-main-b1125",
+      "part": "4",
+      "partTitle": "DAY 1 – PART 4: PRACTICE SET",
+      "subsection": null,
+      "sourceReference": "Yes",
+      "sourceParagraph": "P1060",
+      "originalText": "Yes",
+      "reason": "Standalone conversation/workflow heading at the end of a section, immediately adjacent to a content-generation transition and followed by no educational content."
+    }
+  ],
+  "reviewFlags": []
+}
