@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the GyanGem Deputy Educational Officer preparation dashboard, organized by study day and learning section.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#493326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DyEO Preparation Dashboard | GyanGem">
+<meta property="og:description" content="A day-wise study dashboard for Deputy Educational Officer exam preparation.">
+<meta property="og:url" content="https://www.gyangem.com/education/dyeo/">
+<link rel="canonical" href="https://www.gyangem.com/education/dyeo/">
+<title>DyEO Preparation Dashboard | GyanGem</title>
+<style>
+:root{--coffee:#8b5e3c;--coffee-dark:#6f472d;--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--white:#fffdf9;--shadow:0 10px 30px rgba(73,51,38,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #c38c5c;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ead6bd,#fff5e7);font-size:23px}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:-.6px;color:#493326;line-height:1.1}
+.brand-name span{color:#b57a48}
+.brand-tag{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.header-links{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:750}
+.header-links a{text-decoration:none;color:#665345}
+.header-links a:hover{color:var(--coffee)}
+.page-intro{padding:30px 0 21px}
+.eyebrow{display:inline-block;padding:5px 10px;border:1px solid #e7d8c7;border-radius:99px;background:rgba(255,253,249,.8);color:var(--coffee);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.2px}
+.page-intro p{margin:0;color:var(--muted);font-size:14px}
+.program-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 11px;border-radius:99px;background:#f1e5d7;color:#6f472d;font-size:11px;font-weight:800}
+.program-badge span{display:inline-grid;place-items:center;width:7px;height:7px;border-radius:50%;background:#78916d}
+.dashboard{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start;padding-bottom:44px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.days-panel{padding:15px;position:sticky;top:88px}
+.panel-title{margin:0 0 11px;color:#493326;font-size:15px}
+.days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
+.day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750}
+.day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
+.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.content-column{min-width:0}
+.current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
+.current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.current-day h2{margin:4px 0 0;font-size:21px;line-height:1.25}
+.current-day p{margin:5px 0 0;color:#efdfcf;font-size:12px}
+.study-panel{padding:18px;border-radius:0 0 19px 19px}
+.study-panel h3{margin:0 0 11px;color:#493326;font-size:15px}
+.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.section-button{min-height:43px;padding:9px 11px;background:#f2e7da;color:#5d422f;border-color:#ead9c5;font-size:12px;font-weight:750}
+.reading-panel{margin-top:17px;min-height:245px;padding:21px;border:1px solid var(--green-line);border-radius:15px;background:linear-gradient(140deg,#f0f5eb,#e9f1e3);color:#34402f}
+.reading-kicker{margin:0 0 4px;color:#6e7f63;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.reading-panel h3{margin:0 0 13px;color:#34402f;font-size:20px}
+.reading-body{max-width:78ch;color:#485542;font-size:14px;line-height:1.75}
+.reading-body p{margin:0 0 12px}
+.reading-body ul,.reading-body ol{padding-left:22px}
+.reading-body li{margin:5px 0}
+.empty-state{padding:14px 15px;border:1px dashed #b9c8ae;border-radius:11px;background:rgba(255,255,255,.45);color:#63715a;font-size:13px}
+.error-state{color:#785a46}
+.site-footer{border-top:1px solid var(--line);background:rgba(255,253,249,.78);padding:17px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.dashboard{grid-template-columns:1fr}.days-panel{position:static}.days-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:220px}.day-button{text-align:center;padding:8px 5px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="../../index.html" aria-label="GyanGem home">
+   <span class="brand-mark" aria-hidden="true">🎓</span>
+   <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Get things done.</span></span>
+  </a>
+  <nav class="header-links" aria-label="Main navigation">
+   <a href="../../index.html">Home</a><a href="../../utility-tools.html">Utility Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="page-intro" aria-labelledby="pageTitle">
+  <span class="eyebrow">Deputy Educational Officer</span>
+  <h1 id="pageTitle">DyEO Preparation</h1>
+  <p>Follow the 70-day learning programme and choose a study section for each day.</p>
+  <span class="program-badge"><span aria-hidden="true"></span> 70-Day Learning Programme</span>
+ </section>
+ <section class="dashboard" aria-label="DyEO study dashboard">
+  <aside class="panel days-panel" aria-labelledby="daysTitle">
+   <h2 class="panel-title" id="daysTitle">Study days</h2>
+   <div class="days-list" id="daysList"></div>
+  </aside>
+  <div class="content-column">
+   <section class="panel" aria-labelledby="currentTopic">
+    <div class="current-day">
+     <small id="dayEyebrow">Day 01 · 70-Day Learning Programme</small>
+     <h2 id="currentTopic">Growth and Development</h2>
+     <p id="daySummary">Select a study section below to begin.</p>
+    </div>
+    <div class="study-panel">
+     <h3>Study sections</h3>
+     <div class="section-grid" id="sectionList" role="group" aria-label="Study sections"></div>
+     <section class="reading-panel" aria-live="polite" aria-labelledby="readingTitle">
+      <p class="reading-kicker" id="readingKicker">Day 01</p>
+      <h3 id="readingTitle">Master Notes</h3>
+      <div class="reading-body" id="readingBody"><div class="empty-state">Choose a day and section. Notes will appear here when the approved study content is added.</div></div>
+     </section>
+    </div>
+   </section>
+  </div>
+ </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>DyEO preparation dashboard</span></div></footer>
+<script>
+(function(){
+ "use strict";
+ const sections=[
+  {id:"master-notes",label:"Master Notes"},
+  {id:"pyqs",label:"PYQs"},
+  {id:"analytical-questions",label:"Analytical Questions"},
+  {id:"mcq-practice",label:"MCQ Practice"},
+  {id:"revision-points",label:"Revision Points"},
+  {id:"mock-test",label:"Mock Test"}
+ ];
+ const daysList=document.getElementById("daysList");
+ const sectionList=document.getElementById("sectionList");
+ const topic=document.getElementById("currentTopic");
+ const dayEyebrow=document.getElementById("dayEyebrow");
+ const daySummary=document.getElementById("daySummary");
+ const readingKicker=document.getElementById("readingKicker");
+ const readingTitle=document.getElementById("readingTitle");
+ const readingBody=document.getElementById("readingBody");
+ let selectedDay=1;
+ let selectedSection="master-notes";
+ let dayData=null;
+ const dayButtons=[];
+ const sectionButtons=[];
+
+ function emptyState(message, isError){
+  const box=document.createElement("div");
+  box.className="empty-state"+(isError?" error-state":"");
+  box.textContent=message;
+  return box;
+ }
+ function addText(parent,tag,text,className){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=text;
+  parent.appendChild(node);
+  return node;
+ }
+ function renderReading(){
+  const section=dayData&&dayData.sections&&dayData.sections[selectedSection];
+  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:"DyEO Preparation");
+  readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
+  readingBody.replaceChildren();
+  if(!dayData){
+   readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
+   return;
+  }
+  if(!section){
+   readingBody.appendChild(emptyState("This study section is not available for the selected day."));
+   return;
+  }
+  if(section.summary)addText(readingBody,"p",section.summary);
+  if(Array.isArray(section.paragraphs))section.paragraphs.forEach(text=>addText(readingBody,"p",text));
+  if(Array.isArray(section.points)&&section.points.length){
+   const list=document.createElement("ul");
+   section.points.forEach(text=>addText(list,"li",text));
+   readingBody.appendChild(list);
+  }
+  if(Array.isArray(section.questions)&&section.questions.length){
+   section.questions.forEach((item,index)=>{
+    const block=document.createElement("article");
+    block.className="question-item";
+    addText(block,"h4",item.question||("Question "+(index+1)));
+    if(item.options&&Array.isArray(item.options)){
+     const list=document.createElement("ol");
+     item.options.forEach(option=>addText(list,"li",option));
+     block.appendChild(list);
+    }
+    if(item.answer)addText(block,"p","Answer: "+item.answer);
+    if(item.explanation)addText(block,"p",item.explanation);
+    readingBody.appendChild(block);
+   });
+  }
+  if(!section.summary&&!(section.paragraphs&&section.paragraphs.length)&&!(section.points&&section.points.length)&&!(section.questions&&section.questions.length)){
+   readingBody.appendChild(emptyState("This section does not have content yet."));
+  }
+ }
+ function setActiveButtons(){
+  dayButtons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.day)===selectedDay)));
+  sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
+ }
+ function renderSectionButtons(){
+  sectionList.replaceChildren();
+  sectionButtons.length=0;
+  sections.forEach(item=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="section-button";
+   button.dataset.section=item.id;
+   button.setAttribute("aria-pressed","false");
+   button.textContent=item.label;
+   button.addEventListener("click",()=>{
+    selectedSection=item.id;
+    setActiveButtons();
+    renderReading();
+   });
+   sectionList.appendChild(button);
+   sectionButtons.push(button);
+  });
+ }
+ async function loadDay(day){
+  selectedDay=day;
+  dayData=null;
+  dayEyebrow.textContent="Day "+String(day).padStart(2,"0")+" · 70-Day Learning Programme";
+  topic.textContent=day===1?"Growth and Development":"Day "+String(day).padStart(2,"0");
+  daySummary.textContent="Choose one of the study sections below.";
+  setActiveButtons();
+  renderReading();
+  try{
+   const response=await fetch("content/day-"+String(day).padStart(2,"0")+".json",{cache:"no-store"});
+   if(!response.ok){
+    if(response.status===404)return;
+    throw new Error("Request failed");
+   }
+   const data=await response.json();
+   dayData=data;
+   if(data.title)topic.textContent=data.title;
+   if(data.summary)daySummary.textContent=data.summary;
+   renderReading();
+  }catch(error){
+   readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }
+ }
+ for(let day=1;day<=70;day++){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="day-button";
+  button.dataset.day=String(day);
+  button.setAttribute("aria-pressed","false");
+  button.textContent="Day "+String(day).padStart(2,"0");
+  button.addEventListener("click",()=>loadDay(day));
+  daysList.appendChild(button);
+  dayButtons.push(button);
+ }
+ renderSectionButtons();
+ setActiveButtons();
+ document.getElementById("year").textContent=new Date().getFullYear();
+ loadDay(1);
+})();
+</script>
+</body>
+</html>
