@@ -17,16 +17,9 @@
     return !!(window.GyanGemConsent && window.GyanGemConsent.adsAllowed === true);
   }
 
-  function hasEnoughContent(minimum) {
-    var root = document.querySelector("main") ||
-      document.querySelector(".wrap") ||
-      document.querySelector(".container") ||
-      document.body;
-    var text = Array.prototype.map.call(
-      root.querySelectorAll("h1, h2, h3, p, li"),
-      function (element) { return element.textContent || ""; }
-    ).join(" ").replace(/\s+/g, " ").trim();
-    return text.length >= minimum;
+  function isPageEligible() {
+    return !!(document.body &&
+      document.body.getAttribute("data-gg-ads-eligible") === "true");
   }
 
   function prepareSlot(slot, publisherId, unitId) {
@@ -54,7 +47,7 @@
     var config = window.GyanGemAdsConfig;
     if (!config || config.enabled !== true) return;
     if (!hasValidPublisherId(config.publisherId) || !hasConsent(config)) return;
-    if (!hasEnoughContent(Number(config.minimumContentCharacters) || 150)) return;
+    if (!isPageEligible()) return;
 
     var slots = Array.prototype.slice.call(
       document.querySelectorAll(".gg-ad-slot[data-gg-ad-slot]")

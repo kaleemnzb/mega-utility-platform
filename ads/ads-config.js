@@ -16,9 +16,7 @@ window.GyanGemAdsConfig = Object.freeze({
     "study-intro": "REPLACE_WITH_AD_UNIT_ID",
     "study-mid-content": "REPLACE_WITH_AD_UNIT_ID",
     "study-end": "REPLACE_WITH_AD_UNIT_ID",
-    "tool-intro": "REPLACE_WITH_AD_UNIT_ID",
-    "tool-after-output": "REPLACE_WITH_AD_UNIT_ID"
+    "tool-after-interface": "REPLACE_WITH_AD_UNIT_ID"
   }),
-  minimumContentCharacters: 150,
   requireConsentSignal: true
 });
