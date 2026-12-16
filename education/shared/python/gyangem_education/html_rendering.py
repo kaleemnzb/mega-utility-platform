@@ -1,0 +1,157 @@
+"""Shared safe HTML and source-block rendering for static education pages.
+
+Typed adapters remain responsible for interpreting their own source hierarchy.
+"""
+
+import html
+import re
+
+
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+def render_text(value, presentation):
+    text = str(value or "")
+    highlights = presentation.get("highlightTerms", [])
+    bold_terms = presentation.get("boldTerms", [])
+    kinds = {term.casefold(): "mark" for term in highlights}
+    kinds.update({term.casefold(): "strong" for term in bold_terms if term.casefold() not in kinds})
+    terms = sorted(kinds, key=len, reverse=True)
+    if not terms:
+        return esc(text)
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(term) for term in terms) + r")(?!\w)", re.IGNORECASE)
+    output = []
+    cursor = 0
+    for match in pattern.finditer(text):
+        output.append(esc(text[cursor:match.start()]))
+        tag = kinds[match.group(0).casefold()]
+        css_class = "concept-highlight" if tag == "mark" else "key-term"
+        output.append(f'<{tag} class="{css_class}">{esc(match.group(0))}</{tag}>')
+        cursor = match.end()
+    output.append(esc(text[cursor:]))
+    return "".join(output)
+
+
+def group_blocks(parts):
+    result = []
+    for part in parts:
+        result.append(("part", part))
+        for subsection in part.get("subsections", []):
+            result.append(("subsection", subsection))
+            result.extend(("block", block) for block in subsection.get("blocks", []))
+    return result
+
+
+def numbering_type(fmt):
+    return {
+        "decimal": "1", "upperRoman": "I", "lowerRoman": "i",
+        "upperLetter": "A", "lowerLetter": "a",
+    }.get(fmt)
+
+
+def render_block(block, lookup, rendered_groups, presentation):
+    if block.get("studentFacing") is False:
+        return ""
+    kind = block.get("type")
+    if kind == "sourceSpacing":
+        return ""
+    if kind == "heading":
+        return f'<h4>{render_text(block.get("text"), presentation)}</h4>'
+    if kind == "paragraph":
+        return f'<p class="source-paragraph">{render_text(block.get("text"), presentation)}</p>'
+    if kind == "listItem":
+        listdata = block.get("list") or {}
+        fmt = listdata.get("format", "bullet")
+        tag = "ol" if fmt != "bullet" else "ul"
+        start = int(listdata.get("ordinal", listdata.get("start", 1)))
+        type_attr = numbering_type(fmt)
+        attrs = f' start="{start}"' if tag == "ol" and start > 1 else ""
+        if type_attr:
+            attrs += f' type="{type_attr}"'
+        marker = esc(listdata.get("markerTemplate", ""))
+        qtype = f' data-question-type="{esc(block.get("questionType"))}"' if block.get("questionType") else ""
+        return f'<{tag}{attrs} class="source-list"{qtype}><li data-marker="{marker}">{render_text(block.get("text"), presentation)}</li></{tag}>'
+    if kind == "table":
+        rows = block.get("rows", [])
+        if not rows:
+            return ""
+        out = ['<div class="table-scroll"><table><tbody>']
+        for row_index, row in enumerate(rows):
+            out.append("<tr>")
+            for cell in row:
+                tag = "th" if row_index == 0 else "td"
+                scope = ' scope="col"' if row_index == 0 else ""
+                out.append(f"<{tag}{scope}>{render_text(cell, presentation)}</{tag}>")
+            out.append("</tr>")
+        out.append("</tbody></table></div>")
+        return "".join(out)
+    return ""
+
+
+def render_source_blocks(blocks, presentation, post_block_html=None):
+    """Render ordered source blocks; optional trusted fragments are adapter-owned."""
+    post_block_html = post_block_html or {}
+    lookup = {b["id"]: b for b in blocks}
+    rendered_groups = set()
+    output = []
+    index = 0
+    while index < len(blocks):
+        block = blocks[index]
+        if block.get("studentFacing") is False:
+            index += 1
+            continue
+        group = block.get("questionGroup")
+        if isinstance(group, dict):
+            refs = group.get("sourceBlockRefs", [block["id"]])
+            output.append(f'<article class="question" data-question-type="{esc(group.get("questionType"))}">')
+            for ref in refs:
+                child = lookup.get(ref)
+                if child:
+                    output.append(render_block(child, lookup, rendered_groups, presentation))
+                    if child.get("studentFacing") is not False:
+                        output.append(post_block_html.get(ref, ""))
+                    rendered_groups.add(ref)
+            output.append("</article>")
+            index += 1
+            continue
+        if block["id"] in rendered_groups:
+            index += 1
+            continue
+        if block.get("type") == "listItem":
+            listdata = block.get("list") or {}
+            fmt = listdata.get("format", "bullet")
+            tag = "ol" if fmt != "bullet" else "ul"
+            type_attr = numbering_type(fmt)
+            start = int(listdata.get("ordinal", listdata.get("start", 1)))
+            attrs = (f' start="{start}"' if tag == "ol" and start > 1 else "") + (f' type="{type_attr}"' if type_attr else "")
+            items = []
+            while index < len(blocks) and blocks[index].get("type") == "listItem" and blocks[index].get("list", {}).get("listId") == listdata.get("listId"):
+                if blocks[index].get("studentFacing") is not False:
+                    items.append(f'<li>{render_text(blocks[index].get("text"), presentation)}</li>')
+                index += 1
+            qtype = f' data-question-type="{esc(block.get("questionType"))}"' if block.get("questionType") else ""
+            output.append(f'<{tag}{attrs} class="source-list"{qtype}>{"".join(items)}</{tag}>')
+            continue
+        output.append(render_block(block, lookup, rendered_groups, presentation))
+        output.append(post_block_html.get(block["id"], ""))
+        index += 1
+    return "".join(output)
+
+
+
+
+def render_document_metadata(title, description, canonical):
+    """Render the shared indexable article metadata in its stable source order."""
+    return "\n".join((
+        f"<title>{esc(title)}</title>",
+        f'<meta name="description" content="{esc(description)}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large">',
+        '<meta name="theme-color" content="#493326">',
+        f'<link rel="canonical" href="{esc(canonical)}">',
+        '<meta property="og:type" content="article">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(description)}">',
+        f'<meta property="og:url" content="{esc(canonical)}">',
+        '<meta property="og:site_name" content="GyanGem">',
+        '<meta name="twitter:card" content="summary">',
+    ))
