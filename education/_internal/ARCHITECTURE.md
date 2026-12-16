@@ -4,9 +4,9 @@
 
 This document describes the Phase 1 education foundation for the static GyanGem website. The configured programme set is exactly four main education programmes: DyEO, Telangana Studies, Hindi Sahitya and Computer Science. Telangana History, Telangana Movement and Telangana Geography are internal tracks of the single Telangana Studies programme.
 
-Phase 1 adds configuration and JSON Schema contracts. It does not add a shared renderer, dashboards, lesson pages, Content Studio, imported content or homepage links. The current DyEO dashboard, source JSON, generator and published Day 1 page remain unchanged.
+Phase 1 established programme configurations and JSON Schema contracts. Phase 2A adds a shared Python rendering engine for DyEO v2.0 with a thin CLI compatibility wrapper and exact Day 1 HTML parity tests. It does not add dashboards, topic-based lesson pages, Content Studio, imported content or homepage links. The existing DyEO dashboard, source JSON and committed Day 1 page remain unchanged.
 
-The root website is a collection of static HTML pages. The separate Next.js app is not the education publishing route. Public dashboards and lessons must be available as static files; Python tools run locally during authoring/build and are not server dependencies.
+The root website is a collection of static HTML pages. The separate Next.js app is not the education publishing route. Public dashboards and lessons must be available as static files; Python tools run locally during authoring/build and are not server dependencies. The Phase 2A shared Python renderer supports DyEO v2.0 day pages; topic-based rendering remains future work.
 
 ## Programme configuration
 
@@ -35,7 +35,7 @@ DyEO is configured with `id: "dyeo"`, `contentModel: "day-based"` and `contentSc
 
 The current dashboard continues to provide the 70-day navigation and these seven study sections: Master Notes, PYQs, Analytical Questions, MCQ Practice, Revision Points, Mock Test, and Practice & Recall. The seven existing tab IDs remain unchanged in the DyEO config. A day is publishable only after its source is complete and reviewed. The current published-day list contains Day 1 only.
 
-The static route pattern remains `day-NN/index.html`, preserving `/education/dyeo/day-01/`. The existing generator remains the owner of DyEO HTML until a later parity-tested adapter delegates rendering to a shared engine.
+The static route pattern remains `day-NN/index.html`, preserving `/education/dyeo/day-01/`. The existing CLI path remains the stable interface; its wrapper delegates generation to the shared DyEO v2.0 adapter after byte-for-byte parity tests.
 
 ## Topic-based model
 
@@ -88,19 +88,28 @@ A planned programme or track may have configuration without public lesson pages.
 
 ## Static page generation
 
-GitHub Pages does not execute the Python renderer. The local build process must generate the HTML before publishing. DyEO already uses `education/dyeo/scripts/render_day_page.py`; topic pages will use a future shared static-page renderer and templates. Generated HTML should include the lesson text in the initial response, semantic heading hierarchy, unique metadata, canonical URL, breadcrumbs and links to its parent programme and neighboring lessons.
+GitHub Pages does not execute the Python renderer. The local build process must generate the HTML before publishing. `education/dyeo/scripts/render_day_page.py` remains the public CLI and delegates to `education/shared/python/gyangem_education/dyeo_v2.py`. The shared `html_rendering.py` module owns HTML escaping, selective highlighting, source block rendering, list grouping and safe handling of unknown block types. The DyEO adapter owns its v2.0 source hierarchy, publication gate, page metadata and static page assembly. The CLI keeps its existing default paths and `--data`, `--root-url` and `--out` options. Generated HTML contains the student-facing text in the initial response, with existing metadata, canonical URL, breadcrumbs and links intact.
 
 The dashboard may enhance navigation using JavaScript, but core titles, descriptions and links should be available in static HTML. Do not make student-facing lesson text discoverable only after a client-side fetch.
 
-## Future shared engine and local Content Studio
+## Shared rendering engine and future adapters
 
-A future shared engine should provide safe typed-block rendering, shared typography and accessible layout primitives, while separate DyEO and topic navigation adapters preserve their distinct information architecture. DyEO's seven tabs remain a DyEO feature.
+The shared Python package at `education/shared/python/gyangem_education/` uses only Python's standard library. `html_rendering.py` provides escaping, selective term emphasis, source block rendering, list grouping and question-group reference handling. Unknown block types render no source-provided HTML. `dyeo_v2.py` adapts the existing `parts → subsections → blocks` hierarchy, preserves source order and student-facing visibility, and applies the source-complete publication gate.
 
-The future local Content Studio should batch-import documents to draft JSON, preserve source ordering and references, validate the schemas, produce preview pages and generate a review report. Original DOCX/PDF files must stay in private local storage outside public content directories. Only reviewed JSON and generated HTML are exported to the repository. No backend, database, login or paid service is part of this design.
+The CLI remains `education/dyeo/scripts/render_day_page.py` with its existing defaults and `--data`, `--root-url`, and `--out` options. Its test suite checks exact UTF-8 byte parity against the committed Day 1 HTML and covers publication checks, rendering behavior and CLI behavior. Run it with:
 
+```sh
+python -m unittest discover -s education/shared/tests -p "test_*.py" -v
+```
+
+Run the existing Draft 2020-12 schema validation suite with `pnpm --dir education/shared/tests test`. Tests generate CLI output in temporary directories; they do not replace the committed Day 1 page. The existing hidden ad bootstrap/slot markup and legal footer links are part of the parity reference and are emitted unchanged. The AdSense configuration and implementation are not changed.
+
+A future topic-based adapter may reuse safe shared rendering primitives but must interpret its own unit/chapter/topic hierarchy. It must not impose DyEO's parts or seven tabs on other subjects. DyEO's seven tabs remain DyEO-specific.
+
+The future local Content Studio should batch-import documents to draft JSON, preserve source ordering and references, validate schemas, produce previews and generate review reports. Original DOCX/PDF files must remain in private local storage outside public content directories. Only reviewed JSON and generated HTML are exported to the repository. No backend, database, login or paid service is part of this design.
 ## Preservation and release gates
 
-- Keep DyEO's current routes, dashboard, seven tabs, v2.0 JSON and generator behavior unchanged until separate parity testing is approved.
+- Keep DyEO's current routes, dashboard, seven tabs and v2.0 JSON unchanged. The existing CLI path and options are retained, with generation delegated through the parity-tested shared adapter.
 - Do not rewrite Day 1 into the topic schema.
 - Publish only lessons with reviewed content and `publicationStatus: "published"`.
 - Validate unique canonical URLs and sitemap membership; unpublished tracks and days must not be indexed.
