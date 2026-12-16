@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dyeo",
+  "displayName": "Deputy Educational Officer (DyEO) Preparation",
+  "description": "A 70-day Deputy Educational Officer examination preparation programme.",
+  "contentModel": "day-based",
+  "language": "en",
+  "baseUrl": "https://www.gyangem.com/education/dyeo/",
+  "contentDirectory": "education/dyeo/content/",
+  "navigation": {
+    "mode": "days",
+    "dayCount": 70,
+    "dayRoutePattern": "day-{day:02d}/",
+    "publishedDays": [
+      1
+    ],
+    "studyTabs": [
+      {
+        "id": "master-notes",
+        "label": "Master Notes"
+      },
+      {
+        "id": "pyqs",
+        "label": "PYQs"
+      },
+      {
+        "id": "analytical-questions",
+        "label": "Analytical Questions"
+      },
+      {
+        "id": "mcq-practice",
+        "label": "MCQ Practice"
+      },
+      {
+        "id": "revision-points",
+        "label": "Revision Points"
+      },
+      {
+        "id": "mock-test",
+        "label": "Mock Test"
+      },
+      {
+        "id": "practice-recall",
+        "label": "Practice & Recall"
+      }
+    ]
+  },
+  "seoDefaults": {
+    "title": "DyEO Preparation | GyanGem",
+    "description": "A 70-day Deputy Educational Officer preparation programme with day-wise study resources and seven study sections."
+  },
+  "publicationStatus": "active",
+  "contentSchemaVersion": "2.0"
+}

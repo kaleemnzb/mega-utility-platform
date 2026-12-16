@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.gyangem.com/education/shared/schemas/programme-config.schema.json",
+  "title": "GyanGem Education Programme Configuration",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "displayName",
+    "description",
+    "contentModel",
+    "contentSchemaVersion",
+    "language",
+    "baseUrl",
+    "contentDirectory",
+    "navigation",
+    "seoDefaults",
+    "publicationStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentModel": {
+      "enum": [
+        "day-based",
+        "topic-based"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "contentDirectory": {
+      "type": "string",
+      "pattern": "^education/[a-z0-9-]+/content/$"
+    },
+    "navigation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/dayNavigation"
+        },
+        {
+          "$ref": "#/$defs/topicNavigation"
+        },
+        {
+          "$ref": "#/$defs/trackNavigation"
+        }
+      ]
+    },
+    "seoDefaults": {
+      "type": "object",
+      "required": [
+        "title",
+        "description"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "image": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "publicationStatus": {
+      "enum": [
+        "planned",
+        "draft",
+        "active",
+        "archived"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "contentSchemaVersion": {
+      "enum": [
+        "1.0",
+        "2.0"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contentModel": {
+            "const": "day-based"
+          }
+        },
+        "required": [
+          "contentModel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "navigation": {
+            "$ref": "#/$defs/dayNavigation"
+          },
+          "contentSchemaVersion": {
+            "const": "2.0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contentModel": {
+            "const": "topic-based"
+          }
+        },
+        "required": [
+          "contentModel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "navigation": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/topicNavigation"
+              },
+              {
+                "$ref": "#/$defs/trackNavigation"
+              }
+            ]
+          },
+          "contentSchemaVersion": {
+            "const": "1.0"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "dayNavigation": {
+      "type": "object",
+      "required": [
+        "mode",
+        "dayCount",
+        "dayRoutePattern",
+        "publishedDays",
+        "studyTabs"
+      ],
+      "properties": {
+        "mode": {
+          "const": "days"
+        },
+        "dayCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dayRoutePattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publishedDays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "studyTabs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "topicNavigation": {
+      "type": "object",
+      "required": [
+        "mode",
+        "levelLabels"
+      ],
+      "properties": {
+        "mode": {
+          "const": "topics"
+        },
+        "levelLabels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "trackNavigation": {
+      "type": "object",
+      "required": [
+        "mode",
+        "tracks"
+      ],
+      "properties": {
+        "mode": {
+          "const": "tracks"
+        },
+        "tracks": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "track": {
+      "type": "object",
+      "required": [
+        "id",
+        "displayName",
+        "baseUrl",
+        "contentDirectory",
+        "publicationStatus",
+        "navigation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "contentDirectory": {
+          "type": "string",
+          "pattern": "^education/[a-z0-9-]+/content/[a-z0-9-]+/$"
+        },
+        "publicationStatus": {
+          "enum": [
+            "planned",
+            "draft",
+            "active",
+            "archived"
+          ]
+        },
+        "navigation": {
+          "$ref": "#/$defs/topicNavigation"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "baseUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

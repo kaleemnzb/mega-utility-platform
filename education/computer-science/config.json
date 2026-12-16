@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "id": "computer-science",
+  "displayName": "Computer Science",
+  "description": "Computer Science preparation organized around its own technical syllabus and learning sequence.",
+  "contentModel": "topic-based",
+  "language": "en",
+  "baseUrl": "https://www.gyangem.com/education/computer-science/",
+  "contentDirectory": "education/computer-science/content/",
+  "navigation": {
+    "mode": "topics",
+    "levelLabels": [
+      "Syllabus units",
+      "Topics",
+      "Lessons"
+    ]
+  },
+  "seoDefaults": {
+    "title": "Computer Science Preparation | GyanGem",
+    "description": "Computer Science study resources organized by syllabus units, topics and lessons."
+  },
+  "publicationStatus": "planned",
+  "contentSchemaVersion": "1.0"
+}
