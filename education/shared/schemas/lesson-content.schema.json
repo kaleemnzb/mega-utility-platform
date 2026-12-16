@@ -496,7 +496,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Unique within this question group; duplicate IDs are rejected by the shared cross-field validator."
               },
               "text": {
                 "type": "string",
@@ -516,9 +517,12 @@
               "items": {
                 "type": "string",
                 "minLength": 1
-              }
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
-          ]
+          ],
+          "description": "For MCQs, one or more option IDs. The shared cross-field validator verifies that each ID exists in this question's options."
         },
         "explanation": {
           "type": "string"
@@ -545,6 +549,14 @@
             }
           },
           "additionalProperties": false
+        },
+        "answerMode": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multiple"
+          ],
+          "description": "For MCQs, states whether one or multiple options are correct."
         }
       },
       "additionalProperties": false,
@@ -562,8 +574,89 @@
           },
           "then": {
             "required": [
-              "options"
-            ]
+              "options",
+              "answerMode"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "answerMode": {
+                      "const": "single"
+                    }
+                  },
+                  "required": [
+                    "answerMode"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "answer": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "answerMode": {
+                      "const": "multiple"
+                    }
+                  },
+                  "required": [
+                    "answerMode"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "answer": {
+                      "type": "array",
+                      "minItems": 2,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "MCQs require at least two options and an explicit answer mode. The answer may be omitted when the source does not provide it. Option ID uniqueness and answer references are checked by the documented shared cross-field validator.",
+            "properties": {
+              "options": {
+                "type": "array",
+                "minItems": 2
+              },
+              "answerMode": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multiple"
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "answerMode"
+              ]
+            }
           }
         },
         {
@@ -586,12 +679,17 @@
                 "properties": {
                   "sourceType": {
                     "const": "official-pyq"
+                  },
+                  "documentId": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "required": [
                   "sourceType",
                   "documentId"
-                ]
+                ],
+                "type": "object"
               }
             }
           }
