@@ -14,7 +14,7 @@ The Telangana tracks are navigation sections inside the single Telangana Studies
 - **Day-based:** DyEO keeps its `schemaVersion: "2.0"` JSON, source parts and subsections, ordered blocks, source references and seven study tabs. Its existing dashboard and generated Day 1 page remain authoritative.
 - **Topic-based:** Telangana Studies, Hindi Sahitya and Computer Science use the shared topic-based lesson schema. Subject-specific configuration can select different navigation labels and levels without requiring identical syllabus structures.
 
-Programme metadata lives in `config.json`. Configuration and topic-lesson JSON schemas are in `shared/schemas/`. The schemas describe the foundation; a shared rendering engine and local Content Studio are future phases and are not implemented here.
+Programme metadata lives in `config.json`. Configuration and topic-lesson JSON schemas are in `shared/schemas/`. The shared Python rendering engine now supports the DyEO v2.0 day-based model with exact Day 1 output parity. Topic-based rendering and the local Content Studio remain future phases.
 
 ## Directory layout
 
@@ -25,9 +25,15 @@ education/
     ARCHITECTURE.md
     EDUCATIONAL-DESIGN-STANDARDS.md
   shared/
+    python/gyangem_education/
+      html_rendering.py
+      dyeo_v2.py
     schemas/
       programme-config.schema.json
       lesson-content.schema.json
+    tests/
+      test_day_renderer.py
+      validate-foundation.mjs
   dyeo/
     config.json
     README.md
@@ -54,8 +60,8 @@ The subject content directories are independent. Telangana track IDs, canonical 
 
 ## Shared architecture and publication
 
-The shared schemas establish stable IDs, hierarchy, typed content blocks, source provenance and publication statuses. Future shared renderers can consume the existing DyEO v2.0 model through an adapter and topic-based lessons through their own adapter. This keeps DyEO's tabs and day navigation intact while allowing chapter-based navigation elsewhere.
+The shared schemas establish stable IDs, hierarchy, typed content blocks, source provenance and publication statuses. The shared Python renderer in `education/shared/python/gyangem_education/` provides safe HTML/content-block rendering; its DyEO v2.0 adapter preserves the existing parts, subsections, question references, student-facing rules and publication gate. Topic-based lessons will receive a separate adapter in a later phase. This keeps DyEO's tabs and day navigation intact while allowing chapter-based navigation elsewhere.
 
-The site is static: public dashboards and lessons must be generated as HTML files before publication. DyEO already uses `scripts/render_day_page.py`; topic programmes will receive static lesson pages only after their content is reviewed. Add only complete public pages to navigation and the sitemap. Do not create placeholder lesson pages.
+The site is static: public dashboards and lessons must be generated as HTML files before publication. `education/dyeo/scripts/render_day_page.py` remains the stable command-line entry point and delegates to the shared engine. Its default input/output paths and `--data`, `--root-url`, and `--out` options are unchanged. Day 1 rendering is tested byte-for-byte against the committed reference HTML. Topic programmes will receive static lesson pages only after their content is reviewed. Add only complete public pages to navigation and the sitemap. Do not create placeholder lesson pages.
 
 Keep original Word/PDF source files in private local storage outside public content directories. The repository's existing DyEO source ignore rule is not a substitute for keeping originals outside the published tree. JSON and HTML under published paths are public and must not contain confidential material.
