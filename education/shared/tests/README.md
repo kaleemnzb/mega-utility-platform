@@ -20,3 +20,15 @@ The lesson JSON Schema enforces a minimum of two options and the answer mode:
 - An answer and an explanation may both be omitted when absent from the source.
 
 JSON Schema cannot portably enforce uniqueness of a nested property across option objects or membership of answer IDs in the sibling options array. `education/shared/validate-question-groups.mjs` checks those two cross-field constraints after schema validation. It also rejects repeated answer IDs. Non-MCQ question groups retain their existing string or string-array answer shape and do not require options or an answer mode.
+
+## DyEO renderer parity and behavior tests
+
+The shared static HTML engine and DyEO v2.0 adapter use Python's standard library only. From the repository root, run:
+
+```sh
+python -m unittest discover -s education/shared/tests -p "test_*.py" -v
+```
+
+The suite includes a byte-for-byte UTF-8 parity check against `education/dyeo/day-01/index.html`, source-complete publication gate cases, escaping/highlighting, list grouping and numbering, table order, question-group references, student-facing visibility, source spacing, safe handling of unknown blocks, and CLI compatibility. CLI tests run in temporary directories so the committed Day 1 page is never overwritten.
+
+The parity baseline includes the existing hidden AdSense tags/slots and legal footer links present in the committed HTML. These are preserved solely to reproduce the existing page; the renderer work does not change AdSense configuration or legal content. The renderer writes stable LF line endings so the output matches the committed HTML bytes across platforms.

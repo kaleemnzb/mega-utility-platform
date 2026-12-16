@@ -72,12 +72,21 @@ The dashboard tabs are `master-notes`, `pyqs`, `analytical-questions`, `mcq-prac
 
 ## Static page generation and indexing
 
-The dashboard uses JavaScript for interactive tab and day selection. The script at `scripts/render_day_page.py` generates an HTML page at `day-NN/index.html` from a complete JSON file. It refuses to generate a page unless `source.contentStatus` is `source-complete` and the day has non-empty source blocks. The generated page contains the day’s educational content in its initial HTML response, with day-specific title, description, canonical URL and Open Graph metadata. It is linked from the dashboard and added to `sitemap.xml` only when the content is ready. Do not generate or index empty placeholder days.
+The dashboard uses JavaScript for interactive tab and day selection. `scripts/render_day_page.py` remains the stable CLI wrapper and delegates to `education/shared/python/gyangem_education/dyeo_v2.py`. Shared safe HTML and content-block rendering live in `html_rendering.py`. The adapter reads the existing `parts → subsections → blocks` structure, preserves ordering, lists, tables, question references and student-facing rules, and enforces the original source-complete publication gate. It refuses to generate a page unless `source.contentStatus` is `source-complete` and the day has non-empty source blocks. The generated page includes day-specific metadata and student content in the initial HTML response. Do not generate or index empty placeholder days.
 
 Example:
 
 ```powershell
 python education/dyeo/scripts/render_day_page.py --data education/dyeo/content/day-01.json
+```
+
+The wrapper keeps its existing default paths and accepts `--data`, `--root-url`, and `--out`. A byte-for-byte parity test compares the shared renderer's Day 1 output with the committed page; the committed page is not overwritten during tests.
+
+Run the validation and renderer suites from the repository root:
+
+```sh
+pnpm --dir education/shared/tests test
+python -m unittest discover -s education/shared/tests -p "test_*.py" -v
 ```
 
 The project is hosted as a static site. Search pages must therefore be generated before publication; there is no server-side rendering service. Update the root sitemap and robots file carefully when new public pages are eligible. Keep the homepage and root utility tools independent of the DyEO programme.
