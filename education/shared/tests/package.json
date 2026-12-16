@@ -1,0 +1,12 @@
+{
+  "name": "gyangem-education-schema-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node validate-foundation.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

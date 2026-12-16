@@ -1,8 +1,25 @@
 # DyEO preparation programme
 
-This static section provides the 70-day Deputy Educational Officer preparation programme. Day content is stored in `content/day-NN.json`. A day is ready to publish only after its source content has been reviewed and its static page has been generated.
+This static section provides the 70-day Deputy Educational Officer preparation programme and is the day-based programme in GyanGem's four-programme education architecture. Day content is stored in `content/day-NN.json`. A day is ready to publish only after its source content has been reviewed and its static page has been generated.
 
 The reusable typography rules for all GyanGem educational sections are documented in [`education/_internal/EDUCATIONAL-DESIGN-STANDARDS.md`](../_internal/EDUCATIONAL-DESIGN-STANDARDS.md). Apply these rules when adding future subjects or DyEO days.
+
+
+## Programme configuration
+
+`config.json` identifies DyEO as programme `dyeo`, with `contentModel: "day-based"` and `contentSchemaVersion: "2.0"`. It records the 70-day navigation, the currently published day list, the existing seven study tabs, canonical base URL, content directory, SEO defaults and active publication status.
+
+The seven tab IDs and labels are:
+
+- `master-notes` — Master Notes
+- `pyqs` — PYQs
+- `analytical-questions` — Analytical Questions
+- `mcq-practice` — MCQ Practice
+- `revision-points` — Revision Points
+- `mock-test` — Mock Test
+- `practice-recall` — Practice & Recall
+
+Only source-identified previous-year questions belong in PYQs. PYQ-style questions remain practice content.
 
 ## Day content format
 

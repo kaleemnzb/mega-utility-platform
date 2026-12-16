@@ -1,0 +1,818 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.gyangem.com/education/shared/schemas/lesson-content.schema.json",
+  "title": "GyanGem Topic-Based Lesson Content",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "programmeId",
+    "language",
+    "title",
+    "unit",
+    "chapter",
+    "order",
+    "publicationStatus",
+    "blocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "programmeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "trackId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "unit": {
+      "$ref": "#/$defs/hierarchyNode"
+    },
+    "chapter": {
+      "$ref": "#/$defs/hierarchyNode"
+    },
+    "topic": {
+      "$ref": "#/$defs/hierarchyNode"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "publicationStatus": {
+      "enum": [
+        "draft",
+        "review",
+        "ready",
+        "published",
+        "archived"
+      ]
+    },
+    "source": {
+      "$ref": "#/$defs/sourceReference"
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/heading"
+          },
+          {
+            "$ref": "#/$defs/paragraph"
+          },
+          {
+            "$ref": "#/$defs/definition"
+          },
+          {
+            "$ref": "#/$defs/example"
+          },
+          {
+            "$ref": "#/$defs/list"
+          },
+          {
+            "$ref": "#/$defs/table"
+          },
+          {
+            "$ref": "#/$defs/questionGroup"
+          },
+          {
+            "$ref": "#/$defs/revisionNote"
+          },
+          {
+            "$ref": "#/$defs/callout"
+          },
+          {
+            "$ref": "#/$defs/quote"
+          }
+        ]
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "hierarchyNode": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "order"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceReference": {
+      "type": "object",
+      "required": [
+        "sourceType",
+        "documentId"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "source-document",
+            "official-pyq",
+            "editorial-reference"
+          ]
+        },
+        "documentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string"
+        },
+        "part": {
+          "type": "string"
+        },
+        "subsection": {
+          "type": "string"
+        },
+        "paragraphId": {
+          "type": "string"
+        },
+        "tableIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elementIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "heading": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "level",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "heading"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "paragraph": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "paragraph"
+        },
+        "role": {
+          "enum": [
+            "introduction",
+            "explanation",
+            "instruction",
+            "answer",
+            "note"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "definition": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "term",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "definition"
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "example"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "list": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "listStyle",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "list"
+        },
+        "listStyle": {
+          "enum": [
+            "ordered",
+            "unordered"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "table"
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "questionGroup": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "questionType",
+        "classification",
+        "prompt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "questionGroup"
+        },
+        "questionType": {
+          "enum": [
+            "mcq",
+            "short-answer",
+            "assertion-reason",
+            "matching",
+            "fill-in-the-blank",
+            "true-false"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "pyq",
+            "practice"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Unique within this question group; duplicate IDs are rejected by the shared cross-field validator."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "answer": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ],
+          "description": "For MCQs, one or more option IDs. The shared cross-field validator verifies that each ID exists in this question's options."
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "sourceExam": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "year": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "answerMode": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multiple"
+          ],
+          "description": "For MCQs, states whether one or multiple options are correct."
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "questionType": {
+                "const": "mcq"
+              }
+            },
+            "required": [
+              "questionType"
+            ]
+          },
+          "then": {
+            "required": [
+              "options",
+              "answerMode"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "answerMode": {
+                      "const": "single"
+                    }
+                  },
+                  "required": [
+                    "answerMode"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "answer": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "answerMode": {
+                      "const": "multiple"
+                    }
+                  },
+                  "required": [
+                    "answerMode"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "answer": {
+                      "type": "array",
+                      "minItems": 2,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "MCQs require at least two options and an explicit answer mode. The answer may be omitted when the source does not provide it. Option ID uniqueness and answer references are checked by the documented shared cross-field validator.",
+            "properties": {
+              "options": {
+                "type": "array",
+                "minItems": 2
+              },
+              "answerMode": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multiple"
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "answerMode"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "pyq"
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "properties": {
+                  "sourceType": {
+                    "const": "official-pyq"
+                  },
+                  "documentId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "sourceType",
+                  "documentId"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "revisionNote": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "revisionNote"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "callout": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "tone",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "callout"
+        },
+        "tone": {
+          "enum": [
+            "key-concept",
+            "exam-tip",
+            "caution",
+            "note"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "quote": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "order",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/sourceReference"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "type": {
+          "const": "quote"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

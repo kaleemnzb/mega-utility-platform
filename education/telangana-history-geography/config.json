@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "id": "telangana-studies",
+  "displayName": "Telangana Studies",
+  "description": "Telangana History, Telangana Movement and Telangana Geography preparation resources.",
+  "contentModel": "topic-based",
+  "language": "en",
+  "baseUrl": "https://www.gyangem.com/education/telangana-history-geography/",
+  "contentDirectory": "education/telangana-history-geography/content/",
+  "navigation": {
+    "mode": "tracks",
+    "tracks": [
+      {
+        "id": "telangana-history",
+        "displayName": "Telangana History",
+        "contentDirectory": "education/telangana-history-geography/content/telangana-history/",
+        "publicationStatus": "planned",
+        "navigation": {
+          "mode": "topics",
+          "levelLabels": [
+            "Historical periods",
+            "Topics",
+            "Lessons"
+          ]
+        },
+        "baseUrl": "https://www.gyangem.com/education/telangana-history-geography/history/"
+      },
+      {
+        "id": "telangana-movement",
+        "displayName": "Telangana Movement",
+        "contentDirectory": "education/telangana-history-geography/content/telangana-movement/",
+        "publicationStatus": "planned",
+        "navigation": {
+          "mode": "topics",
+          "levelLabels": [
+            "Movement phases",
+            "Events and topics",
+            "Lessons"
+          ]
+        },
+        "baseUrl": "https://www.gyangem.com/education/telangana-history-geography/movement/"
+      },
+      {
+        "id": "telangana-geography",
+        "displayName": "Telangana Geography",
+        "contentDirectory": "education/telangana-history-geography/content/telangana-geography/",
+        "publicationStatus": "planned",
+        "navigation": {
+          "mode": "topics",
+          "levelLabels": [
+            "Themes or regions",
+            "Topics",
+            "Lessons"
+          ]
+        },
+        "baseUrl": "https://www.gyangem.com/education/telangana-history-geography/geography/"
+      }
+    ]
+  },
+  "seoDefaults": {
+    "title": "Telangana Studies | GyanGem",
+    "description": "Preparation resources for Telangana History, Telangana Movement and Telangana Geography."
+  },
+  "publicationStatus": "planned",
+  "contentSchemaVersion": "1.0"
+}
