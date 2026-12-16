@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node validate-foundation.mjs"
+    "test": "node validate-foundation.mjs",
+    "test:python": "python -m unittest discover -s . -p \"test_*.py\" -v"
   },
   "devDependencies": {
     "ajv": "8.20.0",
