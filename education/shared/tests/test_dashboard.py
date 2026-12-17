@@ -1,0 +1,71 @@
+"""Dashboard fixtures are generated only in temporary directories."""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+EDUCATION = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(EDUCATION / "shared/python"))
+from render_dashboard import render_dashboard
+
+
+def programme(folder):
+    return json.loads((EDUCATION / folder / "config.json").read_text(encoding="utf-8"))
+
+
+def future(root):
+    config = programme("computer-science")
+    config.update(id="art", displayName="कला & కళ", description="अभ्यास", language="hi",
+                  baseUrl="https://www.gyangem.com/education/art/",
+                  contentDirectory="education/art-source/content/", publicationStatus="active")
+    nav = config["navigation"]
+    nav.update(dayCount=5, publishedDays=[4, 2])
+    nav["studyTabs"][0] = dict(id="study", label="पाठ")
+    folder = root / config["contentDirectory"]
+    folder.mkdir(parents=True)
+    for day in nav["publishedDays"]:
+        data = dict(schemaVersion="2.0", day=day, programmeId="art", title=f"कला {day}",
+                    source=dict(contentStatus="source-complete"),
+                    parts=[dict(id="p", number=1, title="पाठ", subsections=[
+                        dict(id="s", blocks=[dict(id="b", type="paragraph", text="తెలుగు")])])],
+                    tabs={tab["id"]: dict(blockRefs=["b"]) for tab in nav["studyTabs"]})
+        (folder / f"day-{day:02d}.json").write_text(json.dumps(data), encoding="utf-8")
+    return config
+
+
+class DashboardTests(unittest.TestCase):
+    def test_reference_sections_and_styles(self):
+        config = programme("dyeo")
+        page = render_dashboard(config, EDUCATION.parent)
+        reference = (EDUCATION / "dyeo/index.html").read_text(encoding="utf-8")
+        self.assertIn(reference.split("<style>")[1].split("</style>")[0], page)
+        self.assertEqual(len(config["navigation"]["studyTabs"]), 7)
+        for tab in config["navigation"]["studyTabs"]:
+            self.assertIn(json.dumps(tab), page)
+        self.assertIn("/education/dyeo/content/day-01.json", page)
+        self.assertNotIn("day-02.json", page)
+
+    def test_planned_programmes(self):
+        for folder in ("hindi-sahitya", "computer-science", "telangana-history-geography"):
+            with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, "active"):
+                render_dashboard(programme(folder), EDUCATION.parent)
+
+    def test_future_subject_and_publication_gate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = future(root)
+            page = render_dashboard(config, root)
+            for value in ('lang="hi"', 'data-programme="art"', "कला &amp; కళ", "अभ्यास",
+                          "5-Day", "पाठ", config["baseUrl"], '"firstDay": 2',
+                          "/education/art-source/content/day-04.json", "sha256-"):
+                self.assertIn(value, page)
+            self.assertNotIn("day-01/", page)
+            path = root / config["contentDirectory"] / "day-02.json"
+            original = json.loads(path.read_text())
+            for changes in (dict(day=4), dict(programmeId="other"), dict(parts=[]),
+                            dict(source=dict(contentStatus="draft"))):
+                path.write_text(json.dumps({**original, **changes}))
+                with self.assertRaises(ValueError):
+                    render_dashboard(config, root)

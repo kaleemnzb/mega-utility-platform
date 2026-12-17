@@ -1,0 +1,139 @@
+"""Build a static dashboard from the published reference and approved v2.0 days."""
+
+import argparse
+import base64
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from gyangem_education.day_v2 import validate_configured_day
+from gyangem_education.html_rendering import esc
+
+REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
+
+
+def approved_days(config, root):
+    nav = config["navigation"]
+    days = nav["publishedDays"]
+    if config["publicationStatus"] != "active" or not days:
+        raise ValueError("An active programme with published days is required.")
+    directory = config["contentDirectory"]
+    if not re.fullmatch(r"education/[a-z0-9-]+/content/", directory):
+        raise ValueError("Invalid programme content directory.")
+    entries = {}
+    for day in days:
+        if type(day) is not int or day in entries:
+            raise ValueError("Expected unique integer day numbers.")
+        path = f"{directory}day-{day:02d}.json"
+        source = (root / path).read_bytes()
+        data = json.loads(source)
+        base = validate_configured_day(data, config)
+        if data["day"] != day or not isinstance(data.get("tabs"), dict):
+            raise ValueError(f"Invalid dashboard day in {path}")
+        # Fetch integrity prevents a later draft replacing the approved JSON.
+        digest = base64.b64encode(hashlib.sha256(source).digest()).decode("ascii")
+        entries[day] = dict(path="/" + path, integrity="sha256-" + digest,
+                            route=nav["dayRoutePattern"].format(day=day))
+    return base, entries
+
+
+_LOAD_DAY = """
+ async function loadDay(day){
+  const entry=published[day];
+  if(!entry)return;
+  selectedDay=day;
+  dayData=null;
+  dayPageLink.hidden=true;
+  dayPageLink.removeAttribute("href");
+  const label="Day "+String(day).padStart(2,"0");
+  dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
+  topic.textContent=label;
+  daySummary.textContent="Choose one of the study sections below.";
+  setActiveButtons();
+  renderReading();
+  try{
+   const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
+   if(!response.ok)throw new Error("Request failed");
+   const data=await response.json();
+   if(selectedDay!==day)return;
+   dayData=data;
+   topic.textContent=data.title||label;
+   if(data.summary)daySummary.textContent=data.summary;
+   dayPageLink.href=entry.route;
+   dayPageLink.textContent="Open the full "+label+" study page";
+   dayPageLink.hidden=false;
+   renderReading();
+  }catch(error){
+   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }
+ }
+"""
+
+
+def render_dashboard(config, root):
+    base, published = approved_days(config, root)
+    nav = config["navigation"]
+    tabs = nav["studyTabs"]
+    if not tabs or len({tab["id"] for tab in tabs}) != len(tabs):
+        raise ValueError("Expected distinct study sections.")
+    count = nav["dayCount"]
+    first = min(published)
+    name = esc(config["displayName"])
+    description = esc(config["description"])
+    # Reuse the reference styles, markup, DOM helpers and block/section rendering.
+    # Boundaries deliberately fail if the reference structure changes.
+    reference = REFERENCE.read_text(encoding="utf-8")
+    before, rest = reference.split(" const sections=[")
+    _, rest = rest.split(" const daysList=")
+    controls, rest = rest.split(" async function loadDay(day){")
+    _, buttons = rest.split(" for(let day=1;day<=70;day++){")
+    settings = json.dumps(dict(sections=tabs, published=published, dayCount=count,
+                               programmeName=config["displayName"], firstDay=first),
+                          ensure_ascii=False).replace("<", r"\u003c")
+    changes = {
+        '<html lang="en">': f'<html lang="{esc(config["language"])}" data-programme="{esc(config["id"])}">',
+        'Explore the GyanGem Deputy Educational Officer preparation dashboard, organized by study day and learning section.': description,
+        'A day-wise study dashboard for Deputy Educational Officer exam preparation.': description,
+        'https://www.gyangem.com/education/dyeo/': esc(base),
+        'Deputy Educational Officer': 'Study programme',
+        'DyEO Preparation': name,
+        'DyEO preparation dashboard': name + ' dashboard',
+        'DyEO study dashboard': name + ' study dashboard',
+        'Follow the 70-day learning programme and choose a study section for each day.': description,
+        '70-Day Learning Programme': f'{count}-Day Learning Programme',
+        'Day 01': f'Day {first:02d}',
+        'Growth and Development': f'Day {first:02d}',
+        ' href="day-01/"': '',
+        'Master Notes': esc(tabs[0]["label"]),
+        '</style>': '.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}\n</style>',
+    }
+    # Single pass so inserted programme text cannot be interpreted as template syntax.
+    pattern = "|".join(map(re.escape, changes))
+    before = re.sub(pattern, lambda match: changes[match[0]], before)
+    controls = controls.replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
+        'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
+        '"DyEO Preparation"', 'programmeName')
+    buttons = buttons.replace('button.dataset.day=String(day);',
+                              'button.dataset.day=String(day);\n  button.disabled=!published[day];')
+    buttons = buttons.replace('loadDay(1);', 'loadDay(firstDay);')
+    return (before + ' const {sections,published,dayCount,programmeName,firstDay}=' + settings
+            + ';\n const daysList=' + controls + _LOAD_DAY
+            + ' for(let day=1;day<=dayCount;day++){' + buttons)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    path = args.config.resolve()
+    config = json.loads(path.read_text(encoding="utf-8"))
+    page = render_dashboard(config, path.parents[2])
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("x", encoding="utf-8", newline="\n") as output:
+        output.write(page)
+
+
+if __name__ == "__main__":
+    main()

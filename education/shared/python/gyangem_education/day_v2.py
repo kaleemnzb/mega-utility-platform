@@ -22,7 +22,8 @@ def validate_day_publication(data):
         raise ValueError("Refusing to generate a page for an empty or placeholder day.")
 
 
-def render_day(data, config, root_url=None):
+def validate_configured_day(data, config):
+    """Shared publication checks for full pages and dashboard entries."""
     nav = config.get("navigation", {})
     if config.get("publicationStatus") != "active":
         raise ValueError("Programme must be active.")
@@ -42,6 +43,14 @@ def render_day(data, config, root_url=None):
     base = config["baseUrl"].rstrip("/") + "/"
     if not re.fullmatch(r"https://[a-zA-Z0-9.-]+/education/[a-z0-9-]+/", base):
         raise ValueError("Expected an HTTPS programme URL under /education/.")
+    return base
+
+
+def render_day(data, config, root_url=None):
+    base = validate_configured_day(data, config)
+    nav = config["navigation"]
+    programme = config["id"]
+    day, count = data["day"], nav["dayCount"]
     if root_url:
         root_url = root_url.rstrip("/")
         base = root_url + urlsplit(base).path
