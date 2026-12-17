@@ -6,7 +6,7 @@ This document describes the Phase 1 education foundation for the static GyanGem 
 
 Phase 1 established programme configurations and JSON Schema contracts. Phase 2A adds a shared Python rendering engine for DyEO v2.0 with a thin CLI compatibility wrapper and exact Day 1 HTML parity tests. It does not add dashboards, topic-based lesson pages, Content Studio, imported content or homepage links. The existing DyEO dashboard, source JSON and committed Day 1 page remain unchanged.
 
-The root website is a collection of static HTML pages. The separate Next.js app is not the education publishing route. Public dashboards and lessons must be available as static files; Python tools run locally during authoring/build and are not server dependencies. The Phase 2A shared Python renderer supports DyEO v2.0 day pages; topic-based rendering remains future work.
+The root website is a collection of static HTML pages. The separate Next.js app is not the education publishing route. Public dashboards and lessons must be available as static files; Python tools run locally during authoring/build and are not server dependencies. The Phase 2A shared Python renderer supports DyEO v2.0 day pages; Phase 2B adds topic-based rendering.
 
 ## Programme configuration
 
@@ -92,7 +92,7 @@ GitHub Pages does not execute the Python renderer. The local build process must 
 
 The dashboard may enhance navigation using JavaScript, but core titles, descriptions and links should be available in static HTML. Do not make student-facing lesson text discoverable only after a client-side fetch.
 
-## Shared rendering engine and future adapters
+## Shared rendering engine and adapters
 
 The shared Python package at `education/shared/python/gyangem_education/` uses only Python's standard library. `html_rendering.py` provides escaping, selective term emphasis, source block rendering, list grouping and question-group reference handling. Unknown block types render no source-provided HTML. `dyeo_v2.py` adapts the existing `parts → subsections → blocks` hierarchy, preserves source order and student-facing visibility, and applies the source-complete publication gate.
 
@@ -104,7 +104,21 @@ python -m unittest discover -s education/shared/tests -p "test_*.py" -v
 
 Run the existing Draft 2020-12 schema validation suite with `pnpm --dir education/shared/tests test`. Tests generate CLI output in temporary directories; they do not replace the committed Day 1 page. The existing hidden ad bootstrap/slot markup and legal footer links are part of the parity reference and are emitted unchanged. The AdSense configuration and implementation are not changed.
 
-A future topic-based adapter may reuse safe shared rendering primitives but must interpret its own unit/chapter/topic hierarchy. It must not impose DyEO's parts or seven tabs on other subjects. DyEO's seven tabs remain DyEO-specific.
+### Topic v1
+
+`topic_v1.py` shares escaping and document metadata with DyEO. It renders the ten block
+types listed above in array order and requires unique IDs and increasing order values.
+The lesson language determines the HTML language. Keep original numbering in the prompt
+because v1 has no separate question number. Classification controls the question label.
+Source and exam references remain visible even for practice derived from official material.
+Extensions and content hashes are metadata, outside the student-facing block model.
+
+Both Python and the [CLI](../README.md#rendering-a-topic-lesson-locally) send the same
+in-memory JSON to the local Node helper on stdin for Draft 2020-12 and Phase 1 question checks.
+The adapter then checks programme identity, track selection, active status, published status,
+substantive content and table widths. Only existing parent index files become links.
+The schema has no independent review flag. Editors must verify completeness and provenance
+before marking content published. Site-wide route uniqueness and deployment remain separate checks.
 
 The future local Content Studio should batch-import documents to draft JSON, preserve source ordering and references, validate schemas, produce previews and generate review reports. Original DOCX/PDF files must remain in private local storage outside public content directories. Only reviewed JSON and generated HTML are exported to the repository. No backend, database, login or paid service is part of this design.
 ## Preservation and release gates

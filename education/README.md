@@ -14,7 +14,7 @@ The Telangana tracks are navigation sections inside the single Telangana Studies
 - **Day-based:** DyEO keeps its `schemaVersion: "2.0"` JSON, source parts and subsections, ordered blocks, source references and seven study tabs. Its existing dashboard and generated Day 1 page remain authoritative.
 - **Topic-based:** Telangana Studies, Hindi Sahitya and Computer Science use the shared topic-based lesson schema. Subject-specific configuration can select different navigation labels and levels without requiring identical syllabus structures.
 
-Programme metadata lives in `config.json`. Configuration and topic-lesson JSON schemas are in `shared/schemas/`. The shared Python rendering engine now supports the DyEO v2.0 day-based model with exact Day 1 output parity. Topic-based rendering and the local Content Studio remain future phases.
+Programme metadata lives in `config.json`. Configuration and topic-lesson JSON schemas are in `shared/schemas/`. The shared Python rendering engine now supports the DyEO v2.0 day-based model with exact Day 1 output parity. Phase 2B adds a shared topic renderer. Content Studio remains future work.
 
 ## Directory layout
 
@@ -28,11 +28,15 @@ education/
     python/gyangem_education/
       html_rendering.py
       dyeo_v2.py
+      topic_v1.py
+    python/render_topic_lesson.py
     schemas/
       programme-config.schema.json
       lesson-content.schema.json
     tests/
       test_day_renderer.py
+      test_topic_renderer.py
+      validate-topic-input.mjs
       validate-foundation.mjs
   dyeo/
     config.json
@@ -60,8 +64,25 @@ The subject content directories are independent. Telangana track IDs, canonical 
 
 ## Shared architecture and publication
 
-The shared schemas establish stable IDs, hierarchy, typed content blocks, source provenance and publication statuses. The shared Python renderer in `education/shared/python/gyangem_education/` provides safe HTML/content-block rendering; its DyEO v2.0 adapter preserves the existing parts, subsections, question references, student-facing rules and publication gate. Topic-based lessons will receive a separate adapter in a later phase. This keeps DyEO's tabs and day navigation intact while allowing chapter-based navigation elsewhere.
+The shared schemas establish stable IDs, hierarchy, typed content blocks, source provenance and publication statuses. The shared Python renderer in `education/shared/python/gyangem_education/` provides safe HTML/content-block rendering; its DyEO v2.0 adapter preserves the existing parts, subsections, question references, student-facing rules and publication gate. The topic adapter uses unit, chapter and optional topic metadata. This keeps DyEO's tabs and day navigation intact while allowing chapter-based navigation elsewhere.
 
 The site is static: public dashboards and lessons must be generated as HTML files before publication. `education/dyeo/scripts/render_day_page.py` remains the stable command-line entry point and delegates to the shared engine. Its default input/output paths and `--data`, `--root-url`, and `--out` options are unchanged. Day 1 rendering is tested byte-for-byte against the committed reference HTML. Topic programmes will receive static lesson pages only after their content is reviewed. Add only complete public pages to navigation and the sitemap. Do not create placeholder lesson pages.
 
 Keep original Word/PDF source files in private local storage outside public content directories. The repository's existing DyEO source ignore rule is not a substitute for keeping originals outside the published tree. JSON and HTML under published paths are public and must not contain confidential material.
+
+## Rendering a topic lesson locally
+
+Use Python 3.10+ and Node with the [pinned validation dependencies](shared/tests/README.md).
+From the repository root, replace the example input and output paths with local paths.
+These examples require reviewed, published JSON and explicitly activated configurations.
+All three topic programmes and the Telangana tracks currently remain planned.
+
+```sh
+python education/shared/python/render_topic_lesson.py --config education/hindi-sahitya/config.json --lesson lesson.json --out preview/index.html
+python education/shared/python/render_topic_lesson.py --config education/telangana-history-geography/config.json --track telangana-history --lesson lesson.json --root-url https://www.gyangem.com --out preview/history/index.html
+```
+
+For Computer Science use `education/computer-science/config.json` and omit `--track`.
+The output path is explicit. The canonical URL uses the selected programme or track base URL
+and the lesson ID, independent of the preview directory. Validation failures exit nonzero
+before creating directories or replacing output. No command publishes pages or updates navigation.

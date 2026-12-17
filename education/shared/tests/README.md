@@ -32,3 +32,19 @@ python -m unittest discover -s education/shared/tests -p "test_*.py" -v
 The suite includes a byte-for-byte UTF-8 parity check against `education/dyeo/day-01/index.html`, source-complete publication gate cases, escaping/highlighting, list grouping and numbering, table order, question-group references, student-facing visibility, source spacing, safe handling of unknown blocks, and CLI compatibility. CLI tests run in temporary directories so the committed Day 1 page is never overwritten.
 
 The parity baseline includes the existing hidden AdSense tags/slots and legal footer links present in the committed HTML. These are preserved solely to reproduce the existing page; the renderer work does not change AdSense configuration or legal content. The renderer writes stable LF line endings so the output matches the committed HTML bytes across platforms.
+
+## Topic renderer and regression tests
+
+After installing the pinned dependencies above, run from the repository root with Python 3.10+ and Node.
+
+```sh
+python -m unittest discover -s education/shared/tests -p "test_topic_renderer.py"
+node education/shared/tests/validate-foundation.mjs
+python -m unittest discover -s education/shared/tests -p "test_day_renderer.py"
+```
+
+The topic suite activates in-memory configuration copies and exercises all block types,
+track selection, Unicode, escaping, metadata, publication gates and CLI output protection
+in temporary directories. The renderer calls `validate-topic-input.mjs` with a JSON pair
+of configuration and lesson on stdin. It reuses Ajv and `validateQuestionGroupInvariants`.
+Node is needed locally for topic validation only. Static pages have no runtime dependency.
