@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 from urllib.parse import urlsplit
 
-from extract import extract, inventory, presentation, read_schedule
+from extract import extract, inventory, read_schedule
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "education/shared"
@@ -157,7 +157,6 @@ class Session:
         item = items[number-1]
         item["studentFacing"] = not item["studentFacing"]
         data["inventory"]["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in items)
-        data["presentation"] = presentation(items)
         self.save(day)
 
     def copy_for_render(self, day):
@@ -178,6 +177,8 @@ class Session:
             data["inventory"]["extractedBlocks"] = len(blocks(data))
             data["inventory"]["mappedBlocks"] = sum(bool(b["tabs"]) for b in blocks(data))
             validate_refs(data)
+        for item in blocks(data):
+            item.pop("formatting", None)
         data["source"]["contentStatus"] = "source-complete"
         config = deepcopy(self.config)
         config["publicationStatus"] = "active"

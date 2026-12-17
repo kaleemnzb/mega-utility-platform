@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from gyangem_education.html_rendering import esc, render_document_metadata, render_source_blocks
+from gyangem_education.html_rendering import esc, reading_css, render_document_metadata, render_source_blocks
 
 
 _AD_SLOT = '<div class="gg-ad-slot" data-gg-ad-slot="{name}" role="complementary" aria-label="Advertisement" hidden></div>'
@@ -66,6 +66,8 @@ def render_day(data, config, root_url=None):
     destination = "Dashboard" if legacy else "programme"
     meta_title = f"Day {day:02d} {name} Preparation: {title} | GyanGem"
     description = f"Day {day:02d} of the {name} preparation programme: source-organized notes, tables, PYQs, practice questions and revision material on {title}."
+    normalized = presentation.get("reading")
+    part_class = "source-part reading-normalized" if normalized else "source-part"
     blocks_by_sub = {sub["id"]: sub.get("blocks", []) for part in data.get("parts", []) for sub in part.get("subsections", [])}
     toc = "".join(f'<li><a href="#part-{esc(part["number"])}">{esc(part["title"])}</a></li>' for part in data.get("parts", []))
     content = []
@@ -75,7 +77,7 @@ def render_day(data, config, root_url=None):
         else {}
     )
     for part in data.get("parts", []):
-        content.append(f'<section class="source-part" id="part-{esc(part["number"])}"><h2>{esc(part["title"])}</h2>')
+        content.append(f'<section class="{part_class}" id="part-{esc(part["number"])}"><h2>{esc(part["title"])}</h2>')
         for subsection in part.get("subsections", []):
             if subsection.get("number"):
                 section_title = subsection.get("title") or f'Part {subsection["number"]}'
@@ -104,7 +106,7 @@ def render_day(data, config, root_url=None):
 a{{color:#72492f}}a:focus-visible{{outline:3px solid #c38c5c;outline-offset:3px}}.wrap{{width:min(100% - 32px,1020px);margin:0 auto}}
 header{{background:#fffdf9;border-bottom:1px solid var(--line)}}.nav{{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}}.brand{{font-weight:850;color:#493326;text-decoration:none;font-size:20px}}.brand span{{color:#b57a48}}.nav-links{{display:flex;gap:17px;flex-wrap:wrap;font-size:13px}}
 main{{padding:26px 0 52px}}.breadcrumbs{{margin:0 0 17px;color:var(--muted);font-size:13px}}.breadcrumbs a{{text-decoration:none}}.dashboard-back-link{{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 15px;border:1px solid #d9bea4;border-radius:999px;background:linear-gradient(135deg,#f3e5d5,#ead4be);color:#543824;text-decoration:none;font-weight:750;box-shadow:0 5px 14px #49332612}}.dashboard-back-link:hover{{background:#ead4be}}.key-term{{font-weight:750;color:#493326}}.concept-highlight{{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}}h1{{max-width:850px;margin:0 0 8px;color:#493326;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.8px}}.intro{{margin:0 0 22px;color:var(--muted)}}.toc{{padding:17px 20px;margin:20px 0 30px;background:#fffdf9;border:1px solid var(--line);border-radius:14px}}.toc h2{{margin:0 0 8px;font-size:18px}}.toc ol{{margin:0;padding-left:20px}}.source-part{{margin:28px 0;padding:22px;background:linear-gradient(140deg,#f0f5eb,#e9f1e3);border:1px solid var(--green-line);border-radius:17px;font-size:var(--education-body-size);line-height:var(--education-body-line)}}.source-part h2{{margin:0 0 18px;color:#493326;font-size:clamp(21px,3.2vw,27px);line-height:1.3}}.source-subsection h3{{margin:21px 0 10px;color:#493326;font-size:19px;line-height:1.35}}.source-subsection h4{{margin:20px 0 8px;color:#34402f;font-size:16px;line-height:1.4}}.source-paragraph{{margin:0 0 12px;white-space:pre-wrap}}.source-list{{padding-left:24px;margin:9px 0 15px}}.source-list li{{padding:2px 0}}.table-scroll{{max-width:100%;overflow:auto;margin:13px 0 19px;border:1px solid #d5e0cd;border-radius:10px;background:#ffffffaa}}table{{width:100%;border-collapse:collapse;font-size:var(--education-table-size);line-height:var(--education-table-line)}}th,td{{padding:9px 11px;border-right:1px solid #dbe5d4;border-bottom:1px solid #dbe5d4;text-align:left;vertical-align:top;white-space:pre-wrap}}th{{background:#e4eddd;color:#34402f}}.question{{margin:13px 0;padding:15px 17px;border:1px solid #d7e2cf;border-radius:12px;background:#ffffff80}}.question p:last-child{{margin-bottom:0}}footer{{padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}}@media(max-width:580px){{.wrap{{width:calc(100% - 24px)}}.source-part{{padding:16px}}.nav{{align-items:flex-start;padding:12px 0;flex-direction:column}}}}
-</style>
+{reading_css() if normalized else ""}</style>
 
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>

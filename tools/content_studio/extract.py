@@ -1,5 +1,6 @@
 """Ordered Word import. Source positions are private review keys, never filenames."""
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from io import BytesIO
 from itertools import groupby
@@ -10,6 +11,8 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
+
+from reading import normalize
 
 DAY = re.compile(r"(?i)(?<![a-z])day[\s._–-]*0*(\d+)(?!\d)")
 SCHEDULE = re.compile(r"(?i)syllabus|time[ -]?table|schedule")
@@ -189,7 +192,7 @@ def blocks_from(doc, day, errors, warnings):
             if listing:
                 warnings.add("HTML uses flat lists and browser markers. Compare Word numbering, indentation and restarts.")
             if heading:
-                warnings.add("HTML uses one heading level for source headings. Check the Word hierarchy.")
+                warnings.add("HTML groups source headings into two levels. Check the Word hierarchy.")
                 b.update(type="heading", level=int(heading[1]))
             elif listing:
                 b.update(type="listItem", list=listing)
@@ -199,16 +202,19 @@ def blocks_from(doc, day, errors, warnings):
             if isinstance(item, Table) and paragraph._p.xpath("./w:pPr/w:numPr"):
                 warnings.add(f"Table {index}: Word list markers inside cells are omitted in HTML.")
             if paragraph._p.xpath(".//w:rPr/*"):
-                warnings.add("HTML cannot reproduce Word run-level formatting. Bold and highlight match terms "
-                             "across the day, not individual runs. Check colors and other styles.")
+                warnings.add("HTML cannot reproduce Word run-level formatting. Check selective emphasis and colors.")
+            offset = 0
+            linked = paragraph._p.xpath("./w:hyperlink")
             for ri, run in enumerate(paragraph.runs):
                 if run.bold or run.font.highlight_color:
                     formatting.append(dict(paragraph=pi, run=ri, text=run.text, bold=bool(run.bold),
+                                           offset=None if linked else offset,
                                            highlight=str(run.font.highlight_color or "")))
+                offset += len(run.text)
             xml_text = "".join(node.text or "" for node in paragraph._p.iter(qn("w:t")))
             if xml_text != paragraph.text.replace("\t", "").replace("\n", ""):
                 errors.add(f"Unmatched Word text at {index}")
-            if paragraph._p.xpath("./w:hyperlink"):
+            if linked:
                 warnings.add(f"Hyperlink at {index} retained as text")
         if formatting:
             b["formatting"] = formatting
@@ -232,6 +238,13 @@ def blocks_from(doc, day, errors, warnings):
                         sourceParagraphs=len(doc.element.body.xpath("./w:p")),
                         sourceTables=len(doc.element.body.xpath("./w:tbl")),
                         extractedTables=counts["tables"], extractedParagraphs=counts["paragraphs"])
+
+
+def title_key(text):
+    text = unicodedata.normalize("NFC", text).casefold()
+    text = re.sub(r"\s+&\s+", " and ", text)
+    text = re.sub(r"(?<=\w)[‐‑–—-](?=\w)|\s+[–—-]\s+", " ", text)
+    return " ".join(re.sub(r"[:：,]+", " ", text.rstrip().rstrip(".")).split())
 
 
 def metadata(blocks, day, scheduled, config, errors, warnings):
@@ -261,7 +274,7 @@ def metadata(blocks, day, scheduled, config, errors, warnings):
         elif number[2] and config["navigation"].get("dayCount") not in (None, int(number[2])):
             errors.add("DAY total disagrees with configured duration")
     topics = fields.get("topic", "")
-    if scheduled and " ".join(topics.casefold().split()) != " ".join(scheduled.casefold().split()):
+    if scheduled and title_key(topics) != title_key(scheduled):
         warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
     elif "topic" in fields and not topics:
         warnings.add("Missing TOPICS value")
@@ -304,9 +317,9 @@ def tabular(blocks, counts, warnings):
 
 UI = re.compile(r"(?i)(?:bot verification|skip to (?:main )?content|open in new tab|copy link|"
                 r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
-                r"\d+\s*/\s*\d+\s+answered|search by image|view more images)")
+                r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results)")
 REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
-                      r"image results|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
+                      r"image results|images may be subject to copyright|stock photos?|getty images|shutterstock|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
 NUMBER = re.compile(r"^\d+[.)]\s+(?!\d+\.)")
 LETTER = re.compile(r"^\(?[A-Za-z][.)]\s+")
 QUESTION_TABS = {"analytical-questions", "mcq-practice", "mock-test"}
@@ -389,13 +402,6 @@ def group_question(items, tab, tabs, warnings):
                 b["tabs"].append("mcq-practice")
 
 
-def presentation(items):
-    def terms(key):
-        return list(dict.fromkeys(f["text"] for b in items if b.get("studentFacing", True)
-                                  for f in b.get("formatting", []) if f[key] and f["text"].strip()))
-    return dict(highlightTerms=terms("highlight"), boldTerms=terms("bold"))
-
-
 def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None):
     errors, warnings = set(), set()
     doc = Document(BytesIO(raw))
@@ -454,6 +460,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
             b["type"] = "heading"
         elif subhead and b["type"] == "paragraph":
             b["type"] = "heading"
+            b["inferredHeading"] = True
         if not parts or part:
             n = len(parts)+1
             parts.append(dict(id=f"part-{n}", number=str(n), title=text if part else title,
@@ -466,8 +473,9 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
             b["studentFacing"] = False
             warnings.add(f"{ident}: check interface text visibility in Extracted before approval.")
             continue
-        if REMNANT.search(text) or re.search(
-                r"(?i)\btimings\b.*(?:ticket|booking|visit|entry)|\btimings$|stock footage|royalty.free|download.*4k", text):
+        if (REMNANT.search(text) or (text and text == following and len(text.split()) <= 3)
+                or re.search(
+                r"(?i)\btimings\b.*(?:ticket|booking|visit|entry)|\btimings$|stock footage|royalty.free|download.*4k|timings,.*accommodation", text)):
             b["studentFacing"] = True
             warnings.add(f"{ident}: review visibility of possible image-search remnant or source reference")
         if is_question:
@@ -494,5 +502,5 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
     data = dict(schemaVersion="2.0", programmeId=config["id"], day=day,
                 title=scheduled or title or f"Day {day}", summary="", source=dict(contentStatus="draft"),
                 parts=parts, partOrder=[p["id"] for p in parts], tabs=tabs, inventory=counts,
-                presentation=presentation(blocks))
+                presentation=normalize(parts, config))
     return data, sorted(errors), sorted(warnings)

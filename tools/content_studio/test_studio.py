@@ -80,7 +80,8 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(len(items), 15)
         self.assertEqual(items[1]["level"], 1)
         self.assertEqual(items[3]["text"], "हिंदी\nతెలుగు")
-        self.assertEqual(data["presentation"]["boldTerms"], ["हिंदी"])
+        self.assertNotIn("boldTerms", data["presentation"])
+        self.assertEqual(items[3]["emphasis"][0], [0, 5, "strong"])
         self.assertTrue(items[3]["formatting"][1]["highlight"])
         self.assertEqual(items[4]["merges"][0]["width"], 2)
         self.assertEqual(items[4]["rows"][1][1], "Value")
@@ -306,3 +307,54 @@ class StudioTests(unittest.TestCase):
         s.toggle_visibility(1, items[-2]["sequence"])
         self.assertFalse(s.approvals)
         self.assertIn("Bot Verification", s.preview(1).read_text(encoding="utf-8"))
+
+    def test_reading_html_is_local_and_structured(self):
+        doc = Document()
+        doc.add_paragraph("TOPICS: Vectors")
+        doc.add_heading("Part 1: Textbook", 1)
+        doc.add_heading("1. Terms", 1)
+        doc.add_heading("1.1 Usage", 2)
+        p = doc.add_paragraph()
+        p.add_run("One whole ").bold = True
+        p.add_run("sentence.").bold = True
+        p = doc.add_paragraph("Use ")
+        p.add_run("vector").bold = True
+        p.add_run(" and compare vector with scalar.")
+        doc.add_paragraph("Steps:")
+        for text in ("1. Start", "2. Stop", "• First", "• Second", "Independent prose.",
+                     "MCQ 1. Choose.", "A. First", "B. Second", "Correct answer: A", "Explanation: First."):
+            doc.add_paragraph().add_run(text).bold = True
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        page = s.preview(1).read_text(encoding="utf-8")
+        self.assertEqual(page.count("Part 1: Textbook"), 2)  # contents link and part title
+        self.assertIn('<h3 class="study-heading">1. Terms', page)
+        self.assertIn('<h4 class="study-subheading">1.1 Usage', page)
+        self.assertIn("Use <strong>vector</strong> and compare vector with scalar.", page)
+        self.assertIn(">One whole sentence.</p>", page)
+        self.assertIn('<ol type="1" class="source-list literal"><li>1. Start</li><li>2. Stop</li>', page)
+        self.assertIn('<ul class="source-list literal"><li>• First</li>', page)
+        self.assertIn('>Independent prose.</p>', page)
+        for role, text in (("prompt", "MCQ 1."), ("option", "A. First"),
+                           ("answer", "Correct answer: A"), ("explanation", "Explanation: First.")):
+            self.assertIn(f'study-{role}">{text}', page)
+        self.assertTrue(any("formatting" in b for b in blocks(s.drafts[1])))
+        self.assertFalse(any("formatting" in b for b in blocks(s.copy_for_render(1)[0])))
+
+    def test_schedule_and_conservative_lists(self):
+        doc = Document()
+        for line in ("TOPICS: Data & File–Systems", "Examples:", "Alpha", "Beta", "Gamma",
+                     "Open image in new tab", "example.org", "Not a verified PYQ."):
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        data, _, flags = extract(self.day.read_bytes(), 1, self.config, "Data and File Systems.")
+        self.assertFalse(any("TOPICS" in warning for warning in flags))
+        self.assertEqual(sum(b["type"] == "listItem" for b in blocks(data)), 3)
+        self.assertFalse(blocks(data)[5]["studentFacing"])
+        self.assertTrue(blocks(data)[6]["studentFacing"])
+        self.assertTrue(blocks(data)[7].get("studentFacing", True))
+        self.config["extensions"] = {"reading": {"inferShortLists": False}}
+        data, _, flags = extract(self.day.read_bytes(), 1, self.config, "Data and Network Systems")
+        self.assertTrue(any("TOPICS" in warning for warning in flags))
+        self.assertFalse(any(b["type"] == "listItem" for b in blocks(data)))

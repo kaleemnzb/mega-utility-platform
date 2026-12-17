@@ -1,0 +1,20 @@
+.reading-normalized {overflow-wrap:anywhere;line-height:1.62}
+.reading-normalized p {margin:0 0 .78em;font-weight:400}
+.reading-normalized .source-list {padding-left:1.55em;margin:.4em 0 1em;line-height:1.55}
+.reading-normalized .source-list li {padding:0;margin:.24em 0;font-weight:400}
+.reading-normalized .source-list.literal {list-style:none;padding-left:0}
+.reading-normalized .literal li {padding-left:1.65em;text-indent:-1.65em}
+.reading-normalized .study-heading {font-size:1.2em;margin:1.25em 0 .48em;color:#3d3024;line-height:1.35}
+.reading-normalized .study-subheading {font-size:1.07em;margin:1em 0 .4em;color:#374c30;line-height:1.4}
+.reading-normalized .study-prompt {font-weight:650;color:#30271f;margin-bottom:.65em}
+.reading-normalized .study-option {padding-left:1.6em;text-indent:-1.35em;margin:.28em 0}
+.reading-normalized .study-answer {border-left:3px solid #578051;padding:.46em .75em;background:#e4efdf;color:#244723;margin:.85em 0 .65em}
+.reading-normalized .study-explanation {margin:.45em 0;color:#40513a}
+.reading-normalized .source-table-wrap,.reading-normalized .table-scroll {overflow-wrap:normal}
+.reading-body.reading-normalized {font-size:clamp(15px,1.1vw,17px);min-width:0}
+.reading-body.reading-normalized h4 {font-size:1.35em;color:#493326}
+@media(max-width:580px){
+ .reading-normalized .question,.reading-normalized .question-item {padding:12px}
+ .reading-normalized .source-list {padding-left:1.3em}
+ .reading-normalized .source-list.literal {padding-left:0}
+}

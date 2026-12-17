@@ -29,6 +29,12 @@ The staging folder contains a proposed active config, exact JSON bytes, day HTML
 
 The Word body is authoritative. Headers, footers and visual page layout are outside the importer. All programmes use text-only publication. The importer omits embedded pictures without retrieving or creating replacements. The private report lists excluded picture locations. Check each original for essential information and review the retained caption before acknowledging the warning. If essential information is missing from the text, reject the day and obtain an approved textual version. Picture exclusion alone does not block approval.
 
-Equations, tracked changes, embedded objects and nested tables can block approval. Merged cells retain span metadata and text in source order. The existing renderer displays flat rows, term-based emphasis and its existing list and heading styles. Direct bold and highlight run metadata is retained. Inherited formatting and numbering restarts may differ. Question recognition is heuristic, particularly for automatic numbering, non-English markers and combined sections. Never rely on matching alone to establish authenticity or completeness.
+Equations, tracked changes, embedded objects and nested tables can block approval. Merged cells retain span metadata and text in source order. The renderer displays flat rows. Check the preview for differences in indentation and emphasis. Direct bold and highlight run metadata is retained. Inherited formatting and numbering restarts may differ. Question recognition is heuristic, particularly for automatic numbering, non-English markers and combined sections. Never rely on matching alone to establish authenticity or completeness.
 
 For development use Python with Tk and python-docx 1.2.0 plus the existing education test dependencies. Run from this directory with `python -B studio.py` or `python -B -m unittest -v test_studio`.
+
+## Reading presentation
+
+New imports use the same reading hints in the day page and dashboard. Reprocess older Word files to apply them. Private drafts retain original run metadata. Staged blocks contain only selected emphasis offsets, never the raw formatting records. The importer ignores whole-paragraph styling and uses literal markers, Word list properties or a short parallel sequence after a clear introduction for lists. Repeated part labels stay in the source blocks but display once.
+
+A programme can use the existing config extensions object to set `extensions.reading.inferShortLists` to false or change `extensions.reading.maxEmphasisCharacters` (default 48). Set the limit to zero to disable inline emphasis. These settings are applied during import. Existing days without the reading flag keep their legacy presentation.
