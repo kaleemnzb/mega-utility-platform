@@ -56,22 +56,24 @@ assert.equal(programmes.size, 4, "all four unique programme configurations shoul
 
 const telangana = programmes.get("telangana-studies");
 assert.ok(telangana, "Telangana must remain one parent programme");
-assert.equal(telangana.navigation.mode, "tracks");
-assert.deepEqual(
-  telangana.navigation.tracks.map(({ id }) => id),
-  ["telangana-history", "telangana-movement", "telangana-geography"],
-  "the three Telangana subject tracks must remain nested under Telangana Studies in order",
-);
+for (const config of programmes.values()) {
+  assert.equal(config.contentModel, "day-based");
+  assert.equal(config.contentSchemaVersion, "2.0");
+  assert.equal(config.navigation.mode, "days");
+  if (config.id !== "dyeo") {
+    assert.equal(config.publicationStatus, "planned");
+    assert.deepEqual(config.navigation.publishedDays, []);
+  }
+}
+const invalidDuration = structuredClone(telangana);
+invalidDuration.navigation.dayCount = 0;
+assertInvalid(validateProgramme, invalidDuration, "zero study days");
 
-const telanganaInvalid = structuredClone(telangana);
-telanganaInvalid.navigation.tracks[1].id = "";
-assertInvalid(validateProgramme, telanganaInvalid, "invalid Telangana track configuration");
-
-const topicProgramme = programmes.get("hindi-sahitya");
+// Retain v1 lesson validation for existing consumers.
 const validLesson = {
   schemaVersion: "1.0",
   id: "representative-topic-lesson",
-  programmeId: topicProgramme.id,
+  programmeId: "legacy-programme",
   language: "hi",
   title: "Representative Topic Lesson",
   unit: { id: "unit-one", title: "Unit One", order: 1 },
@@ -181,8 +183,8 @@ assertLessonInvalid(invalidSingleMcq, "single-answer MCQ with multiple correct o
 
 console.log(`PASS: programme-config schema compiled with Ajv 8.20.0 (Draft 2020-12)`);
 console.log(`PASS: lesson-content schema compiled with Ajv 8.20.0 (Draft 2020-12)`);
-console.log(`PASS: ${programmePaths.length} programme configurations validated; Telangana Studies retains its three nested tracks`);
+console.log(`PASS: ${programmePaths.length} programme configurations validated; all use v2.0 days`);
 console.log("PASS: representative valid topic-based lesson; missing-answer and missing-explanation cases");
 console.log("PASS: MCQ option count, answer-mode cardinality, option-ID uniqueness, and answer references");
 console.log("PASS: non-MCQ answer format retained");
-console.log("PASS: invalid content model, schema version, track config, missing fields, and PYQ provenance cases");
+console.log("PASS: invalid content model, schema version, study duration, missing fields, and PYQ provenance cases");

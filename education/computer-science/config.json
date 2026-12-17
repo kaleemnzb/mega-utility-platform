@@ -3,22 +3,49 @@
   "id": "computer-science",
   "displayName": "Computer Science",
   "description": "Computer Science preparation organized around its own technical syllabus and learning sequence.",
-  "contentModel": "topic-based",
+  "contentModel": "day-based",
   "language": "en",
   "baseUrl": "https://www.gyangem.com/education/computer-science/",
   "contentDirectory": "education/computer-science/content/",
   "navigation": {
-    "mode": "topics",
-    "levelLabels": [
-      "Syllabus units",
-      "Topics",
-      "Lessons"
+    "mode": "days",
+    "dayRoutePattern": "day-{day:02d}/",
+    "publishedDays": [],
+    "studyTabs": [
+      {
+        "id": "master-notes",
+        "label": "Master Notes"
+      },
+      {
+        "id": "pyqs",
+        "label": "PYQs"
+      },
+      {
+        "id": "analytical-questions",
+        "label": "Analytical Questions"
+      },
+      {
+        "id": "mcq-practice",
+        "label": "MCQ Practice"
+      },
+      {
+        "id": "revision-points",
+        "label": "Revision Points"
+      },
+      {
+        "id": "mock-test",
+        "label": "Mock Test"
+      },
+      {
+        "id": "practice-recall",
+        "label": "Practice & Recall"
+      }
     ]
   },
   "seoDefaults": {
     "title": "Computer Science Preparation | GyanGem",
-    "description": "Computer Science study resources organized by syllabus units, topics and lessons."
+    "description": "Computer Science study resources organized by day."
   },
   "publicationStatus": "planned",
-  "contentSchemaVersion": "1.0"
+  "contentSchemaVersion": "2.0"
 }

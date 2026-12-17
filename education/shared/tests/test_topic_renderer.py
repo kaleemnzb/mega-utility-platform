@@ -13,7 +13,17 @@ from gyangem_education.topic_v1 import TopicLessonError, render_topic_lesson
 
 def fixture(folder="computer-science"):
     config = json.loads((SHARED.parent / folder / "config.json").read_text(encoding="utf-8"))
-    config["publicationStatus"] = "active"
+    # Legacy callers supplied v1 navigation. No live programme uses it now.
+    topics = dict(mode="topics", levelLabels=["Unit", "Lesson"])
+    config.update(publicationStatus="active", contentModel="topic-based",
+                  contentSchemaVersion="1.0", navigation=topics)
+    if folder == "telangana-history-geography":
+        config["navigation"] = dict(mode="tracks", tracks=[
+            dict(id="telangana-" + key, displayName=key.title(), publicationStatus="planned",
+                 baseUrl=config["baseUrl"] + key + "/", navigation=topics,
+                 contentDirectory=config["contentDirectory"] + key + "/")
+            for key in ("history", "movement", "geography")
+        ])
     lesson = dict(schemaVersion="1.0", id="sample", programmeId=config["id"],
                   language=config["language"], title="Test <script>", order=1,
                   unit=dict(id="u", title="Unit", order=1),
