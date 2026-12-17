@@ -3,22 +3,49 @@
   "id": "hindi-sahitya",
   "displayName": "Hindi Sahitya",
   "description": "Hindi literature preparation organized around its own syllabus and learning sequence.",
-  "contentModel": "topic-based",
+  "contentModel": "day-based",
   "language": "hi",
   "baseUrl": "https://www.gyangem.com/education/hindi-sahitya/",
   "contentDirectory": "education/hindi-sahitya/content/",
   "navigation": {
-    "mode": "topics",
-    "levelLabels": [
-      "Syllabus units",
-      "Literary topics",
-      "Lessons"
+    "mode": "days",
+    "dayRoutePattern": "day-{day:02d}/",
+    "publishedDays": [],
+    "studyTabs": [
+      {
+        "id": "master-notes",
+        "label": "Master Notes"
+      },
+      {
+        "id": "pyqs",
+        "label": "PYQs"
+      },
+      {
+        "id": "analytical-questions",
+        "label": "Analytical Questions"
+      },
+      {
+        "id": "mcq-practice",
+        "label": "MCQ Practice"
+      },
+      {
+        "id": "revision-points",
+        "label": "Revision Points"
+      },
+      {
+        "id": "mock-test",
+        "label": "Mock Test"
+      },
+      {
+        "id": "practice-recall",
+        "label": "Practice & Recall"
+      }
     ]
   },
   "seoDefaults": {
     "title": "Hindi Sahitya Preparation | GyanGem",
-    "description": "Hindi Sahitya study resources organized by syllabus units, literary topics and lessons."
+    "description": "Hindi Sahitya study resources organized by day."
   },
   "publicationStatus": "planned",
-  "contentSchemaVersion": "1.0"
+  "contentSchemaVersion": "2.0"
 }

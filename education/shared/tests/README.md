@@ -9,7 +9,7 @@ pnpm --dir education/shared/tests install --frozen-lockfile
 pnpm --dir education/shared/tests test
 ```
 
-The test compiles both schemas in Ajv's Draft 2020-12 implementation, validates all four programme configurations, and validates a representative topic-based lesson. Its negative cases cover missing lesson fields, unsupported content models, a wrong lesson schema version, an invalid Telangana track, an MCQ without options, duplicate MCQ option IDs, an answer referring to a missing option ID, invalid single-answer cardinality, a repeated answer ID, and a PYQ without official-PYQ provenance. It also confirms that absent answers and explanations are accepted and non-MCQ string/array answer formats remain valid.
+The test compiles both schemas in Ajv's Draft 2020-12 implementation, validates all four programme configurations, and validates a representative topic-based lesson. Its negative cases cover missing lesson fields, unsupported content models, a wrong lesson schema version, an invalid study duration, an MCQ without options, duplicate MCQ option IDs, an answer referring to a missing option ID, invalid single-answer cardinality, a repeated answer ID, and a PYQ without official-PYQ provenance. It also confirms that absent answers and explanations are accepted and non-MCQ string/array answer formats remain valid.
 
 ## MCQ cross-field rules
 
@@ -23,7 +23,7 @@ JSON Schema cannot portably enforce uniqueness of a nested property across optio
 
 ## DyEO renderer parity and behavior tests
 
-The shared static HTML engine and DyEO v2.0 adapter use Python's standard library only. From the repository root, run:
+The shared day renderer and DyEO compatibility adapter use Python's standard library only. From the repository root, run:
 
 ```sh
 python -m unittest discover -s education/shared/tests -p "test_*.py" -v
@@ -33,7 +33,7 @@ The suite includes a byte-for-byte UTF-8 parity check against `education/dyeo/da
 
 The parity baseline includes the existing hidden AdSense tags/slots and legal footer links present in the committed HTML. These are preserved solely to reproduce the existing page; the renderer work does not change AdSense configuration or legal content. The renderer writes stable LF line endings so the output matches the committed HTML bytes across platforms.
 
-## Topic renderer and regression tests
+## Legacy topic compatibility and regression tests
 
 After installing the pinned dependencies above, run from the repository root with Python 3.10+ and Node.
 
@@ -43,7 +43,7 @@ node education/shared/tests/validate-foundation.mjs
 python -m unittest discover -s education/shared/tests -p "test_day_renderer.py"
 ```
 
-The topic suite activates in-memory configuration copies and exercises all block types,
+The topic suite supplies legacy navigation in memory and exercises all block types,
 track selection, Unicode, escaping, metadata, publication gates and CLI output protection
 in temporary directories. The renderer calls `validate-topic-input.mjs` with a JSON pair
 of configuration and lesson on stdin. It reuses Ajv and `validateQuestionGroupInvariants`.

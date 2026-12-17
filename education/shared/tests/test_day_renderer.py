@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SHARED_PYTHON = ROOT / "education" / "shared" / "python"
 sys.path.insert(0, str(SHARED_PYTHON))
 
+from gyangem_education.day_v2 import render_day as render_configured_day
 from gyangem_education.dyeo_v2 import render_day, validate_day_publication
 from gyangem_education.html_rendering import (
     numbering_type,
@@ -45,6 +46,7 @@ def copy_cli_fixture(destination):
     shutil.copy2(ROOT / "education" / "dyeo" / "scripts" / "render_day_page.py", script)
     content = education / "dyeo" / "content"
     content.mkdir(parents=True)
+    shutil.copy2(SOURCE.parents[1] / "config.json", education / "dyeo")
     shutil.copy2(SOURCE, content / "day-01.json")
     return script
 
@@ -69,6 +71,35 @@ class DayOneParityTests(unittest.TestCase):
         data = day_one()
         self.assertIsNone(validate_day_publication(data))
         self.assertIn("<h1>Day 01:", render_day(data, ROOT_URL))
+
+
+class ConfiguredDayTests(unittest.TestCase):
+    def test_same_day_across_programmes(self):
+        data = dict(schemaVersion="2.0", day=2, title="Study & Recall",
+                    source=dict(contentStatus="source-complete"),
+                    parts=[dict(number=1, title="Master Notes", subsections=[
+                        dict(id="notes", blocks=[dict(id="h", type="heading", text="विषय"),
+                                                 dict(id="p", type="paragraph", text="తెలుగు")])])])
+        for folder in ("telangana-history-geography", "hindi-sahitya", "computer-science", "future"):
+            with self.subTest(folder=folder):
+                template = "computer-science" if folder == "future" else folder
+                config = json.loads((ROOT / "education" / template / "config.json").read_text(encoding="utf-8"))
+                if folder == "future":
+                    config.update(id="future", displayName="Art & Design", language="fr",
+                                  baseUrl=ROOT_URL + "/education/art/", contentDirectory="education/art/content/")
+                with self.assertRaisesRegex(ValueError, "active"):
+                    render_configured_day(data, config)
+                config["publicationStatus"] = "active"
+                config["navigation"].update(dayCount=9, publishedDays=[2])
+                page = render_configured_day(data, config)
+                for value in (config["baseUrl"] + "day-02/", f'lang="{config["language"]}"',
+                              "9-Day " + config["displayName"].replace("&", "&amp;"),
+                              "Master Notes", "विषय", "తెలుగు"):
+                    self.assertIn(value, page)
+                self.assertNotIn("DyEO", page)
+                for change in (dict(day=1), dict(day=10), dict(programmeId="other"), dict(schemaVersion="1.0")):
+                    with self.assertRaises(ValueError):
+                        render_configured_day({**data, **change}, config)
 
 
 class PublicationGateTests(unittest.TestCase):
