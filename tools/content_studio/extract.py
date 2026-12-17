@@ -7,6 +7,7 @@ from itertools import groupby
 from pathlib import Path
 from zipfile import ZipFile
 
+from lxml import etree
 from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
@@ -115,13 +116,65 @@ def numbering(doc, paragraph, counters, warnings):
     return dict(listId=key, level=level, format=fmt, ordinal=start+counters[key]-1)
 
 
-def exclude_pictures(doc, warnings, excluded):
-    """Remove picture-only containers from the in-memory body, never opening media."""
+HTML_CHECKBOX = "{5512D116-5CC6-11CF-8D67-00AA00BDCE1D}"
+AX = "{http://schemas.microsoft.com/office/2006/activeX}"
+CONTROL_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control"
+VML_PREVIEW = {"{urn:schemas-microsoft-com:vml}" + name for name in
+               ("shape", "shapetype", "stroke", "formulas", "f", "path", "imagedata", "fill", "shadow")}
+VML_PREVIEW.add("{urn:schemas-microsoft-com:office:office}lock")
+
+
+def checkbox_id(doc, obj):
+    """Recognize only a graphical MSForms HTMLCheckbox. Never inspect persisted binary data."""
+    controls = obj.findall(qn("w:control"))
+    if len(controls) != 1 or obj.find("{urn:schemas-microsoft-com:vml}shape") is None:
+        return None
+    control = controls[0]
+    if set(control.attrib) - {qn("w:name"), qn("w:shapeid"), qn("r:id")}:
+        return None
+    for node in obj.iter():
+        if node is not obj and node is not control and node.tag not in VML_PREVIEW:
+            return None
+        if (node.text or "").strip() or (node.tail or "").strip():
+            return None
+        if any(key.split("}")[-1].lower() in {"title", "alt", "descr", "caption", "value", "text"}
+               and value.strip() for key, value in node.items()):
+            return None
+    rid = control.get(qn("r:id"))
+    rel = doc.part.rels.get(rid)
+    if not rel or rel.is_external or rel.reltype != CONTROL_REL:
+        return None
+    part = rel.target_part
+    if part.content_type != "application/vnd.ms-office.activeX+xml":
+        return None
+    try:
+        root = etree.fromstring(part.blob, etree.XMLParser(resolve_entities=False, no_network=True))
+    except etree.XMLSyntaxError:
+        return None
+    # Even a known checkbox must not hide property text, a caption or explicit answer state.
+    if (root.getroottree().docinfo.doctype or root.tag != AX + "ocx" or len(root)
+            or (root.text or "").strip() or root.get(AX + "classid", "").upper() != HTML_CHECKBOX
+            or set(root.attrib) - {AX + "classid", AX + "persistence", qn("r:id")}):
+        return None
+    return rid
+
+
+def exclude_graphics(doc, warnings, excluded, controls):
+    """Remove confirmed interface controls and picture-only containers from the in-memory body, never opening media."""
     paragraphs = doc.element.body.xpath(".//w:p")
     for position, paragraph in enumerate(paragraphs, 1):
         occurrence = 0
         for run_index, run in enumerate(paragraph.xpath("./w:r|./w:hyperlink/w:r"), 1):
             for node in list(run):
+                if node.tag == qn("w:object"):
+                    rid = checkbox_id(doc, node)
+                    if rid:
+                        controls.append(dict(paragraph=position, run=run_index, relationship=rid,
+                                             occurrence=len(controls) + 1, classId=HTML_CHECKBOX,
+                                             classification="MSForms.HTMLCheckbox",
+                                             reason="Graphical checkbox without visible XML text. Text-only policy."))
+                        run.remove(node)
+                    continue
                 kind = node.tag.split("}")[-1]
                 if kind not in {"drawing", "pict", "AlternateContent"}:
                     continue
@@ -147,6 +200,10 @@ def exclude_pictures(doc, warnings, excluded):
                 warnings.add(f"Paragraph {position}, image {occurrence}: intentionally excluded. "
                              f"{priority}Check the original for essential information and verify "
                              "any retained caption before approval.")
+
+    if controls:
+        warnings.add(f"{len(controls)} HTML checkbox(es) excluded. Check the original for meaningful "
+                     "selections or answers before approval.")
 
 
 def blocks_from(doc, day, errors, warnings):
@@ -492,10 +549,11 @@ def group_question(items, tab, tabs, warnings):
                 b["tabs"].append("mcq-practice")
 
 
-def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None):
+def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None, excluded_controls=None):
     errors, warnings = set(), set()
     doc = Document(BytesIO(raw))
-    exclude_pictures(doc, warnings, [] if excluded_images is None else excluded_images)
+    exclude_graphics(doc, warnings, [] if excluded_images is None else excluded_images,
+                     [] if excluded_controls is None else excluded_controls)
     blocks, counts = blocks_from(doc, day, errors, warnings)
     tabs = {t["id"]: dict(title=t["label"], blockRefs=[]) for t in config["navigation"]["studyTabs"]}
     default = "master-notes" if "master-notes" in tabs else next(
