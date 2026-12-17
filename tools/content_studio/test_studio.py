@@ -1,0 +1,130 @@
+import base64
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+from docx import Document
+from docx.enum.text import WD_COLOR_INDEX
+from docx.oxml import OxmlElement
+
+from extract import extract, inventory, read_schedule
+from workspace import ROOT, Session, blocks
+
+
+class StudioTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "documents"
+        self.source.mkdir()
+        self.day = self.source / "Day 01.docx"
+        self.schedule = self.source / "TG syllabus.docx"
+        self.config = json.loads((ROOT / "education/computer-science/config.json").read_text())
+        self.config.update(id="future", displayName="Future", baseUrl="https://www.gyangem.com/education/future/",
+                           contentDirectory="education/future/content/")
+        doc = Document()
+        doc.add_paragraph("Part 1: Foundations")
+        doc.add_heading("PART 1 — Comprehensive textbook learning", 1)
+        doc.add_paragraph("TOPICS:")
+        p = doc.add_paragraph()
+        p.add_run("हिंदी").bold = True
+        p.add_run("\nతెలుగు").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        t = doc.add_table(2, 2)
+        t.cell(0, 0).merge(t.cell(0, 1)).text = "Merged"
+        t.cell(1, 1).text = "Value"
+        doc.add_paragraph("item", style="List Number")
+        doc.add_paragraph("bullet", style="List Bullet")
+        doc.add_heading("PART 3: Question–answer analysis", 2)
+        for text in ("Q1. Example?", "A) One", "B) Two", "Answer: A", "Explanation: One",
+                     "Not an official PYQ", "Continue generating from prompt.docx"):
+            doc.add_paragraph(text)
+        doc.save(self.day)
+        schedule = Document()
+        t = schedule.add_table(2, 2)
+        t.cell(0, 0).text = "Day"
+        t.cell(1, 0).text = "Day 1"
+        t.cell(1, 1).text = "हिंदी"
+        schedule.add_table(1, 1).cell(0, 0).text = "Private detail"
+        schedule.save(self.schedule)
+
+    def test_inputs_and_schedule(self):
+        archive = self.root / "docs.zip"
+        with ZipFile(archive, "w") as z:
+            for f in self.source.iterdir():
+                z.write(f, "folder/"+f.name)
+        for paths in ([archive], [self.source], [self.day, self.schedule]):
+            days, schedules, other = inventory(paths)
+            self.assertEqual(list(days), [1])
+            self.assertEqual(len(schedules), 1)
+            self.assertFalse(other)
+        self.assertEqual(len(inventory([self.day, self.day])[0][1]), 2)
+        doc = Document(self.schedule)
+        r = doc.tables[0].add_row()
+        r.cells[0].text, r.cells[1].text = "1", "Conflict"
+        doc.save(self.schedule)
+        titles, errors = read_schedule(self.schedule.read_bytes(), 45)
+        self.assertEqual(titles, {1: "हिंदी"})
+        self.assertEqual(len(errors), 45)
+        self.assertIn("Conflicting", errors[0])
+
+    def test_order_and_mapping(self):
+        data, errors, flags = extract(self.day.read_bytes(), 1, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        self.assertEqual(len(items), 15)
+        self.assertEqual(items[1]["level"], 1)
+        self.assertEqual(items[3]["text"], "हिंदी\nతెలుగు")
+        self.assertEqual(data["presentation"]["boldTerms"], ["हिंदी"])
+        self.assertTrue(items[3]["formatting"][1]["highlight"])
+        self.assertEqual(items[4]["merges"][0]["width"], 2)
+        self.assertEqual(items[4]["rows"][1][1], "Value")
+        self.assertEqual([b["list"]["format"] for b in items[5:7]], ["decimal", "bullet"])
+        self.assertEqual(len(items[8]["questionGroup"]["sourceBlockRefs"]), 5)
+        self.assertIn(items[8]["id"], data["tabs"]["mcq-practice"]["blockRefs"])
+        self.assertFalse(data["tabs"]["pyqs"]["blockRefs"])
+        for word in ("outline", "workflow", "merged"):
+            self.assertIn(word, str(flags))
+
+    def test_unsupported_and_duplicates_block_approval(self):
+        doc = Document(self.day)
+        doc.add_paragraph()._p.append(OxmlElement("w:drawing"))
+        doc.save(self.day)
+        s = Session(self.config, 45, [self.day], self.root)
+        s.process(1)
+        with self.assertRaisesRegex(ValueError, "drawing"):
+            s.approve(1)
+        s = Session(self.config, 45, [self.day, self.day], self.root)
+        self.assertIn("Duplicate", str(s.errors))
+        with self.assertRaises(ValueError):
+            Session(self.config, 45, [self.day], ROOT)
+
+    def test_staging(self):
+        s = Session(self.config, 1, [self.source], self.root)
+        s.process(1)
+        self.assertEqual((s.folder/"schedule.docx").read_bytes(), self.schedule.read_bytes())
+        self.assertIn("हिंदी", s.preview(1).read_text(encoding="utf-8"))
+        self.assertEqual(s.drafts[1]["source"]["contentStatus"], "draft")
+        self.assertEqual(self.config["publicationStatus"], "planned")
+        with self.assertRaises(ValueError):
+            s.stage()
+        with self.assertRaises(ValueError):
+            s.assign(1, 9, 13, "pyqs")
+        s.approve(1)
+        s.assign(1, 9, 13, "practice-recall")
+        with self.assertRaises(ValueError):
+            s.stage()
+        s.approve(1)
+        path = s.stage()
+        self.assertFalse(list(path.rglob("*.docx")))
+        base = path/"education/future"
+        raw = (base/"content/day-01.json").read_bytes()
+        self.assertEqual(json.loads(raw)["source"], {"contentStatus": "source-complete"})
+        self.assertIn(base64.b64encode(hashlib.sha256(raw).digest()), (base/"index.html").read_bytes())
+        self.assertTrue((base/"day-01/index.html").exists())
+        s.drafts[1]["title"] = "changed"
+        with self.assertRaisesRegex(ValueError, "changed"):
+            s.stage()
