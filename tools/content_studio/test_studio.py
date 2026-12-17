@@ -245,3 +245,64 @@ class StudioTests(unittest.TestCase):
                 self.assertFalse(report["excludedImages"])
                 with self.assertRaisesRegex(ValueError, "Unsupported Word element"):
                     s.approve(1, acknowledged=report["warnings"])
+
+    def test_metadata_and_section_boundaries(self):
+        doc = Document()
+        for line in ("DAY: 1 OF 45", "SUBJECT: Computing", "TOPICS:", "Sorting",
+                     "Part 1 – Comprehensive textbook learning", "1. A heading", "1.1 Why sort?",
+                     "A. Examples", "Part 2: Advanced understanding, memory links and examination mastery",
+                     "1. Advanced conceptual understanding", "2. Memory links and mnemonics",
+                     "Remember the sequence.", "Part 3 – Question–answer analysis", "A. Basics",
+                     "1. What is sorting?", "Ordering items.", "2. Describe an example.", "Sorting by date.",
+                     "Question 3: Compare.", "Model answer: Compare keys.", "Question 4. Explain.",
+                     "Answer: Examine the ordering.", "Q5. Give an example.", "Answer: A list.",
+                     "Part 4: High-yield MCQs and comprehensive master revision list",
+                     "MCQ 1. Select one.", "A. First", "B. Second", "Correct answer: A",
+                     "Explanation: First comes first.", "A – Correct: First.", "B – Incorrect: Second.",
+                     "B. Master revision list", "1. Review the keys.", "2. Ordering matters.",
+                     "Not a verified PYQ.", "Mock Test", "1. Choose?", "A. Yes", "B. No"):
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        data, errors, warnings = extract(self.day.read_bytes(), 1, self.config, "Sorting")
+        self.assertFalse(errors)
+        self.assertFalse(any("TOPICS" in w for w in warnings))
+        self.assertEqual(sum("no answer" in w for w in warnings), 1)
+        items = blocks(data)
+        groups = [b["questionGroup"]["sourceBlockRefs"] for b in items if "questionGroup" in b]
+        self.assertEqual(list(map(len, groups)), [2, 2, 2, 2, 2, 7, 3])
+        self.assertTrue(all(b["type"] == "heading" for b in items[5:8]))
+        self.assertIn("practice-recall", items[11]["tabs"])
+        self.assertEqual(items[33]["tabs"], ["revision-points"])
+        self.assertEqual(items[-1]["tabs"], ["mock-test"])
+        self.assertFalse(data["tabs"]["pyqs"]["blockRefs"])
+        _, errors, warnings = extract(self.day.read_bytes(), 2, self.config, "Different title")
+        self.assertTrue(any("DAY header" in e for e in errors))
+        self.assertTrue(any("TOPICS" in w for w in warnings))
+
+    def test_tab_rows_and_reviewable_exclusion(self):
+        doc = Document()
+        doc.add_paragraph("Lesson")
+        doc.add_paragraph("Key\tValue")
+        doc.add_paragraph("A\t తెలుగు ")
+        doc.add_table(1, 1).cell(0, 0).text = "Original"
+        doc.add_paragraph("One\tTwo")
+        doc.add_paragraph("A\tB\tC")
+        doc.add_paragraph("Bot Verification")
+        doc.add_paragraph("example.org")
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        items = blocks(s.drafts[1])
+        self.assertEqual(items[1]["rows"], [["Key", "Value"], ["A", " తెలుగు "]])
+        self.assertEqual(items[1]["source"]["rowParagraphs"], [2, 3])
+        self.assertEqual(items[2]["rows"], [["Original"]])
+        self.assertEqual(items[3]["text"], "One\tTwo")
+        self.assertIn("ambiguous tab", str(s.issues[1]))
+        self.assertFalse(items[-2]["studentFacing"])
+        s.approve(1, acknowledged=s.issues[1][1])
+        raw = (s.stage() / "education/future/content/day-01.json").read_text(encoding="utf-8")
+        self.assertNotIn("Bot Verification", raw)
+        self.assertIn("example.org", raw)
+        s.toggle_visibility(1, items[-2]["sequence"])
+        self.assertFalse(s.approvals)
+        self.assertIn("Bot Verification", s.preview(1).read_text(encoding="utf-8"))
