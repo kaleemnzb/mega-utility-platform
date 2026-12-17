@@ -10,7 +10,9 @@ from unittest.mock import Mock, patch
 
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
-from docx.oxml import OxmlElement
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
+from docx.oxml import OxmlElement, parse_xml
 
 from extract import extract, inventory, read_schedule
 from workspace import ROOT, Session, blocks
@@ -52,6 +54,55 @@ class StudioTests(unittest.TestCase):
         t.cell(1, 1).text = "हिंदी"
         schedule.add_table(1, 1).cell(0, 0).text = "Private detail"
         schedule.save(self.schedule)
+
+    def checkbox_document(self, *, prop="", extra="", guid="5512D116", reltype="control"):
+        doc = Document(self.day)
+        xml = (f'<ax:ocx xmlns:ax="http://schemas.microsoft.com/office/2006/activeX" '
+               f'ax:classid="{{{guid}-5CC6-11CF-8D67-00AA00BDCE1D}}" '
+               f'ax:persistence="persistPropertyBag">{prop}</ax:ocx>')
+        part = Part(PackURI("/word/activeX/activeX1.xml"), "application/vnd.ms-office.activeX+xml",
+                    xml.encode(), doc.part.package)
+        rid = doc.part.relate_to(part, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/" + reltype)
+        for index in (3, 8):
+            doc.paragraphs[index].runs[0]._r.append(parse_xml(
+                '<w:object xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+                'xmlns:v="urn:schemas-microsoft-com:vml"><v:shape><v:imagedata/>'
+                f'{extra}</v:shape><w:control w:name="HTMLCheckbox1" r:id="{rid}"/></w:object>'))
+        buf = BytesIO()
+        doc.save(buf)
+        return buf.getvalue()
+
+    def test_graphical_checkboxes_private_only(self):
+        expected = extract(self.day.read_bytes(), 1, self.config)[0]
+        raw = self.checkbox_document()
+        self.day.write_bytes(raw)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        self.assertEqual(self.day.read_bytes(), raw)
+        self.assertEqual(s.drafts[1], expected)
+        report = json.loads((s.folder / "report-1.json").read_text())
+        self.assertFalse(report["errors"])
+        self.assertEqual(report["excludedControlCount"], 2)
+        first, second = report["excludedControls"]
+        self.assertEqual((first["paragraph"], first["run"]), (4, 1))
+        self.assertGreater(second["paragraph"], 4)
+        self.assertEqual(first["classification"], "MSForms.HTMLCheckbox")
+        self.assertTrue(first["reason"])
+        self.assertTrue(any("checkbox" in w for w in report["warnings"]))
+        self.assertNotRegex(s.preview(1).read_text(encoding="utf-8"), "HTMLCheckbox|5512D116|activeX")
+
+    def test_unconfirmed_or_text_bearing_controls_still_block(self):
+        for case in (dict(guid="5512D124"), dict(reltype="oleObject"),
+                     dict(prop='<ax:ocxPr ax:name="Value" ax:value="Answer"/>'),
+                     dict(extra="<v:textbox><w:t>Lesson</w:t></v:textbox>"),
+                     dict(extra='<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"/>')):
+            with self.subTest(case=case):
+                excluded = []
+                _, errors, _ = extract(self.checkbox_document(**case), 1, self.config,
+                                       excluded_controls=excluded)
+                self.assertFalse(excluded)
+                self.assertIn("Unsupported Word element omitted or incomplete in HTML: object", errors)
 
     def test_inputs_and_schedule(self):
         archive = self.root / "docs.zip"
