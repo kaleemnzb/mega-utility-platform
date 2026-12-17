@@ -102,12 +102,15 @@ class Session:
         self.drafts.pop(day, None)
         raw = self.files[day][0][1]
         (self.folder / f"day-{day}.docx").write_bytes(raw)
-        data, errors, warnings = extract(raw, day, self.config, self.titles.get(day, ""), self.rules)
+        excluded = []
+        data, errors, warnings = extract(raw, day, self.config, self.titles.get(day, ""), self.rules,
+                                         excluded_images=excluded)
         self.drafts[day] = data
         self.issues[day] = errors, warnings
         unmapped = [b["id"] for b in blocks(data) if not b["tabs"] and b["type"] != "sourceSpacing"]
         write(self.folder / f"report-{day}.json", dict(inventory=data["inventory"], errors=errors,
-              warnings=warnings, unmapped=unmapped, sourceHash=hashlib.sha256(raw).hexdigest()))
+              warnings=warnings, excludedImages=excluded, unmapped=unmapped,
+              sourceHash=hashlib.sha256(raw).hexdigest()))
         self.save(day)
         validate_refs(data)
 

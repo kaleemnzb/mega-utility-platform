@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 from unittest.mock import Mock, patch
@@ -175,3 +176,31 @@ class StudioTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Blocking error"):
                 s.stage()
             self.assertNotIn(2, s.approvals)
+
+    def test_intentional_picture_exclusion(self):
+        doc = Document()
+        line = doc.add_paragraph("Before ")
+        # Tiny inline PNG fixture, never written as a standalone asset.
+        line.add_run().add_picture(BytesIO(base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")))
+        line.add_run("after")
+        doc.add_paragraph("Map 1 — నది", style="Caption")
+        doc.save(self.day)
+        original = self.day.read_bytes()
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual(report["excludedImages"], [{"paragraph": 1, "container": "drawing"}])
+        self.assertFalse(report["errors"])
+        self.assertIn("essential information", str(report["warnings"]))
+        with self.assertRaisesRegex(ValueError, "Acknowledge"):
+            s.approve(1)
+        s.approve(1, acknowledged=report["warnings"])
+        staged = s.stage()
+        page = (staged / "education/future/day-01/index.html").read_text(encoding="utf-8")
+        self.assertIn("Before after", page)
+        self.assertIn("Map 1 — నది", page)
+        self.assertNotIn("<img", page)
+        self.assertFalse(list(staged.rglob("*.png")))
+        self.assertNotIn("excludedImages", (staged / "education/future/content/day-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(original, self.day.read_bytes())

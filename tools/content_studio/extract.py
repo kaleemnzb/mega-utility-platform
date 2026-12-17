@@ -111,6 +111,27 @@ def numbering(doc, paragraph, counters, warnings):
     return dict(listId=key, level=level, format=fmt, ordinal=start+counters[key]-1)
 
 
+def exclude_pictures(doc, warnings, excluded):
+    """Remove picture-only containers from the in-memory body, never opening media."""
+    for position, paragraph in enumerate(doc.element.body.xpath(".//w:p"), 1):
+        for run in paragraph.xpath("./w:r|./w:hyperlink/w:r"):
+            for node in list(run):
+                kind = node.tag.split("}")[-1]
+                if kind not in {"drawing", "pict", "AlternateContent"}:
+                    continue
+                tags = {child.tag.split("}")[-1] for child in node.iter()}
+                # A chart, equation, OLE object or text box may include a preview
+                # image. Keep the original blocking checks for those structures.
+                if not tags.intersection({"blip", "imagedata"}) or tags.intersection({
+                    "object", "OLEObject", "chart", "relIds", "txbxContent", "oMath", "t"
+                }):
+                    continue
+                run.remove(node)
+                excluded.append(dict(paragraph=position, container=kind))
+                warnings.add(f"Paragraph {position}: image intentionally excluded. Check the original "
+                             "for essential information and verify any retained caption before approval.")
+
+
 def blocks_from(doc, day, errors, warnings):
     blocks, counts, counters = [], Counter(), Counter()
     unsupported = {"drawing", "object", "pict", "oMath", "oMathPara", "sdt", "altChunk",
@@ -118,6 +139,9 @@ def blocks_from(doc, day, errors, warnings):
                    "instrText", "sym", "txbxContent", "AlternateContent"}
     for element in doc.element.body.iter():
         tag = element.tag.split("}")[-1]
+        if tag == "instrText" and re.match(r"(?i)^\s*SEQ\s+", element.text or ""):
+            warnings.add("Verify the stored caption number. Word sequence fields are not recalculated.")
+            continue
         if tag in unsupported:
             errors.add("Unsupported Word element omitted or incomplete in HTML: " + tag)
     for index, item in enumerate(doc.iter_inner_content(), 1):
@@ -196,9 +220,11 @@ def blocks_from(doc, day, errors, warnings):
                         extractedTables=counts["tables"], extractedParagraphs=counts["paragraphs"])
 
 
-def extract(raw, day, config, scheduled="", rules=None):
+def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None):
     errors, warnings = set(), set()
-    blocks, counts = blocks_from(Document(BytesIO(raw)), day, errors, warnings)
+    doc = Document(BytesIO(raw))
+    exclude_pictures(doc, warnings, [] if excluded_images is None else excluded_images)
+    blocks, counts = blocks_from(doc, day, errors, warnings)
     tabs = {t["id"]: dict(title=t["label"], blockRefs=[]) for t in config["navigation"]["studyTabs"]}
     default = "master-notes" if "master-notes" in tabs else next(
         (key for key in tabs if key not in {"pyqs", "mock-test"}), None)
