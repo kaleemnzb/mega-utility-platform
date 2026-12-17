@@ -38,3 +38,9 @@ For development use Python with Tk and python-docx 1.2.0 plus the existing educa
 New imports use the same reading hints in the day page and dashboard. Reprocess older Word files to apply them. Private drafts retain original run metadata. Staged blocks contain only selected emphasis offsets, never the raw formatting records. The importer ignores whole-paragraph styling and uses literal markers, Word list properties or a short parallel sequence after a clear introduction for lists. Repeated part labels stay in the source blocks but display once.
 
 A programme can use the existing config extensions object to set `extensions.reading.inferShortLists` to false or change `extensions.reading.maxEmphasisCharacters` (default 48). Set the limit to zero to disable inline emphasis. These settings are applied during import. Existing days without the reading flag keep their legacy presentation.
+
+## Reviewing cleaning suggestions
+
+The private report separates recommended hides from uncertain matches. Review each range in **Extracted** against the source. Use **Show/hide** with a block number or a range such as 12-15 to reverse a group with uniform visibility. Uncertain references remain visible. The existing day review confirms the proposed groups together. Changes clear approval. A report records initial recommendations, while the private draft records current visibility.
+
+Under config extensions.reading, listIntroductions accepts additional literal lead-in phrases in any language. Short parallel phrases after a colon can form a list without a configured phrase. Optional emphasizeDates (four-digit years), emphasizeDefinitions (short labels before colons) and keyTerms (literal phrases) default to off or empty. At most one short configured match is emphasized in an eligible paragraph without usable source emphasis. Reimport after changing these settings.
