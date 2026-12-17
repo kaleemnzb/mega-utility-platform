@@ -110,6 +110,15 @@ class TopicTests(unittest.TestCase):
             with self.assertRaises(TopicLessonError):
                 self.render(q)
 
+    def test_blank_content_after_heading(self):
+        heading = dict(type="heading", id="h", order=1, level=2, text="Title")
+        # Unicode NEXT LINE survives JavaScript trim() in the shared validator.
+        for block in (dict(type="paragraph", text="\u0085"),
+                      dict(type="list", listStyle="unordered", items=["\u0085"]),
+                      question(prompt="\u0085")):
+            with self.subTest(kind=block["type"]), self.assertRaisesRegex(TopicLessonError, "substantive"):
+                self.render(heading, dict(block, id="b", order=2))
+
     def test_publication(self):
         for status in ("draft", "review", "ready", "archived"):
             with self.assertRaises(TopicLessonError):

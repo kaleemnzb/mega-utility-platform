@@ -133,8 +133,17 @@ def validate_publication(config, lesson, track_id=None):
     orders = [block["order"] for block in blocks]
     if orders != sorted(set(orders)):
         raise TopicLessonError("Block order must increase strictly in source order.")
-    if all(block["type"] == "heading" or (block["type"] == "table" and not any(
-            cell.strip() for row in block["rows"] for cell in row)) for block in blocks):
+
+    def has_content(block):
+        if block["type"] == "heading":
+            return False
+        if block["type"] == "table":
+            return any(cell.strip() for row in block["rows"] for cell in row)
+        if block["type"] == "list":
+            return any(item.strip() for item in block["items"])
+        return bool(block["prompt" if block["type"] == "questionGroup" else "text"].strip())
+
+    if not any(has_content(block) for block in blocks):
         raise TopicLessonError("A lesson needs substantive content beyond headings or empty tables.")
     for block in blocks:
         if block["type"] == "table" and any(len(row) != len(block["headers"]) for row in block["rows"]):
