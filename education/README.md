@@ -20,3 +20,16 @@ python education/shared/python/render_day.py --config education/dyeo/config.json
 Always specify --out for previews. Without it, the shared command writes day-NN/index.html beside the programme config. The original DyEO script remains available.
 
 See the [architecture](_internal/ARCHITECTURE.md) and [regression checks](shared/tests/README.md).
+
+## Generating a study dashboard
+
+Run from the repository root with a fresh temporary output directory.
+
+```sh
+preview=$(mktemp -d)
+python education/shared/python/render_dashboard.py --config education/dyeo/config.json --out "$preview/index.html"
+```
+
+The generator reads the published DyEO dashboard as its layout and interaction template. It never overwrites an existing file. Use the standard education/<folder>/config.json layout. Set the programme base URL, contentDirectory relative to the site root, dayCount, publishedDays and studyTabs. Match tab IDs to the keys in each v2.0 day’s tabs object. The template uses English interface controls and displays the configured language and Unicode content.
+
+Serve the preview over HTTP at the programme path in a temporary site tree with the configured JSON paths, full day pages and shared assets. The command writes only the dashboard. It requires an active programme with at least one approved day. Every listed file must pass the day renderer’s publication checks. Regenerate after any JSON byte change because browsers check each file against its build-time SHA-256 digest. Keep drafts outside the public site. Disabled navigation cannot restrict direct access to files published on GitHub Pages.
