@@ -5,6 +5,11 @@ Typed adapters remain responsible for interpreting their own source hierarchy.
 
 import html
 import re
+from pathlib import Path
+
+
+def reading_css():
+    return Path(__file__).with_name("reading.css").read_text(encoding="utf-8")
 
 
 def esc(value):
@@ -49,16 +54,37 @@ def numbering_type(fmt):
     }.get(fmt)
 
 
+def block_text(block, presentation):
+    text = block.get("text", "")
+    if not presentation.get("reading"):
+        return render_text(text, presentation)
+    pieces, cursor = [], 0
+    for start, end, tag in block.get("emphasis", []):
+        if tag in ("strong", "mark") and cursor <= start < end <= len(text):
+            pieces.append(esc(text[cursor:start]))
+            pieces.append(f"<{tag}>{esc(text[start:end])}</{tag}>")
+            cursor = end
+    return "".join(pieces) + esc(text[cursor:])
+
+
 def render_block(block, lookup, rendered_groups, presentation):
     if block.get("studentFacing") is False:
         return ""
     kind = block.get("type")
+    role = block.get("readingRole") if presentation.get("reading") else None
+    if role == "repeat":
+        return ""
+    if role in ("heading", "subheading"):
+        tag = "h3" if role == "heading" else "h4"
+        return f'<{tag} class="study-{role}">{block_text(block, presentation)}</{tag}>'
+    if kind == "paragraph" and role in ("prompt", "option", "answer", "explanation"):
+        return f'<p class="source-paragraph study-{role}">{block_text(block, presentation)}</p>'
     if kind == "sourceSpacing":
         return ""
     if kind == "heading":
-        return f'<h4>{render_text(block.get("text"), presentation)}</h4>'
+        return f'<h4>{block_text(block, presentation)}</h4>'
     if kind == "paragraph":
-        return f'<p class="source-paragraph">{render_text(block.get("text"), presentation)}</p>'
+        return f'<p class="source-paragraph">{block_text(block, presentation)}</p>'
     if kind == "listItem":
         listdata = block.get("list") or {}
         fmt = listdata.get("format", "bullet")
@@ -70,7 +96,7 @@ def render_block(block, lookup, rendered_groups, presentation):
             attrs += f' type="{type_attr}"'
         marker = esc(listdata.get("markerTemplate", ""))
         qtype = f' data-question-type="{esc(block.get("questionType"))}"' if block.get("questionType") else ""
-        return f'<{tag}{attrs} class="source-list"{qtype}><li data-marker="{marker}">{render_text(block.get("text"), presentation)}</li></{tag}>'
+        return f'<{tag}{attrs} class="source-list"{qtype}><li data-marker="{marker}">{block_text(block, presentation)}</li></{tag}>'
     if kind == "table":
         rows = block.get("rows", [])
         if not rows:
@@ -127,10 +153,11 @@ def render_source_blocks(blocks, presentation, post_block_html=None):
             items = []
             while index < len(blocks) and blocks[index].get("type") == "listItem" and blocks[index].get("list", {}).get("listId") == listdata.get("listId"):
                 if blocks[index].get("studentFacing") is not False:
-                    items.append(f'<li>{render_text(blocks[index].get("text"), presentation)}</li>')
+                    items.append(f'<li>{block_text(blocks[index], presentation)}</li>')
                 index += 1
             qtype = f' data-question-type="{esc(block.get("questionType"))}"' if block.get("questionType") else ""
-            output.append(f'<{tag}{attrs} class="source-list"{qtype}>{"".join(items)}</{tag}>')
+            literal = " literal" if listdata.get("literal") else ""
+            output.append(f'<{tag}{attrs} class="source-list{literal}"{qtype}>{"".join(items)}</{tag}>')
             continue
         output.append(render_block(block, lookup, rendered_groups, presentation))
         output.append(post_block_html.get(block["id"], ""))

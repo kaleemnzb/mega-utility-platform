@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 from gyangem_education.day_v2 import validate_configured_day
-from gyangem_education.html_rendering import esc
+from gyangem_education.html_rendering import esc, reading_css
 
 REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
 
@@ -71,6 +71,43 @@ _LOAD_DAY = """
 """
 
 
+_STUDY_TEXT = """
+ function studyText(parent,tag,block){
+  if(!dayData.presentation?.reading)return addEmphasizedText(parent,tag,block.text||"");
+  const role=block.readingRole;
+  if(role==="repeat")return;
+  if(role==="heading")tag="h5";
+  const node=document.createElement(tag);
+  if(role)node.className="study-"+role;
+  // Python offsets count Unicode code points, not UTF-16 code units.
+  const text=Array.from(block.text||"");
+  let cursor=0;
+  for(const [start,end,kind] of block.emphasis||[]){
+   if(!["strong","mark"].includes(kind)||start<cursor||end<=start||end>text.length)continue;
+   node.append(text.slice(cursor,start).join(""));
+   addText(node,kind,text.slice(start,end).join(""));
+   cursor=end;
+  }
+  node.append(text.slice(cursor).join(""));
+  parent.appendChild(node);
+  return node;
+ }
+"""
+
+
+def reading_controls(controls):
+    controls = controls.replace('function renderSourceBlock(', _STUDY_TEXT + ' function renderSourceBlock(')
+    for parent, tag, block in (("parent", "h6", "block"), ("parent", "p", "block"),
+                               ("list", "li", "block"), ("list", "li", "next.block")):
+        controls = controls.replace(f'addEmphasizedText({parent},"{tag}",{block}.text||"")',
+                                    f'studyText({parent},"{tag}",{block})')
+    controls = controls.replace('list.className="source-list";',
+                                'list.className=block.list?.literal?"source-list literal":"source-list";')
+    return controls.replace("readingBody.replaceChildren();",
+                            'readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);'
+                            'readingBody.replaceChildren();')
+
+
 def render_dashboard(config, root):
     base, published = approved_days(config, root)
     nav = config["navigation"]
@@ -106,12 +143,12 @@ def render_dashboard(config, root):
         'Growth and Development': f'Day {first:02d}',
         ' href="day-01/"': '',
         'Master Notes': esc(tabs[0]["label"]),
-        '</style>': '.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}\n</style>',
+        '</style>': reading_css() + '.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}\n</style>',
     }
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
-    controls = controls.replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
+    controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
     buttons = buttons.replace('button.dataset.day=String(day);',
