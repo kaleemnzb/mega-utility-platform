@@ -317,12 +317,102 @@ def tabular(blocks, counts, warnings):
 
 UI = re.compile(r"(?i)(?:bot verification|skip to (?:main )?content|open in new tab|copy link|"
                 r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
-                r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results)")
+                r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results|view all images|open link in new tab|back to results|next question|submit answer|try again|quiz completed)")
 REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
                       r"image results|images may be subject to copyright|stock photos?|getty images|shutterstock|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
 NUMBER = re.compile(r"^\d+[.)]\s+(?!\d+\.)")
 LETTER = re.compile(r"^\(?[A-Za-z][.)]\s+")
 QUESTION_TABS = {"analytical-questions", "mcq-practice", "mock-test"}
+
+
+DOMAIN = re.compile(r"(?i)(?:www\.)?(?:[\w-]+\.)+[a-z]{2,}(?:\s*\+\s*\d+)?")
+SOCIAL = re.compile(r"(?i)(?:\(@[\w.]+\)|@[\w.]+) on (?:X|Twitter|Instagram|Facebook|TikTok)$")
+MEDIA = re.compile(r"(?i)\b(?:stock (?:images?|photos?|videos?|footage)|royalty.free|videos? .*download|"
+                   r"download.*4k|timings,.*accommodation|images may be subject to copyright)\b")
+WORKFLOW = re.compile(r"(?i)^(?:today.s lesson follows your (?:approved )?.{0,24}(?:timetable|schedule)|"
+                      r"as an ai (?:language model|assistant)|(?:would you like me to|shall i) continue\b|"
+                      r"(?:i.ll|i will) now (?:generate|prepare|continue)\b)")
+PROTECTED = re.compile(r"(?i)\b(?:PYQs?|previous.year|not verified|authenticity|doi|isbn|journal|"
+                       r"according to|possibly|however|disputed|et al)\b|^(?:source|reference|figure|caption)s?\s*[:\d]|[=±×÷]")
+
+
+def classify_remnants(items, warnings):
+    """Classify runs, keeping weak signals visible and all text in the private draft."""
+    grouped = {ref for b in items for ref in b.get("questionGroup", {}).get("sourceBlockRefs", [])}
+    text = [b.get("text", "").strip() for b in items]
+    flags = {}
+
+    def eligible(i):
+        return (0 <= i < len(items) and items[i]["type"] == "paragraph"
+                and "metadata" not in items[i]["source"] and items[i]["id"] not in grouped
+                and not PROTECTED.search(text[i]))
+
+    def flag(i, reason, hide=False):
+        if eligible(i) and not flags.get(i, (False,))[0]:
+            flags[i] = (hide, reason)
+
+    # A short site label repeated next to a social result is a useful local
+    # signal elsewhere in the same document, but only inside a media cluster.
+    labels = set()
+    for i, value in enumerate(text):
+        if items[i].get("studentFacing") is False:
+            flags[i] = (True, "interface")
+        elif WORKFLOW.search(value):
+            flag(i, "workflow", True)
+        elif SOCIAL.search(value):
+            flag(i, "social result", True)
+            if i >= 2 and text[i-2] == text[i-1] and re.fullmatch(r"[\w.-]{3,32}", text[i-1]):
+                labels.add(text[i-1].casefold())
+        elif MEDIA.search(value):
+            flag(i, "media result", not value.endswith((".", "।", "?")) and
+                 bool(re.search(r"(?i)download|\||timings,|copyright|shutterstock|freepik", value)))
+        elif DOMAIN.fullmatch(value):
+            flag(i, "domain or citation")
+        elif REMNANT.search(value) or " | " in value or (i and value == text[i-1] and len(value.split()) <= 3):
+            flag(i, "possible search result")
+        if i and value == text[i-1] and len(value.split()) <= 3:
+            flag(i-1, "repeated label")
+
+    for i, value in enumerate(text):
+        if not eligible(i):
+            continue
+        if value.casefold() in labels and any(j in flags for j in range(i-2, i+3) if j != i):
+            flag(i, "repeated site label", True)
+        if DOMAIN.fullmatch(value) and i and flags.get(i-1) == (True, "media result") and "+" not in value:
+            flag(i, "media site", True)
+        if i and i+1 < len(items) and UI.fullmatch(text[i-1]) and MEDIA.search(text[i+1]):
+            if 3 <= len(value.split()) <= 16 and not value.endswith((".", "।", "?")):
+                flag(i, "result between interface and media title", True)
+        if re.search(r"(?i)\b(?:breaking news|latest news|news headlines?|news today)\b", value):
+            flag(i, "possible news headline")
+        if i and re.fullmatch(r"\d{1,2}", value):
+            title = text[i-1]
+            if " | " in title and ("!" in title or re.search(r"(?i)\b(?:breaking|news|discovered)\b", title)):
+                flag(i-1, "headline with search counter", True)
+            if flags.get(i-1, (False,))[0] and (MEDIA.search(title) or SOCIAL.search(title) or " | " in title):
+                flag(i, "search counter", True)
+            elif i >= 2 and eligible(i-1) and eligible(i-2) and not title.endswith((".", "।")):
+                flag(i-1, "possible result before counter")
+                if " | " in text[i-2] or " - " in text[i-2]:
+                    flag(i-2, "possible related result")
+
+    for hidden in (True, False):
+        group = []
+        for i in sorted(flags):
+            hide, reason = flags[i]
+            if hide != hidden:
+                continue
+            if not group or i != group[-1][-1]+1:
+                group.append([])
+            group[-1].append(i)
+        for indexes in group:
+            first, last = (items[n]["sequence"] for n in (indexes[0], indexes[-1]))
+            label = str(first) if first == last else f"{first}-{last}"
+            for i in indexes:
+                items[i].update(studentFacing=not hidden, reviewGroup=label, reviewReason=flags[i][1])
+            reasons = ", ".join(dict.fromkeys(flags[i][1] for i in indexes))
+            category = "Recommended hide" if hidden else "Uncertain (keep visible)"
+            warnings.add(f"{category} • blocks {label}: {reasons}")
 
 
 def sections(blocks, rules, tabs, default, warnings):
@@ -471,13 +561,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
         b["tabs"] = [active]
         if "metadata" not in b["source"] and (UI.fullmatch(text) or assessment and re.fullmatch(r"(?i)correct!?|incorrect!?|\d+\s*/\s*\d+", text)):
             b["studentFacing"] = False
-            warnings.add(f"{ident}: check interface text visibility in Extracted before approval.")
             continue
-        if (REMNANT.search(text) or (text and text == following and len(text.split()) <= 3)
-                or re.search(
-                r"(?i)\btimings\b.*(?:ticket|booking|visit|entry)|\btimings$|stock footage|royalty.free|download.*4k|timings,.*accommodation", text)):
-            b["studentFacing"] = True
-            warnings.add(f"{ident}: review visibility of possible image-search remnant or source reference")
         if is_question:
             pending = [b]
         elif pending:
@@ -488,6 +572,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
     for b in blocks:
         for tab in b["tabs"]:
             tabs[tab]["blockRefs"].append(b["id"])
+    classify_remnants(blocks, warnings)
     counts["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in blocks)
     if not any(b.get("studentFacing", True) and "metadata" not in b["source"] and
                (b["type"] in ("paragraph", "listItem") and b["text"].strip() or

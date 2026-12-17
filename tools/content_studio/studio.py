@@ -211,9 +211,10 @@ class Studio(tk.Tk):
 
     def visibility(self):
         day = self.day()
-        number = simpledialog.askinteger("Student visibility", "Flagged block number from Extracted", minvalue=1)
-        if number:
-            self.session.toggle_visibility(day, number)
+        selection = simpledialog.askstring("Student visibility", "Toggle a flagged block or range, e.g. 12 or 12-15")
+        if selection:
+            first, _, last = selection.partition("-")
+            self.session.toggle_visibility(day, int(first), int(last or first))
             self.tree.set(str(day), "state", "Review")
             self.extracted()
 

@@ -108,7 +108,10 @@ class Session:
         self.drafts[day] = data
         self.issues[day] = errors, warnings
         unmapped = [b["id"] for b in blocks(data) if not b["tabs"] and b["type"] != "sourceSpacing"]
-        write(self.folder / f"report-{day}.json", dict(inventory=data["inventory"], errors=errors,
+        review = {key: [dict(id=b["id"], group=b["reviewGroup"], reason=b["reviewReason"])
+                        for b in blocks(data) if "reviewGroup" in b and b["studentFacing"] == visible]
+                  for key, visible in (("recommendedHide", False), ("uncertain", True))}
+        write(self.folder / f"report-{day}.json", dict(inventory=data["inventory"], errors=errors, cleaning=review,
               warnings=warnings, excludedImages=excluded, unmapped=unmapped,
               sourceHash=hashlib.sha256(raw).hexdigest()))
         self.save(day)
@@ -149,13 +152,19 @@ class Session:
         self.rejected.discard(day)
         self.save(day)
 
-    def toggle_visibility(self, day, number):
+    def toggle_visibility(self, day, number, end=None):
         data = self.drafts[day]
         items = blocks(data)
-        if not 1 <= number <= len(items) or "studentFacing" not in items[number-1]:
-            raise ValueError("Choose a flagged interface or reference block from Extracted")
-        item = items[number-1]
-        item["studentFacing"] = not item["studentFacing"]
+        end = number if end is None else end
+        if not 1 <= number <= end <= len(items):
+            raise ValueError("Choose a block or range from Extracted")
+        selected = items[number-1:end]
+        if any("studentFacing" not in b for b in selected):
+            raise ValueError("Only flagged blocks can change visibility")
+        if len({b["studentFacing"] for b in selected}) != 1:
+            raise ValueError("Select blocks with the same visibility")
+        for item in selected:
+            item["studentFacing"] = not item["studentFacing"]
         data["inventory"]["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in items)
         self.save(day)
 
@@ -178,7 +187,8 @@ class Session:
             data["inventory"]["mappedBlocks"] = sum(bool(b["tabs"]) for b in blocks(data))
             validate_refs(data)
         for item in blocks(data):
-            item.pop("formatting", None)
+            for key in ("formatting", "reviewGroup", "reviewReason"):
+                item.pop(key, None)
         data["source"]["contentStatus"] = "source-complete"
         config = deepcopy(self.config)
         config["publicationStatus"] = "active"

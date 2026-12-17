@@ -358,3 +358,55 @@ class StudioTests(unittest.TestCase):
         data, _, flags = extract(self.day.read_bytes(), 1, self.config, "Data and Network Systems")
         self.assertTrue(any("TOPICS" in warning for warning in flags))
         self.assertFalse(any(b["type"] == "listItem" for b in blocks(data)))
+
+    def test_context_groups_and_reversible_bulk_review(self):
+        doc = Document()
+        for line in ("Introductory notes.", "Bot Verification", "New museum opens today",
+                     "Stock photos | Download", "8", "TravelSite", "TravelSite",
+                     "Museum (@museum) on X", "4", "மொழி அறிவு முக்கியம்.",
+                     "Source: Journal of History", "archive.edu+2", "x = 1999",
+                     "PYQs not independently verified", "Q1. Count?", "Answer: 7"):
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        items = blocks(s.drafts[1])
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual({b["group"] for b in report["cleaning"]["recommendedHide"]}, {"2-9"})
+        self.assertEqual(report["cleaning"]["uncertain"][0]["id"], items[11]["id"])
+        self.assertTrue(all(b.get("studentFacing", True) for b in items[9:]))
+        self.assertNotIn("TravelSite", s.preview(1).read_text(encoding="utf-8"))
+        s.approve(1, acknowledged=s.issues[1][1])
+        s.toggle_visibility(1, 2, 9)
+        self.assertFalse(s.approvals or s.acknowledged)
+        self.assertIn("TravelSite", s.preview(1).read_text(encoding="utf-8"))
+        s.toggle_visibility(1, 2, 9)
+        self.assertFalse(any(b["studentFacing"] for b in items[1:9]))
+        s.approve(1, acknowledged=s.issues[1][1])
+        items[1]["reviewReason"] = "changed"
+        with self.assertRaisesRegex(ValueError, "changed"):
+            s.stage()
+        self.assertFalse(s.approvals)
+
+    def test_parallel_lists_and_configured_emphasis(self):
+        doc = Document()
+        for line in ("A shipment contained:", "Paper.", "Ink.", "Wooden frames.",
+                     "Transport occurred by rail.", "लाभ", "समय।", "धन।", "श्रम।",
+                     "Éléments", "Un", "Deux", "Trois", "A record from 1987 survives.",
+                     "Orbit: a path around another object.", "A new vector and another vector.",
+                     "The formula is x = 1987.", "Q1. Choose?", "A. One", "B. Two", "Answer: A"):
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        self.config["extensions"] = {"reading": dict(listIntroductions=["Éléments"],
+            emphasizeDates=True, emphasizeDefinitions=True, keyTerms=["vector"])}
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        page = s.preview(1).read_text(encoding="utf-8")
+        self.assertEqual(page.count('<ul class="source-list">'), 3)
+        self.assertIn("<li>Wooden frames.</li></ul>", page)
+        self.assertIn('class="source-paragraph">Transport occurred by rail.', page)
+        self.assertIn("<strong>1987</strong>", page)
+        self.assertIn("<strong>Orbit</strong>:", page)
+        self.assertIn("<strong>vector</strong> and another vector.", page)
+        self.assertIn("x = 1987.", page)
+        self.assertIn('study-option">A. One', page)
