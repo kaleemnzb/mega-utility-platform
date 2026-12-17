@@ -177,12 +177,16 @@ class StudioTests(unittest.TestCase):
                 s.stage()
             self.assertNotIn(2, s.approvals)
 
+    @staticmethod
+    def picture(line):
+        # Tiny inline PNG fixture, never written as a standalone asset.
+        return line.add_run().add_picture(BytesIO(base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")))
+
     def test_intentional_picture_exclusion(self):
         doc = Document()
         line = doc.add_paragraph("Before ")
-        # Tiny inline PNG fixture, never written as a standalone asset.
-        line.add_run().add_picture(BytesIO(base64.b64decode(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")))
+        self.picture(line)
         line.add_run("after")
         doc.add_paragraph("Map 1 — నది", style="Caption")
         doc.save(self.day)
@@ -190,7 +194,8 @@ class StudioTests(unittest.TestCase):
         s = Session(self.config, 1, [self.day], self.root)
         s.process(1)
         report = json.loads((s.folder / "report-1.json").read_bytes())
-        self.assertEqual(report["excludedImages"], [{"paragraph": 1, "container": "drawing"}])
+        self.assertEqual(report["excludedImages"], [dict(paragraph=1, run=2, occurrence=1,
+                                                          container="drawing", possiblyEssential=True)])
         self.assertFalse(report["errors"])
         self.assertIn("essential information", str(report["warnings"]))
         with self.assertRaisesRegex(ValueError, "Acknowledge"):
@@ -204,3 +209,39 @@ class StudioTests(unittest.TestCase):
         self.assertFalse(list(staged.rglob("*.png")))
         self.assertNotIn("excludedImages", (staged / "education/future/content/day-01.json").read_text(encoding="utf-8"))
         self.assertEqual(original, self.day.read_bytes())
+
+    def test_ordinary_pictures_have_distinct_private_positions(self):
+        doc = Document()
+        line = doc.add_paragraph("Read the text.")
+        self.picture(line)
+        self.picture(line)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual([(x["paragraph"], x["run"], x["occurrence"], x["possiblyEssential"])
+                          for x in report["excludedImages"]], [(1, 2, 1, False), (1, 3, 2, False)])
+        self.assertFalse(report["errors"])
+        s.approve(1, acknowledged=report["warnings"])
+
+    def test_picture_preview_cannot_hide_embedded_text_or_equation(self):
+        for tag in ("w:txbxContent", "m:oMath", "a:txBody"):
+            with self.subTest(tag=tag):
+                doc = Document()
+                line = doc.add_paragraph("Surrounding text")
+                self.picture(line)
+                drawing = line._p.xpath(".//w:drawing")[0]
+                obj = OxmlElement(tag)
+                obj.append(OxmlElement("a:bodyPr" if tag == "a:txBody" else "w:p"))
+                if tag != "a:txBody":
+                    text = OxmlElement("w:t")
+                    text.text = "Essential text"
+                    obj[0].append(text)
+                drawing.append(obj)
+                doc.save(self.day)
+                s = Session(self.config, 1, [self.day], self.root)
+                s.process(1)
+                report = json.loads((s.folder / "report-1.json").read_bytes())
+                self.assertFalse(report["excludedImages"])
+                with self.assertRaisesRegex(ValueError, "Unsupported Word element"):
+                    s.approve(1, acknowledged=report["warnings"])

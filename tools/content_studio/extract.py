@@ -113,8 +113,10 @@ def numbering(doc, paragraph, counters, warnings):
 
 def exclude_pictures(doc, warnings, excluded):
     """Remove picture-only containers from the in-memory body, never opening media."""
-    for position, paragraph in enumerate(doc.element.body.xpath(".//w:p"), 1):
-        for run in paragraph.xpath("./w:r|./w:hyperlink/w:r"):
+    paragraphs = doc.element.body.xpath(".//w:p")
+    for position, paragraph in enumerate(paragraphs, 1):
+        occurrence = 0
+        for run_index, run in enumerate(paragraph.xpath("./w:r|./w:hyperlink/w:r"), 1):
             for node in list(run):
                 kind = node.tag.split("}")[-1]
                 if kind not in {"drawing", "pict", "AlternateContent"}:
@@ -123,13 +125,24 @@ def exclude_pictures(doc, warnings, excluded):
                 # A chart, equation, OLE object or text box may include a preview
                 # image. Keep the original blocking checks for those structures.
                 if not tags.intersection({"blip", "imagedata"}) or tags.intersection({
-                    "object", "OLEObject", "chart", "relIds", "txbxContent", "oMath", "t"
+                    "object", "OLEObject", "chart", "relIds", "txbxContent", "oMath", "t",
+                    "textbox", "textpath", "txBody", "oMathPara", "instrText", "fldSimple"
                 }):
                     continue
+                # Inspect textual cues only. Never copy descriptions into study content.
+                context = " ".join(p.text for p in paragraphs[max(0, position-2):position+1])
+                labels = " ".join(child.get(key, "") for child in node.iter()
+                                  for key in ("descr", "title", "alt"))
+                cue = re.search(r"\b(map|diagram|graph|figure|chart|illustration|see below|shown above)\b",
+                                context + " " + labels, re.I)
+                occurrence += 1
                 run.remove(node)
-                excluded.append(dict(paragraph=position, container=kind))
-                warnings.add(f"Paragraph {position}: image intentionally excluded. Check the original "
-                             "for essential information and verify any retained caption before approval.")
+                excluded.append(dict(paragraph=position, run=run_index, occurrence=occurrence,
+                                     container=kind, possiblyEssential=bool(cue)))
+                priority = "Possibly essential educational image. " if cue else ""
+                warnings.add(f"Paragraph {position}, image {occurrence}: intentionally excluded. "
+                             f"{priority}Check the original for essential information and verify "
+                             "any retained caption before approval.")
 
 
 def blocks_from(doc, day, errors, warnings):
