@@ -2,6 +2,7 @@
 import re
 from collections import Counter, defaultdict
 from io import BytesIO
+from itertools import groupby
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -13,15 +14,15 @@ from docx.text.paragraph import Paragraph
 DAY = re.compile(r"(?i)(?<![a-z])day[\s._–-]*0*(\d+)(?!\d)")
 SCHEDULE = re.compile(r"(?i)syllabus|time[ -]?table|schedule")
 RULES = {
-    "master-notes": r"textbook|foundation|advanced understanding|exam(?:ination)? mastery",
-    "analytical-questions": r"question\s*(?:and|&)?\s*answer|analytical questions|q\s*&\s*a",
-    "mcq-practice": r"\bmcqs?\b|multiple choice",
+    "master-notes": r"textbook|foundation|advanced (?:conceptual )?understanding|exam(?:ination)? mastery",
+    "analytical-questions": r"question\s*(?:and|&)?\s*answer|analytical questions|competitive examination questions|practice questions|question answer revisions|\bq (?:and )?a\b",
+    "mcq-practice": r"\bmcqs?\b|multiple choice|self assessment",
     "revision-points": r"revision (?:list|points|notes)|master revision",
-    "practice-recall": r"memory links?|practice (?:and )?recall|recall exercises?",
+    "practice-recall": r"memory links?|mnemonics?|practice (?:and )?recall|recall exercises?",
     "mock-test": r"\bmock test\b",
 }
-QUESTION = re.compile(r"(?i)^\s*(?:q(?:uestion)?\s*[.:#-]?\s*\d+|\d+\s*[.)]|q\s*:)")
-ANSWER = re.compile(r"(?i)^\s*(?:correct\s+)?ans(?:wer)?\b|^उत्तर\s*[:：]")
+QUESTION = re.compile(r"(?i)^\s*(?:(?:mcq|q(?:uestion)?)\s*[.:#-]?\s*\d+\b|q\s*:)")
+ANSWER = re.compile(r"(?i)^\s*(?:(?:correct|model)\s+)?(?:ans(?:wer)?|उत्तर)\s*[:：.–-]\s*")
 OPTION = re.compile(r"(?i)^\s*\(?[a-h][.):]")
 EXPLANATION = re.compile(r"(?i)^\s*(?:explanation|solution|व्याख्या)\b")
 
@@ -233,6 +234,168 @@ def blocks_from(doc, day, errors, warnings):
                         extractedTables=counts["tables"], extractedParagraphs=counts["paragraphs"])
 
 
+def metadata(blocks, day, scheduled, config, errors, warnings):
+    fields = {}
+    header = re.compile(r"(?i)^(day|subject|topics?)\s*[:：–-]\s*(.*)$")
+    pending = None
+    for b in blocks:
+        text = b.get("text", "").strip()
+        if not text:
+            continue
+        match = header.match(text)
+        if match:
+            key, value = match[1].lower().rstrip("s"), match[2]
+        elif pending and not re.match(r"(?i)^part\s+\d", text):
+            key, value = pending, text
+        elif DAY.match(text) and "day" not in fields:
+            key, value = "day", text[3:].strip()
+        else:
+            break
+        pending = None if value else key
+        fields[key] = value
+        b["source"]["metadata"] = key
+    if "day" in fields:
+        number = re.match(r"(\d+)\b(?:\s*(?:of|/)\s*(\d+))?", fields["day"], re.I)
+        if not number or int(number[1]) != day:
+            errors.add(f"DAY header disagrees with filename and schedule day {day}")
+        elif number[2] and config["navigation"].get("dayCount") not in (None, int(number[2])):
+            errors.add("DAY total disagrees with configured duration")
+    topics = fields.get("topic", "")
+    if scheduled and " ".join(topics.casefold().split()) != " ".join(scheduled.casefold().split()):
+        warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
+    elif "topic" in fields and not topics:
+        warnings.add("Missing TOPICS value")
+    return scheduled or topics or next((b["text"].strip() for b in blocks if b.get("text", "").strip()
+                                        and "metadata" not in b["source"] and not UI.fullmatch(b["text"].strip())), f"Day {day}")
+
+
+def tabular(blocks, counts, warnings):
+    """Fold only contiguous rectangular text rows. Keep each row's original coordinates."""
+    result = []
+    def candidate(b):
+        return b["type"] == "paragraph" and "\t" in b["text"] and "metadata" not in b["source"]
+    for is_row, group in groupby(blocks, candidate):
+        run = list(group)
+        if not is_row:
+            result.extend(run)
+            continue
+        rows = [b["text"].split("\t") for b in run]
+        if (len(rows) < 2 or len({len(row) for row in rows}) != 1
+                or any(not c.strip() or "\n" in c for row in rows for c in row)
+                or any(QUESTION.match(b["text"]) or ANSWER.match(b["text"]) or OPTION.match(b["text"])
+                       or NUMBER.match(b["text"]) or EXPLANATION.match(b["text"])
+                       for b in run)):
+            warnings.add(f'{run[0]["id"]}: ambiguous tab rows retained as text')
+            result.extend(run)
+            continue
+        table = run[0]
+        table["source"]["rowParagraphs"] = [b["source"]["paragraph"] for b in run]
+        formatting = [dict(f, paragraph=i) for i, b in enumerate(run) for f in b.get("formatting", [])]
+        table.pop("text")
+        table.update(type="table", rows=rows, formatting=formatting)
+        result.append(table)
+    for n, b in enumerate(result, 1):
+        b["sequence"] = n
+    counts["tabularRows"] = sum(len(b["source"].get("rowParagraphs", [])) for b in result)
+    counts["tabularTables"] = sum("rowParagraphs" in b["source"] for b in result)
+    counts["extractedBlocks"] = len(result)
+    return result
+
+
+UI = re.compile(r"(?i)(?:bot verification|skip to (?:main )?content|open in new tab|copy link|"
+                r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
+                r"\d+\s*/\s*\d+\s+answered|search by image|view more images)")
+REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
+                      r"image results|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
+NUMBER = re.compile(r"^\d+[.)]\s+(?!\d+\.)")
+LETTER = re.compile(r"^\(?[A-Za-z][.)]\s+")
+QUESTION_TABS = {"analytical-questions", "mcq-practice", "mock-test"}
+
+
+def sections(blocks, rules, tabs, default, warnings):
+    headings = {}
+    checklist = False
+    for i, b in enumerate(blocks):
+        text = b.get("text", "").strip()
+        if (not text or "metadata" in b["source"] or QUESTION.match(text) or ANSWER.match(text)
+                or EXPLANATION.match(text) or re.match(r"(?i)^[a-h]\s*[-–—]\s*(?:in)?correct", text)):
+            continue
+        normalized = " ".join(re.sub(r"[^\w\s]+", " ", text.casefold()).split())
+        part = re.match(r"part\s*(\d+|[ivx]+)\b", normalized)
+        if part:
+            checklist = False
+        if checklist and b["type"] != "heading":
+            continue
+        if not part and (text.endswith(("?", ".")) or len(text) > 105 or
+                         not (b["type"] == "heading" or text.isupper() or text.endswith(":")
+                              or NUMBER.match(text) or LETTER.match(text) or len(text.split()) <= 8 or normalized.startswith("practice questions"))):
+            continue
+        matches = [key for key, pattern in rules.items()
+                   if key in tabs and key != "pyqs" and re.search(pattern, normalized, re.I)]
+        if re.search(r"completion checklist|verification status", normalized):
+            matches = [default]
+            checklist = "completion checklist" in normalized
+        if "mock-test" in matches:
+            matches = ["mock-test"]
+        if part or matches:
+            headings[i] = (part[1] if part else None, matches)
+    last = {part: i for i, (part, _) in headings.items() if part}
+    for i, (part, matches) in list(headings.items()):
+        if part and last[part] != i:
+            warnings.add(f'{blocks[i]["id"]}: possible introductory outline')
+            del headings[i]
+        elif len(matches) != 1 and set(matches) not in (
+                {"master-notes", "practice-recall"}, {"mcq-practice", "revision-points"}):
+            warnings.add(f'{blocks[i]["id"]}: review section assignment {matches}')
+    return headings
+
+
+def group_question(items, tab, tabs, warnings):
+    if not items:
+        return
+    first = items[0]
+    ident = first["id"]
+    options = set()
+    answered = False
+    explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
+    for b in items[1:]:
+        text = b.get("text", "").strip()
+        if ANSWER.match(text):
+            if answered:
+                warnings.add(f'{b["id"]}: repeated answer')
+            answered = bool(ANSWER.sub("", text).strip())
+            key = re.match(r"\s*\(?([a-h])\b", ANSWER.sub("", text), re.I)
+            if key and options and key[1].lower() not in options:
+                warnings.add(f'{b["id"]}: answer outside options')
+        elif OPTION.match(text) and not answered:
+            option = text.lstrip("(")[0].lower()
+            if option in options:
+                warnings.add(f'{b["id"]}: repeated option')
+            options.add(option)
+        elif (not explicit_mcq and not options and tab == "analytical-questions"
+              and not EXPLANATION.match(text) and not REMNANT.search(text)
+              and (text or b["type"] == "table")):
+            answered = True
+    mcq = explicit_mcq or bool(options)
+    if mcq and len(options) < 2:
+        warnings.add(f"{ident}: incomplete MCQ options")
+    if not answered:
+        warnings.add(f"{ident}: no answer identified")
+    first["questionGroup"] = dict(questionType="mcq" if mcq else "question",
+                                  sourceBlockRefs=[b["id"] for b in items])
+    if mcq and "mcq-practice" in tabs and tab != "mock-test":
+        for b in items:
+            if "mcq-practice" not in b["tabs"]:
+                b["tabs"].append("mcq-practice")
+
+
+def presentation(items):
+    def terms(key):
+        return list(dict.fromkeys(f["text"] for b in items if b.get("studentFacing", True)
+                                  for f in b.get("formatting", []) if f[key] and f["text"].strip()))
+    return dict(highlightTerms=terms("highlight"), boldTerms=terms("bold"))
+
+
 def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None):
     errors, warnings = set(), set()
     doc = Document(BytesIO(raw))
@@ -244,123 +407,92 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None)
     if not default:
         raise ValueError("Configure a general study section for unclassified material")
     rules = RULES if rules is None else rules
-    title = next((b["text"].strip() for b in blocks if b.get("text", "").strip()), "")
-    if scheduled and title.casefold() != scheduled.casefold():
-        warnings.add(f"Compare schedule title with document: {title}")
-    if not any(b["type"] in ("paragraph", "listItem") and b["text"].strip() or
-               any(c.strip() for row in b.get("rows", []) for c in row) for b in blocks):
-        errors.add("No substantive body content")
-
-    headings = {}
-    for i, b in enumerate(blocks):
-        text = b.get("text", "").strip()
-        normalized = re.sub(r"[^\w\s]+", " ", text.casefold())
-        normalized = " ".join(normalized.split())
-        if re.search(r"(?i)prompt|\.docx|continue generating|as an ai|shall i|next part|progress update|let me know", text):
-            warnings.add(f'{b["id"]}: check workflow or conversation text')
-        if not text or QUESTION.match(text) or ANSWER.match(text):
-            continue
-        part = re.search(r"\bpart\s*(\d+|[ivx]+)\b", normalized)
-        if not (part or b["type"] == "heading" or len(text) < 95 and
-                (text.isupper() or text.endswith(":") or len(text.split()) <= 5 and not text.endswith((".", "?")))):
-            continue
-        matches = [key for key, pattern in rules.items()
-                   if key in tabs and key != "pyqs" and re.search(pattern, normalized, re.I)]
-        if part or matches:
-            headings[i] = (part[1] if part else None, matches)
-    # A repeated opening outline often lists all parts before the actual body.
-    last = {part: i for i, (part, _) in headings.items() if part}
-    if any("TOPICS" == b.get("text", "").strip().rstrip(":").upper() for b in blocks):
-        warnings.add("Check standalone TOPICS label against following paragraphs")
-    active, question, answered, options = [default], None, False, set()
-    parts = []
-    def start(label):
-        n = len(parts)+1
-        parts.append(dict(id=f"part-{n}", number=str(n), title=label,
-                          subsections=[dict(id=f"p{n}-main", number=None, title=None, blocks=[])]))
+    title = metadata(blocks, day, scheduled, config, errors, warnings)
+    blocks = tabular(blocks, counts, warnings)
+    headings = sections(blocks, rules, tabs, default, warnings)
+    parts, pending = [], []
+    active = default
+    assessment = False
     for i, b in enumerate(blocks):
         text = b.get("text", "").strip()
         ident = b["id"]
+        following = blocks[i+1].get("text", "").strip() if i+1 < len(blocks) else ""
+        explicit = QUESTION.match(text)
+        numbered = NUMBER.match(text)
+        styled = b["type"] == "heading" or any(f["bold"] and f["text"].strip() == text
+                                              for f in b.get("formatting", []))
+        numbered_prompt = (text.endswith("?") or ANSWER.match(following) or OPTION.match(following)
+                           or active == "analytical-questions" and (not styled or text.endswith(".")))
+        is_question = explicit or (i not in headings and numbered and active in QUESTION_TABS and numbered_prompt)
+        option = pending and OPTION.match(text) and (active in {"mcq-practice", "mock-test"}
+                 or pending[0]["text"].strip().lower().startswith("mcq")
+                 or OPTION.match(following) or any(OPTION.match(x.get("text", "")) for x in pending[1:]))
+        if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):
+            headings.pop(i, None)
+        subhead = not is_question and not option and (
+            LETTER.match(text) or re.match(r"^\d+(?:\.\d+)+\.?\s+", text)
+            or numbered and active not in QUESTION_TABS | {"revision-points"} and
+            (styled or not text.endswith(".")))
+        boundary = i in headings or subhead or is_question or (
+            b["type"] == "heading" and not (option or ANSWER.match(text) or EXPLANATION.match(text)))
+        content = text or "\n".join(cell for row in b.get("rows", []) for cell in row)
+        if re.search(r"(?i)prompt|\.docx|continue generating|as an ai|shall i|next part|progress update|let me know", content):
+            warnings.add(f"{ident}: check workflow or conversation text")
+            boundary = True
+        if re.search(r"(?i)\bpyqs?\b|previous.year", content):
+            warnings.add(f"{ident}: verify provenance before PYQ assignment")
+            if not (is_question or ANSWER.match(text) or EXPLANATION.match(text)):
+                boundary = True
+        if boundary:
+            group_question(pending, active, tabs, warnings)
+            pending = []
+        part = None
         if i in headings:
             part, matches = headings[i]
-            if part and last[part] != i:
-                warnings.add(f"{ident}: possible introductory outline")
-            else:
-                if question and not answered:
-                    warnings.add(f'{question["id"]}: no answer identified')
-                question = None
-                if len(matches) != 1:
-                    warnings.add(f"{ident}: review section assignment {matches}")
-                active = matches[:1] or [default]
-                if "mcq-practice" in matches and "revision-points" in matches:
-                    warnings.add(f"{ident}: split combined MCQ and revision material manually")
-                if "practice-recall" in matches and default not in active:
-                    active.append(default)
-                if part:
-                    start(text)
-                b["type"] = "heading"
-        if not parts:
-            start(scheduled or title or f"Day {day}")
+            active = matches[0] if matches else default
+            assessment = "self-assessment" in text.lower()
+            b["type"] = "heading"
+        elif subhead and b["type"] == "paragraph":
+            b["type"] = "heading"
+        if not parts or part:
+            n = len(parts)+1
+            parts.append(dict(id=f"part-{n}", number=str(n), title=text if part else title,
+                              subsections=[dict(id=f"p{n}-main", number=None, title=None, blocks=[])]))
         parts[-1]["subsections"][0]["blocks"].append(b)
         if b["type"] == "sourceSpacing":
             continue
-        if question and text and not (OPTION.match(text) or ANSWER.match(text) or
-                                     EXPLANATION.match(text) or QUESTION.match(text)):
-            # Do not move a later answer ahead of intervening source blocks.
-            if not answered:
-                warnings.add(f'{question["id"]}: review question boundary')
-            question = None
-        if QUESTION.match(text) and b["type"] != "heading":
-            if question and not answered:
-                warnings.add(f'{question["id"]}: no answer identified')
-            question, answered, options = b, False, set()
-            b["questionGroup"] = dict(questionType="question", sourceBlockRefs=[ident])
-        elif ANSWER.match(text) or OPTION.match(text) or EXPLANATION.match(text):
-            if not question:
-                warnings.add(f"{ident}: unmatched option, answer or explanation")
-            else:
-                question["questionGroup"]["sourceBlockRefs"].append(ident)
-                if ANSWER.match(text):
-                    if answered:
-                        warnings.add(f"{ident}: repeated answer")
-                    answered = True
-                    key = re.search(r"(?i)[:.\s]\s*\(?([a-h])\b", text)
-                    if key and options and key[1].lower() not in options:
-                        warnings.add(f"{ident}: answer outside options")
-                elif OPTION.match(text):
-                    option = text.lstrip("(")[0].lower()
-                    if option in options:
-                        warnings.add(f"{ident}: repeated option")
-                    options.add(option)
-                    question["questionGroup"]["questionType"] = "mcq"
-        if b["type"] == "table":
-            text = "\n".join(cell for row in b["rows"] for cell in row)
-            if re.search(r"(?i)prompt|\.docx|continue generating|as an ai|progress update", text):
-                warnings.add(f"{ident}: check table for workflow text")
-        if re.search(r"(?i)\bpyqs?\b|previous year", text):
-            warnings.add(f"{ident}: verify provenance before PYQ assignment")
-        b["tabs"] = list(active)
-    if question and not answered:
-        warnings.add(f'{question["id"]}: no answer identified')
-    by_id = {b["id"]: b for b in blocks}
+        b["tabs"] = [active]
+        if "metadata" not in b["source"] and (UI.fullmatch(text) or assessment and re.fullmatch(r"(?i)correct!?|incorrect!?|\d+\s*/\s*\d+", text)):
+            b["studentFacing"] = False
+            warnings.add(f"{ident}: check interface text visibility in Extracted before approval.")
+            continue
+        if REMNANT.search(text) or re.search(
+                r"(?i)\btimings\b.*(?:ticket|booking|visit|entry)|\btimings$|stock footage|royalty.free|download.*4k", text):
+            b["studentFacing"] = True
+            warnings.add(f"{ident}: review visibility of possible image-search remnant or source reference")
+        if is_question:
+            pending = [b]
+        elif pending:
+            pending.append(b)
+        elif ANSWER.match(text) or EXPLANATION.match(text):
+            warnings.add(f"{ident}: unmatched answer or explanation")
+    group_question(pending, active, tabs, warnings)
     for b in blocks:
-        group = b.get("questionGroup")
-        if group and group["questionType"] == "mcq" and "mcq-practice" in tabs:
-            for ref in group["sourceBlockRefs"]:
-                child = by_id[ref]
-                if "mcq-practice" not in child["tabs"]:
-                    child["tabs"].append("mcq-practice")
         for tab in b["tabs"]:
             tabs[tab]["blockRefs"].append(b["id"])
+    counts["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in blocks)
+    if not any(b.get("studentFacing", True) and "metadata" not in b["source"] and
+               (b["type"] in ("paragraph", "listItem") and b["text"].strip() or
+                any(c.strip() for row in b.get("rows", []) for c in row)) for b in blocks):
+        errors.add("No substantive body content")
     counts["questionGroups"] = sum("questionGroup" in b for b in blocks)
     counts["mappedBlocks"] = sum(bool(b["tabs"]) for b in blocks)
     counts["spacingBlocks"] = sum(b["type"] == "sourceSpacing" for b in blocks)
     if not headings:
         warnings.add("No recognized section boundaries. Review default mapping.")
-    terms = lambda key: list(dict.fromkeys(f["text"] for b in blocks for f in b.get("formatting", [])
-                                          if f[key] and f["text"].strip()))
+
     data = dict(schemaVersion="2.0", programmeId=config["id"], day=day,
                 title=scheduled or title or f"Day {day}", summary="", source=dict(contentStatus="draft"),
                 parts=parts, partOrder=[p["id"] for p in parts], tabs=tabs, inventory=counts,
-                presentation=dict(highlightTerms=terms("highlight"), boldTerms=terms("bold")))
+                presentation=presentation(blocks))
     return data, sorted(errors), sorted(warnings)

@@ -81,7 +81,7 @@ class Studio(tk.Tk):
                               ("Report", self.review), ("Extracted", self.extracted),
                               ("JSON", lambda: open_file(self.session.folder/f"draft-{self.day()}.json")),
                               ("Preview", lambda: open_file(self.session.preview(self.day()))),
-                              ("Assign section", self.assign)]:
+                              ("Assign section", self.assign), ("Show/hide", self.visibility)]:
             self.button(bar, label, action)
         bottom = self.row()
         bottom.pack_configure(side="bottom", pady=12)
@@ -209,8 +209,17 @@ class Studio(tk.Tk):
                 *[f'{v["title"]}: {len(v["blockRefs"])} references' for v in d.get("tabs", {}).values()],
                 *["BLOCKED   "+x for x in s.errors+errors], *["Review   "+x for x in warnings]]))
 
+    def visibility(self):
+        day = self.day()
+        number = simpledialog.askinteger("Student visibility", "Flagged block number from Extracted", minvalue=1)
+        if number:
+            self.session.toggle_visibility(day, number)
+            self.tree.set(str(day), "state", "Review")
+            self.extracted()
+
     def extracted(self):
-        self.show("\n\n".join(f'{b["sequence"]}   {b["type"]}   {b["tabs"]}\n' +
+        self.show("\n\n".join(("[Hidden] " if b.get("studentFacing") is False else
+                    "[Review] " if "studentFacing" in b else "") + f'{b["sequence"]}   {b["id"]}   {b["type"]}   {b["tabs"]}\n' +
                    (b["text"] if "text" in b else "\n".join(" | ".join(r) for r in b["rows"]))
                    for b in blocks(self.session.drafts[self.day()])))
 

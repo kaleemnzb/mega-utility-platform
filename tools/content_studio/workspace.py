@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 from urllib.parse import urlsplit
 
-from extract import extract, inventory, read_schedule
+from extract import extract, inventory, presentation, read_schedule
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "education/shared"
@@ -149,9 +149,35 @@ class Session:
         self.rejected.discard(day)
         self.save(day)
 
+    def toggle_visibility(self, day, number):
+        data = self.drafts[day]
+        items = blocks(data)
+        if not 1 <= number <= len(items) or "studentFacing" not in items[number-1]:
+            raise ValueError("Choose a flagged interface or reference block from Extracted")
+        item = items[number-1]
+        item["studentFacing"] = not item["studentFacing"]
+        data["inventory"]["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in items)
+        data["presentation"] = presentation(items)
+        self.save(day)
+
     def copy_for_render(self, day):
         data = deepcopy(self.drafts[day])
         validate_refs(data)
+        # Hidden source text stays in the private draft, never in staged JSON.
+        hidden = {b["id"] for b in blocks(data) if b.get("studentFacing") is False}
+        if hidden:
+            for part in data["parts"]:
+                for sub in part["subsections"]:
+                    sub["blocks"] = [b for b in sub["blocks"] if b["id"] not in hidden]
+            for section in data["tabs"].values():
+                section["blockRefs"] = [ref for ref in section["blockRefs"] if ref not in hidden]
+            for b in blocks(data):
+                if "questionGroup" in b:
+                    group = b["questionGroup"]
+                    group["sourceBlockRefs"] = [ref for ref in group["sourceBlockRefs"] if ref not in hidden]
+            data["inventory"]["extractedBlocks"] = len(blocks(data))
+            data["inventory"]["mappedBlocks"] = sum(bool(b["tabs"]) for b in blocks(data))
+            validate_refs(data)
         data["source"]["contentStatus"] = "source-complete"
         config = deepcopy(self.config)
         config["publicationStatus"] = "active"
