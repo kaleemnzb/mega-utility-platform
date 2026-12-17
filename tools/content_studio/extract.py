@@ -103,9 +103,9 @@ def numbering(doc, paragraph, counters, warnings):
         fmt = rule.find(qn("w:numFmt")).get(qn("w:val"))
         start = int(rule.find(qn("w:start")).get(qn("w:val")))
         if level or definition.xpath("./w:lvlOverride"):
-            warnings.add("Check nested list numbering or overrides")
+            warnings.add("HTML uses flat lists. Check nested numbering and Word start overrides")
     except (IndexError, AttributeError, KeyError):
-        warnings.add("Unresolved list numbering")
+        warnings.add("Unresolved Word numbering. HTML list markers may differ")
         fmt, start = "unknown", 1
     counters[key] += 1
     return dict(listId=key, level=level, format=fmt, ordinal=start+counters[key]-1)
@@ -119,7 +119,7 @@ def blocks_from(doc, day, errors, warnings):
     for element in doc.element.body.iter():
         tag = element.tag.split("}")[-1]
         if tag in unsupported:
-            errors.add("Unsupported Word element: " + tag)
+            errors.add("Unsupported Word element omitted or incomplete in HTML: " + tag)
     for index, item in enumerate(doc.iter_inner_content(), 1):
         b = dict(id=f"d{day}-b{index}", sequence=index, source=dict(elementIndex=index), tabs=[])
         if isinstance(item, Table):
@@ -134,7 +134,7 @@ def blocks_from(doc, day, errors, warnings):
                     span, merge = cell.grid_span, cell.vMerge
                     if span > 1 or merge:
                         spans.append(dict(row=i, cell=j, width=span, vertical=merge))
-                        warnings.add(f"Check flattened merged cells at {index}")
+                        warnings.add(f"Table {index}: HTML flattens merged cells without row or column spans")
                     cells.append("\n".join(Paragraph(p, item).text for p in cell.p_lst))
                 rows.append(cells)
             b.update(type="table", rows=rows, merges=spans)
@@ -148,13 +148,21 @@ def blocks_from(doc, day, errors, warnings):
             b.update(type="paragraph" if text.strip() else "sourceSpacing", text=text)
             heading = re.search(r"(?i)heading\s*(\d+)", item.style.name)
             listing = numbering(doc, item, counters, warnings)
+            if listing:
+                warnings.add("HTML uses flat lists and browser markers. Compare Word numbering, indentation and restarts.")
             if heading:
+                warnings.add("HTML uses one heading level for source headings. Check the Word hierarchy.")
                 b.update(type="heading", level=int(heading[1]))
             elif listing:
                 b.update(type="listItem", list=listing)
             paragraphs = [item]
         formatting = []
         for pi, paragraph in enumerate(paragraphs):
+            if isinstance(item, Table) and paragraph._p.xpath("./w:pPr/w:numPr"):
+                warnings.add(f"Table {index}: Word list markers inside cells are omitted in HTML.")
+            if paragraph._p.xpath(".//w:rPr/*"):
+                warnings.add("HTML cannot reproduce Word run-level formatting. Bold and highlight match terms "
+                             "across the day, not individual runs. Check colors and other styles.")
             for ri, run in enumerate(paragraph.runs):
                 if run.bold or run.font.highlight_color:
                     formatting.append(dict(paragraph=pi, run=ri, text=run.text, bold=bool(run.bold),

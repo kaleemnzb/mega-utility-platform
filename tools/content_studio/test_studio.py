@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
+from unittest.mock import Mock, patch
 
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
@@ -86,7 +87,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(len(items[8]["questionGroup"]["sourceBlockRefs"]), 5)
         self.assertIn(items[8]["id"], data["tabs"]["mcq-practice"]["blockRefs"])
         self.assertFalse(data["tabs"]["pyqs"]["blockRefs"])
-        for word in ("outline", "workflow", "merged"):
+        for word in ("outline", "workflow", "merged", "run-level formatting", "flat lists"):
             self.assertIn(word, str(flags))
 
     def test_unsupported_and_duplicates_block_approval(self):
@@ -96,7 +97,7 @@ class StudioTests(unittest.TestCase):
         s = Session(self.config, 45, [self.day], self.root)
         s.process(1)
         with self.assertRaisesRegex(ValueError, "drawing"):
-            s.approve(1)
+            s.approve(1, acknowledged=s.issues[1][1])
         s = Session(self.config, 45, [self.day, self.day], self.root)
         self.assertIn("Duplicate", str(s.errors))
         with self.assertRaises(ValueError):
@@ -113,11 +114,11 @@ class StudioTests(unittest.TestCase):
             s.stage()
         with self.assertRaises(ValueError):
             s.assign(1, 9, 13, "pyqs")
-        s.approve(1)
+        s.approve(1, acknowledged=s.issues[1][1])
         s.assign(1, 9, 13, "practice-recall")
         with self.assertRaises(ValueError):
             s.stage()
-        s.approve(1)
+        s.approve(1, acknowledged=s.issues[1][1])
         path = s.stage()
         self.assertFalse(list(path.rglob("*.docx")))
         base = path/"education/future"
@@ -128,3 +129,49 @@ class StudioTests(unittest.TestCase):
         s.drafts[1]["title"] = "changed"
         with self.assertRaisesRegex(ValueError, "changed"):
             s.stage()
+
+        self.assertNotIn(1, s.approvals)
+        self.assertNotIn(1, s.acknowledged)
+
+    def test_warning_snapshot_and_reprocessing(self):
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        warnings = tuple(s.issues[1][1])
+        for incomplete in ((), warnings[:-1]):
+            with self.assertRaisesRegex(ValueError, "Acknowledge"):
+                s.approve(1, acknowledged=incomplete)
+        s.approve(1, acknowledged=warnings)
+        record = json.loads((s.folder / "decisions.json").read_bytes())
+        self.assertEqual(record["acknowledgedWarnings"]["1"], list(warnings))
+        s.process(1)
+        self.assertFalse(s.approvals or s.acknowledged)
+        s.approve(1, acknowledged=warnings)
+        (s.folder / "draft-1.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            s.stage()
+        record = json.loads((s.folder / "decisions.json").read_bytes())
+        self.assertFalse(record["approved"] or record["acknowledgedWarnings"])
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual(report["sourceHash"], hashlib.sha256(self.day.read_bytes()).hexdigest())
+
+    def test_batch_requires_each_day_before_approval(self):
+        from studio import Studio
+        second = self.source / "Day 2.docx"
+        second.write_bytes(self.day.read_bytes())
+        s = Session(self.config, 2, [self.day, second], self.root)
+        for n in (1, 2):
+            s.process(n)
+        ui = Mock(session=s)
+        ui.tree.set.return_value = "Review"
+        with patch("studio.WarningReview") as review, patch("studio.messagebox.askyesno", return_value=True):
+            review.side_effect = [Mock(result=True), Mock(result=None)]
+            Studio.decide(ui, True)
+            self.assertFalse(s.approvals)
+            self.assertEqual([call.args[1] for call in review.call_args_list], [1, 2])
+            review.side_effect = [Mock(result=True), Mock(result=True)]
+            Studio.decide(ui, True)
+            self.assertEqual(set(s.approvals), {1, 2})
+            s.issues[2][0].append("Blocking error")
+            with self.assertRaisesRegex(ValueError, "Blocking error"):
+                s.stage()
+            self.assertNotIn(2, s.approvals)

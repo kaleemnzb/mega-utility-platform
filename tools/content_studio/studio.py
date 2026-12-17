@@ -18,6 +18,27 @@ def open_file(path):
         webbrowser.open(path.as_uri())
 
 
+class WarningReview(simpledialog.Dialog):
+    def __init__(self, parent, day, warnings):
+        self.warnings = warnings
+        super().__init__(parent, title=f"Day {day} • Review warnings")
+
+    def body(self, frame):
+        report = ScrolledText(frame, width=80, height=16, wrap="word")
+        report.pack()
+        report.insert("1.0", "\n\n".join(self.warnings))
+        report.configure(state="disabled")
+        self.confirmed = tk.BooleanVar(self)
+        ttk.Checkbutton(frame, variable=self.confirmed,
+                        text="I compared this day’s source and HTML and accept all listed warnings.").pack(pady=8)
+
+    def validate(self):
+        return self.confirmed.get()
+
+    def apply(self):
+        self.result = True
+
+
 class Studio(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -215,15 +236,30 @@ class Studio(tk.Tk):
         days = [n for n in s.drafts if self.tree.set(str(n), "state").startswith("Review")] if batch else [self.day()]
         if not days or s.errors or any(s.issues[n][0] for n in days):
             raise ValueError("No eligible selection. Check the inventory and reports.")
-        flags = sum(len(s.issues[n][1]) for n in days)
-        if messagebox.askyesno("Manual review", f"Days {days} • {flags} flags\nHave you verified all sources, titles, "
-                                 "mappings, answers and flags against the previews? Approve these days?"):
+        acknowledged = {}
+        for n in days:
+            try:
+                s.review_digest(n)
+            except ValueError:
+                self.tree.set(str(n), "state", "Review")
+                raise
+            warnings = tuple(s.issues[n][1])
+            if warnings and not WarningReview(self, n, warnings).result:
+                return
+            acknowledged[n] = warnings
+        if messagebox.askyesno("Manual review", f"Approve days {days} after verifying sources, titles, "
+                                "mappings, answers and previews?"):
             for n in days:
-                s.approve(n)
+                s.approve(n, acknowledged=acknowledged[n])
                 self.tree.set(str(n), "state", "Approved")
 
     def stage(self):
-        path = self.session.stage()
+        approved = set(self.session.approvals)
+        try:
+            path = self.session.stage()
+        finally:
+            for n in approved.difference(self.session.approvals):
+                self.tree.set(str(n), "state", "Review")
         self.show(f"Private proposal only. Nothing published.\n{path}\nInspect review-only.json before any release.")
         open_file(path)
 

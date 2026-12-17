@@ -75,6 +75,7 @@ class Session:
         self.titles, self.errors = {}, []
         self.drafts, self.issues, self.approvals = {}, {}, {}
         self.rejected = set()
+        self.acknowledged = {}
         if len(schedules) > 1:
             self.errors.append("Select one schedule explicitly")
         elif schedules:
@@ -94,12 +95,11 @@ class Session:
               files={n: [f[0] for f in files] for n, files in self.files.items()}))
 
     def process(self, day):
+        self.invalidate(day)
         if len(self.files[day]) != 1:
             raise ValueError("Resolve duplicate documents first")
-        self.approvals.pop(day, None)
         self.rejected.discard(day)
         self.drafts.pop(day, None)
-        self.record()
         raw = self.files[day][0][1]
         (self.folder / f"day-{day}.docx").write_bytes(raw)
         data, errors, warnings = extract(raw, day, self.config, self.titles.get(day, ""), self.rules)
@@ -111,13 +111,19 @@ class Session:
         self.save(day)
         validate_refs(data)
 
-    def save(self, day):
+    def invalidate(self, day):
         self.approvals.pop(day, None)
-        write(self.folder / f"draft-{day}.json", self.drafts[day])
+        self.acknowledged.pop(day, None)
         self.record()
 
+    def save(self, day):
+        self.invalidate(day)
+        write(self.folder / f"draft-{day}.json", self.drafts[day])
+
     def record(self):
-        write(self.folder / "decisions.json", dict(approved=self.approvals, rejected=sorted(self.rejected)))
+        write(self.folder / "decisions.json", dict(
+            approved=self.approvals, rejected=sorted(self.rejected),
+            acknowledgedWarnings=self.acknowledged))
 
     def reject(self, day):
         self.rejected.add(day)
@@ -156,16 +162,37 @@ class Session:
         path.write_text(render_day(data, config), encoding="utf-8")
         return path
 
-    def approve(self, day):
-        problems = self.errors + self.issues[day][0]
+    def review_digest(self, day):
+        errors, warnings = self.issues[day]
+        problems = self.errors + errors
         if problems:
+            self.invalidate(day)
             raise ValueError("\n".join(problems))
+        raw = encode(self.drafts[day])
+        digest = hashlib.sha256(raw).hexdigest()
+        try:
+            matches = (self.folder / f"draft-{day}.json").read_bytes() == raw
+        except OSError:
+            matches = False
+        if not matches or (day in self.approvals and (
+                self.approvals[day] != digest or self.acknowledged.get(day) != tuple(warnings))):
+            self.invalidate(day)
+            raise ValueError(f"Day {day} changed or is missing. Reprocess and review before approval.")
+        return digest
+
+    def approve(self, day, *, acknowledged=()):
+        digest = self.review_digest(day)
+        if tuple(acknowledged) != tuple(self.issues[day][1]):
+            raise ValueError(f"Acknowledge all current warnings for day {day}")
         self.copy_for_render(day)
         self.rejected.discard(day)
-        self.approvals[day] = hashlib.sha256(encode(self.drafts[day])).hexdigest()
+        self.approvals[day] = digest
+        self.acknowledged[day] = tuple(acknowledged)
         self.record()
 
     def stage(self):
+        for day in list(self.approvals):
+            self.review_digest(day)
         if not self.approvals or self.errors or self.rejected.intersection(self.approvals):
             raise ValueError("Resolve inventory errors and approve at least one day")
         config = deepcopy(self.config)
@@ -181,8 +208,6 @@ class Session:
         prepared = {}
         for day in nav["publishedDays"]:
             if day in self.approvals:
-                if self.approvals[day] != hashlib.sha256(encode(self.drafts[day])).hexdigest():
-                    raise ValueError(f"Day {day} changed after approval")
                 data, _ = self.copy_for_render(day)
                 raw = encode(data)
             else:
