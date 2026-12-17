@@ -1,0 +1,32 @@
+# GyanGem Local Content Studio
+
+## Windows setup
+
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/) with Tcl/Tk and the Python launcher, and [Node.js LTS](https://nodejs.org/) with npm.
+2. In a local copy of the repository open tools/content_studio and double-click **Start-Studio.cmd**. The first launch needs internet access to install python-docx 1.2.0 in a dedicated environment under LocalAppData and the existing education test package’s pinned Ajv dependencies. Later processing is local.
+3. Keep Word files, ZIP archives and reviews outside your website and any public or synced folders. Select trusted documents only. Each inventory starts a fresh private session. Keep the window open until you finish staging. Closing it leaves files for inspection, but a new session requires reprocessing and approval.
+
+## Review a collection
+
+- Select the programme. For the Telangana timetable enter **45**. This duration applies only to the private session.
+- Choose **ZIP**, **Folder** or **Word files**. Word files supports multiple selection. Names such as Day 1.docx and Day-02.docx identify the day. The importer reads ZIP members without unpacking paths. Syllabus, timetable and schedule names are recognized automatically. Use **Schedule** after choosing sources to specify a different document.
+- Click **Inventory** and choose a private parent folder. Review day labels, duplicates and missing numbers. Open **Schedule** to inspect the original including all detail tables. Only the first table supplies labels, from a day number in column one and the remaining cells. A partial day selection is allowed. A supplied schedule must cover the configured duration without conflicts.
+- Use **Process day** or **Process all**. Compare **Source**, **Report**, **Extracted**, **JSON** and **Preview** for each day. Source positions use the one-based Word body order. Blank paragraphs are retained as spacing. JSON files are inspection copies. Editing them externally does not edit the session. Correct source errors in Word and import again.
+- **Assign section** adds or replaces references using the inclusive block numbers shown in Extracted. Include the entire question group. Only confirm PYQs after checking official provenance. Warnings require human review. A blocked day requires correction and reimport. **Reject day** excludes the day from bulk approval. Reprocessing or remapping clears approval.
+- **Approve day** or **Approve reviewed batch** confirms you checked all selected sources, flags, titles, answers, mappings and previews. Batch approval covers every processed day marked Review. **Stage approved days** creates a new private snapshot. Rejection after staging does not change older snapshots. Discard superseded snapshots.
+
+## Review before publication
+
+The studio checks programme configuration with the existing Ajv schema and day content with the existing v2.0 Python publication checks. Draft files stay in draft status. Only isolated preview copies and approved staging copies pass through the production renderer as source-complete. No public programme is activated.
+
+The staging folder contains a proposed active config, exact JSON bytes, day HTML and the existing dashboard generator’s output. Existing published days are retained unless explicitly replaced by an approved day. Check review-only.json for proposed navigation, sitemap URLs and replacements. This is a review package, **never publish the workspace or copy it wholesale**. No Git or deployment commands run. Dashboard fetches require HTTP and the configured site paths. The Preview button opens the daily HTML directly.
+
+## Recognition and limits
+
+**Rules** opens a JSON file selector. Cancel to view the defaults. Supply a JSON object mapping study section IDs to Python regular expressions for normalized lower-case heading text with punctuation replaced by spaces. The first matching rule wins. Ambiguous matches and possible outlines require review. With no match the importer uses Master Notes or the first configured section. PYQ assignment is manual. Empty tabs keep the dashboard’s existing empty state.
+
+The Word body is authoritative. Headers, footers and visual page layout are outside the importer. All programmes use text-only publication. The importer omits embedded pictures without retrieving or creating replacements. The private report lists excluded picture locations. Check each original for essential information and review the retained caption before acknowledging the warning. If essential information is missing from the text, reject the day and obtain an approved textual version. Picture exclusion alone does not block approval.
+
+Equations, tracked changes, embedded objects and nested tables can block approval. Merged cells retain span metadata and text in source order. The existing renderer displays flat rows, term-based emphasis and its existing list and heading styles. Direct bold and highlight run metadata is retained. Inherited formatting and numbering restarts may differ. Question recognition is heuristic, particularly for automatic numbering, non-English markers and combined sections. Never rely on matching alone to establish authenticity or completeness.
+
+For development use Python with Tk and python-docx 1.2.0 plus the existing education test dependencies. Run from this directory with `python -B studio.py` or `python -B -m unittest -v test_studio`.

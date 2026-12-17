@@ -1,0 +1,247 @@
+import base64
+import hashlib
+import json
+import tempfile
+import unittest
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+from unittest.mock import Mock, patch
+
+from docx import Document
+from docx.enum.text import WD_COLOR_INDEX
+from docx.oxml import OxmlElement
+
+from extract import extract, inventory, read_schedule
+from workspace import ROOT, Session, blocks
+
+
+class StudioTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "documents"
+        self.source.mkdir()
+        self.day = self.source / "Day 01.docx"
+        self.schedule = self.source / "TG syllabus.docx"
+        self.config = json.loads((ROOT / "education/computer-science/config.json").read_text())
+        self.config.update(id="future", displayName="Future", baseUrl="https://www.gyangem.com/education/future/",
+                           contentDirectory="education/future/content/")
+        doc = Document()
+        doc.add_paragraph("Part 1: Foundations")
+        doc.add_heading("PART 1 — Comprehensive textbook learning", 1)
+        doc.add_paragraph("TOPICS:")
+        p = doc.add_paragraph()
+        p.add_run("हिंदी").bold = True
+        p.add_run("\nతెలుగు").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        t = doc.add_table(2, 2)
+        t.cell(0, 0).merge(t.cell(0, 1)).text = "Merged"
+        t.cell(1, 1).text = "Value"
+        doc.add_paragraph("item", style="List Number")
+        doc.add_paragraph("bullet", style="List Bullet")
+        doc.add_heading("PART 3: Question–answer analysis", 2)
+        for text in ("Q1. Example?", "A) One", "B) Two", "Answer: A", "Explanation: One",
+                     "Not an official PYQ", "Continue generating from prompt.docx"):
+            doc.add_paragraph(text)
+        doc.save(self.day)
+        schedule = Document()
+        t = schedule.add_table(2, 2)
+        t.cell(0, 0).text = "Day"
+        t.cell(1, 0).text = "Day 1"
+        t.cell(1, 1).text = "हिंदी"
+        schedule.add_table(1, 1).cell(0, 0).text = "Private detail"
+        schedule.save(self.schedule)
+
+    def test_inputs_and_schedule(self):
+        archive = self.root / "docs.zip"
+        with ZipFile(archive, "w") as z:
+            for f in self.source.iterdir():
+                z.write(f, "folder/"+f.name)
+        for paths in ([archive], [self.source], [self.day, self.schedule]):
+            days, schedules, other = inventory(paths)
+            self.assertEqual(list(days), [1])
+            self.assertEqual(len(schedules), 1)
+            self.assertFalse(other)
+        self.assertEqual(len(inventory([self.day, self.day])[0][1]), 2)
+        doc = Document(self.schedule)
+        r = doc.tables[0].add_row()
+        r.cells[0].text, r.cells[1].text = "1", "Conflict"
+        doc.save(self.schedule)
+        titles, errors = read_schedule(self.schedule.read_bytes(), 45)
+        self.assertEqual(titles, {1: "हिंदी"})
+        self.assertEqual(len(errors), 45)
+        self.assertIn("Conflicting", errors[0])
+
+    def test_order_and_mapping(self):
+        data, errors, flags = extract(self.day.read_bytes(), 1, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        self.assertEqual(len(items), 15)
+        self.assertEqual(items[1]["level"], 1)
+        self.assertEqual(items[3]["text"], "हिंदी\nతెలుగు")
+        self.assertEqual(data["presentation"]["boldTerms"], ["हिंदी"])
+        self.assertTrue(items[3]["formatting"][1]["highlight"])
+        self.assertEqual(items[4]["merges"][0]["width"], 2)
+        self.assertEqual(items[4]["rows"][1][1], "Value")
+        self.assertEqual([b["list"]["format"] for b in items[5:7]], ["decimal", "bullet"])
+        self.assertEqual(len(items[8]["questionGroup"]["sourceBlockRefs"]), 5)
+        self.assertIn(items[8]["id"], data["tabs"]["mcq-practice"]["blockRefs"])
+        self.assertFalse(data["tabs"]["pyqs"]["blockRefs"])
+        for word in ("outline", "workflow", "merged", "run-level formatting", "flat lists"):
+            self.assertIn(word, str(flags))
+
+    def test_unsupported_and_duplicates_block_approval(self):
+        doc = Document(self.day)
+        doc.add_paragraph()._p.append(OxmlElement("w:drawing"))
+        doc.save(self.day)
+        s = Session(self.config, 45, [self.day], self.root)
+        s.process(1)
+        with self.assertRaisesRegex(ValueError, "drawing"):
+            s.approve(1, acknowledged=s.issues[1][1])
+        s = Session(self.config, 45, [self.day, self.day], self.root)
+        self.assertIn("Duplicate", str(s.errors))
+        with self.assertRaises(ValueError):
+            Session(self.config, 45, [self.day], ROOT)
+
+    def test_staging(self):
+        s = Session(self.config, 1, [self.source], self.root)
+        s.process(1)
+        self.assertEqual((s.folder/"schedule.docx").read_bytes(), self.schedule.read_bytes())
+        self.assertIn("हिंदी", s.preview(1).read_text(encoding="utf-8"))
+        self.assertEqual(s.drafts[1]["source"]["contentStatus"], "draft")
+        self.assertEqual(self.config["publicationStatus"], "planned")
+        with self.assertRaises(ValueError):
+            s.stage()
+        with self.assertRaises(ValueError):
+            s.assign(1, 9, 13, "pyqs")
+        s.approve(1, acknowledged=s.issues[1][1])
+        s.assign(1, 9, 13, "practice-recall")
+        with self.assertRaises(ValueError):
+            s.stage()
+        s.approve(1, acknowledged=s.issues[1][1])
+        path = s.stage()
+        self.assertFalse(list(path.rglob("*.docx")))
+        base = path/"education/future"
+        raw = (base/"content/day-01.json").read_bytes()
+        self.assertEqual(json.loads(raw)["source"], {"contentStatus": "source-complete"})
+        self.assertIn(base64.b64encode(hashlib.sha256(raw).digest()), (base/"index.html").read_bytes())
+        self.assertTrue((base/"day-01/index.html").exists())
+        s.drafts[1]["title"] = "changed"
+        with self.assertRaisesRegex(ValueError, "changed"):
+            s.stage()
+
+        self.assertNotIn(1, s.approvals)
+        self.assertNotIn(1, s.acknowledged)
+
+    def test_warning_snapshot_and_reprocessing(self):
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        warnings = tuple(s.issues[1][1])
+        for incomplete in ((), warnings[:-1]):
+            with self.assertRaisesRegex(ValueError, "Acknowledge"):
+                s.approve(1, acknowledged=incomplete)
+        s.approve(1, acknowledged=warnings)
+        record = json.loads((s.folder / "decisions.json").read_bytes())
+        self.assertEqual(record["acknowledgedWarnings"]["1"], list(warnings))
+        s.process(1)
+        self.assertFalse(s.approvals or s.acknowledged)
+        s.approve(1, acknowledged=warnings)
+        (s.folder / "draft-1.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            s.stage()
+        record = json.loads((s.folder / "decisions.json").read_bytes())
+        self.assertFalse(record["approved"] or record["acknowledgedWarnings"])
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual(report["sourceHash"], hashlib.sha256(self.day.read_bytes()).hexdigest())
+
+    def test_batch_requires_each_day_before_approval(self):
+        from studio import Studio
+        second = self.source / "Day 2.docx"
+        second.write_bytes(self.day.read_bytes())
+        s = Session(self.config, 2, [self.day, second], self.root)
+        for n in (1, 2):
+            s.process(n)
+        ui = Mock(session=s)
+        ui.tree.set.return_value = "Review"
+        with patch("studio.WarningReview") as review, patch("studio.messagebox.askyesno", return_value=True):
+            review.side_effect = [Mock(result=True), Mock(result=None)]
+            Studio.decide(ui, True)
+            self.assertFalse(s.approvals)
+            self.assertEqual([call.args[1] for call in review.call_args_list], [1, 2])
+            review.side_effect = [Mock(result=True), Mock(result=True)]
+            Studio.decide(ui, True)
+            self.assertEqual(set(s.approvals), {1, 2})
+            s.issues[2][0].append("Blocking error")
+            with self.assertRaisesRegex(ValueError, "Blocking error"):
+                s.stage()
+            self.assertNotIn(2, s.approvals)
+
+    @staticmethod
+    def picture(line):
+        # Tiny inline PNG fixture, never written as a standalone asset.
+        return line.add_run().add_picture(BytesIO(base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")))
+
+    def test_intentional_picture_exclusion(self):
+        doc = Document()
+        line = doc.add_paragraph("Before ")
+        self.picture(line)
+        line.add_run("after")
+        doc.add_paragraph("Map 1 — నది", style="Caption")
+        doc.save(self.day)
+        original = self.day.read_bytes()
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual(report["excludedImages"], [dict(paragraph=1, run=2, occurrence=1,
+                                                          container="drawing", possiblyEssential=True)])
+        self.assertFalse(report["errors"])
+        self.assertIn("essential information", str(report["warnings"]))
+        with self.assertRaisesRegex(ValueError, "Acknowledge"):
+            s.approve(1)
+        s.approve(1, acknowledged=report["warnings"])
+        staged = s.stage()
+        page = (staged / "education/future/day-01/index.html").read_text(encoding="utf-8")
+        self.assertIn("Before after", page)
+        self.assertIn("Map 1 — నది", page)
+        self.assertNotIn("<img", page)
+        self.assertFalse(list(staged.rglob("*.png")))
+        self.assertNotIn("excludedImages", (staged / "education/future/content/day-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(original, self.day.read_bytes())
+
+    def test_ordinary_pictures_have_distinct_private_positions(self):
+        doc = Document()
+        line = doc.add_paragraph("Read the text.")
+        self.picture(line)
+        self.picture(line)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        report = json.loads((s.folder / "report-1.json").read_bytes())
+        self.assertEqual([(x["paragraph"], x["run"], x["occurrence"], x["possiblyEssential"])
+                          for x in report["excludedImages"]], [(1, 2, 1, False), (1, 3, 2, False)])
+        self.assertFalse(report["errors"])
+        s.approve(1, acknowledged=report["warnings"])
+
+    def test_picture_preview_cannot_hide_embedded_text_or_equation(self):
+        for tag in ("w:txbxContent", "m:oMath", "a:txBody"):
+            with self.subTest(tag=tag):
+                doc = Document()
+                line = doc.add_paragraph("Surrounding text")
+                self.picture(line)
+                drawing = line._p.xpath(".//w:drawing")[0]
+                obj = OxmlElement(tag)
+                obj.append(OxmlElement("a:bodyPr" if tag == "a:txBody" else "w:p"))
+                if tag != "a:txBody":
+                    text = OxmlElement("w:t")
+                    text.text = "Essential text"
+                    obj[0].append(text)
+                drawing.append(obj)
+                doc.save(self.day)
+                s = Session(self.config, 1, [self.day], self.root)
+                s.process(1)
+                report = json.loads((s.folder / "report-1.json").read_bytes())
+                self.assertFalse(report["excludedImages"])
+                with self.assertRaisesRegex(ValueError, "Unsupported Word element"):
+                    s.approve(1, acknowledged=report["warnings"])
