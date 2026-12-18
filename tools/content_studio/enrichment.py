@@ -3,6 +3,8 @@ import hashlib
 import json
 from copy import deepcopy
 from uuid import uuid4
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
+from zlib import error as ZlibError
 
 from extract import MCQ_OPTION, VERDICT
 from workspace import blocks, encode, validate_refs, write
@@ -103,6 +105,10 @@ def validate_proposal(bundle, ident, proposal):
 
 def load_proposals(session, day, path):
     incoming = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+    return validate_incoming(session, day, incoming)
+
+
+def validate_incoming(session, day, incoming):
     expected = packet(session, day)
     if not isinstance(incoming, dict):
         raise ValueError("Expected a recovery JSON object")
@@ -116,6 +122,80 @@ def load_proposals(session, day, path):
         validate_proposal(expected, ident, proposal)
         pending[ident] = proposal
     return expected, pending
+
+
+def export_batch(session):
+    """Keep each day's existing recovery format, including its own integrity checks."""
+    path = session.folder / f"recovery-days-{uuid4().hex[:8]}.zip"
+    failures = {}
+    if not session.drafts:
+        raise ValueError("Process at least one day first")
+    with ZipFile(path, "x", ZIP_DEFLATED) as archive:
+        for day in sorted(session.drafts):
+            try:
+                bundle = packet(session, day)
+            except (ValueError, OSError, KeyError) as exc:
+                failures[day] = str(exc)
+                continue
+            archive.writestr(f"recovery-day-{day:02d}.json", encode(bundle))
+    return path, failures
+
+
+def load_batch(session, paths):
+    """Read JSON in memory. Never extract archive paths or choose between duplicate days."""
+    batches, failures, seen = {}, [], set()
+
+    def collect(name, read):
+        try:
+            incoming = json.loads(read().decode("utf-8-sig"), object_pairs_hook=unique_keys)
+            day = incoming.get("day") if isinstance(incoming, dict) else None
+            if type(day) is not int or day not in session.drafts:
+                raise ValueError("Unknown or unprocessed day")
+            if day in seen:
+                batches.pop(day, None)
+                raise ValueError(f"Multiple recovery files for day {day}. Day skipped.")
+            seen.add(day)
+            batches[day] = validate_incoming(session, day, incoming)
+        except (ValueError, KeyError, OSError, BadZipFile, RuntimeError, ZlibError) as exc:
+            failures.append(f"{name} — {exc}")
+
+    for path in paths:
+        if path.suffix.lower() != ".zip":
+            collect(path.name, path.read_bytes)
+            continue
+        try:
+            with ZipFile(path) as archive:
+                for member in archive.infolist():
+                    if member.is_dir() or not member.filename.lower().endswith(".json"):
+                        continue
+                    if member.file_size > 32 * 1024 * 1024:
+                        failures.append(f"{member.filename} exceeds 32 MiB")
+                        continue
+                    collect(f"{path.name}/{member.filename}", lambda: archive.read(member))
+        except (OSError, BadZipFile) as exc:
+            failures.append(f"{path.name} — {exc}")
+    return batches, failures
+
+
+def apply_batch(session, batches, decisions, *, confirmed=False):
+    """Only explicit selections may change a draft. Each day is checked again."""
+    if not confirmed and any(p is not None for rows in decisions.values() for p in rows.values()):
+        raise ValueError("Confirm the supporting evidence for all selected answers")
+    counts, failures = {}, []
+    for day, rows in decisions.items():
+        if not rows:
+            continue
+        try:
+            bundle, pending = batches[day]
+            if not rows.keys() <= pending.keys():
+                raise ValueError("Selection includes a question outside this import")
+            for ident, proposal in rows.items():
+                if proposal is not None and proposal.get("evidenceRefs") != pending[ident]["evidenceRefs"]:
+                    raise ValueError("Citations changed. Import and review again.")
+            counts[day] = apply_reviews(session, day, bundle, rows)
+        except (ValueError, KeyError, OSError) as exc:
+            failures.append(f"Day {day} — {exc}")
+    return counts, failures
 
 
 def apply_reviews(session, day, bundle, decisions):
