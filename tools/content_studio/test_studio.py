@@ -440,6 +440,121 @@ class StudioTests(unittest.TestCase):
                       "no answer identified", "inconsistent", "without explicit answer", "confirm intentional"):
             self.assertTrue(any(issue in w for w in warnings), issue)
 
+    def test_frameworks_and_standalone_answers_require_source_content(self):
+        doc = Document()
+        doc.add_heading("Analytical questions", 1)
+        for line in ("Q1. Discuss.", "#Model answer framework", "Compare causes and effects.",
+                     "Q2. Explain.", "#Expected dimensions:", "Social and economic factors.",
+                     "Q3. Who?", "#Answer:", "#B.V. Example", "Q4. Name the author.", "B.V. Example",
+                     "Q5. What changes?", "#The interval doubles.", "Q6. Why?", "#Model answer",
+                     "Q7. Discuss.", "#Answer framework:", "Explanation: Consider the context.",
+                     "Q8. Describe.", "Answer:", "Master revision list", "1. Review the material."):
+            if line.startswith("#"):
+                doc.add_heading(line[1:], 2)
+            else:
+                doc.add_paragraph(line)
+        doc.save(self.day)
+        data, errors, warnings = extract(self.day.read_bytes(), 1, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        self.assertEqual([b["text"] for b in items], [p.text for p in doc.paragraphs])
+        groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups],
+                         ["framework", "framework", "explicit", "unlabelled-response",
+                          "unlabelled-response", "missing", "explanation-only", "missing"])
+        self.assertTrue(all(g["questionType"] == "question" for g in groups))
+        self.assertEqual(sum("empty answer label" in w for w in warnings), 3)
+        self.assertEqual(sum("no answer identified" in w for w in warnings), 2)
+        self.assertEqual(items[9]["readingRole"], "answer")
+
+    def test_verdict_headings_and_reversible_quiz_controls(self):
+        doc = Document()
+        for text in ("High-yield MCQs", "MCQ 1. Choose.", "A. B.V. Example", "B. Another person"):
+            doc.add_paragraph(text)
+        doc.add_heading("A. Incorrect (reason)", 2)
+        doc.add_heading("B. Correct because of context.", 2)
+        for text in ("MCQ 2. Choose.", "A. Correct spelling", "B. Incorrect spelling",
+                     "Correct answer", "B", "Submit all answers", "Reset practice test",
+                     "Reveal all answers", "Submit all answers before the deadline."):
+            doc.add_paragraph(text)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        items = blocks(s.drafts[1])
+        self.assertEqual([b["questionGroup"]["answerStatus"] for b in items if "questionGroup" in b],
+                         ["explicit-verdict", "explicit"])
+        self.assertEqual([b["readingRole"] for b in items[2:6]], ["option", "option", "explanation", "explanation"])
+        self.assertFalse(any("option" in w or "answer" in w for w in s.issues[1][1]))
+        self.assertEqual([b["reviewGroup"] for b in items[11:14]], ["12-14"] * 3)
+        page = s.preview(1).read_text(encoding="utf-8")
+        self.assertIn("Submit all answers before the deadline.", page)
+        self.assertNotIn("Reset practice test", page)
+        self.assertIn('study-explanation">A. Incorrect (reason)', page)
+        s.toggle_visibility(1, 12, 14)
+        self.assertIn("Reset practice test", s.preview(1).read_text(encoding="utf-8"))
+
+    def test_day16_initials_keep_third_and_fourth_choices_with_answer(self):
+        doc = Document()
+        doc.add_heading("Analytical questions", 1)
+        for _ in range(414):
+            doc.add_paragraph()
+        lines = ["Question 1", "Choose the third name.", "A. H. N. Kunzru", "B. K. M. Panikkar",
+                 "C. Syed Fazl Ali", "D. R. K. Example", "Correct answer: C", "Explanation: Third entry."]
+        for line in lines:
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        data, errors, warnings = extract(self.day.read_bytes(), 16, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)[-8:]
+        group = items[0]["questionGroup"]
+        self.assertEqual(group["sourceBlockRefs"], [f"d16-b{i}" for i in range(416, 424)])
+        self.assertEqual(group["answerStatus"], "explicit")
+        self.assertEqual([b["text"] for b in items], lines)
+        self.assertEqual([b["readingRole"] for b in items],
+                         ["prompt", "prompt", "option", "option", "option", "option", "answer", "explanation"])
+        self.assertFalse(any("answer" in w or "option" in w for w in warnings))
+
+    def test_initials_in_choices_and_standalone_names(self):
+        choices = ["A. M. A. Vellodi", "B. J. N. Chaudhuri", "C. Another name", "D. K. V. Ranga Reddy"]
+        for prompt, rows in (("MCQ 1. Choose.", choices), ("Question 1. Choose.", ["\n".join(choices)]),
+                             ("Q1. Choose.", [*choices[:2], "C. N. V. Example", choices[3]])):
+            with self.subTest(prompt=prompt):
+                doc = Document()
+                lines = ["Analytical questions", "Q1. Who?", "B.V. Subba Reddy",
+                         "Q2. Who?", "B. V. Subba Reddy", "High-yield MCQs", prompt, *rows,
+                         "Correct answer: D", "A. Incorrect", "B. Incorrect", "C. Incorrect", "D. Correct",
+                         "MCQ 2. Choose.", *rows]
+                for line in lines:
+                    doc.add_paragraph(line)
+                doc.save(self.day)
+                data, errors, warnings = extract(self.day.read_bytes(), 1, self.config)
+                self.assertFalse(errors)
+                items = blocks(data)
+                self.assertEqual([b["text"] for b in items], lines)
+                groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+                self.assertEqual([g["answerStatus"] for g in groups],
+                                 ["unlabelled-response", "unlabelled-response", "explicit", "missing"])
+                self.assertEqual([b["text"] for b in items if b.get("readingRole") == "option"], rows * 2)
+                self.assertEqual(len(warnings), 1, warnings)
+                self.assertIn("no answer identified", warnings[0])
+
+    def test_numbered_and_joined_quiz_controls_require_whole_block(self):
+        doc = Document()
+        lines = ["Practice material.", "Submit all 20 answers",
+                 "Submit all 20 answersReset practice testReveal all answers",
+                 "Reveal all 20 answers | Reset practice test",
+                 "Submit all 20 answers before leaving.", "Reset practice test results are compared.",
+                 "Study the instruction: Reveal all answers"]
+        for line in lines:
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        items = blocks(s.drafts[1])
+        self.assertEqual([b["text"] for b in items if not b.get("studentFacing", True)], lines[1:4])
+        s.toggle_visibility(1, 2, 4)
+        self.assertTrue(all(b.get("studentFacing", True) for b in items))
+
     def test_schedule_and_conservative_lists(self):
         doc = Document()
         for line in ("TOPICS: Data & File–Systems", "Examples:", "Alpha", "Beta", "Gamma",

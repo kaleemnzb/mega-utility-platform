@@ -26,9 +26,17 @@ RULES = {
     "mock-test": r"\bmock test\b",
 }
 QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|q\s*:)")
-ANSWER = re.compile(r"(?i)^\s*(?:(?:correct|model)[\s-]+)?(?:ans(?:wer)?|उत्तर)\s*[:：.–—-]\s*")
-OPTION = re.compile(r"(?i)^\s*\(?([a-h])[.):]")
-VERDICT = re.compile(r"(?i)^\s*\(?([a-h])\s*[.):–—-]\s*(incorrect|correct)(?=\s*[:：.–—-]|$)")
+ANSWER = re.compile(
+    r"(?i)^\s*(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
+    r"(?:framework|outline|structure)|expected\s+(?:answer\s+)?dimensions)|"
+    r"(?:(?:correct|model)[\s-]+)?(?:ans(?:wer)?|उत्तर))\s*(?:[:：.–—-]\s*|$)")
+# Initials can begin a person's name even in the middle of a question group.
+INITIALS = re.compile(r"^\s*[A-Z]\.(?:[A-Z]\.|[ \t]+[A-Z]\.(?![A-Z]\.))")
+OPTION = re.compile(rf"(?!{INITIALS.pattern})^\s*\(?([a-h])[.):]", re.I)
+# In a choice sequence the first spaced letter is the label. Keep compact names intact.
+MCQ_OPTION = re.compile(r"^\s*\(?([a-h])(?:\.(?![a-z]\.)|[):])", re.I)
+VERDICT = re.compile(r"(?i)^\s*(?:option\s+)?\(?([a-h])\s*[.):–—-]\s*(incorrect|correct)"
+                     r"(?=\s*[:：.,(–—-]|\s+(?:because|as|since)\b|$)")
 LABEL_ONLY = re.compile(r"(?i)^(?:practice\s+question|question|mcq|q)\s*\d+[.:]?(?:\s*[-–—]\s*group\s+\d+\s+level)?$")
 TASK = re.compile(r"(?i)^\d+[.)]\s+(?:name|list|define|describe|explain|compare|identify|discuss|choose|select|evaluate|state|give|why|how|what|which)\b")
 EXPLANATION = re.compile(r"(?i)^\s*(?:explanation|solution|व्याख्या)\b")
@@ -375,7 +383,8 @@ def tabular(blocks, counts, warnings):
     return result
 
 
-UI = re.compile(r"(?i)(?:bot verification|skip to (?:main )?content|open in new tab|copy link|"
+QUIZ_CONTROL = r"(?:(?:submit|reveal) all (?:[1-9]\d{0,3} )?answers|reset practice test)"
+UI = re.compile(rf"(?i)(?:{QUIZ_CONTROL}(?:\s*(?:[|•]\s*)?{QUIZ_CONTROL})*|bot verification|skip to (?:main )?content|open in new tab|copy link|"
                 r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
                 r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results|view all images|open link in new tab|back to results|next question|submit answer|try again|quiz completed)")
 REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
@@ -513,6 +522,19 @@ def sections(blocks, rules, tabs, default, warnings):
     return headings
 
 
+def has_choice_sequence(candidates):
+    """Recognize initialled choices across paragraphs and Word soft breaks."""
+    labels = []
+    for candidate in candidates:
+        value = candidate.get("text", "").strip()
+        if ANSWER.match(value) or EXPLANATION.match(value) or VERDICT.match(value):
+            break
+        labels.extend(m[1].lower() for line in value.splitlines() if (m := MCQ_OPTION.match(line)))
+        if len(labels) >= 2:
+            return labels[:2] == ["a", "b"]
+    return False
+
+
 def group_question(items, tab, tabs, warnings, assessment):
     if not items:
         return
@@ -521,39 +543,50 @@ def group_question(items, tab, tabs, warnings, assessment):
     first["readingRole"] = "prompt"
     options, correct, incorrect = set(), set(), set()
     explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
+    choice_pattern = MCQ_OPTION if explicit_mcq or has_choice_sequence(items[1:]) else OPTION
     stem_pending = LABEL_ONLY.fullmatch(first["text"].strip())
-    answer = None
+    answer = waiting = None
+    framework = pending_framework = False
     keys = set()
     contextual = explained = False
     for b in items[1:]:
         text = b.get("text", "").strip()
         b["readingRole"] = "explanation"
-        if ANSWER.match(text):
-            if answer:
-                warnings.add(f'{b["id"]}: repeated answer')
-            value = ANSWER.sub("", text).strip()
+        label = ANSWER.match(text)
+        if waiting and (label or VERDICT.match(text) or EXPLANATION.match(text)
+                        or (not options and not pending_framework and OPTION.match(text))
+                        or (REMNANT.search(text) and not text.isdigit())):
+            warnings.add(f"{waiting}: empty answer label")
+            waiting = None
+        if label or waiting:
+            if label:
+                pending_framework = bool(label["framework"])
+                if answer and not (framework or pending_framework):
+                    warnings.add(f'{b["id"]}: repeated answer')
+                waiting = b["id"]
+            value = text[label.end():] if label else text
             b["readingRole"] = "answer"
-            if value:
-                answer = b["id"]
+            if value or (b["type"] == "table" and any(c.strip() for row in b["rows"] for c in row)):
+                if not answer or not pending_framework:
+                    answer, framework = waiting, pending_framework
+                waiting = None
                 match = re.match(r"(?i)(?:option\s+)?\(?([a-h])\b", value)
-                if match and options:
+                if match and options and not pending_framework and not INITIALS.match(value):
                     key = match[1].lower()
                     keys.add(key)
                     if key not in options:
                         warnings.add(f'{answer}: answer outside options')
-            else:
-                warnings.add(f'{b["id"]}: empty answer label')
         elif VERDICT.match(text):
             for line in text.splitlines():
                 verdict = VERDICT.match(line)
                 if verdict:
                     (correct if verdict[2].lower() == "correct" else incorrect).add(verdict[1].lower())
             explained = True
-        elif OPTION.match(text) and not answer:
+        elif choice_pattern.match(text) and not answer:
             # A Word soft break separates choices without creating another source block.
             b["readingRole"] = "option"
             for line in text.splitlines():
-                choice = OPTION.match(line)
+                choice = choice_pattern.match(line)
                 if not choice or VERDICT.match(line):
                     continue
                 option = choice[1].lower()
@@ -567,8 +600,12 @@ def group_question(items, tab, tabs, warnings, assessment):
         elif (not explicit_mcq and not options and not answer and not explained and not assessment
               and tab == "analytical-questions" and not REMNANT.search(text)
               and (text or b["type"] == "table")):
+            if not contextual:
+                b["readingRole"] = "answer"
             contextual = True
         stem_pending = False
+    if waiting:
+        warnings.add(f"{waiting}: empty answer label")
     mcq = explicit_mcq or bool(options or correct or incorrect)
     if mcq and len(options) < 2:
         warnings.add(f"{ident}: incomplete MCQ options")
@@ -578,7 +615,7 @@ def group_question(items, tab, tabs, warnings, assessment):
         status = "conflicting"
         warnings.add(f"{ident}: review inconsistent option explanations or answer")
     elif answer:
-        status = "explicit"
+        status = "framework" if framework else "explicit"
     elif correct:
         status = "explicit-verdict"
     elif contextual and not mcq:
@@ -636,16 +673,25 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
                  or pending[0]["text"].strip().lower().startswith("mcq")
                  or any(OPTION.match(line) for line in text.splitlines()[1:])
                  or OPTION.match(following) or any(OPTION.match(x.get("text", "")) for x in pending[1:]))
+        # A and B may both look like personal names to the standalone option
+        # matcher. Check the same sequence before splitting at a lettered heading.
+        if pending and not option and MCQ_OPTION.match(text):
+            option = has_choice_sequence(pending[1:] + blocks[i:i+2])
         if pending and VERDICT.match(text):
             option = True
         if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):
             headings.pop(i, None)
-        subhead = not is_question and not option and (
+        # Word styles alone cannot end a labelled answer or turn initials into an outline.
+        response = pending and i not in headings and not is_question and (
+            ANSWER.fullmatch(pending[-1].get("text", "").strip())
+            or active == "analytical-questions" and len(pending) == 1 and not numbered
+            and (INITIALS.match(text) or b["type"] == "heading" and text.endswith(".") and not LETTER.match(text)))
+        subhead = not is_question and not option and not response and not INITIALS.match(text) and (
             LETTER.match(text) or re.match(r"^\d+(?:\.\d+)+\.?\s+", text)
             or numbered and active not in QUESTION_TABS | {"revision-points"} and
             (styled or not text.endswith(".")))
         boundary = i in headings or subhead or is_question or (
-            b["type"] == "heading" and not (option or ANSWER.match(text) or EXPLANATION.match(text)))
+            b["type"] == "heading" and not (response or option or ANSWER.match(text) or EXPLANATION.match(text)))
         content = text or "\n".join(cell for row in b.get("rows", []) for cell in row)
         if re.search(r"(?i)prompt|\.docx|continue generating|as an ai|shall i|next part|progress update|let me know", content):
             warnings.add(f"{ident}: check workflow or conversation text")
