@@ -522,6 +522,19 @@ def sections(blocks, rules, tabs, default, warnings):
     return headings
 
 
+def has_choice_sequence(candidates):
+    """Recognize initialled choices across paragraphs and Word soft breaks."""
+    labels = []
+    for candidate in candidates:
+        value = candidate.get("text", "").strip()
+        if ANSWER.match(value) or EXPLANATION.match(value) or VERDICT.match(value):
+            break
+        labels.extend(m[1].lower() for line in value.splitlines() if (m := MCQ_OPTION.match(line)))
+        if len(labels) >= 2:
+            return labels[:2] == ["a", "b"]
+    return False
+
+
 def group_question(items, tab, tabs, warnings, assessment):
     if not items:
         return
@@ -530,15 +543,7 @@ def group_question(items, tab, tabs, warnings, assessment):
     first["readingRole"] = "prompt"
     options, correct, incorrect = set(), set(), set()
     explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
-    # Generic question labels also introduce MCQs. Look for a choice sequence
-    # before any answer or explanation, across paragraphs and Word soft breaks.
-    labels = []
-    for candidate in items[1:]:
-        value = candidate.get("text", "").strip()
-        if ANSWER.match(value) or EXPLANATION.match(value) or VERDICT.match(value):
-            break
-        labels.extend(m[1].lower() for line in value.splitlines() if (m := MCQ_OPTION.match(line)))
-    choice_pattern = MCQ_OPTION if explicit_mcq or labels[:2] == ["a", "b"] else OPTION
+    choice_pattern = MCQ_OPTION if explicit_mcq or has_choice_sequence(items[1:]) else OPTION
     stem_pending = LABEL_ONLY.fullmatch(first["text"].strip())
     answer = waiting = None
     framework = pending_framework = False
@@ -668,6 +673,10 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
                  or pending[0]["text"].strip().lower().startswith("mcq")
                  or any(OPTION.match(line) for line in text.splitlines()[1:])
                  or OPTION.match(following) or any(OPTION.match(x.get("text", "")) for x in pending[1:]))
+        # A and B may both look like personal names to the standalone option
+        # matcher. Check the same sequence before splitting at a lettered heading.
+        if pending and not option and MCQ_OPTION.match(text):
+            option = has_choice_sequence(pending[1:] + blocks[i:i+2])
         if pending and VERDICT.match(text):
             option = True
         if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):

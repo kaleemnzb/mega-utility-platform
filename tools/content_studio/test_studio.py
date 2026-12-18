@@ -493,6 +493,27 @@ class StudioTests(unittest.TestCase):
         s.toggle_visibility(1, 12, 14)
         self.assertIn("Reset practice test", s.preview(1).read_text(encoding="utf-8"))
 
+    def test_day16_initials_keep_third_and_fourth_choices_with_answer(self):
+        doc = Document()
+        doc.add_heading("Analytical questions", 1)
+        for _ in range(414):
+            doc.add_paragraph()
+        lines = ["Question 1", "Choose the third name.", "A. H. N. Kunzru", "B. K. M. Panikkar",
+                 "C. Syed Fazl Ali", "D. R. K. Example", "Correct answer: C", "Explanation: Third entry."]
+        for line in lines:
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        data, errors, warnings = extract(self.day.read_bytes(), 16, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)[-8:]
+        group = items[0]["questionGroup"]
+        self.assertEqual(group["sourceBlockRefs"], [f"d16-b{i}" for i in range(416, 424)])
+        self.assertEqual(group["answerStatus"], "explicit")
+        self.assertEqual([b["text"] for b in items], lines)
+        self.assertEqual([b["readingRole"] for b in items],
+                         ["prompt", "prompt", "option", "option", "option", "option", "answer", "explanation"])
+        self.assertFalse(any("answer" in w or "option" in w for w in warnings))
+
     def test_initials_in_choices_and_standalone_names(self):
         choices = ["A. M. A. Vellodi", "B. J. N. Chaudhuri", "C. Another name", "D. K. V. Ranga Reddy"]
         for prompt, rows in (("MCQ 1. Choose.", choices), ("Question 1. Choose.", ["\n".join(choices)]),
