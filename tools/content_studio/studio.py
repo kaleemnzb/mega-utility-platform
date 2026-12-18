@@ -7,7 +7,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from tkinter.scrolledtext import ScrolledText
 
-from enrichment import apply_reviews, export_questions, load_proposals, validate_proposal
+from enrichment import apply_batch, export_batch, export_questions, load_batch, validate_proposal
 from extract import RULES
 from workspace import ROOT, Session, blocks
 
@@ -40,6 +40,15 @@ class WarningReview(simpledialog.Dialog):
         self.result = True
 
 
+def review_text(entries):
+    lines = []
+    for ref, value in entries:
+        if isinstance(value, list):
+            value = "\n".join(" | ".join(row) for row in value)
+        lines.append(f"{ref}   {value}")
+    return "\n".join(lines)
+
+
 class AnswerReview(simpledialog.Dialog):
     def __init__(self, parent, bundle, ident, proposal):
         self.bundle, self.ident, self.proposal = bundle, ident, proposal
@@ -53,10 +62,7 @@ class AnswerReview(simpledialog.Dialog):
         for title, values in (("Question and options", question["context"]),
                               ("Supporting notes", {r: notes[r] for r in self.proposal["evidenceRefs"]})):
             context.insert("end", title + "\n")
-            for ref, value in values.items():
-                if isinstance(value, list):
-                    value = "\n".join(" | ".join(row) for row in value)
-                context.insert("end", f"{ref}   {value}\n\n")
+            context.insert("end", review_text(values.items()) + "\n\n")
         context.configure(state="disabled")
         self.fields = {}
         for key, title, height in (("answer", "Option ID" if question["options"] else "Answer", 2),
@@ -75,7 +81,7 @@ class AnswerReview(simpledialog.Dialog):
     def buttonbox(self):
         row = ttk.Frame(self)
         row.pack(pady=8)
-        for label, command in (("Accept edited answer", self.ok), ("Reject", self.reject),
+        for label, command in (("Select edited answer", self.ok), ("Reject", self.reject),
                                ("Leave unresolved", self.cancel)):
             ttk.Button(row, text=label, command=command).pack(side="left", padx=4)
         self.bind("<Escape>", self.cancel)
@@ -96,6 +102,141 @@ class AnswerReview(simpledialog.Dialog):
             messagebox.showerror("Invalid proposal", str(exc), parent=self)
             return False
         self.result = edited
+        return True
+
+
+class BulkReview(simpledialog.Dialog):
+    """The highlighted row controls inspection. Only explicitly marked rows are accepted."""
+
+    def __init__(self, parent, batches):
+        self.batches = batches
+        self.rows = {(n, ident): proposal for n, (_, pending) in sorted(batches.items())
+                     for ident, proposal in pending.items()}
+        self.states = dict.fromkeys(self.rows, "Pending")
+        super().__init__(parent, title="Review recovered answers • Private drafts")
+
+    def body(self, frame):
+        self.confirm = tk.BooleanVar(self)
+        self.summary = tk.StringVar(self)
+        self.keys = list(self.rows)
+        ttk.Label(frame, textvariable=self.summary).pack(anchor="w", pady=4)
+        grid = ttk.Frame(frame)
+        grid.pack(fill="both", expand=True)
+        columns = ("State", "Day", "Question", "Answer", "Explanation", "Evidence")
+        self.table = ttk.Treeview(grid, columns=columns, show="headings", selectmode="browse", height=9)
+        for col, width in zip(columns, (84, 48, 248, 125, 206, 215)):
+            self.table.heading(col, text=col)
+            self.table.column(col, width=width, minwidth=45)
+        scroll = ttk.Scrollbar(grid, command=self.table.yview)
+        self.table.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.table.pack(fill="both", expand=True)
+        for i, key in enumerate(self.keys):
+            self.table.insert("", "end", iid=str(i), values=self.cells(key))
+        self.detail = ScrolledText(frame, width=85, height=11, wrap="word")
+        self.detail.pack(fill="both", expand=True, pady=6)
+        self.table.bind("<<TreeviewSelect>>", self.inspect)
+        self.table.bind("<space>", lambda event: self.toggle())
+        self.table.bind("<ButtonRelease-1>", self.click_state)
+        self.table.bind("<Double-1>", lambda event: self.edit() if self.table.identify_column(event.x) != "#1" else None)
+        self.table.selection_set("0")
+        self.table.focus("0")
+        bar = ttk.Frame(frame)
+        bar.pack(fill="x")
+        for label, action in (("Select / clear", self.toggle), ("Select All", self.select_all),
+                              ("Clear selection", self.clear), ("Edit / review individually", self.edit),
+                              ("Reject", lambda: self.mark("Rejected")), ("Defer", lambda: self.mark("Deferred"))):
+            ttk.Button(bar, text=label, command=action).pack(side="left", padx=2)
+        ttk.Checkbutton(frame, variable=self.confirm,
+                        text="I reviewed the cited evidence for every selected answer and explanation.").pack(
+                            anchor="w", pady=6)
+        self.refresh()
+        return self.table
+
+    def values(self, key):
+        day, ident = key
+        proposal = self.rows[key]
+        bundle = self.batches[day][0]
+        question = bundle["questions"][ident]
+
+        return (self.states[key], day, review_text(question["context"].items()), proposal["answer"],
+                proposal["explanation"], review_text((r, bundle["notes"][r]) for r in proposal["evidenceRefs"]))
+
+    def cells(self, key):
+        return [" ".join(str(value).split()) for value in self.values(key)]
+
+    def current(self):
+        return self.keys[int(self.table.selection()[0])]
+
+    def inspect(self, event=None):
+        if not self.table.selection():
+            return
+        state, day, question, answer, explanation, evidence = self.values(self.current())
+        self.detail.configure(state="normal")
+        self.detail.delete("1.0", "end")
+        self.detail.insert("1.0", f"Day {day} • {state}\n{question}\n\nProposed answer   {answer}\n"
+                           f"{explanation}\n\nSupporting evidence\n{evidence}")
+        self.detail.configure(state="disabled")
+
+    def refresh(self):
+        self.confirm.set(False)
+        counts = list(self.states.values())
+        self.summary.set(f"{len(counts)} proposals   •   {counts.count('Selected')} selected   •   "
+                         f"{counts.count('Rejected')} rejected   •   {counts.count('Deferred')} deferred")
+        self.inspect()
+
+    def mark(self, state):
+        self.states[self.current()] = state
+        self.table.item(self.table.selection()[0], values=self.cells(self.current()))
+        self.refresh()
+
+    def click_state(self, event):
+        row = self.table.identify_row(event.y)
+        if row and self.table.identify_column(event.x) == "#1":
+            self.table.selection_set(row)
+            self.toggle()
+
+    def toggle(self):
+        self.mark("Pending" if self.states[self.current()] == "Selected" else "Selected")
+
+    def select_all(self):
+        self.replace_state("Pending", "Selected")
+
+    def clear(self):
+        self.replace_state("Selected", "Pending")
+
+    def replace_state(self, old, new):
+        for i, key in enumerate(self.keys):
+            if self.states[key] == old:
+                self.states[key] = new
+                self.table.set(str(i), "State", new)
+        self.refresh()
+
+    def edit(self):
+        day, ident = key = self.current()
+        result = AnswerReview(self, self.batches[day][0], ident, self.rows[key]).result
+        if result:
+            self.rows[key] = result
+            self.mark("Selected")
+        else:
+            self.mark("Rejected" if result is False else "Deferred")
+
+    def buttonbox(self):
+        row = ttk.Frame(self)
+        row.pack(pady=6)
+        ttk.Button(row, text="Accept Selected Verified Answers", command=self.ok).pack(side="left", padx=4)
+        ttk.Button(row, text="Cancel", command=self.cancel).pack(side="left")
+        self.bind("<Escape>", self.cancel)
+
+    def validate(self):
+        if "Selected" in self.states.values() and not self.confirm.get():
+            messagebox.showwarning("Evidence required", "Confirm the evidence for all selected answers.", parent=self)
+            return False
+        decisions = {}
+        for (day, ident), state in self.states.items():
+            if state in ("Selected", "Rejected"):
+                decisions.setdefault(day, {})[ident] = self.rows[day, ident] if state == "Selected" else None
+        self.result = decisions, self.confirm.get()
         return True
 
 
@@ -146,6 +287,7 @@ class Studio(tk.Tk):
         recovery = self.row()
         ttk.Label(recovery, text="Answer recovery").pack(side="left", padx=4)
         self.button(recovery, "Export questions", self.export_recovery)
+        self.button(recovery, "Export all days (ZIP)", self.export_all)
         self.button(recovery, "Import and review…", self.import_recovery)
         bottom = self.row()
         bottom.pack_configure(side="bottom", pady=12)
@@ -277,22 +419,40 @@ class Studio(tk.Tk):
         path = export_questions(self.session, self.day())
         messagebox.showinfo("Private recovery file", f"Fill only supported proposals in a copy of\n{path}")
 
+    def export_all(self):
+        path, failures = export_batch(self.session)
+        report = [f"Private ZIP saved at {path}"]
+        report.extend(f"Skipped day {day} — {reason}" for day, reason in failures.items())
+        self.show("\n".join(report))
+        self.status.set(f"Exported {len(self.session.drafts)-len(failures)} days. {len(failures)} skipped.")
+
     def import_recovery(self):
-        n, s = self.day(), self.session
-        path = filedialog.askopenfilename(initialdir=s.folder, filetypes=[("Recovery JSON", "*.json")])
-        if not path:
+        s = self.session
+        paths = filedialog.askopenfilenames(initialdir=s.folder, filetypes=[
+            ("Recovery files", "*.json *.zip"), ("JSON", "*.json"), ("ZIP", "*.zip")])
+        if not paths:
             return
-        bundle, pending = load_proposals(s, n, Path(path))
-        decisions = {}
-        for ident, proposal in pending.items():
-            result = AnswerReview(self, bundle, ident, proposal).result
-            if result is not None:
-                decisions[ident] = result or None
-        count = apply_reviews(s, n, bundle, decisions) if decisions else 0
-        if count:
-            self.tree.set(str(n), "state", "Review")
-            self.review()
-        self.status.set(f"Day {n} • {count} answers incorporated. {len(bundle['questions'])-count} unresolved.")
+        batches, failures = load_batch(s, map(Path, paths))
+        if failures:
+            self.show("\n".join(failures))
+            messagebox.showwarning("Skipped files", "\n".join(failures[:5]) + "\nSee the report for all errors.")
+        if not any(pending for _, pending in batches.values()):
+            self.status.set("No completed proposals to review.")
+            return
+        result = BulkReview(self, batches).result
+        if result is None:
+            return
+        decisions, confirmed = result
+        counts, errors = apply_batch(s, batches, decisions, confirmed=confirmed)
+        report = failures + errors
+        for day, (bundle, _) in sorted(batches.items()):
+            count = counts.get(day, 0)
+            if count:
+                self.tree.set(str(day), "state", "Review")
+            report.append(f"Day {day} • {count} incorporated • {len(bundle['questions'])-count} unresolved")
+        self.show("\n".join(report))
+        self.status.set(f"{sum(counts.values())} answers incorporated. {len(failures)+len(errors)} errors. "
+                        "Review changed previews before approving days.")
 
     def visibility(self):
         day = self.day()

@@ -4,10 +4,11 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from zipfile import ZipFile
 
 from docx import Document
 
-from enrichment import apply_reviews, export_questions, load_proposals, packet
+from enrichment import apply_batch, apply_reviews, export_batch, export_questions, load_batch, load_proposals, packet
 from workspace import ROOT, Session, blocks, write
 
 
@@ -35,6 +36,122 @@ class RecoveryTests(unittest.TestCase):
         self.path = export_questions(self.s, 19)
         self.bundle = json.loads(self.path.read_bytes())
         self.proposal = dict(self.bundle["proposals"]["d19-b6"], answer="B", explanation="Eight bits.", evidenceRefs=["d19-b2", "d19-b3"])
+
+    def paired_days(self):
+        root = self.source.parent
+        other = root / "Day 20.docx"
+        other.write_bytes(self.original)
+        s = Session(self.s.config, 20, [self.source, other], root)
+        for day in (19, 20):
+            s.process(day)
+            s.approve(day, acknowledged=s.issues[day][1])
+        path, errors = export_batch(s)
+        self.assertFalse(errors)
+        with ZipFile(path) as archive:
+            self.assertEqual(archive.namelist(), ["recovery-day-19.json", "recovery-day-20.json"])
+            packets = [json.loads(archive.read(name)) for name in archive.namelist()]
+        for bundle in packets:
+            day = bundle["day"]
+            bundle["proposals"][f"d{day}-b6"].update(answer="B", explanation="Eight bits.",
+                                                   evidenceRefs=[f"d{day}-b2"])
+        return s, packets
+
+    def test_zip_validation_and_duplicate_day_isolation(self):
+        s, packets = self.paired_days()
+        path = s.folder / "completed.zip"
+        broken = deepcopy(packets[1])
+        broken["proposals"]["d20-b6"]["evidenceRefs"] = ["d19-b2"]
+        with ZipFile(path, "w") as archive:
+            archive.writestr("nested/one.json", json.dumps(packets[0]))
+            archive.writestr("two.json", json.dumps(broken))
+            archive.writestr("unreadable.json", "{")
+        batches, failures = load_batch(s, [path])
+        self.assertEqual(list(batches), [19])
+        self.assertEqual(len(failures), 2)
+        self.assertEqual(set(s.approvals), {19, 20})
+        with ZipFile(path, "a") as archive:
+            archive.writestr("duplicate.json", json.dumps(packets[0]))
+        batches, failures = load_batch(s, [path])
+        self.assertFalse(batches)
+        self.assertEqual(len(failures), 3)
+        (s.folder / "day-20.docx").write_bytes(b"changed")
+        partial, errors = export_batch(s)
+        self.assertEqual(list(errors), [20])
+        with ZipFile(partial) as archive:
+            self.assertEqual(archive.namelist(), ["recovery-day-19.json"])
+
+    def test_batch_confirmation_edits_and_stale_day(self):
+        s, packets = self.paired_days()
+        paths = [s.folder / f"day-{b['day']}.json" for b in packets]
+        for path, bundle in zip(paths, packets):
+            write(path, bundle)
+        batches, errors = load_batch(s, paths)
+        self.assertFalse(errors)
+        decisions = {n: deepcopy(proposals) for n, (_, proposals) in batches.items()}
+        decisions[19]["d19-b6"]["explanation"] = "Reviewed explanation."
+        with self.assertRaises(ValueError):
+            apply_batch(s, batches, decisions)
+        self.assertEqual(set(s.approvals), {19, 20})
+        bad = deepcopy(decisions[19])
+        bad["d19-b6"]["evidenceRefs"] = ["d19-b3"]
+        self.assertTrue(apply_batch(s, batches, {19: bad}, confirmed=True)[1])
+        self.assertTrue(apply_batch(s, batches, {19: {"d19-b15": None}}, confirmed=True)[1])
+        self.assertIn(19, s.approvals)
+        s.assign(20, 2, 2, "practice-recall")
+        before = deepcopy(s.drafts[20])
+        counts, errors = apply_batch(s, batches, decisions, confirmed=True)
+        self.assertEqual(counts, {19: 1})
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(before, s.drafts[20])
+        self.assertNotIn(19, s.approvals)
+        self.assertIn("Reviewed explanation.", s.preview(19).read_text(encoding="utf-8"))
+        self.assertEqual(self.original, self.source.read_bytes())
+
+    def test_bulk_table_selection_and_confirmation(self):
+        import tkinter as tk
+        from unittest.mock import patch
+        from studio import BulkReview
+
+        try:
+            root = tk.Tk()
+        except tk.TclError:
+            self.skipTest("Tk display required")
+        self.addCleanup(root.destroy)
+        proposals = self.bundle["proposals"]
+        proposals["d19-b6"] = self.proposal
+        for ident in ("d19-b15", "d19-b16"):
+            proposals[ident].update(answer="Eight bits", explanation="Definition", evidenceRefs=["d19-b2"])
+        write(self.path, self.bundle)
+        batches, errors = load_batch(self.s, [self.path])
+        self.assertFalse(errors)
+        with patch("tkinter.simpledialog.Dialog.wait_window"):
+            dialog = BulkReview(root, batches)
+        self.assertIn("Eight bits", dialog.detail.get("1.0", "end"))
+        dialog.mark("Rejected")
+        dialog.table.selection_set("1")
+        dialog.mark("Deferred")
+        dialog.select_all()
+        self.assertEqual(list(dialog.states.values()), ["Rejected", "Deferred", "Selected"])
+        with patch("studio.messagebox.showwarning"):
+            self.assertFalse(dialog.validate())
+        dialog.confirm.set(True)
+        dialog.clear()
+        self.assertFalse(dialog.confirm.get())
+        dialog.table.selection_set("2")
+        dialog.toggle()
+        dialog.confirm.set(True)
+        with patch("studio.AnswerReview") as editor:
+            editor.return_value.result = dict(proposals["d19-b16"], explanation="Edited.")
+            dialog.edit()
+        self.assertFalse(dialog.confirm.get())
+        dialog.confirm.set(True)
+        self.assertTrue(dialog.validate())
+        decisions, confirmed = dialog.result
+        self.assertTrue(confirmed)
+        self.assertIsNone(decisions[19]["d19-b6"])
+        self.assertNotIn("d19-b15", decisions[19])
+        self.assertEqual(decisions[19]["d19-b16"]["explanation"], "Edited.")
+        dialog.cancel()
 
     def test_review_and_render(self):
         s = self.s
