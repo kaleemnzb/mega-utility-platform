@@ -7,6 +7,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from tkinter.scrolledtext import ScrolledText
 
+from enrichment import apply_reviews, export_questions, load_proposals, validate_proposal
 from extract import RULES
 from workspace import ROOT, Session, blocks
 
@@ -37,6 +38,65 @@ class WarningReview(simpledialog.Dialog):
 
     def apply(self):
         self.result = True
+
+
+class AnswerReview(simpledialog.Dialog):
+    def __init__(self, parent, bundle, ident, proposal):
+        self.bundle, self.ident, self.proposal = bundle, ident, proposal
+        super().__init__(parent, title=f"Day {bundle['day']} • Review {ident}")
+
+    def body(self, frame):
+        question = self.bundle["questions"][self.ident]
+        notes = self.bundle["notes"]
+        context = ScrolledText(frame, width=84, height=15, wrap="word")
+        context.pack(fill="both", expand=True)
+        for title, values in (("Question and options", question["context"]),
+                              ("Supporting notes", {r: notes[r] for r in self.proposal["evidenceRefs"]})):
+            context.insert("end", title + "\n")
+            for ref, value in values.items():
+                if isinstance(value, list):
+                    value = "\n".join(" | ".join(row) for row in value)
+                context.insert("end", f"{ref}   {value}\n\n")
+        context.configure(state="disabled")
+        self.fields = {}
+        for key, title, height in (("answer", "Option ID" if question["options"] else "Answer", 2),
+                                   ("explanation", "Explanation", 4)):
+            ttk.Label(frame, text=title).pack(anchor="w")
+            box = ScrolledText(frame, width=84, height=height, wrap="word")
+            box.pack(fill="x")
+            box.insert("1.0", self.proposal[key])
+            self.fields[key] = box
+        self.confirm = tk.BooleanVar(self)
+        ttk.Checkbutton(frame, variable=self.confirm,
+                        text="I verified that the cited notes support this answer and explanation.").pack(anchor="w")
+        for box in self.fields.values():
+            box.bind("<KeyRelease>", lambda event: self.confirm.set(False))
+
+    def buttonbox(self):
+        row = ttk.Frame(self)
+        row.pack(pady=8)
+        for label, command in (("Accept edited answer", self.ok), ("Reject", self.reject),
+                               ("Leave unresolved", self.cancel)):
+            ttk.Button(row, text=label, command=command).pack(side="left", padx=4)
+        self.bind("<Escape>", self.cancel)
+
+    def reject(self):
+        self.result = False
+        self.cancel()
+
+    def validate(self):
+        if not self.confirm.get():
+            messagebox.showwarning("Evidence required", "Verify the cited notes or leave unresolved.", parent=self)
+            return False
+        edited = dict(self.proposal)
+        edited.update({key: box.get("1.0", "end-1c").strip() for key, box in self.fields.items()})
+        try:
+            validate_proposal(self.bundle, self.ident, edited)
+        except ValueError as exc:
+            messagebox.showerror("Invalid proposal", str(exc), parent=self)
+            return False
+        self.result = edited
+        return True
 
 
 class Studio(tk.Tk):
@@ -83,6 +143,10 @@ class Studio(tk.Tk):
                               ("Preview", lambda: open_file(self.session.preview(self.day()))),
                               ("Assign section", self.assign), ("Show/hide", self.visibility)]:
             self.button(bar, label, action)
+        recovery = self.row()
+        ttk.Label(recovery, text="Answer recovery").pack(side="left", padx=4)
+        self.button(recovery, "Export questions", self.export_recovery)
+        self.button(recovery, "Import and review…", self.import_recovery)
         bottom = self.row()
         bottom.pack_configure(side="bottom", pady=12)
         for label, action in [("Approve day", lambda: self.decide(False)), ("Reject day", self.reject),
@@ -208,6 +272,27 @@ class Studio(tk.Tk):
             self.show("\n".join([s.files[n][0][0], d.get("title", ""), str(d.get("inventory", "")),
                 *[f'{v["title"]}: {len(v["blockRefs"])} references' for v in d.get("tabs", {}).values()],
                 *["BLOCKED   "+x for x in s.errors+errors], *["Review   "+x for x in warnings]]))
+
+    def export_recovery(self):
+        path = export_questions(self.session, self.day())
+        messagebox.showinfo("Private recovery file", f"Fill only supported proposals in a copy of\n{path}")
+
+    def import_recovery(self):
+        n, s = self.day(), self.session
+        path = filedialog.askopenfilename(initialdir=s.folder, filetypes=[("Recovery JSON", "*.json")])
+        if not path:
+            return
+        bundle, pending = load_proposals(s, n, Path(path))
+        decisions = {}
+        for ident, proposal in pending.items():
+            result = AnswerReview(self, bundle, ident, proposal).result
+            if result is not None:
+                decisions[ident] = result or None
+        count = apply_reviews(s, n, bundle, decisions) if decisions else 0
+        if count:
+            self.tree.set(str(n), "state", "Review")
+            self.review()
+        self.status.set(f"Day {n} • {count} answers incorporated. {len(bundle['questions'])-count} unresolved.")
 
     def visibility(self):
         day = self.day()

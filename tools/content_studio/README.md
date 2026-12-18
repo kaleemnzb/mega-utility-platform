@@ -44,3 +44,19 @@ A programme can use the existing config extensions object to set `extensions.rea
 The private report separates recommended hides from uncertain matches. Review each range in **Extracted** against the source. Use **Show/hide** with a block number or a range such as 12-15 to reverse a group with uniform visibility. Uncertain references remain visible. The existing day review confirms the proposed groups together. Changes clear approval. A report records initial recommendations, while the private draft records current visibility.
 
 Under config extensions.reading, listIntroductions accepts additional literal lead-in phrases in any language. Short parallel phrases after a colon can form a list without a configured phrase. Optional emphasizeDates (four-digit years), emphasizeDefinitions (short labels before colons) and keyTerms (literal phrases) default to off or empty. At most one short configured match is emphasized in an eligible paragraph without usable source emphasis. Reimport after changing these settings.
+
+## Recover missing answers offline
+
+Process a day and select **Export questions**. Studio writes a new private UTF-8 JSON file beside the draft. Keep this file and any copies private. It includes the programme, day, Word and draft hashes, unanswered question groups, options with their original block IDs, and same-day notes and tables. Hidden blocks, cleaning candidates and question groups are excluded from the notes. Conflicting groups and ambiguous option sets are listed for review only.
+
+Edit a copy in a local JSON editor. Under `proposals`, fill only the following fields of a supported question. Leave all other fields, hashes and source text unchanged.
+
+- `answer` contains one exact uppercase option ID for an MCQ or the written response for a descriptive question.
+- `explanation` contains the plain-text justification in the study language.
+- `evidenceRefs` lists exact IDs from `notes`, for example `["d19-b12", "d19-b24"]`.
+
+Leave unsupported entries blank or remove them from `proposals`. Use **Import and review…** for the same processed day. Studio checks identities and references against the current private source and draft. The reviewer must decide whether the cited passages actually establish the answer. Compare the displayed notes, edit the response if necessary, and confirm support before accepting. Reject unsupported proposals or leave them unresolved. To change citations, edit the JSON copy and import again.
+
+Decisions are applied together after the last dialog. Accepted responses become ordinary answer and explanation paragraphs and clear day approval. Review the updated preview and current warnings before approving again. The extraction report remains a record of the original import. Private recovery-review files record the decisions. Export a fresh packet after any draft change. Reprocessing rebuilds the draft from Word and discards incorporated responses. Nothing is sent to an external service.
+
+Run the recovery tests with `python -B -m unittest test_enrichment`.
