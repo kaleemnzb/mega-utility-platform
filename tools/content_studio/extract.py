@@ -25,9 +25,12 @@ RULES = {
     "practice-recall": r"memory links?|mnemonics?|practice (?:and )?recall|recall exercises?",
     "mock-test": r"\bmock test\b",
 }
-QUESTION = re.compile(r"(?i)^\s*(?:(?:mcq|q(?:uestion)?)\s*[.:#-]?\s*\d+\b|q\s*:)")
-ANSWER = re.compile(r"(?i)^\s*(?:(?:correct|model)\s+)?(?:ans(?:wer)?|उत्तर)\s*[:：.–-]\s*")
-OPTION = re.compile(r"(?i)^\s*\(?[a-h][.):]")
+QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|q\s*:)")
+ANSWER = re.compile(r"(?i)^\s*(?:(?:correct|model)[\s-]+)?(?:ans(?:wer)?|उत्तर)\s*[:：.–—-]\s*")
+OPTION = re.compile(r"(?i)^\s*\(?([a-h])[.):]")
+VERDICT = re.compile(r"(?i)^\s*\(?([a-h])\s*[.):–—-]\s*(incorrect|correct)(?=\s*[:：.–—-]|$)")
+LABEL_ONLY = re.compile(r"(?i)^(?:practice\s+question|question|mcq|q)\s*\d+[.:]?(?:\s*[-–—]\s*group\s+\d+\s+level)?$")
+TASK = re.compile(r"(?i)^\d+[.)]\s+(?:name|list|define|describe|explain|compare|identify|discuss|choose|select|evaluate|state|give|why|how|what|which)\b")
 EXPLANATION = re.compile(r"(?i)^\s*(?:explanation|solution|व्याख्या)\b")
 
 
@@ -478,7 +481,7 @@ def sections(blocks, rules, tabs, default, warnings):
     for i, b in enumerate(blocks):
         text = b.get("text", "").strip()
         if (not text or "metadata" in b["source"] or QUESTION.match(text) or ANSWER.match(text)
-                or EXPLANATION.match(text) or re.match(r"(?i)^[a-h]\s*[-–—]\s*(?:in)?correct", text)):
+                or EXPLANATION.match(text) or VERDICT.match(text)):
             continue
         normalized = " ".join(re.sub(r"[^\w\s]+", " ", text.casefold()).split())
         part = re.match(r"part\s*(\d+|[ivx]+)\b", normalized)
@@ -510,38 +513,86 @@ def sections(blocks, rules, tabs, default, warnings):
     return headings
 
 
-def group_question(items, tab, tabs, warnings):
+def group_question(items, tab, tabs, warnings, assessment):
     if not items:
         return
     first = items[0]
     ident = first["id"]
-    options = set()
-    answered = False
+    first["readingRole"] = "prompt"
+    options, correct, incorrect = set(), set(), set()
     explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
+    stem_pending = LABEL_ONLY.fullmatch(first["text"].strip())
+    answer = None
+    keys = set()
+    contextual = explained = False
     for b in items[1:]:
         text = b.get("text", "").strip()
+        b["readingRole"] = "explanation"
         if ANSWER.match(text):
-            if answered:
+            if answer:
                 warnings.add(f'{b["id"]}: repeated answer')
-            answered = bool(ANSWER.sub("", text).strip())
-            key = re.match(r"\s*\(?([a-h])\b", ANSWER.sub("", text), re.I)
-            if key and options and key[1].lower() not in options:
-                warnings.add(f'{b["id"]}: answer outside options')
-        elif OPTION.match(text) and not answered:
-            option = text.lstrip("(")[0].lower()
-            if option in options:
-                warnings.add(f'{b["id"]}: repeated option')
-            options.add(option)
-        elif (not explicit_mcq and not options and tab == "analytical-questions"
-              and not EXPLANATION.match(text) and not REMNANT.search(text)
+            value = ANSWER.sub("", text).strip()
+            b["readingRole"] = "answer"
+            if value:
+                answer = b["id"]
+                match = re.match(r"(?i)(?:option\s+)?\(?([a-h])\b", value)
+                if match and options:
+                    key = match[1].lower()
+                    keys.add(key)
+                    if key not in options:
+                        warnings.add(f'{answer}: answer outside options')
+            else:
+                warnings.add(f'{b["id"]}: empty answer label')
+        elif VERDICT.match(text):
+            for line in text.splitlines():
+                verdict = VERDICT.match(line)
+                if verdict:
+                    (correct if verdict[2].lower() == "correct" else incorrect).add(verdict[1].lower())
+            explained = True
+        elif OPTION.match(text) and not answer:
+            # A Word soft break separates choices without creating another source block.
+            b["readingRole"] = "option"
+            for line in text.splitlines():
+                choice = OPTION.match(line)
+                if not choice or VERDICT.match(line):
+                    continue
+                option = choice[1].lower()
+                if option in options:
+                    warnings.add(f'{b["id"]}: repeated option')
+                options.add(option)
+        elif EXPLANATION.match(text):
+            explained = True
+        elif stem_pending and not options and not answer:
+            b["readingRole"] = "prompt"
+        elif (not explicit_mcq and not options and not answer and not explained and not assessment
+              and tab == "analytical-questions" and not REMNANT.search(text)
               and (text or b["type"] == "table")):
-            answered = True
-    mcq = explicit_mcq or bool(options)
+            contextual = True
+        stem_pending = False
+    mcq = explicit_mcq or bool(options or correct or incorrect)
     if mcq and len(options) < 2:
         warnings.add(f"{ident}: incomplete MCQ options")
-    if not answered:
+    conflict = (len(correct | keys) > 1 or (correct | keys) & incorrect
+                or (correct | incorrect) - options)
+    if conflict:
+        status = "conflicting"
+        warnings.add(f"{ident}: review inconsistent option explanations or answer")
+    elif answer:
+        status = "explicit"
+    elif correct:
+        status = "explicit-verdict"
+    elif contextual and not mcq:
+        status = "unlabelled-response"
+    elif explained:
+        status = "explanation-only"
+        warnings.add(f"{ident}: explanation without explicit answer; review without inferring a key")
+    elif assessment:
+        status = "self-assessment"
+        warnings.add(f"{ident}: self-assessment without answer; confirm intentional omission")
+    else:
+        status = "missing"
         warnings.add(f"{ident}: no answer identified")
-    first["questionGroup"] = dict(questionType="mcq" if mcq else "question",
+    first["questionGroup"] = dict(questionType="mcq" if mcq else "question", answerStatus=status,
                                   sourceBlockRefs=[b["id"] for b in items])
     if mcq and "mcq-practice" in tabs and tab != "mock-test":
         for b in items:
@@ -576,11 +627,17 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
         styled = b["type"] == "heading" or any(f["bold"] and f["text"].strip() == text
                                               for f in b.get("formatting", []))
         numbered_prompt = (text.endswith("?") or ANSWER.match(following) or OPTION.match(following)
-                           or active == "analytical-questions" and (not styled or text.endswith(".")))
-        is_question = explicit or (i not in headings and numbered and active in QUESTION_TABS and numbered_prompt)
+                           or active == "analytical-questions" and TASK.match(text))
+        is_question = explicit or (i not in headings and numbered and b["type"] != "heading"
+                                   and active != "revision-points" and numbered_prompt
+                                   and (active in QUESTION_TABS or ANSWER.match(following)
+                                        or text.endswith("?") and OPTION.match(following)))
         option = pending and OPTION.match(text) and (active in {"mcq-practice", "mock-test"}
                  or pending[0]["text"].strip().lower().startswith("mcq")
+                 or any(OPTION.match(line) for line in text.splitlines()[1:])
                  or OPTION.match(following) or any(OPTION.match(x.get("text", "")) for x in pending[1:]))
+        if pending and VERDICT.match(text):
+            option = True
         if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):
             headings.pop(i, None)
         subhead = not is_question and not option and (
@@ -598,13 +655,13 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
             if not (is_question or ANSWER.match(text) or EXPLANATION.match(text)):
                 boundary = True
         if boundary:
-            group_question(pending, active, tabs, warnings)
+            group_question(pending, active, tabs, warnings, assessment)
             pending = []
         part = None
         if i in headings:
             part, matches = headings[i]
             active = matches[0] if matches else default
-            assessment = "self-assessment" in text.lower()
+            assessment = bool(re.search(r"(?i)\bself[- ]assessment\b", text))
             b["type"] = "heading"
         elif subhead and b["type"] == "paragraph":
             b["type"] = "heading"
@@ -624,9 +681,9 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
             pending = [b]
         elif pending:
             pending.append(b)
-        elif ANSWER.match(text) or EXPLANATION.match(text):
+        elif ANSWER.match(text) or EXPLANATION.match(text) or VERDICT.match(text):
             warnings.add(f"{ident}: unmatched answer or explanation")
-    group_question(pending, active, tabs, warnings)
+    group_question(pending, active, tabs, warnings, assessment)
     for b in blocks:
         for tab in b["tabs"]:
             tabs[tab]["blockRefs"].append(b["id"])

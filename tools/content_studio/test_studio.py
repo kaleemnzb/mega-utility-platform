@@ -393,6 +393,53 @@ class StudioTests(unittest.TestCase):
         self.assertTrue(any("formatting" in b for b in blocks(s.drafts[1])))
         self.assertFalse(any("formatting" in b for b in blocks(s.copy_for_render(1)[0])))
 
+    def test_multiline_choices_and_option_verdicts(self):
+        doc = Document()
+        choices = "A. One\nB. Two\nC. Three\nD. Four"
+        lines = ["High-yield MCQs", "MCQ 1. Choose.", choices, "Correct answer: B",
+                 "MCQ 2.", "Which is even?", "A. One", "B. Two", "C. Three", "D. Five",
+                 "A. Incorrect: odd.", "B. Correct: even.", "C. Incorrect: odd.", "D. Incorrect: odd.",
+                 "Practice question 3 – Group 2 level", "Explain parity.", "Model answer: Example."]
+        for text in lines:
+            doc.add_paragraph(text)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        self.assertEqual(s.issues[1], ([], []))
+        items = blocks(s.drafts[1])
+        self.assertEqual([b["text"] for b in items], lines)
+        self.assertEqual(items[2]["source"]["paragraph"], 3)
+        groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups], ["explicit", "explicit-verdict", "explicit"])
+        self.assertEqual([len(g["sourceBlockRefs"]) for g in groups], [3, 10, 3])
+        self.assertEqual([b["readingRole"] for b in items[10:14]], ["explanation"] * 4)
+        page = s.preview(1).read_text(encoding="utf-8")
+        for role, text in (("option", choices), ("answer", lines[3]), ("explanation", lines[11]),
+                           ("prompt", lines[15])):
+            self.assertIn(f'study-{role}">{text}', page)
+
+    def test_uncertain_answers_and_numbered_boundaries(self):
+        doc = Document()
+        doc.add_heading("Analytical questions", 1)
+        doc.add_heading("1. Background", 2)
+        for text in ("1. Alpha.", "2. Beta.", "Question 2", "Give one reason.",
+                     "Explanation: The evidence suggests one.", "Question 3:", "Explain.",
+                     "4. Compare.", "Model answer: Different.", "5. Choose?", "A. One\nA. Again",
+                     "Answer: B", "Answer: B", "A. Correct: first.", "Master revision list",
+                     "1. Review.", "2. More.", "Self-assessment", "1. Choose?", "A. One", "B. Two"):
+            doc.add_paragraph(text)
+        doc.save(self.day)
+        data, errors, warnings = extract(self.day.read_bytes(), 1, self.config)
+        self.assertFalse(errors)
+        prompts = [b for b in blocks(data) if "questionGroup" in b]
+        self.assertEqual([b["questionGroup"]["answerStatus"] for b in prompts],
+                         ["explanation-only", "missing", "explicit", "conflicting", "self-assessment"])
+        self.assertEqual([b["text"] for b in prompts],
+                         ["Question 2", "Question 3:", "4. Compare.", "5. Choose?", "1. Choose?"])
+        for issue in ("repeated option", "repeated answer", "answer outside options", "incomplete MCQ",
+                      "no answer identified", "inconsistent", "without explicit answer", "confirm intentional"):
+            self.assertTrue(any(issue in w for w in warnings), issue)
+
     def test_schedule_and_conservative_lists(self):
         doc = Document()
         for line in ("TOPICS: Data & File–Systems", "Examples:", "Alpha", "Beta", "Gamma",
