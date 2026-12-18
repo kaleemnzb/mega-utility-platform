@@ -116,28 +116,13 @@ def normalize(parts, config):
     for part in parts:
         for sub in part["subsections"]:
             items = sub["blocks"]
-            by_id = {b["id"]: b for b in items}
-            for b in items:
-                if "questionGroup" not in b:
-                    continue
-                answered = False
-                for ref in b["questionGroup"]["sourceBlockRefs"]:
-                    child = by_id[ref]
-                    text = child.get("text", "").strip()
-                    if child is b:
-                        role = "prompt"
-                    elif re.match(r"(?i)^(?:(?:correct|model)\s+)?(?:ans(?:wer)?|उत्तर)\s*[:：.–-]", text):
-                        role, answered = "answer", True
-                    elif not answered and re.match(r"(?i)^\(?[a-h][.):]", text):
-                        role = "option"
-                    else:
-                        role = "explanation"
-                    child["readingRole"] = role
             previous = sub.get("title") or part["title"]
             for b in items:
                 text = b.get("text", "").strip()
                 if b["type"] == "sourceSpacing":
                     continue
+                if b["type"] == "heading" and b.get("readingRole"):
+                    b["type"] = "paragraph"
                 if b["type"] == "heading":
                     if text == previous.strip():
                         b["readingRole"] = "repeat"
