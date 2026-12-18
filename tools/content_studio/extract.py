@@ -33,6 +33,8 @@ ANSWER = re.compile(
 # Initials can begin a person's name even in the middle of a question group.
 INITIALS = re.compile(r"^\s*[A-Z]\.(?:[A-Z]\.|[ \t]+[A-Z]\.(?![A-Z]\.))")
 OPTION = re.compile(rf"(?!{INITIALS.pattern})^\s*\(?([a-h])[.):]", re.I)
+# In a choice sequence the first spaced letter is the label. Keep compact names intact.
+MCQ_OPTION = re.compile(r"^\s*\(?([a-h])(?:\.(?![a-z]\.)|[):])", re.I)
 VERDICT = re.compile(r"(?i)^\s*(?:option\s+)?\(?([a-h])\s*[.):–—-]\s*(incorrect|correct)"
                      r"(?=\s*[:：.,(–—-]|\s+(?:because|as|since)\b|$)")
 LABEL_ONLY = re.compile(r"(?i)^(?:practice\s+question|question|mcq|q)\s*\d+[.:]?(?:\s*[-–—]\s*group\s+\d+\s+level)?$")
@@ -381,8 +383,9 @@ def tabular(blocks, counts, warnings):
     return result
 
 
-UI = re.compile(r"(?i)(?:bot verification|skip to (?:main )?content|open in new tab|copy link|"
-                r"retake (?:test|quiz)|submit quiz|(?:submit|reveal) all answers|reset practice test|your (?:self-assessment|quiz) score|"
+QUIZ_CONTROL = r"(?:(?:submit|reveal) all (?:[1-9]\d{0,3} )?answers|reset practice test)"
+UI = re.compile(rf"(?i)(?:{QUIZ_CONTROL}(?:\s*(?:[|•]\s*)?{QUIZ_CONTROL})*|bot verification|skip to (?:main )?content|open in new tab|copy link|"
+                r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
                 r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results|view all images|open link in new tab|back to results|next question|submit answer|try again|quiz completed)")
 REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
                       r"image results|images may be subject to copyright|stock photos?|getty images|shutterstock|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
@@ -527,6 +530,15 @@ def group_question(items, tab, tabs, warnings, assessment):
     first["readingRole"] = "prompt"
     options, correct, incorrect = set(), set(), set()
     explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
+    # Generic question labels also introduce MCQs. Look for a choice sequence
+    # before any answer or explanation, across paragraphs and Word soft breaks.
+    labels = []
+    for candidate in items[1:]:
+        value = candidate.get("text", "").strip()
+        if ANSWER.match(value) or EXPLANATION.match(value) or VERDICT.match(value):
+            break
+        labels.extend(m[1].lower() for line in value.splitlines() if (m := MCQ_OPTION.match(line)))
+    choice_pattern = MCQ_OPTION if explicit_mcq or labels[:2] == ["a", "b"] else OPTION
     stem_pending = LABEL_ONLY.fullmatch(first["text"].strip())
     answer = waiting = None
     framework = pending_framework = False
@@ -565,11 +577,11 @@ def group_question(items, tab, tabs, warnings, assessment):
                 if verdict:
                     (correct if verdict[2].lower() == "correct" else incorrect).add(verdict[1].lower())
             explained = True
-        elif OPTION.match(text) and not answer:
+        elif choice_pattern.match(text) and not answer:
             # A Word soft break separates choices without creating another source block.
             b["readingRole"] = "option"
             for line in text.splitlines():
-                choice = OPTION.match(line)
+                choice = choice_pattern.match(line)
                 if not choice or VERDICT.match(line):
                     continue
                 option = choice[1].lower()

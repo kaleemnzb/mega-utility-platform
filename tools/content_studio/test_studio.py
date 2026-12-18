@@ -493,6 +493,47 @@ class StudioTests(unittest.TestCase):
         s.toggle_visibility(1, 12, 14)
         self.assertIn("Reset practice test", s.preview(1).read_text(encoding="utf-8"))
 
+    def test_initials_in_choices_and_standalone_names(self):
+        choices = ["A. M. A. Vellodi", "B. J. N. Chaudhuri", "C. Another name", "D. K. V. Ranga Reddy"]
+        for prompt, rows in (("MCQ 1. Choose.", choices), ("Question 1. Choose.", ["\n".join(choices)]),
+                             ("Q1. Choose.", [*choices[:2], "C. N. V. Example", choices[3]])):
+            with self.subTest(prompt=prompt):
+                doc = Document()
+                lines = ["Analytical questions", "Q1. Who?", "B.V. Subba Reddy",
+                         "Q2. Who?", "B. V. Subba Reddy", "High-yield MCQs", prompt, *rows,
+                         "Correct answer: D", "A. Incorrect", "B. Incorrect", "C. Incorrect", "D. Correct",
+                         "MCQ 2. Choose.", *rows]
+                for line in lines:
+                    doc.add_paragraph(line)
+                doc.save(self.day)
+                data, errors, warnings = extract(self.day.read_bytes(), 1, self.config)
+                self.assertFalse(errors)
+                items = blocks(data)
+                self.assertEqual([b["text"] for b in items], lines)
+                groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+                self.assertEqual([g["answerStatus"] for g in groups],
+                                 ["unlabelled-response", "unlabelled-response", "explicit", "missing"])
+                self.assertEqual([b["text"] for b in items if b.get("readingRole") == "option"], rows * 2)
+                self.assertEqual(len(warnings), 1, warnings)
+                self.assertIn("no answer identified", warnings[0])
+
+    def test_numbered_and_joined_quiz_controls_require_whole_block(self):
+        doc = Document()
+        lines = ["Practice material.", "Submit all 20 answers",
+                 "Submit all 20 answersReset practice testReveal all answers",
+                 "Reveal all 20 answers | Reset practice test",
+                 "Submit all 20 answers before leaving.", "Reset practice test results are compared.",
+                 "Study the instruction: Reveal all answers"]
+        for line in lines:
+            doc.add_paragraph(line)
+        doc.save(self.day)
+        s = Session(self.config, 1, [self.day], self.root)
+        s.process(1)
+        items = blocks(s.drafts[1])
+        self.assertEqual([b["text"] for b in items if not b.get("studentFacing", True)], lines[1:4])
+        s.toggle_visibility(1, 2, 4)
+        self.assertTrue(all(b.get("studentFacing", True) for b in items))
+
     def test_schedule_and_conservative_lists(self):
         doc = Document()
         for line in ("TOPICS: Data & File–Systems", "Examples:", "Alpha", "Beta", "Gamma",
