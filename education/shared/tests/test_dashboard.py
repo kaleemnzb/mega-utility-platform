@@ -47,8 +47,16 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("/education/dyeo/content/day-01.json", page)
         self.assertNotIn("day-02.json", page)
 
+    def test_telangana_publication(self):
+        folder = "telangana-history-geography"
+        config = programme(folder)
+        self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 46)))
+        self.assertEqual(len(config["navigation"]["studyTabs"]), 7)
+        self.assertEqual(render_dashboard(config, EDUCATION.parent).encode(),
+                         (EDUCATION / folder / "index.html").read_bytes())
+
     def test_planned_programmes(self):
-        for folder in ("hindi-sahitya", "computer-science", "telangana-history-geography"):
+        for folder in ("hindi-sahitya", "computer-science"):
             with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, "active"):
                 render_dashboard(programme(folder), EDUCATION.parent)
 

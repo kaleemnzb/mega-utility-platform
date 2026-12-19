@@ -60,7 +60,11 @@ for (const config of programmes.values()) {
   assert.equal(config.contentModel, "day-based");
   assert.equal(config.contentSchemaVersion, "2.0");
   assert.equal(config.navigation.mode, "days");
-  if (config.id !== "dyeo") {
+  if (config.id === "telangana-studies") {
+    assert.equal(config.publicationStatus, "active");
+    assert.equal(config.navigation.dayCount, 45);
+    assert.deepEqual(config.navigation.publishedDays, Array.from({ length: 45 }, (_, i) => i + 1));
+  } else if (config.id !== "dyeo") {
     assert.equal(config.publicationStatus, "planned");
     assert.deepEqual(config.navigation.publishedDays, []);
   }
