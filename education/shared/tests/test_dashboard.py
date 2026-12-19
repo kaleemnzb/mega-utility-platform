@@ -47,6 +47,8 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("/education/dyeo/content/day-01.json", page)
         self.assertNotIn("day-02.json", page)
         self.assertNotIn('id="gg-content-protection-js"', page)
+        self.assertNotIn("gg-sidebar-toggle", page)
+        self.assertNotIn("study-navigation.js", page)
 
     def test_telangana_publication(self):
         folder = "telangana-history-geography"
@@ -60,6 +62,14 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(page.count(marker), 1)
         self.assertNotIn('id="gg-content-protection-js"',
                          render_dashboard({**config, "contentProtection": False}, EDUCATION.parent))
+        for value in ('id="gg-sidebar-toggle"', 'id="gg-days-panel"', 'id="gg-back-to-top"',
+                      'study-navigation.js', 'Historical and Geographical Foundations',
+                      'Full-Length Mock Test and Analysis'):
+            self.assertIn(value, page)
+        original = render_dashboard({**config, "enhancedNavigation": False}, EDUCATION.parent)
+        self.assertNotIn('id="gg-sidebar-toggle"', original)
+        self.assertNotIn('id="gg-back-to-top"', original)
+        self.assertNotIn("study-navigation.js", original)
 
     def test_planned_programmes(self):
         for folder in ("hindi-sahitya", "computer-science"):
@@ -76,6 +86,20 @@ class DashboardTests(unittest.TestCase):
                           "/education/art-source/content/day-04.json", "sha256-"):
                 self.assertIn(value, page)
             self.assertNotIn("day-01/", page)
+            # New programmes inherit controls without a special config setting.
+            self.assertIn('id="gg-sidebar-toggle"', page)
+            self.assertIn('id="gg-back-to-top"', page)
+            self.assertIn('"title": "कला 4"', page)
+            self.assertIn("button.disabled=!published[day]", page)
+            # Titles must be treated only as text, even if a source contains HTML.
+            path = root / config["contentDirectory"] / "day-04.json"
+            data = json.loads(path.read_text())
+            data["title"] = "</script><script>alert(1)</script>"
+            path.write_text(json.dumps(data))
+            safe = render_dashboard(config, root)
+            self.assertNotIn(data["title"], safe)
+            self.assertIn(r"\u003c/script>", safe)
+            self.assertIn("topicLabel.textContent=title", safe)
             path = root / config["contentDirectory"] / "day-02.json"
             original = json.loads(path.read_text())
             for changes in (dict(day=4), dict(programmeId="other"), dict(parts=[]),

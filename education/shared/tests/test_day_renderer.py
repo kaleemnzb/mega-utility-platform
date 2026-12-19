@@ -90,6 +90,10 @@ class ConfiguredDayTests(unittest.TestCase):
                     self.assertEqual(page.count(marker), 1)
                 self.assertNotIn('id="gg-content-protection-js"',
                                  render_configured_day(data, {**config, "contentProtection": False}))
+                self.assertEqual(page.count('id="gg-back-to-top"'), 1)
+                self.assertEqual(page.count('study-navigation.js'), 1)
+                self.assertNotIn('id="gg-back-to-top"',
+                                 render_configured_day(data, {**config, "enhancedNavigation": False}))
                 by_id = {b["id"]: b for part in data["parts"] for sub in part["subsections"]
                          for b in sub["blocks"]}
                 for block in by_id.values():
@@ -129,6 +133,7 @@ class ConfiguredDayTests(unittest.TestCase):
                               "Master Notes", "विषय", "తెలుగు"):
                     self.assertIn(value, page)
                 self.assertNotIn("DyEO", page)
+                self.assertIn('id="gg-back-to-top"', page)
                 for change in (dict(day=1), dict(day=10), dict(programmeId="other"), dict(schemaVersion="1.0")):
                     with self.assertRaises(ValueError):
                         render_configured_day({**data, **change}, config)

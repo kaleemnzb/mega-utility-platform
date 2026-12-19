@@ -37,3 +37,7 @@ Serve the preview over HTTP at the programme path in a temporary site tree with 
 ## Optional content protection
 
 Set `"contentProtection": true` in a day-wise programme configuration to disable ordinary text selection, context menus and copying on both generated day pages and the dashboard, including dynamically rendered study sections. Editable fields, scrolling, and navigation remain usable. Regenerate the dashboard and all published day pages after changing the setting. This is a browser-level deterrent only: publicly served HTML and JSON remain accessible, and users may bypass it or take screenshots. Leave the setting absent or false to retain the original behaviour.
+
+## Enhanced study navigation
+
+New day-wise programmes automatically use the shared navigation controls. The dashboard reads each published title from the approved day JSON at generation time (no extra requests), displays it with the day number, and offers an expandable/collapsible day list. Unpublished days remain disabled. A floating Top button appears after scrolling on both dashboard and full day pages. Controls retain keyboard focus behaviour and respect reduced-motion preferences. Set `"enhancedNavigation": false` to opt out. The legacy DyEO programme defaults to its original presentation; explicitly opt in and regenerate its dashboard and days in a separate reviewed release. Regenerate pages after changing configuration; no Word reprocessing is needed.

@@ -97,6 +97,10 @@
         "archived"
       ]
     },
+    "enhancedNavigation": {
+      "type": "boolean",
+      "description": "Enable titles, collapsible day navigation and a return-to-top control. Defaults on for new day-wise programmes."
+    },
     "contentProtection": {
       "type": "boolean",
       "description": "Opt in to browser-level copy deterrence on day pages and dashboards."
