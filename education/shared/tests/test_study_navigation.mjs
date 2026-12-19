@@ -106,4 +106,4 @@ for (const dyEO of ["education/dyeo/index.html", "education/dyeo/day-01/index.ht
     const html = await readFile(resolve(root, dyEO), "utf8");
     assert.ok(!html.includes("study-navigation.js"));
 }
-console.log("PASS: all 45 actual titles, integrity hashes, day pages, copy protection, sidebar and Top event contracts; legacy DyEO HTML unchanged.");
+console.log("PASS: all 45 actual titles, integrity hashes, day pages, copy protection, sidebar and Top event contracts; legacy DyEO navigation remains opt-in.");

@@ -41,3 +41,7 @@ Set `"contentProtection": true` in a day-wise programme configuration to disable
 ## Enhanced study navigation
 
 New day-wise programmes automatically use the shared navigation controls. The dashboard reads each published title from the approved day JSON at generation time (no extra requests), displays it with the day number, and offers an expandable/collapsible day list. Unpublished days remain disabled. A floating Top button appears after scrolling on both dashboard and full day pages. Controls retain keyboard focus behaviour and respect reduced-motion preferences. Set `"enhancedNavigation": false` to opt out. The legacy DyEO programme defaults to its original presentation; explicitly opt in and regenerate its dashboard and days in a separate reviewed release. Regenerate pages after changing configuration; no Word reprocessing is needed.
+
+## Consistent site branding
+
+The shared site-brand helper defines the approved GyanGem.com tagline and stylesheet. Generated day pages render it directly; dashboards inherit it from the DyEO reference header and validate that reference. Static utility and legal page headers use the same caption and `/assets/site-brand.css`. New static pages must include the same brand name and caption. The site-wide branding regression check verifies every public HTML header; backup HTML is not a published page.

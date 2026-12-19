@@ -1,0 +1,56 @@
+/* Consistent top-navigation branding on static tools and generated study pages. */
+header .brand .brand-tag,
+header .gg-utility-brand .brand-tag {
+    display: block;
+    color: var(--muted, var(--txt2, #76685e));
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 400;
+    letter-spacing: normal;
+    white-space: normal;
+    margin-top: 3px;
+}
+header .brand .gg-brand-name { display: block; color: inherit; }
+header .brand .gg-brand-name > span { color: #b57a48; }
+header.gg-tool-header {
+    height: auto;
+    min-height: 65px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+header .gg-utility-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: var(--txt, var(--text, #493326));
+    text-decoration: none;
+}
+header .gg-utility-brand .gg-brand-name {
+    display: block;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.12;
+    font-weight: 850;
+    letter-spacing: -.4px;
+}
+header .gg-utility-brand .gg-brand-name > span { color: var(--g, var(--green, #b57a48)); }
+header.gg-tool-header .logo { min-width: 0; overflow-wrap: anywhere; }
+header.gg-tool-header .back-hub { flex: 0 0 auto; white-space: nowrap; }
+header.gg-tool-header .hpill,
+header.gg-tool-header .header-right { flex: 0 0 auto; }
+header .gg-utility-brand:focus-visible { outline: 3px solid #b57a48; outline-offset: 3px; }
+
+/* Keep the tagline visible on smaller screens, and the original tool controls usable. */
+@media (max-width: 700px) {
+    header.gg-tool-header { gap: 6px 10px; }
+    header .gg-utility-brand { flex: 1 0 100%; }
+    header.gg-tool-header .logo { flex: 1 1 160px; }
+    header .gg-utility-brand .gg-brand-name { font-size: 18px; }
+    header .brand .brand-tag,
+    header .gg-utility-brand .brand-tag { font-size: 10px; }
+    header.gg-tool-header .hpill { margin-left: 0; }
+}
+@media (max-width: 380px) {
+    header.gg-tool-header .logo { flex-basis: 130px; }
+}
