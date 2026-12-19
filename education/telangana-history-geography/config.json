@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "id": "telangana-studies",
-  "displayName": "Telangana Studies",
-  "description": "Telangana History, Telangana Movement and Telangana Geography preparation resources.",
+  "displayName": "Telangana History, Geography and Movement",
+  "description": "Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision.",
   "contentModel": "day-based",
   "language": "en",
   "baseUrl": "https://www.gyangem.com/education/telangana-history-geography/",
@@ -10,7 +10,53 @@
   "navigation": {
     "mode": "days",
     "dayRoutePattern": "day-{day:02d}/",
-    "publishedDays": [],
+    "publishedDays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
     "studyTabs": [
       {
         "id": "master-notes",
@@ -40,12 +86,13 @@
         "id": "practice-recall",
         "label": "Practice & Recall"
       }
-    ]
+    ],
+    "dayCount": 45
   },
   "seoDefaults": {
-    "title": "Telangana Studies | GyanGem",
-    "description": "Telangana Studies study resources organized by day."
+    "title": "Telangana History, Geography and Movement | GyanGem",
+    "description": "Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision."
   },
-  "publicationStatus": "planned",
+  "publicationStatus": "active",
   "contentSchemaVersion": "2.0"
 }

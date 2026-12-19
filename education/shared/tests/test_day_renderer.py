@@ -74,6 +74,32 @@ class DayOneParityTests(unittest.TestCase):
 
 
 class ConfiguredDayTests(unittest.TestCase):
+    def test_telangana_approved_days(self):
+        root = ROOT / "education/telangana-history-geography"
+        config = json.loads((root / "config.json").read_bytes())
+        self.assertEqual(config["displayName"], "Telangana History, Geography and Movement")
+        reviewed = 0
+        for day in config["navigation"]["publishedDays"]:
+            with self.subTest(day=day):
+                data = json.loads((root / f"content/day-{day:02d}.json").read_bytes())
+                self.assertEqual(data["day"], day)
+                self.assertEqual(render_configured_day(data, config).encode(),
+                                 (root / f"day-{day:02d}/index.html").read_bytes())
+                by_id = {b["id"]: b for part in data["parts"] for sub in part["subsections"]
+                         for b in sub["blocks"]}
+                for block in by_id.values():
+                    group = block.get("questionGroup", {})
+                    if group.get("answerStatus") != "reviewed" or group["questionType"] != "mcq":
+                        continue
+                    reviewed += 1
+                    answer, explanation = [by_id[r] for r in group["sourceBlockRefs"][-2:]]
+                    self.assertEqual([answer["readingRole"], explanation["readingRole"]], ["answer", "explanation"])
+                    for item in (answer, explanation):
+                        self.assertTrue(item["text"].strip())
+                        self.assertTrue(item["source"]["evidenceRefs"])
+                        self.assertTrue(set(item["source"]["evidenceRefs"]) <= by_id.keys())
+        self.assertEqual(reviewed, 485)
+
     def test_same_day_across_programmes(self):
         data = dict(schemaVersion="2.0", day=2, title="Study & Recall",
                     source=dict(contentStatus="source-complete"),
@@ -87,6 +113,7 @@ class ConfiguredDayTests(unittest.TestCase):
                 if folder == "future":
                     config.update(id="future", displayName="Art & Design", language="fr",
                                   baseUrl=ROOT_URL + "/education/art/", contentDirectory="education/art/content/")
+                config["publicationStatus"] = "planned"
                 with self.assertRaisesRegex(ValueError, "active"):
                     render_configured_day(data, config)
                 config["publicationStatus"] = "active"

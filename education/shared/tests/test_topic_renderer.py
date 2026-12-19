@@ -70,7 +70,7 @@ class TopicTests(unittest.TestCase):
                 render_topic_lesson(config, lesson, track_id=track["id"])
             track["publicationStatus"] = "active"
             page = render_topic_lesson(config, lesson, track_id=track["id"])
-            for value in (track["baseUrl"] + "sample/", "Telangana Studies", track["displayName"],
+            for value in (track["baseUrl"] + "sample/", config["displayName"], track["displayName"],
                           "Optional", 'lang="te"'):
                 self.assertIn(value, page)
         for selection in (None, "unknown", "telangana-history"):

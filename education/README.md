@@ -1,6 +1,6 @@
 # GyanGem Education
 
-Every programme uses the same static day-wise v2.0 model. DyEO has 70 study days and only Day 1 is published. Telangana Studies, Hindi Sahitya and Computer Science remain planned. Telangana History, Movement and Geography can appear as ordinary headings in the same daily sequence.
+Every programme uses the same static day-wise v2.0 model. DyEO has 70 study days and only Day 1 is published. [Telangana History, Geography and Movement](telangana-history-geography/) has 45 published days under the programme ID `telangana-studies`. Hindi Sahitya and Computer Science remain planned.
 
 ## Adding a programme
 

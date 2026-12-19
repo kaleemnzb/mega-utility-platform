@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-programme="telangana-studies">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#493326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telangana History, Geography and Movement Dashboard | GyanGem">
+<meta property="og:description" content="Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision.">
+<meta property="og:url" content="https://www.gyangem.com/education/telangana-history-geography/">
+<link rel="canonical" href="https://www.gyangem.com/education/telangana-history-geography/">
+<title>Telangana History, Geography and Movement Dashboard | GyanGem</title>
+<style>
+:root{--coffee:#8b5e3c;--coffee-dark:#6f472d;--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--white:#fffdf9;--shadow:0 10px 30px rgba(73,51,38,.07);--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #c38c5c;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ead6bd,#fff5e7);font-size:23px}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:-.6px;color:#493326;line-height:1.1}
+.brand-name span{color:#b57a48}
+.brand-tag{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.header-links{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:750}
+.header-links a{text-decoration:none;color:#665345}
+.header-links a:hover{color:var(--coffee)}
+.page-intro{padding:30px 0 21px}
+.eyebrow{display:inline-block;padding:5px 10px;border:1px solid #e7d8c7;border-radius:99px;background:rgba(255,253,249,.8);color:var(--coffee);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.2px}
+.page-intro p{margin:0;color:var(--muted);font-size:14px}
+.program-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 11px;border-radius:99px;background:#f1e5d7;color:#6f472d;font-size:11px;font-weight:800}
+.program-badge span{display:inline-grid;place-items:center;width:7px;height:7px;border-radius:50%;background:#78916d}
+.dashboard{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start;padding-bottom:44px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.days-panel{padding:15px;position:sticky;top:88px}
+.panel-title{margin:0 0 11px;color:#493326;font-size:15px}
+.days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
+.day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750}
+.day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
+.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.content-column{min-width:0}
+.current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
+.current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.current-day h2{margin:4px 0 0;font-size:21px;line-height:1.25}
+.current-day p{margin:5px 0 0;color:#efdfcf;font-size:12px}
+.study-panel{padding:18px;border-radius:0 0 19px 19px}
+.study-panel h3{margin:0 0 11px;color:#493326;font-size:15px}
+.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.section-button{min-height:43px;padding:9px 11px;background:#f2e7da;color:#5d422f;border-color:#ead9c5;font-size:12px;font-weight:750}
+.reading-panel{margin-top:17px;min-height:245px;padding:21px;border:1px solid var(--green-line);border-radius:15px;background:linear-gradient(140deg,#f0f5eb,#e9f1e3);color:#34402f}
+.reading-kicker{margin:0 0 4px;color:#6e7f63;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.reading-panel h3{margin:0 0 13px;color:#34402f;font-size:20px}
+.reading-body{max-width:78ch;color:#485542;font-size:var(--education-compact-body-size);line-height:var(--education-compact-body-line)}
+.reading-body p{margin:0 0 12px}
+.reading-body ul,.reading-body ol{padding-left:22px}
+.reading-body li{margin:5px 0}
+.reading-body h4,.reading-body h5,.reading-body h6{color:#34402f;line-height:1.35}
+.reading-body h4{margin:20px 0 9px;font-size:16px}
+.reading-body h5{margin:16px 0 7px;font-size:14px}
+.reading-body h6{margin:13px 0 6px;font-size:13px}
+.question-item{margin:13px 0;padding:14px 16px;border:1px solid #d7e2cf;border-radius:12px;background:rgba(255,255,255,.48)}
+.question-item p:last-child{margin-bottom:0}
+.source-list{margin:3px 0;padding-left:23px}
+.source-table-wrap{max-width:100%;overflow:auto;margin:12px 0 17px;border:1px solid #d5e0cd;border-radius:10px;background:rgba(255,255,255,.65)}
+.source-table{width:100%;border-collapse:collapse;font-size:var(--education-compact-table-size);line-height:var(--education-compact-table-line)}
+.source-table th,.source-table td{padding:9px 11px;border-bottom:1px solid #dbe5d4;border-right:1px solid #dbe5d4;text-align:left;vertical-align:top}
+.source-table th{background:#e4eddd;color:#34402f;font-weight:800}
+.source-table tr:last-child td{border-bottom:0}
+.source-table th:last-child,.source-table td:last-child{border-right:0}
+.day-page-link{display:inline-flex;margin-top:9px;padding:7px 11px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.day-page-link:hover{background:rgba(255,255,255,.2)}
+.day-page-link[hidden]{display:none}
+.empty-state{padding:14px 15px;border:1px dashed #b9c8ae;border-radius:11px;background:rgba(255,255,255,.45);color:#63715a;font-size:13px}
+.error-state{color:#785a46}
+.site-footer{border-top:1px solid var(--line);background:rgba(255,253,249,.78);padding:17px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.dashboard{grid-template-columns:1fr}.days-panel{position:static}.days-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:220px}.day-button{text-align:center;padding:8px 5px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+ .key-term{font-weight:750;color:#493326}.concept-highlight{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reading-normalized {overflow-wrap:anywhere;line-height:1.62}
+.reading-normalized p {margin:0 0 .78em;font-weight:400}
+.reading-normalized .source-list {padding-left:1.55em;margin:.4em 0 1em;line-height:1.55}
+.reading-normalized .source-list li {padding:0;margin:.24em 0;font-weight:400}
+.reading-normalized .source-list.literal {list-style:none;padding-left:0}
+.reading-normalized .literal li {padding-left:1.65em;text-indent:-1.65em}
+.reading-normalized .study-heading {font-size:1.2em;margin:1.25em 0 .48em;color:#3d3024;line-height:1.35}
+.reading-normalized .study-subheading {font-size:1.07em;margin:1em 0 .4em;color:#374c30;line-height:1.4}
+.reading-normalized .study-prompt {font-weight:650;color:#30271f;margin-bottom:.65em}
+.reading-normalized .study-option {padding-left:1.6em;text-indent:-1.35em;margin:.28em 0}
+.reading-normalized .study-answer {border-left:3px solid #578051;padding:.46em .75em;background:#e4efdf;color:#244723;margin:.85em 0 .65em}
+.reading-normalized .study-explanation {margin:.45em 0;color:#40513a}
+.reading-normalized .source-table-wrap,.reading-normalized .table-scroll {overflow-wrap:normal}
+.reading-body.reading-normalized {font-size:clamp(15px,1.1vw,17px);min-width:0}
+.reading-body.reading-normalized h4 {font-size:1.35em;color:#493326}
+@media(max-width:580px){
+ .reading-normalized .question,.reading-normalized .question-item {padding:12px}
+ .reading-normalized .source-list {padding-left:1.3em}
+ .reading-normalized .source-list.literal {padding-left:0}
+}
+.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+</style>
+
+<link rel="stylesheet" href="/ads/ads.css">
+<script src="/ads/ads-config.js" defer></script>
+<script src="/ads/ads.js" defer></script>
+</head>
+<body data-gg-ads-eligible="true">
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="../../index.html" aria-label="GyanGem home">
+   <span class="brand-mark" aria-hidden="true">🎓</span>
+   <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Get things done.</span></span>
+  </a>
+  <nav class="header-links" aria-label="Main navigation">
+   <a href="../../index.html">Home</a><a href="../../utility-tools.html">Utility Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="page-intro" aria-labelledby="pageTitle">
+  <span class="eyebrow">Study programme</span>
+  <h1 id="pageTitle">Telangana History, Geography and Movement</h1>
+  <p>Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision.</p>
+  <span class="program-badge"><span aria-hidden="true"></span> 45-Day Learning Programme</span>
+ </section><div class="gg-ad-slot" data-gg-ad-slot="dyeo-intro" role="complementary" aria-label="Advertisement" hidden></div>
+ <section class="dashboard" aria-label="Telangana History, Geography and Movement study dashboard">
+  <aside class="panel days-panel" aria-labelledby="daysTitle">
+   <h2 class="panel-title" id="daysTitle">Study days</h2>
+   <div class="days-list" id="daysList"></div>
+  </aside>
+  <div class="content-column">
+   <section class="panel" aria-labelledby="currentTopic">
+    <div class="current-day">
+     <small id="dayEyebrow">Day 01 · 45-Day Learning Programme</small>
+     <h2 id="currentTopic">Day 01</h2>
+     <p id="daySummary">Select a study section below to begin.</p>
+     <a class="day-page-link" id="dayPageLink" hidden>Open the full Day 01 study page</a>
+    </div>
+    <div class="study-panel">
+     <h3>Study sections</h3>
+     <div class="section-grid" id="sectionList" role="group" aria-label="Study sections"></div>
+     <section class="reading-panel" aria-live="polite" aria-labelledby="readingTitle">
+      <p class="reading-kicker" id="readingKicker">Day 01</p>
+      <h3 id="readingTitle">Master Notes</h3>
+      <div class="reading-body" id="readingBody"><div class="empty-state">Choose a day and section. Notes will appear here when the approved study content is added.</div></div>
+     </section>
+    </div>
+   </section>
+  </div>
+ </section>
+<div class="gg-ad-slot" data-gg-ad-slot="dyeo-after-navigation" role="complementary" aria-label="Advertisement" hidden></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>Telangana History, Geography and Movement dashboard</span><span><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a></span><span><strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></span></div></footer>
+<script>
+(function(){
+ "use strict";
+ const {sections,published,dayCount,programmeName,firstDay}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/telangana-history-geography/content/day-01.json", "integrity": "sha256-KbKhgLSCoSSM9xGySA67qgsDKyfTE7kR26J9jF7hpjY=", "route": "day-01/"}, "2": {"path": "/education/telangana-history-geography/content/day-02.json", "integrity": "sha256-gDpPOtWaxpjgIwWzA5B9jU1j3GGca9fZAKYypGEWFok=", "route": "day-02/"}, "3": {"path": "/education/telangana-history-geography/content/day-03.json", "integrity": "sha256-C6XVGNuFlsGul1hRTuQTIDBzRbwntgoQ+fpwsYaVr2Y=", "route": "day-03/"}, "4": {"path": "/education/telangana-history-geography/content/day-04.json", "integrity": "sha256-CPYqzItxzf96HlbMMT9qS4/KXZWnEZIrosiEOiK/iag=", "route": "day-04/"}, "5": {"path": "/education/telangana-history-geography/content/day-05.json", "integrity": "sha256-RX3oP1jWl6Akmd1AF71abikxjakZuoe4cR9AS/JrvTg=", "route": "day-05/"}, "6": {"path": "/education/telangana-history-geography/content/day-06.json", "integrity": "sha256-o6SH9AihsbnPRy5pxLDkEN78G9B08rgmfnXdeCnfUpY=", "route": "day-06/"}, "7": {"path": "/education/telangana-history-geography/content/day-07.json", "integrity": "sha256-h81MwwTxiFqlfPDdNhHwfXYLFnRlsdpokIXfNWUMI44=", "route": "day-07/"}, "8": {"path": "/education/telangana-history-geography/content/day-08.json", "integrity": "sha256-y/9w8J2hxHiAvMU8E3t3emY88ovvuHWKE8EV9oT/rmQ=", "route": "day-08/"}, "9": {"path": "/education/telangana-history-geography/content/day-09.json", "integrity": "sha256-cIxQ2ymzCdGbSlGMglElzoTmAA+77y8txsjFl82lDDU=", "route": "day-09/"}, "10": {"path": "/education/telangana-history-geography/content/day-10.json", "integrity": "sha256-HaeQOPNlZr3V7k6gSNZzLZRllOvzPanlhJkVNqo4DbI=", "route": "day-10/"}, "11": {"path": "/education/telangana-history-geography/content/day-11.json", "integrity": "sha256-UDwJEHLn5QyMsBK3P8C2xSt8D/grKVKSsLRtfeDuFug=", "route": "day-11/"}, "12": {"path": "/education/telangana-history-geography/content/day-12.json", "integrity": "sha256-3PjyJl19TVv2FTpOqI0/Pn/NN1MMTVcPowwj5sDX8Kw=", "route": "day-12/"}, "13": {"path": "/education/telangana-history-geography/content/day-13.json", "integrity": "sha256-zDEjTS305zENb+TrvRRGI2evnL63fiJSH5niSFwPVQM=", "route": "day-13/"}, "14": {"path": "/education/telangana-history-geography/content/day-14.json", "integrity": "sha256-h/FpBV/+7yaBKAWFtquLxaiG00ON41Yu2tRfNqMiwc8=", "route": "day-14/"}, "15": {"path": "/education/telangana-history-geography/content/day-15.json", "integrity": "sha256-XX0PRDkaVmRC5AbGD48C36nMCRDT4BeMwuxoNpP218w=", "route": "day-15/"}, "16": {"path": "/education/telangana-history-geography/content/day-16.json", "integrity": "sha256-AcPnWDCZebbztNk0FThC7fexZLNTfChhnswZyOB6ZFY=", "route": "day-16/"}, "17": {"path": "/education/telangana-history-geography/content/day-17.json", "integrity": "sha256-mFJqwN7e4wS9cME2hqtpDpck7VrhvkuRqrVkwNH37ms=", "route": "day-17/"}, "18": {"path": "/education/telangana-history-geography/content/day-18.json", "integrity": "sha256-MONDh2Roit8LbWtVBgG8CU9xNV4NqiVDfCiJ/FAbRWc=", "route": "day-18/"}, "19": {"path": "/education/telangana-history-geography/content/day-19.json", "integrity": "sha256-/POWBAri3wo+G8FBJxvYsImBLrMzlMURczwRuPvuLyI=", "route": "day-19/"}, "20": {"path": "/education/telangana-history-geography/content/day-20.json", "integrity": "sha256-pfQslw1uu9cnT7YRB+SPM/GltTStZE9aVkEvoYNLTck=", "route": "day-20/"}, "21": {"path": "/education/telangana-history-geography/content/day-21.json", "integrity": "sha256-sYsOXhffZjI8hIA6CXMsp1rChTJXYf15aAhT9To8kpY=", "route": "day-21/"}, "22": {"path": "/education/telangana-history-geography/content/day-22.json", "integrity": "sha256-AIP5e83gz+yZVun8u1SxQFe5QxqAvJgEvR5zqPuO4/U=", "route": "day-22/"}, "23": {"path": "/education/telangana-history-geography/content/day-23.json", "integrity": "sha256-Zq+CDkxGRMfIe4cZJ5zwUz5TcuTerCoPuO/pM7/23rQ=", "route": "day-23/"}, "24": {"path": "/education/telangana-history-geography/content/day-24.json", "integrity": "sha256-UmClozJap42KzAYE1G/IpbXDSh5qy8mw+qP2K/mUvO4=", "route": "day-24/"}, "25": {"path": "/education/telangana-history-geography/content/day-25.json", "integrity": "sha256-umHaGW5B2fxzK4I9WwpcZLKOoTc7H9DdODUSOshwyAI=", "route": "day-25/"}, "26": {"path": "/education/telangana-history-geography/content/day-26.json", "integrity": "sha256-Orbifgqeo1bALByCUO/3hGdSZolGdMlpuGT16lk3+aY=", "route": "day-26/"}, "27": {"path": "/education/telangana-history-geography/content/day-27.json", "integrity": "sha256-IYAmfW7Mzazn7UMeD3xKtTwOBZbbIjU8lQDdFllzHYQ=", "route": "day-27/"}, "28": {"path": "/education/telangana-history-geography/content/day-28.json", "integrity": "sha256-ta32FvWadSiyxAo6nk4MyaJzZwvkHUcW0xDrgQf9Ta4=", "route": "day-28/"}, "29": {"path": "/education/telangana-history-geography/content/day-29.json", "integrity": "sha256-Re6SmFJpcENyvJmDA6/d1CWozcyUS9BC08mdr2HmMTI=", "route": "day-29/"}, "30": {"path": "/education/telangana-history-geography/content/day-30.json", "integrity": "sha256-qdlXCOiz35IZfigb5iPdepG9jNLXdCcB3/KbBQrF1qw=", "route": "day-30/"}, "31": {"path": "/education/telangana-history-geography/content/day-31.json", "integrity": "sha256-uDJln0SbXoIN3BAvFjdPalpS+VFnX2+O4ZhXXC4fdJg=", "route": "day-31/"}, "32": {"path": "/education/telangana-history-geography/content/day-32.json", "integrity": "sha256-CVpibihJBv1DYmvx1oV3hmx0WJYTPTCQ+Nucu4eNpn4=", "route": "day-32/"}, "33": {"path": "/education/telangana-history-geography/content/day-33.json", "integrity": "sha256-TGKXZhSvTeebzjlszbM7D0x0/AoyWZKk8QkjqhfhjHY=", "route": "day-33/"}, "34": {"path": "/education/telangana-history-geography/content/day-34.json", "integrity": "sha256-55GWxc0x5O38SiArXoCbPffsHxcAgodyvwnOxAArivU=", "route": "day-34/"}, "35": {"path": "/education/telangana-history-geography/content/day-35.json", "integrity": "sha256-OiJ1HfnRLIm6iIWxIPvWRr5NykWVeGn8RYFFdwvDpWc=", "route": "day-35/"}, "36": {"path": "/education/telangana-history-geography/content/day-36.json", "integrity": "sha256-33UZOBhbGedX+E+gDqFnmPnZMpbLQ91e8mehEwCm04s=", "route": "day-36/"}, "37": {"path": "/education/telangana-history-geography/content/day-37.json", "integrity": "sha256-+t0ZXO6QsUAMl5KLpvF14yMRyNug4MsSQaXur7xY5b4=", "route": "day-37/"}, "38": {"path": "/education/telangana-history-geography/content/day-38.json", "integrity": "sha256-dPgJt9FsJJQW1sG6+IYypdEWH+McMzHDZo6hjC8rcos=", "route": "day-38/"}, "39": {"path": "/education/telangana-history-geography/content/day-39.json", "integrity": "sha256-qnT73YQpUmDf+r9i8NiSz79QPJs0jBmoAa8bJiBM5DQ=", "route": "day-39/"}, "40": {"path": "/education/telangana-history-geography/content/day-40.json", "integrity": "sha256-S3eGMnnfPsm30aQj2NTzKKbsgfIYRDN7fmsqj17TaPU=", "route": "day-40/"}, "41": {"path": "/education/telangana-history-geography/content/day-41.json", "integrity": "sha256-yj2fC+uLBW7TYWhqhwnS75UlMDfGo85I8IVVj8SiMZE=", "route": "day-41/"}, "42": {"path": "/education/telangana-history-geography/content/day-42.json", "integrity": "sha256-wh1gpAMySKuiCbg0fj+lk/mQJ6mUaNDBgfGIhWkHZic=", "route": "day-42/"}, "43": {"path": "/education/telangana-history-geography/content/day-43.json", "integrity": "sha256-kh4DCacT7j5+kSXIWX/o+P+r77CatPwWuZwt5mJeDBg=", "route": "day-43/"}, "44": {"path": "/education/telangana-history-geography/content/day-44.json", "integrity": "sha256-V0bVZfpntOu80CvsTI9vQQHFuJS300rtTGgUPceXavk=", "route": "day-44/"}, "45": {"path": "/education/telangana-history-geography/content/day-45.json", "integrity": "sha256-m7Wk2PdUhJ2z7viq1axdgQOyyrLDUXY1xUa7CnaIY3s=", "route": "day-45/"}}, "dayCount": 45, "programmeName": "Telangana History, Geography and Movement", "firstDay": 1};
+ const daysList=document.getElementById("daysList");
+ const sectionList=document.getElementById("sectionList");
+ const topic=document.getElementById("currentTopic");
+ const dayEyebrow=document.getElementById("dayEyebrow");
+ const daySummary=document.getElementById("daySummary");
+ const readingKicker=document.getElementById("readingKicker");
+ const readingTitle=document.getElementById("readingTitle");
+ const readingBody=document.getElementById("readingBody");
+ const dayPageLink=document.getElementById("dayPageLink");
+ let selectedDay=firstDay;
+ let selectedSection=sections[0].id;
+ let dayData=null;
+ const dayButtons=[];
+ const sectionButtons=[];
+
+ function emptyState(message, isError){
+  const box=document.createElement("div");
+  box.className="empty-state"+(isError?" error-state":"");
+  box.textContent=message;
+  return box;
+ }
+ function addText(parent,tag,text,className){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=text;
+  parent.appendChild(node);
+  return node;
+ }
+ function addEmphasizedText(parent,tag,text){
+  const node=document.createElement(tag);
+  const value=String(text??"");
+  const presentation=dayData&&dayData.presentation?dayData.presentation:{};
+  const kinds=new Map();
+  (presentation.highlightTerms||[]).forEach(term=>kinds.set(term.toLocaleLowerCase(),"mark"));
+  (presentation.boldTerms||[]).forEach(term=>{if(!kinds.has(term.toLocaleLowerCase()))kinds.set(term.toLocaleLowerCase(),"strong")});
+  const terms=[...kinds.keys()].sort((a,b)=>b.length-a.length);
+  if(!terms.length){node.textContent=value;parent.appendChild(node);return node}
+  const lower=value.toLocaleLowerCase();
+  const isWord=char=>!!char&&/[A-Za-z0-9]/.test(char);
+  let cursor=0;
+  while(cursor<value.length){
+   let best=null;
+   for(const term of terms){
+    let start=lower.indexOf(term,cursor);
+    while(start>=0){
+     const end=start+term.length;
+     if(!isWord(value[start-1])&&!isWord(value[end])){
+      if(!best||start<best.start||(start===best.start&&term.length>best.term.length))best={start,end,term};
+      break;
+     }
+     start=lower.indexOf(term,start+1);
+    }
+   }
+   if(!best)break;
+   node.appendChild(document.createTextNode(value.slice(cursor,best.start)));
+   const tagName=kinds.get(best.term);
+   const emphasis=document.createElement(tagName);
+   emphasis.className=tagName==="mark"?"concept-highlight":"key-term";
+   emphasis.textContent=value.slice(best.start,best.end);
+   node.appendChild(emphasis);cursor=best.end;
+  }
+  node.appendChild(document.createTextNode(value.slice(cursor)));
+  parent.appendChild(node);return node;
+ }
+ function collectBlocks(){
+  const byId=new Map();
+  if(!dayData||!Array.isArray(dayData.parts))return byId;
+  dayData.parts.forEach(part=>(part.subsections||[]).forEach(sub=>(sub.blocks||[]).forEach(block=>byId.set(block.id,{block,part,sub}))));
+  return byId;
+ }
+ 
+ function studyText(parent,tag,block){
+  if(!dayData.presentation?.reading)return addEmphasizedText(parent,tag,block.text||"");
+  const role=block.readingRole;
+  if(role==="repeat")return;
+  if(role==="heading")tag="h5";
+  const node=document.createElement(tag);
+  if(role)node.className="study-"+role;
+  // Python offsets count Unicode code points, not UTF-16 code units.
+  const text=Array.from(block.text||"");
+  let cursor=0;
+  for(const [start,end,kind] of block.emphasis||[]){
+   if(!["strong","mark"].includes(kind)||start<cursor||end<=start||end>text.length)continue;
+   node.append(text.slice(cursor,start).join(""));
+   addText(node,kind,text.slice(start,end).join(""));
+   cursor=end;
+  }
+  node.append(text.slice(cursor).join(""));
+  parent.appendChild(node);
+  return node;
+ }
+ function renderSourceBlock(parent,block){
+  if(block.type==="sourceSpacing")return;
+  if(block.type==="heading"){
+   studyText(parent,"h6",block);
+   return;
+  }
+  if(block.type==="paragraph"){
+   const p=studyText(parent,"p",block);
+   p.style.whiteSpace="pre-wrap";
+   return;
+  }
+  if(block.type==="listItem"){
+   const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
+   list.className=block.list?.literal?"source-list literal":"source-list";
+   if(block.questionType)list.dataset.questionType=block.questionType;
+   const li=studyText(list,"li",block);
+   if(block.list&&block.list.level)li.style.marginLeft=(block.list.level*18)+"px";
+   parent.appendChild(list);
+   return;
+  }
+  if(block.type==="table"){
+   const wrap=document.createElement("div");wrap.className="source-table-wrap";
+   const table=document.createElement("table");table.className="source-table";
+   const body=document.createElement("tbody");
+   (block.rows||[]).forEach((row,rowIndex)=>{
+    const tr=document.createElement("tr");
+    row.forEach(cell=>{
+     const td=document.createElement(rowIndex===0?"th":"td");
+     if(rowIndex===0)td.scope="col";
+     td.style.whiteSpace="pre-wrap";addEmphasizedText(td,"span",cell||"");tr.appendChild(td);
+    });
+    body.appendChild(tr);
+   });
+   table.appendChild(body);wrap.appendChild(table);parent.appendChild(wrap);
+  }
+ }
+ function renderDayBlocks(parent,refs,byId){
+  refs=refs.filter(ref=>{const found=byId.get(ref);return !found||found.block.studentFacing!==false});
+  const used=new Set();
+  let lastPart=null,lastSub=null;
+  for(let refIndex=0;refIndex<refs.length;refIndex++){
+   const ref=refs[refIndex];
+   if(used.has(ref))continue;
+   const found=byId.get(ref);if(!found)continue;
+   const {block,part,sub}=found;
+   if(part.id!==lastPart){
+    addText(parent,"h4",part.title);
+    lastPart=part.id;lastSub=null;
+   }
+   if(sub.id!==lastSub&&sub.number){
+    addText(parent,"h5",sub.title||("Part "+sub.number));
+    lastSub=sub.id;
+   }
+   if(block.questionGroup&&typeof block.questionGroup==="object"){
+    const article=document.createElement("article");article.className="question-item";article.dataset.questionType=block.questionGroup.questionType||"question";
+    (block.questionGroup.sourceBlockRefs||[ref]).forEach(childRef=>{
+     const child=byId.get(childRef);
+     if(child&&child.block.studentFacing!==false)renderSourceBlock(article,child.block);
+     used.add(childRef);
+    });
+    parent.appendChild(article);continue;
+   }
+   if(block.type==="listItem"){
+    const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
+    list.className=block.list?.literal?"source-list literal":"source-list";
+    if(block.questionType)list.dataset.questionType=block.questionType;
+    if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;
+    const listId=block.list&&block.list.listId;
+    while(refIndex<refs.length){
+     const next=byId.get(refs[refIndex]);
+     if(!next)break;
+     if(next.block.type==="sourceSpacing"){
+      used.add(refs[refIndex]);refIndex++;continue;
+     }
+     if(next.block.type!=="listItem"||!next.block.list||next.block.list.listId!==listId)break;
+     const li=studyText(list,"li",next.block);
+     if(next.block.list.level)li.style.marginLeft=(next.block.list.level*18)+"px";
+     used.add(refs[refIndex]);refIndex++;
+    }
+    parent.appendChild(list);
+    refIndex--;
+    continue;
+   }
+   used.add(ref);
+   renderSourceBlock(parent,block);
+  }
+ }
+ function renderReading(){
+  const section=dayData&&dayData.tabs&&dayData.tabs[selectedSection];
+  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:programmeName);
+  readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
+  readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);readingBody.replaceChildren();
+  if(!dayData){
+   readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
+   return;
+  }
+  if(!section){
+   readingBody.appendChild(emptyState("This study section is not available for the selected day."));
+   return;
+  }
+  const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];
+  if(refs.length)renderDayBlocks(readingBody,refs,collectBlocks());
+  if(!refs.length){
+   readingBody.appendChild(emptyState("This section does not have content yet."));
+  }
+ }
+ function setActiveButtons(){
+  dayButtons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.day)===selectedDay)));
+  sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
+ }
+ function renderSectionButtons(){
+  sectionList.replaceChildren();
+  sectionButtons.length=0;
+  sections.forEach(item=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="section-button";
+   button.dataset.section=item.id;
+   button.setAttribute("aria-pressed","false");
+   button.textContent=item.label;
+   button.addEventListener("click",()=>{
+    selectedSection=item.id;
+    setActiveButtons();
+    renderReading();
+   });
+   sectionList.appendChild(button);
+   sectionButtons.push(button);
+  });
+ }
+
+ async function loadDay(day){
+  const entry=published[day];
+  if(!entry)return;
+  selectedDay=day;
+  dayData=null;
+  dayPageLink.hidden=true;
+  dayPageLink.removeAttribute("href");
+  const label="Day "+String(day).padStart(2,"0");
+  dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
+  topic.textContent=label;
+  daySummary.textContent="Choose one of the study sections below.";
+  setActiveButtons();
+  renderReading();
+  try{
+   const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
+   if(!response.ok)throw new Error("Request failed");
+   const data=await response.json();
+   if(selectedDay!==day)return;
+   dayData=data;
+   topic.textContent=data.title||label;
+   if(data.summary)daySummary.textContent=data.summary;
+   dayPageLink.href=entry.route;
+   dayPageLink.textContent="Open the full "+label+" study page";
+   dayPageLink.hidden=false;
+   renderReading();
+  }catch(error){
+   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }
+ }
+ for(let day=1;day<=dayCount;day++){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="day-button";
+  button.dataset.day=String(day);
+  button.disabled=!published[day];
+  button.setAttribute("aria-pressed","false");
+  button.textContent="Day "+String(day).padStart(2,"0");
+  button.addEventListener("click",()=>loadDay(day));
+  daysList.appendChild(button);
+  dayButtons.push(button);
+ }
+ renderSectionButtons();
+ setActiveButtons();
+ document.getElementById("year").textContent=new Date().getFullYear();
+ loadDay(firstDay);
+})();
+</script>
+</body>
+</html>
