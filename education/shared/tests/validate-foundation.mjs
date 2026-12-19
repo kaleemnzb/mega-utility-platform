@@ -69,6 +69,9 @@ for (const config of programmes.values()) {
     assert.deepEqual(config.navigation.publishedDays, []);
   }
 }
+assert.equal(telangana.contentProtection, true);
+const invalidProtection = { ...telangana, contentProtection: "true" };
+assertInvalid(validateProgramme, invalidProtection, "non-boolean content protection");
 const invalidDuration = structuredClone(telangana);
 invalidDuration.navigation.dayCount = 0;
 assertInvalid(validateProgramme, invalidDuration, "zero study days");

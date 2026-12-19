@@ -45,6 +45,35 @@ main{padding:26px 0 52px}.breadcrumbs{margin:0 0 17px;color:var(--muted);font-si
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
+<style id="gg-content-protection-css">
+body, body * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+</style>
+<script id="gg-content-protection-js">
+(function () {
+    "use strict";
+    function protect(event) {
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest("input, textarea, select") || target.isContentEditable)) return;
+        event.preventDefault();
+    }
+    for (const type of ["contextmenu", "selectstart", "copy"]) {
+        document.addEventListener(type, protect, {capture: true});
+    }
+})();
+</script>
 </head>
 <body data-gg-ads-eligible="true">
 <header><div class="wrap nav"><a class="brand" href="https://www.gyangem.com/">GyanGem<span>.com</span></a><nav class="nav-links" aria-label="Main navigation"><a href="https://www.gyangem.com/">Home</a><a href="../">Telangana History, Geography and Movement programme</a><a href="https://www.gyangem.com/utility-tools.html">Utility Tools</a></nav></div></header>

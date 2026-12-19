@@ -78,13 +78,18 @@ class ConfiguredDayTests(unittest.TestCase):
         root = ROOT / "education/telangana-history-geography"
         config = json.loads((root / "config.json").read_bytes())
         self.assertEqual(config["displayName"], "Telangana History, Geography and Movement")
+        self.assertIs(config["contentProtection"], True)
         reviewed = 0
         for day in config["navigation"]["publishedDays"]:
             with self.subTest(day=day):
                 data = json.loads((root / f"content/day-{day:02d}.json").read_bytes())
                 self.assertEqual(data["day"], day)
-                self.assertEqual(render_configured_day(data, config).encode(),
-                                 (root / f"day-{day:02d}/index.html").read_bytes())
+                page = render_configured_day(data, config)
+                self.assertEqual(page.encode(), (root / f"day-{day:02d}/index.html").read_bytes())
+                for marker in ('id="gg-content-protection-css"', 'id="gg-content-protection-js"'):
+                    self.assertEqual(page.count(marker), 1)
+                self.assertNotIn('id="gg-content-protection-js"',
+                                 render_configured_day(data, {**config, "contentProtection": False}))
                 by_id = {b["id"]: b for part in data["parts"] for sub in part["subsections"]
                          for b in sub["blocks"]}
                 for block in by_id.values():

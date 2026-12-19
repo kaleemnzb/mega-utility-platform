@@ -94,5 +94,6 @@
     "description": "Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision."
   },
   "publicationStatus": "active",
+  "contentProtection": true,
   "contentSchemaVersion": "2.0"
 }

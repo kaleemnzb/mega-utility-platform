@@ -112,6 +112,35 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
+<style id="gg-content-protection-css">
+body, body * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+</style>
+<script id="gg-content-protection-js">
+(function () {
+    "use strict";
+    function protect(event) {
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest("input, textarea, select") || target.isContentEditable)) return;
+        event.preventDefault();
+    }
+    for (const type of ["contextmenu", "selectstart", "copy"]) {
+        document.addEventListener(type, protect, {capture: true});
+    }
+})();
+</script>
 </head>
 <body data-gg-ads-eligible="true">
 <header class="site-header">
