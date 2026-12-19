@@ -9,6 +9,8 @@ from pathlib import Path
 
 from gyangem_education.day_v2 import validate_configured_day
 from gyangem_education.html_rendering import content_protection_head, esc, reading_css
+from gyangem_education.study_navigation import (enhanced_navigation, navigation_head,
+                                                back_to_top_button, SIDEBAR_TOGGLE)
 
 REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
 
@@ -35,6 +37,9 @@ def approved_days(config, root):
         digest = base64.b64encode(hashlib.sha256(source).digest()).decode("ascii")
         entries[day] = dict(path="/" + path, integrity="sha256-" + digest,
                             route=nav["dayRoutePattern"].format(day=day))
+        title = data.get("title")
+        if enhanced_navigation(config) and isinstance(title, str) and title.strip():
+            entries[day]["title"] = title.strip()
     return base, entries
 
 
@@ -69,6 +74,21 @@ _LOAD_DAY = """
   }
  }
 """
+
+
+_DAY_BUTTON_LABEL = """const dayLabel="Day "+String(day).padStart(2,"0");
+  const dayNumber=document.createElement("span");
+  dayNumber.className="gg-day-number";
+  dayNumber.textContent=dayLabel;
+  button.appendChild(dayNumber);
+  const title=published[day]?.title;
+  if(title){
+   const topicLabel=document.createElement("span");
+   topicLabel.className="gg-day-topic";
+   topicLabel.textContent=title;
+   button.appendChild(topicLabel);
+  }
+  button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);"""
 
 
 _STUDY_TEXT = """
@@ -148,15 +168,28 @@ def render_dashboard(config, root):
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
-    before = before.replace("</head>", content_protection_head(config) + "</head>", 1)
+    before = before.replace("</head>", content_protection_head(config) + navigation_head(config) + "</head>", 1)
+    if enhanced_navigation(config):
+        before = before.replace('<section class="dashboard" aria-label=',
+                                SIDEBAR_TOGGLE + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
+        before = before.replace('<aside class="panel days-panel" aria-labelledby="daysTitle">',
+                                '<aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">', 1)
     controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
     buttons = buttons.replace('button.dataset.day=String(day);',
                               'button.dataset.day=String(day);\n  button.disabled=!published[day];')
     buttons = buttons.replace('loadDay(1);', 'loadDay(firstDay);')
+    load_day = _LOAD_DAY
+    if enhanced_navigation(config):
+        label_text = 'button.textContent="Day "+String(day).padStart(2,"0");'
+        if buttons.count(label_text) != 1:
+            raise ValueError("Expected the shared day button template.")
+        buttons = buttons.replace(label_text, _DAY_BUTTON_LABEL)
+        buttons = buttons.replace("</body>", back_to_top_button(config) + "</body>", 1)
+        load_day = load_day.replace("topic.textContent=label;", "topic.textContent=entry.title||label;")
     return (before + ' const {sections,published,dayCount,programmeName,firstDay}=' + settings
-            + ';\n const daysList=' + controls + _LOAD_DAY
+            + ';\n const daysList=' + controls + load_day
             + ' for(let day=1;day<=dayCount;day++){' + buttons)
 
 

@@ -72,6 +72,9 @@ for (const config of programmes.values()) {
 assert.equal(telangana.contentProtection, true);
 const invalidProtection = { ...telangana, contentProtection: "true" };
 assertInvalid(validateProgramme, invalidProtection, "non-boolean content protection");
+assertValid(validateProgramme, {...telangana, enhancedNavigation: true}, "opt-in navigation");
+assertValid(validateProgramme, {...telangana, enhancedNavigation: false}, "opt-out navigation");
+assertInvalid(validateProgramme, {...telangana, enhancedNavigation: "true"}, "non-boolean navigation");
 const invalidDuration = structuredClone(telangana);
 invalidDuration.navigation.dayCount = 0;
 assertInvalid(validateProgramme, invalidDuration, "zero study days");
