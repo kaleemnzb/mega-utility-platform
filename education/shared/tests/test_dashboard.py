@@ -46,14 +46,20 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(json.dumps(tab), page)
         self.assertIn("/education/dyeo/content/day-01.json", page)
         self.assertNotIn("day-02.json", page)
+        self.assertNotIn('id="gg-content-protection-js"', page)
 
     def test_telangana_publication(self):
         folder = "telangana-history-geography"
         config = programme(folder)
         self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 46)))
         self.assertEqual(len(config["navigation"]["studyTabs"]), 7)
-        self.assertEqual(render_dashboard(config, EDUCATION.parent).encode(),
-                         (EDUCATION / folder / "index.html").read_bytes())
+        self.assertIs(config["contentProtection"], True)
+        page = render_dashboard(config, EDUCATION.parent)
+        self.assertEqual(page.encode(), (EDUCATION / folder / "index.html").read_bytes())
+        for marker in ('id="gg-content-protection-css"', 'id="gg-content-protection-js"'):
+            self.assertEqual(page.count(marker), 1)
+        self.assertNotIn('id="gg-content-protection-js"',
+                         render_dashboard({**config, "contentProtection": False}, EDUCATION.parent))
 
     def test_planned_programmes(self):
         for folder in ("hindi-sahitya", "computer-science"):

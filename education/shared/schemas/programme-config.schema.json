@@ -97,6 +97,10 @@
         "archived"
       ]
     },
+    "contentProtection": {
+      "type": "boolean",
+      "description": "Opt in to browser-level copy deterrence on day pages and dashboards."
+    },
     "extensions": {
       "type": "object",
       "additionalProperties": true

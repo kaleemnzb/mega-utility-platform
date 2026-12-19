@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 from gyangem_education.day_v2 import validate_configured_day
-from gyangem_education.html_rendering import esc, reading_css
+from gyangem_education.html_rendering import content_protection_head, esc, reading_css
 
 REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
 
@@ -148,6 +148,7 @@ def render_dashboard(config, root):
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
+    before = before.replace("</head>", content_protection_head(config) + "</head>", 1)
     controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')

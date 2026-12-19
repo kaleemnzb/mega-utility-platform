@@ -8,6 +8,42 @@ import re
 from pathlib import Path
 
 
+def content_protection_head(config):
+    """Optional browser-level copying deterrent; public content is not access-controlled."""
+    if config.get("contentProtection") is not True:
+        return ""
+    return """<style id="gg-content-protection-css">
+body, body * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+</style>
+<script id="gg-content-protection-js">
+(function () {
+    "use strict";
+    function protect(event) {
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest("input, textarea, select") || target.isContentEditable)) return;
+        event.preventDefault();
+    }
+    for (const type of ["contextmenu", "selectstart", "copy"]) {
+        document.addEventListener(type, protect, {capture: true});
+    }
+})();
+</script>
+"""
+
+
 def reading_css():
     return Path(__file__).with_name("reading.css").read_text(encoding="utf-8")
 

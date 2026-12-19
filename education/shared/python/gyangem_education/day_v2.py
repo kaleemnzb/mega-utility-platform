@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from gyangem_education.html_rendering import esc, reading_css, render_document_metadata, render_source_blocks
+from gyangem_education.html_rendering import content_protection_head, esc, reading_css, render_document_metadata, render_source_blocks
 
 
 _AD_SLOT = '<div class="gg-ad-slot" data-gg-ad-slot="{name}" role="complementary" aria-label="Advertisement" hidden></div>'
@@ -111,7 +111,7 @@ main{{padding:26px 0 52px}}.breadcrumbs{{margin:0 0 17px;color:var(--muted);font
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
-</head>
+{content_protection_head(config)}</head>
 <body data-gg-ads-eligible="true">
 <header><div class="wrap nav"><a class="brand" href="{esc(root_url)}/">GyanGem<span>.com</span></a><nav class="nav-links" aria-label="Main navigation"><a href="{esc(root_url)}/">Home</a><a href="../">{esc(name)} programme</a><a href="{esc(root_url)}/utility-tools.html">Utility Tools</a></nav></div></header>
 <main class="wrap"><a class="dashboard-back-link" href="{esc(base)}">← Back to {count}-Day {esc(name)} {destination}</a><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{esc(root_url)}/">Home</a> › <a href="../">{esc(name)} Preparation</a> › Day {day:02d}</nav>
