@@ -62,4 +62,4 @@ for (const path of ["education/dyeo/index.html", "education/dyeo/day-01/index.ht
   assert.ok(!html.includes('id="gg-content-protection-css"'));
   assert.ok(!html.includes('id="gg-content-protection-js"'));
 }
-console.log(`PASS: protection emitted once and handlers validated on all ${paths.length} Telangana pages; DyEO HTML unmodified.`);
+console.log(`PASS: protection emitted once and handlers validated on all ${paths.length} Telangana pages; DyEO copy protection remains off.`);

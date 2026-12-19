@@ -11,6 +11,7 @@ from gyangem_education.day_v2 import validate_configured_day
 from gyangem_education.html_rendering import content_protection_head, esc, reading_css
 from gyangem_education.study_navigation import (enhanced_navigation, navigation_head,
                                                 back_to_top_button, SIDEBAR_TOGGLE)
+from gyangem_education.site_brand import STYLESHEET as BRAND_STYLESHEET, tagline_markup
 
 REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
 
@@ -141,6 +142,9 @@ def render_dashboard(config, root):
     # Reuse the reference styles, markup, DOM helpers and block/section rendering.
     # Boundaries deliberately fail if the reference structure changes.
     reference = REFERENCE.read_text(encoding="utf-8")
+    # The published reference header is the static template for every programme.
+    if tagline_markup() not in reference or BRAND_STYLESHEET not in reference:
+        raise ValueError("Update the shared dashboard reference branding before generation.")
     before, rest = reference.split(" const sections=[")
     _, rest = rest.split(" const daysList=")
     controls, rest = rest.split(" async function loadDay(day){")
