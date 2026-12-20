@@ -30,9 +30,14 @@ ACK = re.compile(r"(?i)^(?:go|next|yes|continue|proceed|ok|okay|sure)[.!]?$" )
 WORKED = re.compile(r"(?i)^worked for \d+\s*(?:s|seconds?|m|min(?:utes?)?)$")
 PROCEED = re.compile(r"(?i)^(?:type\s+)?[\"'‘’“”]?proceed to part\s*\d+[\"'‘’“”]?(?:\s+to continue)?[.!]?$" )
 REFERENCE = re.compile(r"(?i)\b(?:prompt|schedule)\d*\.(?:txt|docx)\b")
+PART_COMMAND = re.compile(r"(?i)^(?:part|day)\s*\d+[.!]?$")
+TOP_REQUEST = re.compile(r"(?i)^give top \d+ concepts from this day as (?:a )?super revision review in table format[.!]?$")
+CORRECTION = re.compile(r"(?i)^there is no part \d+[.!]?$")
 CONVERSATION = re.compile(r"(?i)^(?:you(?:'re| are) (?:right|absolutely right)|i(?:'m| am) sorry|"
                           r"good catch|understood[.!]|as per your (?:project|master prompt|frozen)|"
-                          r"i will (?:follow|continue|not (?:invent|create))|do we have part|give top \d+ concepts)\b")
+                          r"(?:i|we) will (?:follow|continue|not (?:invent|create))|do we have part|give top \d+ concepts|"
+                          r"(?:according to|using) your (?:frozen|approved|saved|master)|as per your saved|"
+                          r"i incorrectly wrote)\b")
 
 
 def profile(config):
@@ -64,6 +69,16 @@ def workflow_flags(blocks):
             result[i] = (True, "confirmed study-session transition")
         elif ACK.fullmatch(text) and (COMPLETE.fullmatch(previous) or PROCEED.fullmatch(previous)):
             result[i] = (True, "acknowledgment following a study-session transition")
+        elif PART_COMMAND.fullmatch(text) and (COMPLETE.fullmatch(previous) or PROCEED.fullmatch(previous)):
+            # A bare part number may be the real split heading. Hide only
+            # when the next nonempty item repeats that part as a full heading.
+            following = next((text_of(b) for b in blocks[i+1:i+5] if text_of(b)), "")
+            number = re.search(r"\d+", text)[0]
+            match = PART.match(following)
+            if text.lower().startswith("part") and match and match[2] == number and match[3].strip():
+                result[i] = (True, "numbered command before repeated full part heading")
+        elif TOP_REQUEST.fullmatch(text) or (CORRECTION.fullmatch(text) and COMPLETE.fullmatch(previous)):
+            result[i] = (True, "confirmed conversational request or correction")
         elif WORKED.fullmatch(text) or REFERENCE.fullmatch(text):
             result[i] = (True, "confirmed interface or workflow file label")
         elif REFERENCE.search(text) or CONVERSATION.search(text):
