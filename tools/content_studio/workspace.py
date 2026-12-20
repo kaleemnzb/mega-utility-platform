@@ -102,16 +102,18 @@ class Session:
         self.drafts.pop(day, None)
         raw = self.files[day][0][1]
         (self.folder / f"day-{day}.docx").write_bytes(raw)
-        excluded, controls = [], []
+        excluded, controls, structure = [], [], {}
         data, errors, warnings = extract(raw, day, self.config, self.titles.get(day, ""), self.rules,
-                                         excluded_images=excluded, excluded_controls=controls)
+                                         excluded_images=excluded, excluded_controls=controls, structure_audit=structure)
         self.drafts[day] = data
         self.issues[day] = errors, warnings
         unmapped = [b["id"] for b in blocks(data) if not b["tabs"] and b["type"] != "sourceSpacing"]
-        review = {key: [dict(id=b["id"], group=b["reviewGroup"], reason=b["reviewReason"])
+        review = {key: [dict(id=b["id"], group=b["reviewGroup"], reason=b["reviewReason"], source=b["source"])
                         for b in blocks(data) if "reviewGroup" in b and b["studentFacing"] == visible]
                   for key, visible in (("recommendedHide", False), ("uncertain", True))}
         write(self.folder / f"report-{day}.json", dict(inventory=data["inventory"], errors=errors, cleaning=review,
+              structure=structure, cleaningLevels=dict(educational=sum("reviewGroup" not in b for b in blocks(data) if b["type"] != "sourceSpacing"),
+                  uncertain=len(review["uncertain"]), recommendedHide=len(review["recommendedHide"])),
               excludedControlCount=len(controls), excludedControls=controls,
               warnings=warnings, excludedImages=excluded, unmapped=unmapped,
               sourceHash=hashlib.sha256(raw).hexdigest()))
@@ -169,6 +171,21 @@ class Session:
         data["inventory"]["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in items)
         self.save(day)
 
+    def other_day_blocks(self, day):
+        return [b for b in blocks(self.drafts[day])
+                if b.get("reviewReason", "").startswith("possible content for Day ")]
+
+    def set_other_day_visibility(self, day, *, visible, confirmed):
+        if not confirmed:
+            raise ValueError("Review the flagged other-day content before changing visibility")
+        data = self.drafts[day]
+        selected = self.other_day_blocks(day)
+        for b in selected:
+            b["studentFacing"] = bool(visible)
+        data["inventory"]["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in blocks(data))
+        self.save(day)
+        return len(selected)
+
     def copy_for_render(self, day):
         data = deepcopy(self.drafts[day])
         validate_refs(data)
@@ -178,6 +195,8 @@ class Session:
             for part in data["parts"]:
                 for sub in part["subsections"]:
                     sub["blocks"] = [b for b in sub["blocks"] if b["id"] not in hidden]
+            data["parts"] = [p for p in data["parts"] if any(b["type"] != "sourceSpacing" for sub in p["subsections"] for b in sub["blocks"])]
+            data["partOrder"] = [p["id"] for p in data["parts"]]
             for section in data["tabs"].values():
                 section["blockRefs"] = [ref for ref in section["blockRefs"] if ref not in hidden]
             for b in blocks(data):
@@ -186,6 +205,7 @@ class Session:
                     group["sourceBlockRefs"] = [ref for ref in group["sourceBlockRefs"] if ref not in hidden]
             data["inventory"]["extractedBlocks"] = len(blocks(data))
             data["inventory"]["mappedBlocks"] = sum(bool(b["tabs"]) for b in blocks(data))
+            data["inventory"]["spacingBlocks"] = sum(b["type"] == "sourceSpacing" for b in blocks(data))
             validate_refs(data)
         for item in blocks(data):
             for key in ("formatting", "reviewGroup", "reviewReason"):
@@ -205,7 +225,8 @@ class Session:
 
     def review_digest(self, day):
         errors, warnings = self.issues[day]
-        problems = self.errors + errors
+        foreign = [b for b in self.other_day_blocks(day) if b.get("studentFacing", True)]
+        problems = self.errors + errors + (["Review and hide the other-day section or correct the source before approval"] if foreign else [])
         if problems:
             self.invalidate(day)
             raise ValueError("\n".join(problems))

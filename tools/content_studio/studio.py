@@ -282,7 +282,8 @@ class Studio(tk.Tk):
                               ("Report", self.review), ("Extracted", self.extracted),
                               ("JSON", lambda: open_file(self.session.folder/f"draft-{self.day()}.json")),
                               ("Preview", lambda: open_file(self.session.preview(self.day()))),
-                              ("Assign section", self.assign), ("Show/hide", self.visibility)]:
+                              ("Assign section", self.assign), ("Show/hide", self.visibility),
+                              ("Other-day review", self.review_other_day)]:
             self.button(bar, label, action)
         recovery = self.row()
         ttk.Label(recovery, text="Answer recovery").pack(side="left", padx=4)
@@ -463,9 +464,30 @@ class Studio(tk.Tk):
             self.tree.set(str(day), "state", "Review")
             self.extracted()
 
+    def review_other_day(self):
+        n, s = self.day(), self.session
+        selected = s.other_day_blocks(n)
+        if not selected:
+            messagebox.showinfo("Other-day review", "No other-day section flagged for this day.")
+            return
+        self.show("\n\n".join(f'{b["sequence"]} — {b["reviewReason"]}\n' +
+                  (b['text'] if 'text' in b else '\n'.join(' | '.join(r) for r in b['rows']))
+                  for b in selected))
+        self.status.set("Compare the flagged material with the original and the other day's document. "
+                        "Click Other-day review again to hide or restore the flagged range.")
+        choice = messagebox.askyesnocancel("Other-day review", f"{len(selected)} private blocks are flagged. "
+            "Have you reviewed them? Yes = hide from this day's preview; No = restore; Cancel = inspect first. "
+            "The original Word document is never changed.")
+        if choice is None:
+            return
+        s.set_other_day_visibility(n, visible=not choice, confirmed=True)
+        self.tree.set(str(n), "state", "Review")
+        self.extracted()
+
     def extracted(self):
         self.show("\n\n".join(("[Hidden] " if b.get("studentFacing") is False else
                     "[Review] " if "studentFacing" in b else "") + f'{b["sequence"]}   {b["id"]}   {b["type"]}   {b["tabs"]}\n' +
+                   (b.get("reviewReason", "") + "\n" if "reviewReason" in b else "") +
                    (b["text"] if "text" in b else "\n".join(" | ".join(r) for r in b["rows"]))
                    for b in blocks(self.session.drafts[self.day()])))
 
