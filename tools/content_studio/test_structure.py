@@ -62,6 +62,22 @@ class StructureTests(unittest.TestCase):
         self.assertTrue(any('multiple substantive' in x for x in w));self.assertTrue(data['tabs']['mock-test']['blockRefs'])
         self.assertTrue(next(b for b in flatten(data) if b.get('text')=='Q1. Which is correct?')['questionGroup'])
 
+    def test_title_correction_and_bare_part_heading_retained(self):
+        d = Document()
+        for t in ['Day 1 — Incorrect title', 'According to your frozen schedule, wrong title.',
+                  'The correct Day 1 topic is Educational Planning, with scope.',
+                  'PART 1: FOUNDATION NOTES', 'Original educational text.',
+                  'Part 1 complete.', 'Part 2', 'Detailed Explanation', 'More educational text.']:
+            d.add_paragraph(t)
+        audit = {}; data, errors, warnings = extract(raw(d), 1, self.config, 'Educational Planning', structure_audit=audit)
+        items = flatten(data)
+        self.assertFalse(errors)
+        self.assertEqual(data['title'], 'Educational Planning')
+        self.assertFalse(items[0]['studentFacing'])
+        self.assertTrue(items[1]['studentFacing'])
+        self.assertTrue(items[6].get('studentFacing', True))
+        self.assertEqual([p['part'] for p in audit['parts']], [1,2])
+
     def test_other_day_only_flagged_not_hidden(self):
         d=Document()
         for t in ['Day 1: Topic','Part 1: Foundation Notes','Day 2 covers another related concept in this discussion.',
