@@ -26,11 +26,11 @@ RULES = {
     "practice-recall": r"memory links?|mnemonics?|practice (?:and )?recall|recall exercises?|active recall|fill in (?:the )?blanks",
     "mock-test": r"\bmock test\b",
 }
-QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|q\s*:)")
+QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|(?:question|q)\s*:)")
 ANSWER = re.compile(
     r"(?i)^\s*(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
     r"(?:framework|outline|structure)|expected\s+(?:answer\s+)?dimensions)|"
-    r"(?:(?:correct|model)[\s-]+)?(?:ans(?:wer)?|उत्तर))\s*(?:[:：.–—-]\s*|$)")
+    r"(?:(?:correct|model|suggested|expected)[\s-]+)?(?:ans(?:wer)?|उत्तर)|correct\s+matching|matching\s+answer)\s*(?:[:：.–—-]\s*|$)")
 # Initials can begin a person's name even in the middle of a question group.
 INITIALS = re.compile(r"^\s*[A-Z]\.(?:[A-Z]\.|[ \t]+[A-Z]\.(?![A-Z]\.))")
 OPTION = re.compile(rf"(?!{INITIALS.pattern})^\s*\(?([a-h])[.):]", re.I)
@@ -138,11 +138,33 @@ def numbering(doc, paragraph, counters, warnings):
 
 
 HTML_CHECKBOX = "{5512D116-5CC6-11CF-8D67-00AA00BDCE1D}"
+HTML_TEXT = "{5512D11A-5CC6-11CF-8D67-00AA00BDCE1D}"
 AX = "{http://schemas.microsoft.com/office/2006/activeX}"
 CONTROL_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control"
 VML_PREVIEW = {"{urn:schemas-microsoft-com:vml}" + name for name in
                ("shape", "shapetype", "stroke", "formulas", "f", "path", "imagedata", "fill", "shadow")}
 VML_PREVIEW.add("{urn:schemas-microsoft-com:office:office}lock")
+
+
+def control_class(doc, obj):
+    """Resolve only the XML relationship and declared class, never binary state."""
+    controls = obj.findall(qn("w:control"))
+    if len(controls) != 1:
+        return None
+    rid = controls[0].get(qn("r:id"))
+    rel = doc.part.rels.get(rid)
+    if not rel or rel.is_external or rel.reltype != CONTROL_REL:
+        return None
+    part = rel.target_part
+    if part.content_type != "application/vnd.ms-office.activeX+xml":
+        return None
+    try:
+        root = etree.fromstring(part.blob, etree.XMLParser(resolve_entities=False, no_network=True))
+    except etree.XMLSyntaxError:
+        return None
+    if root.getroottree().docinfo.doctype or root.tag != AX + "ocx":
+        return None
+    return rid, root
 
 
 def checkbox_id(doc, obj):
@@ -161,17 +183,10 @@ def checkbox_id(doc, obj):
         if any(key.split("}")[-1].lower() in {"title", "alt", "descr", "caption", "value", "text"}
                and value.strip() for key, value in node.items()):
             return None
-    rid = control.get(qn("r:id"))
-    rel = doc.part.rels.get(rid)
-    if not rel or rel.is_external or rel.reltype != CONTROL_REL:
+    resolved = control_class(doc, obj)
+    if not resolved:
         return None
-    part = rel.target_part
-    if part.content_type != "application/vnd.ms-office.activeX+xml":
-        return None
-    try:
-        root = etree.fromstring(part.blob, etree.XMLParser(resolve_entities=False, no_network=True))
-    except etree.XMLSyntaxError:
-        return None
+    rid, root = resolved
     # Even a known checkbox must not hide property text, a caption or explicit answer state.
     if (root.getroottree().docinfo.doctype or root.tag != AX + "ocx" or len(root)
             or (root.text or "").strip() or root.get(AX + "classid", "").upper() != HTML_CHECKBOX
@@ -191,7 +206,7 @@ def is_horizontal_rule(node):
             and rect.get(office+"hr") in {"t", "true", "1"} and set(rect.attrib) <= allowed)
 
 
-def exclude_graphics(doc, warnings, excluded, controls):
+def exclude_graphics(doc, warnings, excluded, controls, errors):
     """Remove confirmed interface controls and picture-only containers from the in-memory body, never opening media."""
     paragraphs = doc.element.body.xpath(".//w:p")
     for position, paragraph in enumerate(paragraphs, 1):
@@ -206,6 +221,13 @@ def exclude_graphics(doc, warnings, excluded, controls):
                                              classification="MSForms.HTMLCheckbox",
                                              reason="Graphical checkbox without visible XML text. Text-only policy."))
                         run.remove(node)
+                    else:
+                        resolved = control_class(doc, node)
+                        if resolved and resolved[1].get(AX + "classid", "").upper() == HTML_TEXT:
+                            errors.add(f"Word paragraph {position}, run {run_index}: MSForms.HTMLText "
+                                       f"({resolved[0]}) may contain an answer. Inspect in Word; "
+                                       "transcribe any value as ordinary text and remove the control "
+                                       "only in a working copy. Stored binary value not inspected.")
                     continue
                 if is_horizontal_rule(node):
                     run.remove(node)
@@ -346,7 +368,7 @@ def title_key(text):
     return " ".join(re.sub(r"[:：,]+", " ", text.rstrip().rstrip(".")).split())
 
 
-def metadata(blocks, day, scheduled, config, errors, warnings):
+def metadata(blocks, day, scheduled, config, errors, warnings, preliminary=None):
     fields = {}
     header = re.compile(r"(?i)^(day|subject|topics?)\s*[:：–-]\s*(.*)$")
     pending = None
@@ -377,11 +399,32 @@ def metadata(blocks, day, scheduled, config, errors, warnings):
         inline = re.match(r"^\d+\s*[:：–—-]\s*(.+)$", fields["day"])
         if inline:
             topics = re.sub(r"\s*\(?part\s*\d+\b.*$", "", inline[1], flags=re.I).strip()
-    if scheduled and title_key(topics) != title_key(scheduled):
-        warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
+    # Look only in the introduction, not later educational references.
+    # A scheduled title remains authoritative; contrary titles stay visible for review.
+    confirmed = False
+    if scheduled:
+        target = title_key(scheduled)
+        for b in blocks[:25]:
+            value = b.get("text", "").strip()
+            if re.match(r"(?i)^(?:day\s*\d+\s*[–—:-]\s*)?part\s*1\b", value):
+                # A combined Day/Part opening is not a topic; inspect nearby title metadata.
+                if b is not blocks[0]:
+                    break
+            candidates = [value, *(c.strip() for row in b.get("rows", []) for c in row)]
+            for candidate in candidates:
+                named = re.match(r"(?i)^(?:topics?\s*[:：]\s*|day\s*\d+\s*[:：–—-]\s*)(.+)$", candidate)
+                if title_key(candidate) == target or named and title_key(named[1].split(" Schedule", 1)[0]) == target:
+                    confirmed = True
+        if topics and title_key(topics) != target:
+            warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
+        elif not topics and not confirmed:
+            warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
     elif "topic" in fields and not topics:
         warnings.add("Missing TOPICS value")
-    return scheduled or topics or next((b["text"].strip() for b in blocks if b.get("text", "").strip()
+    # Do not use a user's chat instructions as a lesson title.
+    flags = preliminary or {}
+    return scheduled or topics or next((b["text"].strip() for i, b in enumerate(blocks)
+                                        if b.get("text", "").strip() and i not in flags
                                         and "metadata" not in b["source"] and not UI.fullmatch(b["text"].strip())), f"Day {day}")
 
 
@@ -479,9 +522,13 @@ def classify_remnants(items, warnings, preliminary=None):
         if i and value == text[i-1] and len(value.split()) <= 3:
             flag(i-1, "repeated label")
 
+    linked_indexes = {int(m[1]) for w in warnings if (m := re.fullmatch(r"Hyperlink at (\d+) retained as text", w))}
     for i, value in enumerate(text):
         if not eligible(i):
             continue
+        if (items[i]["source"].get("elementIndex") in linked_indexes and " | " in value
+                and not value.endswith((".", "?", "।"))):
+            flag(i, "linked page title or search result; review source attribution")
         if value.casefold() in labels and any(j in flags for j in range(i-2, i+3) if j != i):
             flag(i, "repeated site label", True)
         if DOMAIN.fullmatch(value) and i and flags.get(i-1) == (True, "media result") and "+" not in value:
@@ -564,6 +611,60 @@ def sections(blocks, rules, tabs, default, warnings, structural=None):
     return headings
 
 
+BARE_NUMBER = re.compile(r"^\d{1,3}[.)]$")
+SET_PROMPT = re.compile(r"(?i)^(?:set|matching set)\s+\d+\b(?:[:. –—-].*|$)")
+CHECKED_RESPONSE = re.compile(r"^[✅✓✔]\s*\S")
+
+
+def following_evidence(blocks, index, headings):
+    """A short forward view, never crossing a section or another explicit prompt."""
+    result = []
+    for j, b in enumerate(blocks[index+1:index+8], index+1):
+        if j in headings:
+            break
+        value = b.get("text", "").strip()
+        if b["type"] == "sourceSpacing":
+            continue
+        if QUESTION.match(value) or BARE_NUMBER.fullmatch(value) or re.match(
+                r"(?i)^(?:day\s*\d+\s*[–—:-]\s*)?part\s*\d+\b", value):
+            break
+        result.append(b)
+        if len(result) == 4:
+            break
+    return result
+
+
+def answer_evidence(candidates, stem):
+    if not candidates:
+        return False
+    first = candidates[0]
+    value = first.get("text", "").strip()
+    if ANSWER.match(value) or MCQ_OPTION.match(value) and has_choice_sequence(candidates):
+        return True
+    if CHECKED_RESPONSE.match(value) and re.search(r"_{2,}", stem):
+        return True
+    # A matching grid followed by a labelled solution is source evidence.
+    return (first["type"] == "table" and len(candidates) > 1
+            and bool(ANSWER.match(candidates[1].get("text", "").strip())))
+
+
+def matching_set(blocks, index):
+    """A labelled Set is a prompt only with an actual matching grid and key."""
+    if not SET_PROMPT.fullmatch(blocks[index].get("text", "").strip()):
+        return False
+    near = [b for b in blocks[index+1:index+6] if b["type"] != "sourceSpacing"]
+    if near and re.fullmatch(r"(?i)match (?:list|column) i with (?:list|column) ii[.!]?",
+                             near[0].get("text", "").strip()):
+        near = near[1:]
+    if len(near) < 2 or near[0]["type"] != "table":
+        return False
+    rows = near[0]["rows"]
+    return (len(rows) >= 2 and len(rows[0]) == 2
+            and re.fullmatch(r"(?i)(?:list|column)\s*(?:i|1|a)", rows[0][0].strip())
+            and re.fullmatch(r"(?i)(?:list|column)\s*(?:ii|2|b)", rows[0][1].strip())
+            and bool(ANSWER.match(near[1].get("text", "").strip())))
+
+
 def has_choice_sequence(candidates):
     """Recognize initialled choices across paragraphs and Word soft breaks."""
     labels = []
@@ -586,7 +687,8 @@ def group_question(items, tab, tabs, warnings, assessment):
     options, correct, incorrect = set(), set(), set()
     explicit_mcq = first["text"].lower().lstrip().startswith("mcq")
     choice_pattern = MCQ_OPTION if explicit_mcq or has_choice_sequence(items[1:]) else OPTION
-    stem_pending = LABEL_ONLY.fullmatch(first["text"].strip())
+    stem_pending = bool(LABEL_ONLY.fullmatch(first["text"].strip()) or BARE_NUMBER.fullmatch(first["text"].strip()))
+    stem = first["text"]
     answer = waiting = None
     framework = pending_framework = False
     keys = set()
@@ -595,6 +697,8 @@ def group_question(items, tab, tabs, warnings, assessment):
         text = b.get("text", "").strip()
         b["readingRole"] = "explanation"
         label = ANSWER.match(text)
+        if b["type"] == "sourceSpacing":
+            continue
         if waiting and (label or VERDICT.match(text) or EXPLANATION.match(text)
                         or (not options and not pending_framework and OPTION.match(text))
                         or (REMNANT.search(text) and not text.isdigit())):
@@ -639,6 +743,10 @@ def group_question(items, tab, tabs, warnings, assessment):
             explained = True
         elif stem_pending and not options and not answer:
             b["readingRole"] = "prompt"
+            stem += " " + text
+        elif not options and not answer and CHECKED_RESPONSE.match(text) and re.search(r"_{2,}", stem):
+            b["readingRole"] = "answer"
+            answer = b["id"]
         elif (not explicit_mcq and not options and not answer and not explained and not assessment
               and tab == "analytical-questions" and not REMNANT.search(text)
               and (text or b["type"] == "table")):
@@ -683,7 +791,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     errors, warnings = set(), set()
     doc = Document(BytesIO(raw))
     exclude_graphics(doc, warnings, [] if excluded_images is None else excluded_images,
-                     [] if excluded_controls is None else excluded_controls)
+                     [] if excluded_controls is None else excluded_controls, errors)
     blocks, counts = blocks_from(doc, day, errors, warnings)
     tabs = {t["id"]: dict(title=t["label"], blockRefs=[]) for t in config["navigation"]["studyTabs"]}
     default = "master-notes" if "master-notes" in tabs else next(
@@ -691,10 +799,28 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     if not default:
         raise ValueError("Configure a general study section for unclassified material")
     rules = RULES if rules is None else rules
-    title = metadata(blocks, day, scheduled, config, errors, warnings)
+    initial_flags = workflow_flags(blocks)
+    title = metadata(blocks, day, scheduled, config, errors, warnings, initial_flags)
     blocks = tabular(blocks, counts, warnings)
     audit = structure_audit if structure_audit is not None else {}
     preliminary = workflow_flags(blocks)
+    if scheduled:
+        # A contrary opening title is safe to hide only with explicit correction
+        # evidence in the same short introduction. The roadmap and mixed prose
+        # are retained for review; never delete or rewrite educational blocks.
+        target = title_key(scheduled)
+        correction = next((i for i,b in enumerate(blocks[:20])
+                           if re.match(rf"(?i)^the correct day\s*{day}\s+topic is\b", b.get("text", "").strip())
+                           and target in title_key(b["text"])), None)
+        if correction is not None:
+            for i,b in enumerate(blocks[:correction]):
+                val = b.get("text", "").strip()
+                wrong = re.match(rf"(?i)^day\s*{day}\s*[–—:-]\s*(.+)$", val)
+                if i == 0 and wrong and title_key(wrong[1]) != target:
+                    preliminary[i] = (True, "superseded introductory title; explicitly corrected in source")
+                elif not preliminary.get(i, (False,))[0] and (val or b["type"] == "table"):
+                    preliminary[i] = (False, "intro preceding explicit title correction; review against schedule")
+            warnings.add("Source explicitly corrects introductory topic; review the earlier roadmap against the syllabus")
     for i, (hidden, reason) in preliminary.items():
         if hidden:
             blocks[i]["studentFacing"] = False
@@ -734,7 +860,22 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
                                               for f in b.get("formatting", []))
         numbered_prompt = (text.endswith("?") or ANSWER.match(following) or OPTION.match(following)
                            or active == "analytical-questions" and TASK.match(text))
-        is_question = explicit or (i not in headings and numbered and b["type"] != "heading"
+        near = following_evidence(blocks, i, headings) if text and (numbered or BARE_NUMBER.fullmatch(text)
+                       or text.endswith("?") or re.search(r"_{2,}", text)) else []
+        split = bool(BARE_NUMBER.fullmatch(text) and near and near[0].get("text", "").strip()
+                     and answer_evidence(near[1:], near[0]["text"]))
+        continuation = bool(pending and len(pending) == 1 and (
+            LABEL_ONLY.fullmatch(pending[0]["text"].strip()) or BARE_NUMBER.fullmatch(pending[0]["text"].strip()))
+            and not explicit and not split and not ANSWER.match(text))
+        # A stem, statement or final interrogative inside an unanswered
+        # group belongs to that group, not a second inferred question.
+        answered_pending = any(ANSWER.match(x.get("text", "").strip()) for x in pending[1:])
+        grounded = bool(i not in headings and not ANSWER.match(text) and not EXPLANATION.match(text)
+                         and not VERDICT.match(text) and not OPTION.match(text) and not continuation
+                         and (not pending or answered_pending)
+                         and (TASK.match(text) or text.endswith("?") or re.search(r"_{2,}", text))
+                         and answer_evidence(near, text))
+        is_question = explicit or split or grounded or matching_set(blocks, i) or (not continuation and i not in headings and numbered and b["type"] != "heading"
                                    and active != "revision-points" and numbered_prompt
                                    and (active in QUESTION_TABS or ANSWER.match(following)
                                         or text.endswith("?") and OPTION.match(following)))
@@ -750,9 +891,18 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
             option = True
         if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):
             headings.pop(i, None)
+        # A labelled answer can begin with a prose sentence containing a
+        # section keyword (e.g. "is a mnemonic ...:"). A genuine heading
+        # or numbered structural part must still close an empty answer.
+        last_pending = next((x.get("text", "").strip() for x in reversed(pending)
+                             if x["type"] != "sourceSpacing"), "")
+        if (pending and ANSWER.fullmatch(last_pending) and not is_question and i not in structural
+                and i in headings and len(text.split()) >= 9
+                and re.search(r"(?i)\b(?:is|are|was|were|has|have|means|refers to|describes|includes)\b", text)):
+            headings.pop(i)
         # Word styles alone cannot end a labelled answer or turn initials into an outline.
         response = pending and i not in headings and not is_question and (
-            ANSWER.fullmatch(pending[-1].get("text", "").strip())
+            continuation or ANSWER.fullmatch(last_pending)
             or active == "analytical-questions" and len(pending) == 1 and not numbered
             and (INITIALS.match(text) or b["type"] == "heading" and text.endswith(".") and not LETTER.match(text)))
         subhead = not is_question and not option and not response and not INITIALS.match(text) and (
