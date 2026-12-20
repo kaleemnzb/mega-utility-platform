@@ -104,6 +104,57 @@ class StudioTests(unittest.TestCase):
                 self.assertFalse(excluded)
                 self.assertIn("Unsupported Word element omitted or incomplete in HTML: object", errors)
 
+    def test_text_input_remains_blocking_with_source_location(self):
+        excluded = []
+        _, errors, _ = extract(self.checkbox_document(guid="5512D11A"), 1, self.config,
+                               excluded_controls=excluded)
+        self.assertFalse(excluded)
+        self.assertTrue(any("MSForms.HTMLText" in e and "paragraph" in e and "working copy" in e
+                            for e in errors))
+        self.assertIn("Unsupported Word element omitted or incomplete in HTML: object", errors)
+
+    def test_split_prompt_matching_and_fill_blank_answers(self):
+        doc = Document()
+        doc.add_heading("Practice questions", 1)
+        for text in ("1.", "Who wrote the book?", "Answer: An author.",
+                     "Question 2: Match the pairs"):
+            doc.add_paragraph(text)
+        table = doc.add_table(2, 2)
+        table.cell(0, 0).text, table.cell(0, 1).text = "List I", "List II"
+        table.cell(1, 0).text, table.cell(1, 1).text = "A. Item", "1. Meaning"
+        for text in ("Correct matching: A–1", "Q3.", "The missing term is ____.", "✅ Term",
+                     "Q4. Explain the method.", "Model Answer:",
+                     "The method is a mnemonic that summarizes the following five administrative functions:",
+                     "Planning", "Question 5. Choose the best response", "Which response is appropriate?",
+                     "A) First", "B) Second", "Answer: B", "Question 6. Unanswered?"):
+            doc.add_paragraph(text)
+        buf = BytesIO()
+        doc.save(buf)
+        data, errors, warnings = extract(buf.getvalue(), 1, self.config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups],
+                         ["explicit", "explicit", "explicit", "explicit", "explicit", "missing"])
+        self.assertEqual([g["questionType"] for g in groups], ["question"]*4 + ["mcq", "question"])
+        self.assertEqual(sum("no answer identified" in w for w in warnings), 1)
+        self.assertFalse(any("unmatched answer" in w or "empty answer label" in w for w in warnings))
+
+    def test_matching_set_labels_keep_independent_keys(self):
+        doc = Document()
+        for n in (1, 2):
+            doc.add_paragraph(f"Set {n}: Concepts")
+            table = doc.add_table(2, 2)
+            table.cell(0, 0).text, table.cell(0, 1).text = "Column I", "Column II"
+            table.cell(1, 0).text, table.cell(1, 1).text = "A. Concept", "1. Definition"
+            doc.add_paragraph("Correct matching: A–1")
+        buf = BytesIO(); doc.save(buf)
+        data, errors, warnings = extract(buf.getvalue(), 1, self.config)
+        self.assertFalse(errors)
+        groups = [b["questionGroup"] for b in blocks(data) if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups], ["explicit", "explicit"])
+        self.assertFalse(any("repeated answer" in w for w in warnings))
+
     def test_inputs_and_schedule(self):
         archive = self.root / "docs.zip"
         with ZipFile(archive, "w") as z:
