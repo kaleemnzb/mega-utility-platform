@@ -14,15 +14,16 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 from reading import normalize
+from structure import (numbered_parts, other_day_flags, workflow_flags, profile)
 
 DAY = re.compile(r"(?i)(?<![a-z])day[\s._–-]*0*(\d+)(?!\d)")
 SCHEDULE = re.compile(r"(?i)syllabus|time[ -]?table|schedule")
 RULES = {
-    "master-notes": r"textbook|foundation|advanced (?:conceptual )?understanding|exam(?:ination)? mastery",
+    "master-notes": r"textbook|foundation|advanced (?:conceptual )?understanding|detailed explanation|exam(?:ination)? (?:mastery|intelligence)",
     "analytical-questions": r"question\s*(?:and|&)?\s*answer|analytical questions|competitive examination questions|practice questions|question answer revisions|\bq (?:and )?a\b",
-    "mcq-practice": r"\bmcqs?\b|multiple choice|self assessment",
+    "mcq-practice": r"\bmcqs?\b|multiple choice|self assessment|\bpyq style\b",
     "revision-points": r"revision (?:list|points|notes)|master revision",
-    "practice-recall": r"memory links?|mnemonics?|practice (?:and )?recall|recall exercises?",
+    "practice-recall": r"memory links?|mnemonics?|practice (?:and )?recall|recall exercises?|active recall|fill in (?:the )?blanks",
     "mock-test": r"\bmock test\b",
 }
 QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|q\s*:)")
@@ -80,20 +81,29 @@ def read_schedule(raw, count):
     titles, errors = {}, []
     if not doc.tables:
         return {}, ["No timetable table found"]
-    for row in doc.tables[0].rows:
-        cells = [c.text.strip() for c in row.cells]
-        match = re.fullmatch(r"(?i)(?:day\s*[-:]?\s*)?(\d+)[.)]?", cells[0])
-        if not match:
+    for index, table in enumerate(doc.tables):
+        header = [c.text.strip().casefold() for c in table.rows[0].cells] if table.rows else []
+        # Additional detail tables are not schedules unless their first column
+        # explicitly identifies days. Keep the legacy first-table fallback.
+        if index and (not header or not re.fullmatch(r"day(?:\s*(?:no\.?|number))?", header[0])):
             continue
-        day = int(match[1])
-        title = " | ".join(filter(None, cells[1:]))
-        if day in titles:
-            kind = "Duplicate" if title == titles[day] else "Conflicting"
-            errors.append(f"{kind} schedule entry {day}: {titles[day]} / {title}")
-        elif not 1 <= day <= count or not title:
-            errors.append(f"Invalid schedule day {day}")
-        else:
-            titles[day] = title
+        title_col = next((i for i, label in enumerate(header) if label in {"topic", "title", "day title", "study topic"}), None)
+        for row in table.rows:
+            cells = [c.text.strip() for c in row.cells]
+            if not cells:
+                continue
+            match = re.fullmatch(r"(?i)(?:day\s*[-:]?\s*)?(\d+)[.)]?", cells[0])
+            if not match:
+                continue
+            day = int(match[1])
+            title = cells[title_col] if title_col is not None and title_col < len(cells) else " | ".join(filter(None, cells[1:]))
+            if day in titles:
+                kind = "Duplicate" if title == titles[day] else "Conflicting"
+                errors.append(f"{kind} schedule entry {day}: {titles[day]} / {title}")
+            elif not 1 <= day <= count or not title:
+                errors.append(f"Invalid schedule day {day}")
+            else:
+                titles[day] = title
     errors.extend(f"Missing schedule day {n}" for n in range(1, count+1) if n not in titles)
     return titles, errors
 
@@ -170,6 +180,17 @@ def checkbox_id(doc, obj):
     return rid
 
 
+def is_horizontal_rule(node):
+    if node.tag != qn("w:pict") or len(node) != 1 or node.attrib or (node.text or "").strip():
+        return False
+    rect = node[0]
+    office = "{urn:schemas-microsoft-com:office:office}"
+    allowed = {"id", "style", "fillcolor", "stroked", office+"hr", office+"hralign", office+"hrstd"}
+    return (rect.tag == "{urn:schemas-microsoft-com:vml}rect" and not len(rect)
+            and not (rect.text or "").strip() and not (rect.tail or "").strip()
+            and rect.get(office+"hr") in {"t", "true", "1"} and set(rect.attrib) <= allowed)
+
+
 def exclude_graphics(doc, warnings, excluded, controls):
     """Remove confirmed interface controls and picture-only containers from the in-memory body, never opening media."""
     paragraphs = doc.element.body.xpath(".//w:p")
@@ -185,6 +206,12 @@ def exclude_graphics(doc, warnings, excluded, controls):
                                              classification="MSForms.HTMLCheckbox",
                                              reason="Graphical checkbox without visible XML text. Text-only policy."))
                         run.remove(node)
+                    continue
+                if is_horizontal_rule(node):
+                    run.remove(node)
+                    excluded.append(dict(paragraph=position, run=run_index, container="horizontal-rule",
+                                         possiblyEssential=False, reason="Verified non-text VML horizontal divider"))
+                    warnings.add("Decorative Word horizontal dividers omitted; source retained")
                     continue
                 kind = node.tag.split("}")[-1]
                 if kind not in {"drawing", "pict", "AlternateContent"}:
@@ -300,6 +327,10 @@ def blocks_from(doc, day, errors, warnings):
     if len(blocks) != expected:
         errors.add(f"Missing body blocks: {expected-len(blocks)}")
     for child in doc.element.body:
+        if (child.tag == qn("w:bookmarkEnd") and set(child.attrib) <= {qn("w:id")}
+                and not len(child) and not (child.text or "").strip() and not (child.tail or "").strip()):
+            warnings.add("Non-text Word bookmark boundary omitted; source retained")
+            continue
         if child.tag not in {qn("w:p"), qn("w:tbl"), qn("w:sectPr")}:
             errors.add("Unsupported body structure: " + child.tag.split("}")[-1])
     return blocks, dict(counts, extractedBlocks=len(blocks),
@@ -342,6 +373,10 @@ def metadata(blocks, day, scheduled, config, errors, warnings):
         elif number[2] and config["navigation"].get("dayCount") not in (None, int(number[2])):
             errors.add("DAY total disagrees with configured duration")
     topics = fields.get("topic", "")
+    if not topics and "day" in fields:
+        inline = re.match(r"^\d+\s*[:：–—-]\s*(.+)$", fields["day"])
+        if inline:
+            topics = re.sub(r"\s*\(?part\s*\d+\b.*$", "", inline[1], flags=re.I).strip()
     if scheduled and title_key(topics) != title_key(scheduled):
         warnings.add(f"Compare scheduled title {scheduled!r} with TOPICS {topics!r}")
     elif "topic" in fields and not topics:
@@ -405,11 +440,11 @@ PROTECTED = re.compile(r"(?i)\b(?:PYQs?|previous.year|not verified|authenticity|
                        r"according to|possibly|however|disputed|et al)\b|^(?:source|reference|figure|caption)s?\s*[:\d]|[=±×÷]")
 
 
-def classify_remnants(items, warnings):
+def classify_remnants(items, warnings, preliminary=None):
     """Classify runs, keeping weak signals visible and all text in the private draft."""
     grouped = {ref for b in items for ref in b.get("questionGroup", {}).get("sourceBlockRefs", [])}
     text = [b.get("text", "").strip() for b in items]
-    flags = {}
+    flags = dict(preliminary or {})
 
     def eligible(i):
         return (0 <= i < len(items) and items[i]["type"] == "paragraph"
@@ -417,13 +452,15 @@ def classify_remnants(items, warnings):
                 and not PROTECTED.search(text[i]))
 
     def flag(i, reason, hide=False):
-        if eligible(i) and not flags.get(i, (False,))[0]:
+        if eligible(i) and i not in (preliminary or {}) and not flags.get(i, (False,))[0]:
             flags[i] = (hide, reason)
 
     # A short site label repeated next to a social result is a useful local
     # signal elsewhere in the same document, but only inside a media cluster.
     labels = set()
     for i, value in enumerate(text):
+        if i in flags:
+            continue
         if items[i].get("studentFacing") is False:
             flags[i] = (True, "interface")
         elif WORKFLOW.search(value):
@@ -484,16 +521,21 @@ def classify_remnants(items, warnings):
             warnings.add(f"{category} • blocks {label}: {reasons}")
 
 
-def sections(blocks, rules, tabs, default, warnings):
+def sections(blocks, rules, tabs, default, warnings, structural=None):
+    structural = structural or {}
     headings = {}
     checklist = False
     for i, b in enumerate(blocks):
         text = b.get("text", "").strip()
-        if (not text or "metadata" in b["source"] or QUESTION.match(text) or ANSWER.match(text)
+        if (not text or b.get("studentFacing") is False or "metadata" in b["source"] or QUESTION.match(text) or ANSWER.match(text)
                 or EXPLANATION.match(text) or VERDICT.match(text)):
             continue
         normalized = " ".join(re.sub(r"[^\w\s]+", " ", text.casefold()).split())
-        part = re.match(r"part\s*(\d+|[ivx]+)\b", normalized)
+        if i in structural:
+            p, match = structural[i]
+            headings[i] = (p, [k for k in match if k in tabs])
+            continue
+        part = None if structural else re.match(r"part\s*(\d+|[ivx]+)\b", normalized)
         if part:
             checklist = False
         if checklist and b["type"] != "heading":
@@ -513,7 +555,7 @@ def sections(blocks, rules, tabs, default, warnings):
             headings[i] = (part[1] if part else None, matches)
     last = {part: i for i, (part, _) in headings.items() if part}
     for i, (part, matches) in list(headings.items()):
-        if part and last[part] != i:
+        if part and i not in structural and last[part] != i:
             warnings.add(f'{blocks[i]["id"]}: possible introductory outline')
             del headings[i]
         elif len(matches) != 1 and set(matches) not in (
@@ -637,7 +679,7 @@ def group_question(items, tab, tabs, warnings, assessment):
                 b["tabs"].append("mcq-practice")
 
 
-def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None, excluded_controls=None):
+def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None, excluded_controls=None, structure_audit=None):
     errors, warnings = set(), set()
     doc = Document(BytesIO(raw))
     exclude_graphics(doc, warnings, [] if excluded_images is None else excluded_images,
@@ -651,13 +693,40 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     rules = RULES if rules is None else rules
     title = metadata(blocks, day, scheduled, config, errors, warnings)
     blocks = tabular(blocks, counts, warnings)
-    headings = sections(blocks, rules, tabs, default, warnings)
+    audit = structure_audit if structure_audit is not None else {}
+    preliminary = workflow_flags(blocks)
+    for i, (hidden, reason) in preliminary.items():
+        if hidden:
+            blocks[i]["studentFacing"] = False
+    other_day = other_day_flags(blocks, day, warnings, audit)
+    for i, flag in other_day.items():
+        if not preliminary.get(i, (False,))[0]:
+            preliminary[i] = flag
+    structural = numbered_parts(blocks, config, day, warnings, audit, other_day)
+    headings = sections(blocks, rules, tabs, default, warnings, structural)
     parts, pending = [], []
     active = default
     assessment = False
+    current_part = None
+    in_other_day = False
     for i, b in enumerate(blocks):
         text = b.get("text", "").strip()
         ident = b["id"]
+        if (i in other_day) != in_other_day and b["type"] != "sourceSpacing":
+            group_question(pending, active, tabs, warnings, assessment)
+            pending = []
+            in_other_day = i in other_day
+        if b.get("studentFacing") is False:
+            # A workflow transition must never become a heading or join an MCQ.
+            group_question(pending, active, tabs, warnings, assessment)
+            pending = []
+            if not parts:
+                parts.append(dict(id="part-1", number="1", title=title,
+                                  subsections=[dict(id="p1-main", number=None, title=None, blocks=[])]))
+            parts[-1]["subsections"][0]["blocks"].append(b)
+            if b["type"] != "sourceSpacing":
+                b["tabs"] = [active]
+            continue
         following = blocks[i+1].get("text", "").strip() if i+1 < len(blocks) else ""
         explicit = QUESTION.match(text)
         numbered = NUMBER.match(text)
@@ -706,7 +775,11 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
         part = None
         if i in headings:
             part, matches = headings[i]
+            if part:
+                current_part = part
             active = matches[0] if matches else default
+            if profile(config) and current_part == "5" and active == "mcq-practice" and "mock-test" in tabs:
+                active = "mock-test"
             assessment = bool(re.search(r"(?i)\bself[- ]assessment\b", text))
             b["type"] = "heading"
         elif subhead and b["type"] == "paragraph":
@@ -733,7 +806,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     for b in blocks:
         for tab in b["tabs"]:
             tabs[tab]["blockRefs"].append(b["id"])
-    classify_remnants(blocks, warnings)
+    classify_remnants(blocks, warnings, preliminary)
     counts["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in blocks)
     if not any(b.get("studentFacing", True) and "metadata" not in b["source"] and
                (b["type"] in ("paragraph", "listItem") and b["text"].strip() or
