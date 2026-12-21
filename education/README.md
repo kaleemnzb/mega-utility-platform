@@ -34,6 +34,18 @@ The generator reads the stable shared dashboard template at shared/templates/das
 
 Serve the preview over HTTP at the programme path in a temporary site tree with the configured JSON paths, full day pages and shared assets. The command writes only the dashboard. It requires an active programme with at least one approved day. Every listed file must pass the day renderer’s publication checks. Regenerate after any JSON byte change because browsers check each file against its build-time SHA-256 digest. Keep drafts outside the public site. Disabled navigation cannot restrict direct access to files published on GitHub Pages.
 
+## Shared study-tab reading and numbering
+
+The dashboard uses `shared/templates/study_projection.js` and `study_rendering.js` for all programmes. The approved day JSON and publication integrity hash never change: an ordered reading projection places explicitly labelled concept-linking explanations under Master Notes, revision material under Revision Points, mnemonic and recall exercises under Practice & Recall, and recognized MCQs under MCQ Practice (mock test sets remain available in Mock Test). If a day has no ordinary MCQ group in Practice, its recognized mock MCQs are also accessible there. Previous-year question provenance and intentionally excluded source blocks are unchanged. A clear new study-section heading can end an incorrectly extended question group; unclassified material retains its approved assignment unless an explicit section context applies. Numbered items in contiguous Word lists use one native list, with their original ordinal on each item.
+
+Run the full published-content regression with Node.js (no additional packages):
+
+```sh
+node education/shared/tests/test_study_projection.cjs
+```
+
+It exercises every published day and study section, verifies exact approved visible block coverage and source order, checks text and table cell preservation, and validates source list ordinals. These automated checks do not establish the correctness of every ambiguous educational classification; the original source remains available on each full study page.
+
 ## Optional content protection
 
 Set `"contentProtection": true` in a day-wise programme configuration to disable ordinary text selection, context menus and copying on both generated day pages and the dashboard, including dynamically rendered study sections. Editable fields, scrolling, and navigation remain usable. Regenerate the dashboard and all published day pages after changing the setting. This is a browser-level deterrent only: publicly served HTML and JSON remain accessible, and users may bypass it or take screenshots. Leave the setting absent or false to retain the original behaviour.
