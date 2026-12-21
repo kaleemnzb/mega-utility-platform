@@ -43,9 +43,10 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 .panel-title{margin:0 0 11px;color:#493326;font-size:15px}
 .days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
 .day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.day-button{padding:9px 11px;font-size:12px;font-weight:750}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750;text-decoration:none}
+.day-button:focus-visible,.section-button:focus-visible{outline:2px solid var(--coffee);outline-offset:2px}
 .day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
-.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.day-button[aria-current="page"],.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
 .content-column{min-width:0}
 .current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
 .current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -168,7 +169,53 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
  <section class="dashboard gg-sidebar-enabled" aria-label="Telangana History, Geography and Movement study dashboard">
   <aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">
    <h2 class="panel-title" id="daysTitle">Study days</h2>
-   <div class="days-list" id="daysList"></div>
+   <div class="days-list" id="daysList">
+    <a class="day-button" data-day="1" href="/education/telangana-history-geography/day-01/" aria-label="Day 01 — Historical and Geographical Foundations" aria-current="page"><span class="gg-day-number">Day 01</span><span class="gg-day-topic">Historical and Geographical Foundations</span></a>
+    <a class="day-button" data-day="2" href="/education/telangana-history-geography/day-02/" aria-label="Day 02 — Early Historic Telangana and Satavahanas"><span class="gg-day-number">Day 02</span><span class="gg-day-topic">Early Historic Telangana and Satavahanas</span></a>
+    <a class="day-button" data-day="3" href="/education/telangana-history-geography/day-03/" aria-label="Day 03 — Ikshvakus, Vishnukundins and Early Dynasties"><span class="gg-day-number">Day 03</span><span class="gg-day-topic">Ikshvakus, Vishnukundins and Early Dynasties</span></a>
+    <a class="day-button" data-day="4" href="/education/telangana-history-geography/day-04/" aria-label="Day 04 — Jainism, Buddhism and Religious Development"><span class="gg-day-number">Day 04</span><span class="gg-day-topic">Jainism, Buddhism and Religious Development</span></a>
+    <a class="day-button" data-day="5" href="/education/telangana-history-geography/day-05/" aria-label="Day 05 — Chalukyas, Rashtrakutas and Regional Powers"><span class="gg-day-number">Day 05</span><span class="gg-day-topic">Chalukyas, Rashtrakutas and Regional Powers</span></a>
+    <a class="day-button" data-day="6" href="/education/telangana-history-geography/day-06/" aria-label="Day 06 — Kakatiya Dynasty – Political History"><span class="gg-day-number">Day 06</span><span class="gg-day-topic">Kakatiya Dynasty – Political History</span></a>
+    <a class="day-button" data-day="7" href="/education/telangana-history-geography/day-07/" aria-label="Day 07 — Kakatiya Administration, Economy and Society"><span class="gg-day-number">Day 07</span><span class="gg-day-topic">Kakatiya Administration, Economy and Society</span></a>
+    <a class="day-button" data-day="8" href="/education/telangana-history-geography/day-08/" aria-label="Day 08 — Kakatiya Art, Architecture and Heritage"><span class="gg-day-number">Day 08</span><span class="gg-day-topic">Kakatiya Art, Architecture and Heritage</span></a>
+    <a class="day-button" data-day="9" href="/education/telangana-history-geography/day-09/" aria-label="Day 09 — Post-Kakatiya Period and Regional Kingdoms"><span class="gg-day-number">Day 09</span><span class="gg-day-topic">Post-Kakatiya Period and Regional Kingdoms</span></a>
+    <a class="day-button" data-day="10" href="/education/telangana-history-geography/day-10/" aria-label="Day 10 — Qutb Shahi Dynasty and Golconda Kingdom"><span class="gg-day-number">Day 10</span><span class="gg-day-topic">Qutb Shahi Dynasty and Golconda Kingdom</span></a>
+    <a class="day-button" data-day="11" href="/education/telangana-history-geography/day-11/" aria-label="Day 11 — Mughal Conquest and Asaf Jahi Dynasty"><span class="gg-day-number">Day 11</span><span class="gg-day-topic">Mughal Conquest and Asaf Jahi Dynasty</span></a>
+    <a class="day-button" data-day="12" href="/education/telangana-history-geography/day-12/" aria-label="Day 12 — Salar Jung Reforms and Nizam Administration"><span class="gg-day-number">Day 12</span><span class="gg-day-topic">Salar Jung Reforms and Nizam Administration</span></a>
+    <a class="day-button" data-day="13" href="/education/telangana-history-geography/day-13/" aria-label="Day 13 — Hyderabad State and Revolt of 1857"><span class="gg-day-number">Day 13</span><span class="gg-day-topic">Hyderabad State and Revolt of 1857</span></a>
+    <a class="day-button" data-day="14" href="/education/telangana-history-geography/day-14/" aria-label="Day 14 — Telangana Peasant Struggles and Armed Struggle"><span class="gg-day-number">Day 14</span><span class="gg-day-topic">Telangana Peasant Struggles and Armed Struggle</span></a>
+    <a class="day-button" data-day="15" href="/education/telangana-history-geography/day-15/" aria-label="Day 15 — Police Action and Integration (1948)"><span class="gg-day-number">Day 15</span><span class="gg-day-topic">Police Action and Integration (1948)</span></a>
+    <a class="day-button" data-day="16" href="/education/telangana-history-geography/day-16/" aria-label="Day 16 — Telangana in Independent India (1948–1956)"><span class="gg-day-number">Day 16</span><span class="gg-day-topic">Telangana in Independent India (1948–1956)</span></a>
+    <a class="day-button" data-day="17" href="/education/telangana-history-geography/day-17/" aria-label="Day 17 — Andhra Pradesh Formation and Telangana Safeguards"><span class="gg-day-number">Day 17</span><span class="gg-day-topic">Andhra Pradesh Formation and Telangana Safeguards</span></a>
+    <a class="day-button" data-day="18" href="/education/telangana-history-geography/day-18/" aria-label="Day 18 — Telangana Movement – 1969"><span class="gg-day-number">Day 18</span><span class="gg-day-topic">Telangana Movement – 1969</span></a>
+    <a class="day-button" data-day="19" href="/education/telangana-history-geography/day-19/" aria-label="Day 19 — Telangana Movement (1971–1990)"><span class="gg-day-number">Day 19</span><span class="gg-day-topic">Telangana Movement (1971–1990)</span></a>
+    <a class="day-button" data-day="20" href="/education/telangana-history-geography/day-20/" aria-label="Day 20 — Telangana Movement (1991–2001)"><span class="gg-day-number">Day 20</span><span class="gg-day-topic">Telangana Movement (1991–2001)</span></a>
+    <a class="day-button" data-day="21" href="/education/telangana-history-geography/day-21/" aria-label="Day 21 — Telangana Statehood Movement (2001–2009)"><span class="gg-day-number">Day 21</span><span class="gg-day-topic">Telangana Statehood Movement (2001–2009)</span></a>
+    <a class="day-button" data-day="22" href="/education/telangana-history-geography/day-22/" aria-label="Day 22 — Telangana Statehood Movement (2009–2014)"><span class="gg-day-number">Day 22</span><span class="gg-day-topic">Telangana Statehood Movement (2009–2014)</span></a>
+    <a class="day-button" data-day="23" href="/education/telangana-history-geography/day-23/" aria-label="Day 23 — Physical Geography and Physiographic Divisions"><span class="gg-day-number">Day 23</span><span class="gg-day-topic">Physical Geography and Physiographic Divisions</span></a>
+    <a class="day-button" data-day="24" href="/education/telangana-history-geography/day-24/" aria-label="Day 24 — Rivers and Drainage System"><span class="gg-day-number">Day 24</span><span class="gg-day-topic">Rivers and Drainage System</span></a>
+    <a class="day-button" data-day="25" href="/education/telangana-history-geography/day-25/" aria-label="Day 25 — Irrigation Projects and Water Resources"><span class="gg-day-number">Day 25</span><span class="gg-day-topic">Irrigation Projects and Water Resources</span></a>
+    <a class="day-button" data-day="26" href="/education/telangana-history-geography/day-26/" aria-label="Day 26 — Climate, Rainfall and Natural Vegetation"><span class="gg-day-number">Day 26</span><span class="gg-day-topic">Climate, Rainfall and Natural Vegetation</span></a>
+    <a class="day-button" data-day="27" href="/education/telangana-history-geography/day-27/" aria-label="Day 27 — Soils, Agriculture and Cropping Patterns"><span class="gg-day-number">Day 27</span><span class="gg-day-topic">Soils, Agriculture and Cropping Patterns</span></a>
+    <a class="day-button" data-day="28" href="/education/telangana-history-geography/day-28/" aria-label="Day 28 — Minerals, Industries and Energy Resources"><span class="gg-day-number">Day 28</span><span class="gg-day-topic">Minerals, Industries and Energy Resources</span></a>
+    <a class="day-button" data-day="29" href="/education/telangana-history-geography/day-29/" aria-label="Day 29 — Districts and Administrative Geography"><span class="gg-day-number">Day 29</span><span class="gg-day-topic">Districts and Administrative Geography</span></a>
+    <a class="day-button" data-day="30" href="/education/telangana-history-geography/day-30/" aria-label="Day 30 — Population, Tribes and Social Geography"><span class="gg-day-number">Day 30</span><span class="gg-day-topic">Population, Tribes and Social Geography</span></a>
+    <a class="day-button" data-day="31" href="/education/telangana-history-geography/day-31/" aria-label="Day 31 — Forests, Wildlife and Biodiversity"><span class="gg-day-number">Day 31</span><span class="gg-day-topic">Forests, Wildlife and Biodiversity</span></a>
+    <a class="day-button" data-day="32" href="/education/telangana-history-geography/day-32/" aria-label="Day 32 — Geography Integrated Revision and Map Practice"><span class="gg-day-number">Day 32</span><span class="gg-day-topic">Geography Integrated Revision and Map Practice</span></a>
+    <a class="day-button" data-day="33" href="/education/telangana-history-geography/day-33/" aria-label="Day 33 — Telangana Society and Cultural Identity"><span class="gg-day-number">Day 33</span><span class="gg-day-topic">Telangana Society and Cultural Identity</span></a>
+    <a class="day-button" data-day="34" href="/education/telangana-history-geography/day-34/" aria-label="Day 34 — Festivals and Religious Traditions"><span class="gg-day-number">Day 34</span><span class="gg-day-topic">Festivals and Religious Traditions</span></a>
+    <a class="day-button" data-day="35" href="/education/telangana-history-geography/day-35/" aria-label="Day 35 — Folk Dances and Performing Arts"><span class="gg-day-number">Day 35</span><span class="gg-day-topic">Folk Dances and Performing Arts</span></a>
+    <a class="day-button" data-day="36" href="/education/telangana-history-geography/day-36/" aria-label="Day 36 — Folk Songs, Music and Oral Traditions"><span class="gg-day-number">Day 36</span><span class="gg-day-topic">Folk Songs, Music and Oral Traditions</span></a>
+    <a class="day-button" data-day="37" href="/education/telangana-history-geography/day-37/" aria-label="Day 37 — Folk Theatre and Storytelling"><span class="gg-day-number">Day 37</span><span class="gg-day-topic">Folk Theatre and Storytelling</span></a>
+    <a class="day-button" data-day="38" href="/education/telangana-history-geography/day-38/" aria-label="Day 38 — Handicrafts, Textiles and Traditional Industries"><span class="gg-day-number">Day 38</span><span class="gg-day-topic">Handicrafts, Textiles and Traditional Industries</span></a>
+    <a class="day-button" data-day="39" href="/education/telangana-history-geography/day-39/" aria-label="Day 39 — Painting, Sculpture, Architecture and Monuments"><span class="gg-day-number">Day 39</span><span class="gg-day-topic">Painting, Sculpture, Architecture and Monuments</span></a>
+    <a class="day-button" data-day="40" href="/education/telangana-history-geography/day-40/" aria-label="Day 40 — Literature, Language and Cultural Personalities"><span class="gg-day-number">Day 40</span><span class="gg-day-topic">Literature, Language and Cultural Personalities</span></a>
+    <a class="day-button" data-day="41" href="/education/telangana-history-geography/day-41/" aria-label="Day 41 — Cultural Renaissance and Social Movements"><span class="gg-day-number">Day 41</span><span class="gg-day-topic">Cultural Renaissance and Social Movements</span></a>
+    <a class="day-button" data-day="42" href="/education/telangana-history-geography/day-42/" aria-label="Day 42 — Administration, Revenue and Historical Terminology"><span class="gg-day-number">Day 42</span><span class="gg-day-topic">Administration, Revenue and Historical Terminology</span></a>
+    <a class="day-button" data-day="43" href="/education/telangana-history-geography/day-43/" aria-label="Day 43 — Society, Economy, Development and State Policies"><span class="gg-day-number">Day 43</span><span class="gg-day-topic">Society, Economy, Development and State Policies</span></a>
+    <a class="day-button" data-day="44" href="/education/telangana-history-geography/day-44/" aria-label="Day 44 — Comprehensive Telangana Studies Revision"><span class="gg-day-number">Day 44</span><span class="gg-day-topic">Comprehensive Telangana Studies Revision</span></a>
+    <a class="day-button" data-day="45" href="/education/telangana-history-geography/day-45/" aria-label="Day 45 — Full-Length Mock Test and Analysis"><span class="gg-day-number">Day 45</span><span class="gg-day-topic">Full-Length Mock Test and Analysis</span></a>
+   </div>
   </aside>
   <div class="content-column">
    <section class="panel" aria-labelledby="currentTopic">
@@ -195,7 +242,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
 <script>
 (function(){
  "use strict";
- const {sections,published,dayCount,programmeName,firstDay}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/telangana-history-geography/content/day-01.json", "integrity": "sha256-KbKhgLSCoSSM9xGySA67qgsDKyfTE7kR26J9jF7hpjY=", "route": "day-01/", "title": "Historical and Geographical Foundations"}, "2": {"path": "/education/telangana-history-geography/content/day-02.json", "integrity": "sha256-gDpPOtWaxpjgIwWzA5B9jU1j3GGca9fZAKYypGEWFok=", "route": "day-02/", "title": "Early Historic Telangana and Satavahanas"}, "3": {"path": "/education/telangana-history-geography/content/day-03.json", "integrity": "sha256-C6XVGNuFlsGul1hRTuQTIDBzRbwntgoQ+fpwsYaVr2Y=", "route": "day-03/", "title": "Ikshvakus, Vishnukundins and Early Dynasties"}, "4": {"path": "/education/telangana-history-geography/content/day-04.json", "integrity": "sha256-CPYqzItxzf96HlbMMT9qS4/KXZWnEZIrosiEOiK/iag=", "route": "day-04/", "title": "Jainism, Buddhism and Religious Development"}, "5": {"path": "/education/telangana-history-geography/content/day-05.json", "integrity": "sha256-RX3oP1jWl6Akmd1AF71abikxjakZuoe4cR9AS/JrvTg=", "route": "day-05/", "title": "Chalukyas, Rashtrakutas and Regional Powers"}, "6": {"path": "/education/telangana-history-geography/content/day-06.json", "integrity": "sha256-o6SH9AihsbnPRy5pxLDkEN78G9B08rgmfnXdeCnfUpY=", "route": "day-06/", "title": "Kakatiya Dynasty – Political History"}, "7": {"path": "/education/telangana-history-geography/content/day-07.json", "integrity": "sha256-h81MwwTxiFqlfPDdNhHwfXYLFnRlsdpokIXfNWUMI44=", "route": "day-07/", "title": "Kakatiya Administration, Economy and Society"}, "8": {"path": "/education/telangana-history-geography/content/day-08.json", "integrity": "sha256-y/9w8J2hxHiAvMU8E3t3emY88ovvuHWKE8EV9oT/rmQ=", "route": "day-08/", "title": "Kakatiya Art, Architecture and Heritage"}, "9": {"path": "/education/telangana-history-geography/content/day-09.json", "integrity": "sha256-cIxQ2ymzCdGbSlGMglElzoTmAA+77y8txsjFl82lDDU=", "route": "day-09/", "title": "Post-Kakatiya Period and Regional Kingdoms"}, "10": {"path": "/education/telangana-history-geography/content/day-10.json", "integrity": "sha256-HaeQOPNlZr3V7k6gSNZzLZRllOvzPanlhJkVNqo4DbI=", "route": "day-10/", "title": "Qutb Shahi Dynasty and Golconda Kingdom"}, "11": {"path": "/education/telangana-history-geography/content/day-11.json", "integrity": "sha256-UDwJEHLn5QyMsBK3P8C2xSt8D/grKVKSsLRtfeDuFug=", "route": "day-11/", "title": "Mughal Conquest and Asaf Jahi Dynasty"}, "12": {"path": "/education/telangana-history-geography/content/day-12.json", "integrity": "sha256-3PjyJl19TVv2FTpOqI0/Pn/NN1MMTVcPowwj5sDX8Kw=", "route": "day-12/", "title": "Salar Jung Reforms and Nizam Administration"}, "13": {"path": "/education/telangana-history-geography/content/day-13.json", "integrity": "sha256-zDEjTS305zENb+TrvRRGI2evnL63fiJSH5niSFwPVQM=", "route": "day-13/", "title": "Hyderabad State and Revolt of 1857"}, "14": {"path": "/education/telangana-history-geography/content/day-14.json", "integrity": "sha256-h/FpBV/+7yaBKAWFtquLxaiG00ON41Yu2tRfNqMiwc8=", "route": "day-14/", "title": "Telangana Peasant Struggles and Armed Struggle"}, "15": {"path": "/education/telangana-history-geography/content/day-15.json", "integrity": "sha256-XX0PRDkaVmRC5AbGD48C36nMCRDT4BeMwuxoNpP218w=", "route": "day-15/", "title": "Police Action and Integration (1948)"}, "16": {"path": "/education/telangana-history-geography/content/day-16.json", "integrity": "sha256-AcPnWDCZebbztNk0FThC7fexZLNTfChhnswZyOB6ZFY=", "route": "day-16/", "title": "Telangana in Independent India (1948–1956)"}, "17": {"path": "/education/telangana-history-geography/content/day-17.json", "integrity": "sha256-mFJqwN7e4wS9cME2hqtpDpck7VrhvkuRqrVkwNH37ms=", "route": "day-17/", "title": "Andhra Pradesh Formation and Telangana Safeguards"}, "18": {"path": "/education/telangana-history-geography/content/day-18.json", "integrity": "sha256-MONDh2Roit8LbWtVBgG8CU9xNV4NqiVDfCiJ/FAbRWc=", "route": "day-18/", "title": "Telangana Movement – 1969"}, "19": {"path": "/education/telangana-history-geography/content/day-19.json", "integrity": "sha256-/POWBAri3wo+G8FBJxvYsImBLrMzlMURczwRuPvuLyI=", "route": "day-19/", "title": "Telangana Movement (1971–1990)"}, "20": {"path": "/education/telangana-history-geography/content/day-20.json", "integrity": "sha256-pfQslw1uu9cnT7YRB+SPM/GltTStZE9aVkEvoYNLTck=", "route": "day-20/", "title": "Telangana Movement (1991–2001)"}, "21": {"path": "/education/telangana-history-geography/content/day-21.json", "integrity": "sha256-sYsOXhffZjI8hIA6CXMsp1rChTJXYf15aAhT9To8kpY=", "route": "day-21/", "title": "Telangana Statehood Movement (2001–2009)"}, "22": {"path": "/education/telangana-history-geography/content/day-22.json", "integrity": "sha256-AIP5e83gz+yZVun8u1SxQFe5QxqAvJgEvR5zqPuO4/U=", "route": "day-22/", "title": "Telangana Statehood Movement (2009–2014)"}, "23": {"path": "/education/telangana-history-geography/content/day-23.json", "integrity": "sha256-Zq+CDkxGRMfIe4cZJ5zwUz5TcuTerCoPuO/pM7/23rQ=", "route": "day-23/", "title": "Physical Geography and Physiographic Divisions"}, "24": {"path": "/education/telangana-history-geography/content/day-24.json", "integrity": "sha256-UmClozJap42KzAYE1G/IpbXDSh5qy8mw+qP2K/mUvO4=", "route": "day-24/", "title": "Rivers and Drainage System"}, "25": {"path": "/education/telangana-history-geography/content/day-25.json", "integrity": "sha256-umHaGW5B2fxzK4I9WwpcZLKOoTc7H9DdODUSOshwyAI=", "route": "day-25/", "title": "Irrigation Projects and Water Resources"}, "26": {"path": "/education/telangana-history-geography/content/day-26.json", "integrity": "sha256-Orbifgqeo1bALByCUO/3hGdSZolGdMlpuGT16lk3+aY=", "route": "day-26/", "title": "Climate, Rainfall and Natural Vegetation"}, "27": {"path": "/education/telangana-history-geography/content/day-27.json", "integrity": "sha256-IYAmfW7Mzazn7UMeD3xKtTwOBZbbIjU8lQDdFllzHYQ=", "route": "day-27/", "title": "Soils, Agriculture and Cropping Patterns"}, "28": {"path": "/education/telangana-history-geography/content/day-28.json", "integrity": "sha256-ta32FvWadSiyxAo6nk4MyaJzZwvkHUcW0xDrgQf9Ta4=", "route": "day-28/", "title": "Minerals, Industries and Energy Resources"}, "29": {"path": "/education/telangana-history-geography/content/day-29.json", "integrity": "sha256-Re6SmFJpcENyvJmDA6/d1CWozcyUS9BC08mdr2HmMTI=", "route": "day-29/", "title": "Districts and Administrative Geography"}, "30": {"path": "/education/telangana-history-geography/content/day-30.json", "integrity": "sha256-qdlXCOiz35IZfigb5iPdepG9jNLXdCcB3/KbBQrF1qw=", "route": "day-30/", "title": "Population, Tribes and Social Geography"}, "31": {"path": "/education/telangana-history-geography/content/day-31.json", "integrity": "sha256-uDJln0SbXoIN3BAvFjdPalpS+VFnX2+O4ZhXXC4fdJg=", "route": "day-31/", "title": "Forests, Wildlife and Biodiversity"}, "32": {"path": "/education/telangana-history-geography/content/day-32.json", "integrity": "sha256-CVpibihJBv1DYmvx1oV3hmx0WJYTPTCQ+Nucu4eNpn4=", "route": "day-32/", "title": "Geography Integrated Revision and Map Practice"}, "33": {"path": "/education/telangana-history-geography/content/day-33.json", "integrity": "sha256-TGKXZhSvTeebzjlszbM7D0x0/AoyWZKk8QkjqhfhjHY=", "route": "day-33/", "title": "Telangana Society and Cultural Identity"}, "34": {"path": "/education/telangana-history-geography/content/day-34.json", "integrity": "sha256-55GWxc0x5O38SiArXoCbPffsHxcAgodyvwnOxAArivU=", "route": "day-34/", "title": "Festivals and Religious Traditions"}, "35": {"path": "/education/telangana-history-geography/content/day-35.json", "integrity": "sha256-OiJ1HfnRLIm6iIWxIPvWRr5NykWVeGn8RYFFdwvDpWc=", "route": "day-35/", "title": "Folk Dances and Performing Arts"}, "36": {"path": "/education/telangana-history-geography/content/day-36.json", "integrity": "sha256-33UZOBhbGedX+E+gDqFnmPnZMpbLQ91e8mehEwCm04s=", "route": "day-36/", "title": "Folk Songs, Music and Oral Traditions"}, "37": {"path": "/education/telangana-history-geography/content/day-37.json", "integrity": "sha256-+t0ZXO6QsUAMl5KLpvF14yMRyNug4MsSQaXur7xY5b4=", "route": "day-37/", "title": "Folk Theatre and Storytelling"}, "38": {"path": "/education/telangana-history-geography/content/day-38.json", "integrity": "sha256-dPgJt9FsJJQW1sG6+IYypdEWH+McMzHDZo6hjC8rcos=", "route": "day-38/", "title": "Handicrafts, Textiles and Traditional Industries"}, "39": {"path": "/education/telangana-history-geography/content/day-39.json", "integrity": "sha256-qnT73YQpUmDf+r9i8NiSz79QPJs0jBmoAa8bJiBM5DQ=", "route": "day-39/", "title": "Painting, Sculpture, Architecture and Monuments"}, "40": {"path": "/education/telangana-history-geography/content/day-40.json", "integrity": "sha256-S3eGMnnfPsm30aQj2NTzKKbsgfIYRDN7fmsqj17TaPU=", "route": "day-40/", "title": "Literature, Language and Cultural Personalities"}, "41": {"path": "/education/telangana-history-geography/content/day-41.json", "integrity": "sha256-yj2fC+uLBW7TYWhqhwnS75UlMDfGo85I8IVVj8SiMZE=", "route": "day-41/", "title": "Cultural Renaissance and Social Movements"}, "42": {"path": "/education/telangana-history-geography/content/day-42.json", "integrity": "sha256-wh1gpAMySKuiCbg0fj+lk/mQJ6mUaNDBgfGIhWkHZic=", "route": "day-42/", "title": "Administration, Revenue and Historical Terminology"}, "43": {"path": "/education/telangana-history-geography/content/day-43.json", "integrity": "sha256-kh4DCacT7j5+kSXIWX/o+P+r77CatPwWuZwt5mJeDBg=", "route": "day-43/", "title": "Society, Economy, Development and State Policies"}, "44": {"path": "/education/telangana-history-geography/content/day-44.json", "integrity": "sha256-V0bVZfpntOu80CvsTI9vQQHFuJS300rtTGgUPceXavk=", "route": "day-44/", "title": "Comprehensive Telangana Studies Revision"}, "45": {"path": "/education/telangana-history-geography/content/day-45.json", "integrity": "sha256-m7Wk2PdUhJ2z7viq1axdgQOyyrLDUXY1xUa7CnaIY3s=", "route": "day-45/", "title": "Full-Length Mock Test and Analysis"}}, "dayCount": 45, "programmeName": "Telangana History, Geography and Movement", "firstDay": 1};
+ const {sections,published,dayCount,programmeName,firstDay,dashboardPath}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/telangana-history-geography/content/day-01.json", "integrity": "sha256-KbKhgLSCoSSM9xGySA67qgsDKyfTE7kR26J9jF7hpjY=", "route": "day-01/", "title": "Historical and Geographical Foundations"}, "2": {"path": "/education/telangana-history-geography/content/day-02.json", "integrity": "sha256-gDpPOtWaxpjgIwWzA5B9jU1j3GGca9fZAKYypGEWFok=", "route": "day-02/", "title": "Early Historic Telangana and Satavahanas"}, "3": {"path": "/education/telangana-history-geography/content/day-03.json", "integrity": "sha256-C6XVGNuFlsGul1hRTuQTIDBzRbwntgoQ+fpwsYaVr2Y=", "route": "day-03/", "title": "Ikshvakus, Vishnukundins and Early Dynasties"}, "4": {"path": "/education/telangana-history-geography/content/day-04.json", "integrity": "sha256-CPYqzItxzf96HlbMMT9qS4/KXZWnEZIrosiEOiK/iag=", "route": "day-04/", "title": "Jainism, Buddhism and Religious Development"}, "5": {"path": "/education/telangana-history-geography/content/day-05.json", "integrity": "sha256-RX3oP1jWl6Akmd1AF71abikxjakZuoe4cR9AS/JrvTg=", "route": "day-05/", "title": "Chalukyas, Rashtrakutas and Regional Powers"}, "6": {"path": "/education/telangana-history-geography/content/day-06.json", "integrity": "sha256-o6SH9AihsbnPRy5pxLDkEN78G9B08rgmfnXdeCnfUpY=", "route": "day-06/", "title": "Kakatiya Dynasty – Political History"}, "7": {"path": "/education/telangana-history-geography/content/day-07.json", "integrity": "sha256-h81MwwTxiFqlfPDdNhHwfXYLFnRlsdpokIXfNWUMI44=", "route": "day-07/", "title": "Kakatiya Administration, Economy and Society"}, "8": {"path": "/education/telangana-history-geography/content/day-08.json", "integrity": "sha256-y/9w8J2hxHiAvMU8E3t3emY88ovvuHWKE8EV9oT/rmQ=", "route": "day-08/", "title": "Kakatiya Art, Architecture and Heritage"}, "9": {"path": "/education/telangana-history-geography/content/day-09.json", "integrity": "sha256-cIxQ2ymzCdGbSlGMglElzoTmAA+77y8txsjFl82lDDU=", "route": "day-09/", "title": "Post-Kakatiya Period and Regional Kingdoms"}, "10": {"path": "/education/telangana-history-geography/content/day-10.json", "integrity": "sha256-HaeQOPNlZr3V7k6gSNZzLZRllOvzPanlhJkVNqo4DbI=", "route": "day-10/", "title": "Qutb Shahi Dynasty and Golconda Kingdom"}, "11": {"path": "/education/telangana-history-geography/content/day-11.json", "integrity": "sha256-UDwJEHLn5QyMsBK3P8C2xSt8D/grKVKSsLRtfeDuFug=", "route": "day-11/", "title": "Mughal Conquest and Asaf Jahi Dynasty"}, "12": {"path": "/education/telangana-history-geography/content/day-12.json", "integrity": "sha256-3PjyJl19TVv2FTpOqI0/Pn/NN1MMTVcPowwj5sDX8Kw=", "route": "day-12/", "title": "Salar Jung Reforms and Nizam Administration"}, "13": {"path": "/education/telangana-history-geography/content/day-13.json", "integrity": "sha256-zDEjTS305zENb+TrvRRGI2evnL63fiJSH5niSFwPVQM=", "route": "day-13/", "title": "Hyderabad State and Revolt of 1857"}, "14": {"path": "/education/telangana-history-geography/content/day-14.json", "integrity": "sha256-h/FpBV/+7yaBKAWFtquLxaiG00ON41Yu2tRfNqMiwc8=", "route": "day-14/", "title": "Telangana Peasant Struggles and Armed Struggle"}, "15": {"path": "/education/telangana-history-geography/content/day-15.json", "integrity": "sha256-XX0PRDkaVmRC5AbGD48C36nMCRDT4BeMwuxoNpP218w=", "route": "day-15/", "title": "Police Action and Integration (1948)"}, "16": {"path": "/education/telangana-history-geography/content/day-16.json", "integrity": "sha256-AcPnWDCZebbztNk0FThC7fexZLNTfChhnswZyOB6ZFY=", "route": "day-16/", "title": "Telangana in Independent India (1948–1956)"}, "17": {"path": "/education/telangana-history-geography/content/day-17.json", "integrity": "sha256-mFJqwN7e4wS9cME2hqtpDpck7VrhvkuRqrVkwNH37ms=", "route": "day-17/", "title": "Andhra Pradesh Formation and Telangana Safeguards"}, "18": {"path": "/education/telangana-history-geography/content/day-18.json", "integrity": "sha256-MONDh2Roit8LbWtVBgG8CU9xNV4NqiVDfCiJ/FAbRWc=", "route": "day-18/", "title": "Telangana Movement – 1969"}, "19": {"path": "/education/telangana-history-geography/content/day-19.json", "integrity": "sha256-/POWBAri3wo+G8FBJxvYsImBLrMzlMURczwRuPvuLyI=", "route": "day-19/", "title": "Telangana Movement (1971–1990)"}, "20": {"path": "/education/telangana-history-geography/content/day-20.json", "integrity": "sha256-pfQslw1uu9cnT7YRB+SPM/GltTStZE9aVkEvoYNLTck=", "route": "day-20/", "title": "Telangana Movement (1991–2001)"}, "21": {"path": "/education/telangana-history-geography/content/day-21.json", "integrity": "sha256-sYsOXhffZjI8hIA6CXMsp1rChTJXYf15aAhT9To8kpY=", "route": "day-21/", "title": "Telangana Statehood Movement (2001–2009)"}, "22": {"path": "/education/telangana-history-geography/content/day-22.json", "integrity": "sha256-AIP5e83gz+yZVun8u1SxQFe5QxqAvJgEvR5zqPuO4/U=", "route": "day-22/", "title": "Telangana Statehood Movement (2009–2014)"}, "23": {"path": "/education/telangana-history-geography/content/day-23.json", "integrity": "sha256-Zq+CDkxGRMfIe4cZJ5zwUz5TcuTerCoPuO/pM7/23rQ=", "route": "day-23/", "title": "Physical Geography and Physiographic Divisions"}, "24": {"path": "/education/telangana-history-geography/content/day-24.json", "integrity": "sha256-UmClozJap42KzAYE1G/IpbXDSh5qy8mw+qP2K/mUvO4=", "route": "day-24/", "title": "Rivers and Drainage System"}, "25": {"path": "/education/telangana-history-geography/content/day-25.json", "integrity": "sha256-umHaGW5B2fxzK4I9WwpcZLKOoTc7H9DdODUSOshwyAI=", "route": "day-25/", "title": "Irrigation Projects and Water Resources"}, "26": {"path": "/education/telangana-history-geography/content/day-26.json", "integrity": "sha256-Orbifgqeo1bALByCUO/3hGdSZolGdMlpuGT16lk3+aY=", "route": "day-26/", "title": "Climate, Rainfall and Natural Vegetation"}, "27": {"path": "/education/telangana-history-geography/content/day-27.json", "integrity": "sha256-IYAmfW7Mzazn7UMeD3xKtTwOBZbbIjU8lQDdFllzHYQ=", "route": "day-27/", "title": "Soils, Agriculture and Cropping Patterns"}, "28": {"path": "/education/telangana-history-geography/content/day-28.json", "integrity": "sha256-ta32FvWadSiyxAo6nk4MyaJzZwvkHUcW0xDrgQf9Ta4=", "route": "day-28/", "title": "Minerals, Industries and Energy Resources"}, "29": {"path": "/education/telangana-history-geography/content/day-29.json", "integrity": "sha256-Re6SmFJpcENyvJmDA6/d1CWozcyUS9BC08mdr2HmMTI=", "route": "day-29/", "title": "Districts and Administrative Geography"}, "30": {"path": "/education/telangana-history-geography/content/day-30.json", "integrity": "sha256-qdlXCOiz35IZfigb5iPdepG9jNLXdCcB3/KbBQrF1qw=", "route": "day-30/", "title": "Population, Tribes and Social Geography"}, "31": {"path": "/education/telangana-history-geography/content/day-31.json", "integrity": "sha256-uDJln0SbXoIN3BAvFjdPalpS+VFnX2+O4ZhXXC4fdJg=", "route": "day-31/", "title": "Forests, Wildlife and Biodiversity"}, "32": {"path": "/education/telangana-history-geography/content/day-32.json", "integrity": "sha256-CVpibihJBv1DYmvx1oV3hmx0WJYTPTCQ+Nucu4eNpn4=", "route": "day-32/", "title": "Geography Integrated Revision and Map Practice"}, "33": {"path": "/education/telangana-history-geography/content/day-33.json", "integrity": "sha256-TGKXZhSvTeebzjlszbM7D0x0/AoyWZKk8QkjqhfhjHY=", "route": "day-33/", "title": "Telangana Society and Cultural Identity"}, "34": {"path": "/education/telangana-history-geography/content/day-34.json", "integrity": "sha256-55GWxc0x5O38SiArXoCbPffsHxcAgodyvwnOxAArivU=", "route": "day-34/", "title": "Festivals and Religious Traditions"}, "35": {"path": "/education/telangana-history-geography/content/day-35.json", "integrity": "sha256-OiJ1HfnRLIm6iIWxIPvWRr5NykWVeGn8RYFFdwvDpWc=", "route": "day-35/", "title": "Folk Dances and Performing Arts"}, "36": {"path": "/education/telangana-history-geography/content/day-36.json", "integrity": "sha256-33UZOBhbGedX+E+gDqFnmPnZMpbLQ91e8mehEwCm04s=", "route": "day-36/", "title": "Folk Songs, Music and Oral Traditions"}, "37": {"path": "/education/telangana-history-geography/content/day-37.json", "integrity": "sha256-+t0ZXO6QsUAMl5KLpvF14yMRyNug4MsSQaXur7xY5b4=", "route": "day-37/", "title": "Folk Theatre and Storytelling"}, "38": {"path": "/education/telangana-history-geography/content/day-38.json", "integrity": "sha256-dPgJt9FsJJQW1sG6+IYypdEWH+McMzHDZo6hjC8rcos=", "route": "day-38/", "title": "Handicrafts, Textiles and Traditional Industries"}, "39": {"path": "/education/telangana-history-geography/content/day-39.json", "integrity": "sha256-qnT73YQpUmDf+r9i8NiSz79QPJs0jBmoAa8bJiBM5DQ=", "route": "day-39/", "title": "Painting, Sculpture, Architecture and Monuments"}, "40": {"path": "/education/telangana-history-geography/content/day-40.json", "integrity": "sha256-S3eGMnnfPsm30aQj2NTzKKbsgfIYRDN7fmsqj17TaPU=", "route": "day-40/", "title": "Literature, Language and Cultural Personalities"}, "41": {"path": "/education/telangana-history-geography/content/day-41.json", "integrity": "sha256-yj2fC+uLBW7TYWhqhwnS75UlMDfGo85I8IVVj8SiMZE=", "route": "day-41/", "title": "Cultural Renaissance and Social Movements"}, "42": {"path": "/education/telangana-history-geography/content/day-42.json", "integrity": "sha256-wh1gpAMySKuiCbg0fj+lk/mQJ6mUaNDBgfGIhWkHZic=", "route": "day-42/", "title": "Administration, Revenue and Historical Terminology"}, "43": {"path": "/education/telangana-history-geography/content/day-43.json", "integrity": "sha256-kh4DCacT7j5+kSXIWX/o+P+r77CatPwWuZwt5mJeDBg=", "route": "day-43/", "title": "Society, Economy, Development and State Policies"}, "44": {"path": "/education/telangana-history-geography/content/day-44.json", "integrity": "sha256-V0bVZfpntOu80CvsTI9vQQHFuJS300rtTGgUPceXavk=", "route": "day-44/", "title": "Comprehensive Telangana Studies Revision"}, "45": {"path": "/education/telangana-history-geography/content/day-45.json", "integrity": "sha256-m7Wk2PdUhJ2z7viq1axdgQOyyrLDUXY1xUa7CnaIY3s=", "route": "day-45/", "title": "Full-Length Mock Test and Analysis"}}, "dayCount": 45, "programmeName": "Telangana History, Geography and Movement", "firstDay": 1, "dashboardPath": "/education/telangana-history-geography/"};
  const daysList=document.getElementById("daysList");
  const sectionList=document.getElementById("sectionList");
  const topic=document.getElementById("currentTopic");
@@ -776,7 +823,7 @@ function renderDayBlocks(parent,refs,byId){
   readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
   readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);readingBody.replaceChildren();
   if(!dayData){
-   readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
+   readingBody.appendChild(emptyState(pendingDay===selectedDay?"Loading this day’s study content…":"Study content is unavailable. Choose a study day to try again."));
    return;
   }
   if(!section){
@@ -790,7 +837,10 @@ function renderDayBlocks(parent,refs,byId){
   }
  }
  function setActiveButtons(){
-  dayButtons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.day)===selectedDay)));
+  dayButtons.forEach(link=>{
+   if(Number(link.dataset.day)===selectedDay)link.setAttribute("aria-current","page");
+   else link.removeAttribute("aria-current");
+  });
   sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
  }
  function renderSectionButtons(){
@@ -804,9 +854,7 @@ function renderDayBlocks(parent,refs,byId){
    button.setAttribute("aria-pressed","false");
    button.textContent=item.label;
    button.addEventListener("click",()=>{
-    selectedSection=item.id;
-    setActiveButtons();
-    renderReading();
+    navigateStudy(selectedDay,item.id);
    });
    sectionList.appendChild(button);
    sectionButtons.push(button);
@@ -816,12 +864,15 @@ function renderDayBlocks(parent,refs,byId){
  async function loadDay(day){
   const entry=published[day];
   if(!entry)return;
+  const sequence=++loadSequence;
   selectedDay=day;
+  pendingDay=day;
   dayData=null;
   readingProjection=null;
-  dayPageLink.hidden=true;
-  dayPageLink.removeAttribute("href");
   const label="Day "+String(day).padStart(2,"0");
+  dayPageLink.href=entry.route;
+  dayPageLink.textContent="Open the full "+label+" study page";
+  dayPageLink.hidden=false;
   dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
   topic.textContent=entry.title||label;
   daySummary.textContent="Choose one of the study sections below.";
@@ -831,47 +882,128 @@ function renderDayBlocks(parent,refs,byId){
    const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
    if(!response.ok)throw new Error("Request failed");
    const data=await response.json();
-   if(selectedDay!==day)return;
+   if(sequence!==loadSequence||selectedDay!==day)return;
    dayData=data;
    readingProjection=projectStudyDay(data);
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   dayPageLink.href=entry.route;
-   dayPageLink.textContent="Open the full "+label+" study page";
-   dayPageLink.hidden=false;
    renderReading();
   }catch(error){
-   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+   if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }finally{
+   if(sequence===loadSequence)pendingDay=null;
   }
  }
- for(let day=1;day<=dayCount;day++){
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="day-button";
-  button.dataset.day=String(day);
-  button.disabled=!published[day];
-  button.setAttribute("aria-pressed","false");
-  const dayLabel="Day "+String(day).padStart(2,"0");
-  const dayNumber=document.createElement("span");
-  dayNumber.className="gg-day-number";
-  dayNumber.textContent=dayLabel;
-  button.appendChild(dayNumber);
-  const title=published[day]?.title;
-  if(title){
-   const topicLabel=document.createElement("span");
-   topicLabel.className="gg-day-topic";
-   topicLabel.textContent=title;
-   button.appendChild(topicLabel);
-  }
-  button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);
-  button.addEventListener("click",()=>loadDay(day));
-  daysList.appendChild(button);
-  dayButtons.push(button);
+
+// Shared dashboard navigation. The canonical, static day pages stay separate;
+// a dashboard URL encodes the reading state so refreshes and shares restore it
+// without redirecting or refreshing any advertising slots.
+function createStudyNavigation(browser, published, sections, firstDay, dashboardPath) {
+ const sectionIds=new Set(sections.map(item=>item.id));
+ const firstSection=sections[0].id;
+ const isDay=day=>Number.isSafeInteger(day)&&Object.prototype.hasOwnProperty.call(published,day);
+ const isSection=section=>sectionIds.has(section);
+ function read(){
+  const url=new URL(browser.location.href);
+  const dayParam=url.searchParams.get("day");
+  const sectionParam=url.searchParams.get("section");
+  const parsed=dayParam!==null&&/^\d+$/.test(dayParam)?Number(dayParam):NaN;
+  return {day:isDay(parsed)?parsed:firstDay,
+          section:isSection(sectionParam)?sectionParam:firstSection,
+          explicit:url.searchParams.has("day")||url.searchParams.has("section")};
  }
- renderSectionButtons();
- setActiveButtons();
- document.getElementById("year").textContent=new Date().getFullYear();
- loadDay(firstDay);
+ function write(day,section,mode,explicit=true){
+  if(!isDay(day)||!isSection(section)||!["push","replace"].includes(mode))return false;
+  const url=new URL(browser.location.href);
+  // Canonical dashboard path also normalizes a legacy /index.html address.
+  // Preserve unrelated parameters (e.g. campaign attribution) and fragments.
+  url.pathname=dashboardPath;
+  if(explicit){
+   url.searchParams.set("day",String(day));
+   url.searchParams.set("section",section);
+  }else{
+   url.searchParams.delete("day");
+   url.searchParams.delete("section");
+  }
+  if(url.href===browser.location.href)return true;
+  try{
+   // Merge existing state; do not discard state owned by other site features.
+   const previous=browser.history.state;
+   const state={...(previous&&typeof previous==="object"?previous:{}),ggStudy:{day,section}};
+   browser.history[mode+"State"](state,"",url.href);
+   return true;
+  }catch(error){
+   // Browser restrictions must never stop the existing local reading controls.
+   return false;
+  }
+ }
+ return {read,write,isDay,isSection};
+}
+
+const studyNavigation=createStudyNavigation(window,published,sections,firstDay,dashboardPath);
+const dashboardTitle=document.title;
+let pendingDay=null;
+let loadSequence=0;
+
+function revealCurrentStudyDay(day){
+ const link=dayButtons.find(item=>Number(item.dataset.day)===day);
+ if(!link||!daysList.clientHeight)return;
+ // Scroll only the sidebar, not the entire reading page or keyboard focus.
+ const panel=daysList.getBoundingClientRect(),item=link.getBoundingClientRect();
+ if(item.top<panel.top)daysList.scrollTop+=item.top-panel.top;
+ else if(item.bottom>panel.bottom)daysList.scrollTop+=item.bottom-panel.bottom;
+}
+
+function navigateStudy(day,section,mode="push",explicit=true){
+ if(!studyNavigation.isDay(day)||!studyNavigation.isSection(section))return;
+ const dayChanged=day!==selectedDay;
+ const changed=dayChanged||section!==selectedSection;
+ if(mode!=="none"){
+  // Clicking an already-selected control can make the selection shareable
+  // but must not create a redundant history entry.
+  studyNavigation.write(day,section,mode==="push"&&!changed?"replace":mode,explicit);
+ }
+ selectedSection=section;
+ if(explicit){
+  const label="Day "+String(day).padStart(2,"0");
+  const title=published[day].title;
+  const sectionLabel=sections.find(item=>item.id===section).label;
+  document.title=label+(title?": "+title:"")+" — "+sectionLabel+" | "+dashboardTitle;
+ }else{
+  document.title=dashboardTitle;
+ }
+ if(dayChanged||(!dayData&&pendingDay!==day)){
+  loadDay(day);
+ }else{
+  setActiveButtons();
+  renderReading();
+ }
+ if(dayChanged||mode!=="push")revealCurrentStudyDay(day);
+}
+
+function restoreStudy(mode){
+ const route=studyNavigation.read();
+ navigateStudy(route.day,route.section,mode,route.explicit);
+}
+
+// Published days have real, server-rendered hrefs to canonical study pages.
+// Intercept only ordinary same-tab activation to retain the dashboard;
+// modified clicks, context menus and no-JS navigation keep native link behavior.
+for(const link of daysList.querySelectorAll("a[data-day]")){
+ dayButtons.push(link);
+ link.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const day=Number(link.dataset.day);
+  if(!studyNavigation.isDay(day))return;
+  event.preventDefault();
+  navigateStudy(day,selectedSection);
+ });
+}
+renderSectionButtons();
+window.addEventListener("popstate",()=>restoreStudy("none"));
+document.getElementById("year").textContent=new Date().getFullYear();
+restoreStudy("replace");
+
 })();
 </script>
 <button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>
