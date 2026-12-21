@@ -1,16 +1,16 @@
-"""Opt-out shared navigation enhancements for configured day-wise programmes."""
+"""Shared reading styles and opt-out navigation controls for day-wise programmes."""
 
-# Keep the published DyEO reference byte-for-byte intact until its programme is
-# explicitly opted in and regenerated. Every new programme inherits the feature.
+# Existing DyEO opts in explicitly; every new programme inherits the controls.
 def enhanced_navigation(config):
     return config.get("enhancedNavigation", config["id"] != "dyeo") is True
 
 
 def navigation_head(config):
+    # Reading layout is shared even for programmes that opt out of navigation.
+    stylesheet = '<link rel="stylesheet" href="/education/shared/assets/study-navigation.css">\n'
     if not enhanced_navigation(config):
-        return ""
-    return ('<link rel="stylesheet" href="/education/shared/assets/study-navigation.css">\n'
-            '<script src="/education/shared/assets/study-navigation.js" defer></script>\n')
+        return stylesheet
+    return stylesheet + '<script src="/education/shared/assets/study-navigation.js" defer></script>\n'
 
 
 def back_to_top_button(config):
