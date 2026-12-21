@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node validate-foundation.mjs",
+    "test": "node validate-foundation.mjs && node test_mcq_layout.mjs",
+    "test:mcq": "node test_mcq_layout.mjs",
     "test:python": "python -m unittest discover -s . -p \"test_*.py\" -v"
   },
   "devDependencies": {
