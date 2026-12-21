@@ -85,3 +85,27 @@
 .reading-normalized :is(.question, .question-item) > .source-list {
     margin-block: .25em;
 }
+
+/* One prominent, independent answer-code box before each assertion–reason set. */
+.gg-assertion-rules {
+    border: 2px solid #a6753e;
+    border-inline-start-width: 5px;
+    border-radius: 10px;
+    background: #fff4dd;
+    color: #493326;
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.gg-assertion-rules .gg-assertion-rules-intro {
+    font-weight: 700;
+}
+.gg-assertion-rules > :first-child { margin-top: 0; }
+.gg-assertion-rules > :last-child { margin-bottom: 0; }
+.gg-assertion-rules .source-list { margin-block: .35em; }
+.gg-assertion-rules p { white-space: pre-wrap; }
+.gg-assertion-set-heading { font-weight: 700; }
+@media (max-width: 520px) {
+    .gg-assertion-rules { padding: 11px 12px; }
+}
