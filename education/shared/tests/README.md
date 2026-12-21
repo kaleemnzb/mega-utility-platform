@@ -48,3 +48,22 @@ track selection, Unicode, escaping, metadata, publication gates and CLI output p
 in temporary directories. The renderer calls `validate-topic-input.mjs` with a JSON pair
 of configuration and lesson on stdin. It reuses Ajv and `validateQuestionGroupInvariants`.
 Node is needed locally for topic validation only. Static pages have no runtime dependency.
+
+
+## Per-day study-section availability
+
+Every generated day-based dashboard uses the same read-only study projection to
+display only sections with readable approved content. Empty, hidden-only,
+spacing-only and repeated-heading-only sections do not appear as buttons.
+Section mappings and source data remain unchanged; a future published PYQ,
+mock test or custom section automatically becomes visible when populated.
+An existing deep link to an empty section selects Master Notes (or the first
+populated section), replacing the current history entry without adding another.
+
+```sh
+node education/shared/tests/test_study_deep_links.cjs
+node education/shared/tests/test_study_projection.cjs
+```
+The tests verify actual section visibility for all 115 published days,
+old links, navigation between populated and empty days, stale fetch protection,
+future custom sections, and exact source-block coverage.
