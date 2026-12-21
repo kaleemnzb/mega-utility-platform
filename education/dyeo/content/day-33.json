@@ -22881,7 +22881,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Key Texts: Iris Marion Young, “Equality For Whom? Social Groups and Judgments of Injustice” – Political Not Metaphysical"
+              "text": "Key Texts: Iris Marion Young, “Equality For Whom? Social Groups and Judgments of Injustice” – Political Not Metaphysical",
+              "studentFacing": false
             },
             {
               "id": "d33-b1240",
@@ -23038,7 +23039,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Philosophin Nancy Fraser - \"Wir leben in einer Zeit morbider Symptome\""
+              "text": "Philosophin Nancy Fraser - \"Wir leben in einer Zeit morbider Symptome\"",
+              "studentFacing": false
             },
             {
               "id": "d33-b1249",
@@ -23157,7 +23159,7 @@
               ],
               "type": "paragraph",
               "text": "Martha C. Nussbaum | Department of Philosophy",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b1255",
@@ -23301,7 +23303,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "100 Notable Alumni of McGill University [Sorted List]"
+              "text": "100 Notable Alumni of McGill University [Sorted List]",
+              "studentFacing": false
             },
             {
               "id": "d33-b1263",
@@ -23426,7 +23429,7 @@
               ],
               "type": "paragraph",
               "text": "Will Kymlicka | Research in Political Philosophy",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b1270",
@@ -23633,7 +23636,7 @@
               ],
               "type": "paragraph",
               "text": "Geneva Gay | Teachers College Press",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b1279",
@@ -23700,7 +23703,7 @@
               ],
               "type": "paragraph",
               "text": "Gloria Ladson-Billings | Teachers College Press",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b1283",
@@ -26505,7 +26508,7 @@
     "extractedParagraphs": 1295,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 9,
+    "excludedInterfaceBlocks": 16,
     "questionGroups": 113,
     "mappedBlocks": 1256,
     "spacingBlocks": 92

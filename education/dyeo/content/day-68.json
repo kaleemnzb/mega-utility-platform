@@ -1566,7 +1566,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "허버트 사이먼으로 읽는 디자인씽킹 – 설계는 사고다"
+              "text": "허버트 사이먼으로 읽는 디자인씽킹 – 설계는 사고다",
+              "studentFacing": false
             },
             {
               "id": "d68-b83",
@@ -2157,7 +2158,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "チェスター・バーナード - 一人学際"
+              "text": "チェスター・バーナード - 一人学際",
+              "studentFacing": false
             },
             {
               "id": "d68-b120",
@@ -15326,7 +15328,7 @@
     "extractedParagraphs": 729,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 10,
+    "excludedInterfaceBlocks": 12,
     "questionGroups": 66,
     "mappedBlocks": 767,
     "spacingBlocks": 1

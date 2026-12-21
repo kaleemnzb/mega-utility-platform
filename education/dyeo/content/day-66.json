@@ -766,7 +766,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes"
+              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes",
+              "studentFacing": false
             },
             {
               "id": "d66-b45",
@@ -1153,7 +1154,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Tuckman's Model"
+              "text": "Tuckman's Model",
+              "studentFacing": false
             },
             {
               "id": "d66-b69",
@@ -1219,7 +1221,7 @@
               ],
               "type": "paragraph",
               "text": "The 2021 HR Ultimate Guide To Build An Employee Onboarding Process | altHR Blog",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d66-b74",
@@ -1272,7 +1274,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "How to Disagree Like a Leader: The Mindset and the Practice | by Oren Yakobi | Disruptive Leaders Journal | Dec, 2025 | Medium"
+              "text": "How to Disagree Like a Leader: The Mindset and the Practice | by Oren Yakobi | Disruptive Leaders Journal | Dec, 2025 | Medium",
+              "studentFacing": false
             },
             {
               "id": "d66-b78",
@@ -1326,7 +1329,7 @@
               ],
               "type": "paragraph",
               "text": "Active Pedagogy Course — Koorso Bilaash ah, Shahaado & Helitaanka Nololeed [2025] | Elevify",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d66-b82",
@@ -1380,7 +1383,7 @@
               ],
               "type": "paragraph",
               "text": "10 Proven Strategies to Improve Learning Outcomes in 2025: A Practical Guide for Educators and Students | Education",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d66-b86",
@@ -1434,7 +1437,7 @@
               ],
               "type": "paragraph",
               "text": "Corporate Psychology Workshops & Training | HeadSukoon",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d66-b90",
@@ -1612,7 +1615,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "PPT - GEORGE A. MILLER PowerPoint Presentation, free download - ID:365556"
+              "text": "PPT - GEORGE A. MILLER PowerPoint Presentation, free download - ID:365556",
+              "studentFacing": false
             },
             {
               "id": "d66-b101",
@@ -2038,7 +2042,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "1 ene 1923 año - Frederick Herzberg (1923-2000) Escuela de las Relaciones Humanas Neohumanorrealismo (Cinta de tiempo)"
+              "text": "1 ene 1923 año - Frederick Herzberg (1923-2000) Escuela de las Relaciones Humanas Neohumanorrealismo (Cinta de tiempo)",
+              "studentFacing": false
             },
             {
               "id": "d66-b127",
@@ -2589,7 +2594,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "El blog de Irvin : MODELO NORMATIVO DE VICTOR VROOM Y PHILIP YETTON"
+              "text": "El blog de Irvin : MODELO NORMATIVO DE VICTOR VROOM Y PHILIP YETTON",
+              "studentFacing": false
             },
             {
               "id": "d66-b160",
@@ -13482,7 +13488,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes"
+              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes",
+              "studentFacing": false
             },
             {
               "id": "d66-b736",
@@ -13904,7 +13911,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Tuckman's Model"
+              "text": "Tuckman's Model",
+              "studentFacing": false
             },
             {
               "id": "d66-b763",
@@ -14202,7 +14210,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "PPT - GEORGE A. MILLER PowerPoint Presentation, free download - ID:365556"
+              "text": "PPT - GEORGE A. MILLER PowerPoint Presentation, free download - ID:365556",
+              "studentFacing": false
             },
             {
               "id": "d66-b779",
@@ -14782,7 +14791,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "01169551 การจัดการระบบงาน ECT: ศึกษาค้นคว้าด้วยตนเอง"
+              "text": "01169551 การจัดการระบบงาน ECT: ศึกษาค้นคว้าด้วยตนเอง",
+              "studentFacing": false
             },
             {
               "id": "d66-b808",
@@ -15265,7 +15275,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "El blog de Irvin : MODELO NORMATIVO DE VICTOR VROOM Y PHILIP YETTON"
+              "text": "El blog de Irvin : MODELO NORMATIVO DE VICTOR VROOM Y PHILIP YETTON",
+              "studentFacing": false
             },
             {
               "id": "d66-b837",
@@ -26542,7 +26553,7 @@
     "extractedParagraphs": 1325,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 11,
+    "excludedInterfaceBlocks": 26,
     "questionGroups": 65,
     "mappedBlocks": 1372,
     "spacingBlocks": 1

@@ -1026,7 +1026,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "12 'ecologically degraded' districts in TG are prone to floods and droughts"
+              "text": "12 'ecologically degraded' districts in TG are prone to floods and droughts",
+              "studentFacing": false
             },
             {
               "id": "d26-b59",
@@ -1040,7 +1041,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana: రైతులకు శుభవార్త.. వచ్చే మూడు రోజులు వర్షాలు..! | Meteorological Department has said that rains are likely to occur in Telangana for the next three days - Telugu Oneindia",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b62",
@@ -1341,7 +1342,7 @@
               ],
               "type": "paragraph",
               "text": "After rain burst, dry and windy days in offing in Telangana | Hyderabad News - Times of India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b80",
@@ -1355,7 +1356,7 @@
               ],
               "type": "paragraph",
               "text": "timesofindia.indiatimes.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b81",
@@ -2549,7 +2550,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Role of the Thar Desert in the Indian Monsoon — Detailed Notes"
+              "text": "Role of the Thar Desert in the Indian Monsoon — Detailed Notes",
+              "studentFacing": false
             },
             {
               "id": "d26-b151",
@@ -2563,7 +2565,7 @@
               ],
               "type": "paragraph",
               "text": "rasonly.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b152",
@@ -2789,7 +2791,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "PPT - India’s climate is dominated by monsoons. PowerPoint Presentation - ID:3278132"
+              "text": "PPT - India’s climate is dominated by monsoons. PowerPoint Presentation - ID:3278132",
+              "studentFacing": false
             },
             {
               "id": "d26-b166",
@@ -2803,7 +2806,7 @@
               ],
               "type": "paragraph",
               "text": "slideserve.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b167",
@@ -5133,7 +5136,7 @@
               ],
               "type": "paragraph",
               "text": "Kuregad - A Tale of Water — WildArt.Works | Wildlife Photographer",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b297",
@@ -5147,7 +5150,7 @@
               ],
               "type": "paragraph",
               "text": "South Deccan Plateau Dry Deciduous Forests | One Earth",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b298",
@@ -5161,7 +5164,7 @@
               ],
               "type": "paragraph",
               "text": "Deccan Thorn Scrub Forests | One Earth",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d26-b299",
@@ -16484,7 +16487,7 @@
     "extractedParagraphs": 850,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 3,
+    "excludedInterfaceBlocks": 14,
     "questionGroups": 28,
     "mappedBlocks": 908,
     "spacingBlocks": 1

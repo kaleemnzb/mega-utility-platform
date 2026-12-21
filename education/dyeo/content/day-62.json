@@ -18326,7 +18326,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Sociedad Puertorriqueña de Evaluación, Inc."
+              "text": "Sociedad Puertorriqueña de Evaluación, Inc.",
+              "studentFacing": false
             },
             {
               "id": "d62-b1096",
@@ -18809,7 +18810,7 @@
               ],
               "type": "paragraph",
               "text": "J-WEL Fellow Peter Senge named 2019 Schwab Foundation Social Innovation Thought Leader of the Year | Open Learning",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d62-b1126",
@@ -19085,7 +19086,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "logo"
+              "text": "logo",
+              "studentFacing": false
             },
             {
               "id": "d62-b1144",
@@ -19137,7 +19139,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "The Iceberg Model - Sketchplanations"
+              "text": "The Iceberg Model - Sketchplanations",
+              "studentFacing": false
             },
             {
               "id": "d62-b1148",
@@ -19189,7 +19192,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Team vision, searching for opportunity, company direction concept, Business teammates helping each other to look forward through telescope."
+              "text": "Team vision, searching for opportunity, company direction concept, Business teammates helping each other to look forward through telescope.",
+              "studentFacing": false
             },
             {
               "id": "d62-b1152",
@@ -19241,7 +19245,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Unconventional School Leadership: Exploring Democratic and T"
+              "text": "Unconventional School Leadership: Exploring Democratic and T",
+              "studentFacing": false
             },
             {
               "id": "d62-b1156",
@@ -19293,7 +19298,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Compreendendo a integração das bibliotecas escolares e a comunidade: reflexões teórico-práticas a partir da teoria sistêmica"
+              "text": "Compreendendo a integração das bibliotecas escolares e a comunidade: reflexões teórico-práticas a partir da teoria sistêmica",
+              "studentFacing": false
             },
             {
               "id": "d62-b1160",
@@ -19549,7 +19555,7 @@
               ],
               "type": "paragraph",
               "text": "File:Etienne Wenger 893x893.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d62-b1177",
@@ -22347,7 +22353,7 @@
     "extractedParagraphs": 1229,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 13,
+    "excludedInterfaceBlocks": 21,
     "questionGroups": 46,
     "mappedBlocks": 1128,
     "spacingBlocks": 127

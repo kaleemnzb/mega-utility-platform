@@ -651,7 +651,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana: Singareni achieves notable progress"
+              "text": "Telangana: Singareni achieves notable progress",
+              "studentFacing": false
             },
             {
               "id": "d28-b37",
@@ -664,7 +665,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "TSMDC plans to open 6 granite mines"
+              "text": "TSMDC plans to open 6 granite mines",
+              "studentFacing": false
             },
             {
               "id": "d28-b38",
@@ -678,7 +680,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana is rich in mineral resources /తెలంగాణ ముచ్చట్లు",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b39",
@@ -1313,7 +1315,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Gallery - Black Rock Granites from Sangareddy Telangana India"
+              "text": "Gallery - Black Rock Granites from Sangareddy Telangana India",
+              "studentFacing": false
             },
             {
               "id": "d28-b75",
@@ -1327,7 +1330,7 @@
               ],
               "type": "paragraph",
               "text": "blackrock-granites.co.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b76",
@@ -1610,7 +1613,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Milky Quartz from Idarado Mine, Ouray County, Colorado, USA"
+              "text": "Milky Quartz from Idarado Mine, Ouray County, Colorado, USA",
+              "studentFacing": false
             },
             {
               "id": "d28-b93",
@@ -1624,7 +1628,7 @@
               ],
               "type": "paragraph",
               "text": "mindat.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b94",
@@ -1787,7 +1791,7 @@
               ],
               "type": "paragraph",
               "text": "File:Potassium feldspar 3.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b104",
@@ -1801,7 +1805,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b105",
@@ -2040,7 +2044,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana's Singareni Collieries Company using Longwall tech to mine coal at Adriyala"
+              "text": "Telangana's Singareni Collieries Company using Longwall tech to mine coal at Adriyala",
+              "studentFacing": false
             },
             {
               "id": "d28-b118",
@@ -2054,7 +2059,7 @@
               ],
               "type": "paragraph",
               "text": "బెల్లంపల్లి రీజియన్‌లో రెండు ఓపెన్‌కాస్టు బొగ్గు గనులు | Two open cast coal mines in Bellampalli region",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b119",
@@ -2068,7 +2073,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana: Singareni achieves notable progress",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b120",
@@ -3599,7 +3604,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Exicom commissions ₹216 crore Hyderabad plant to scale EV charger production, ETManufacturing"
+              "text": "Exicom commissions ₹216 crore Hyderabad plant to scale EV charger production, ETManufacturing",
+              "studentFacing": false
             },
             {
               "id": "d28-b209",
@@ -3613,7 +3619,7 @@
               ],
               "type": "paragraph",
               "text": "Knowledge Square Park | Neovantage Innovation Parks",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b210",
@@ -3627,7 +3633,7 @@
               ],
               "type": "paragraph",
               "text": "About Neuland Laboratories Ltd. | CPHI Online",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b211",
@@ -3999,7 +4005,7 @@
               ],
               "type": "paragraph",
               "text": "Hyderabad Tech Hub: Complete Guide to India's Emerging Technology Capital | Innoworks Software Solutions",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b231",
@@ -4013,7 +4019,7 @@
               ],
               "type": "paragraph",
               "text": "innoworks.tech",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b232",
@@ -4287,7 +4293,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Given the consistent disappointments on the earnings front, investors are starting to worry if there is a structural issue with the business. The management has not been transparent in its communication and also did not give any guidance on revenue growth or margins for FY24, citing uncertainties in the business environment. This further dampened investor sentiment."
+              "text": "Given the consistent disappointments on the earnings front, investors are starting to worry if there is a structural issue with the business. The management has not been transparent in its communication and also did not give any guidance on revenue growth or margins for FY24, citing uncertainties in the business environment. This further dampened investor sentiment.",
+              "studentFacing": false
             },
             {
               "id": "d28-b246",
@@ -4301,7 +4308,7 @@
               ],
               "type": "paragraph",
               "text": "m.economictimes.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b247",
@@ -4464,7 +4471,7 @@
               ],
               "type": "paragraph",
               "text": "NTPC Commissions Additional Capacity at Ramagundam Floating Solar Project | NTPC Limited",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b257",
@@ -4478,7 +4485,7 @@
               ],
               "type": "paragraph",
               "text": "ntpc.co.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b258",
@@ -4991,7 +4998,7 @@
               ],
               "type": "paragraph",
               "text": "x.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b289",
@@ -5224,7 +5231,7 @@
               ],
               "type": "paragraph",
               "text": "Knowledge Square Park | Neovantage Innovation Parks",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b301",
@@ -5238,7 +5245,7 @@
               ],
               "type": "paragraph",
               "text": "Pharma, Industrial & Factory Brochure Photoshoot in Hyderabad | Light Shadow",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b302",
@@ -5252,7 +5259,7 @@
               ],
               "type": "paragraph",
               "text": "Will made-in-India Sputnik V be the country's salvation?",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b303",
@@ -5655,7 +5662,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Genome Valley: Home to Asia’s largest life sciences cluster - Telangana Today"
+              "text": "Genome Valley: Home to Asia’s largest life sciences cluster - Telangana Today",
+              "studentFacing": false
             },
             {
               "id": "d28-b327",
@@ -5669,7 +5677,7 @@
               ],
               "type": "paragraph",
               "text": "telanganatoday.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b328",
@@ -6112,7 +6120,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "HITEC City - New Real Estate Investment Hub in Hyderabad"
+              "text": "HITEC City - New Real Estate Investment Hub in Hyderabad",
+              "studentFacing": false
             },
             {
               "id": "d28-b353",
@@ -6125,7 +6134,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Gachibowli & Financial District Hyderabad Market 2026"
+              "text": "Gachibowli & Financial District Hyderabad Market 2026",
+              "studentFacing": false
             },
             {
               "id": "d28-b354",
@@ -6139,7 +6149,7 @@
               ],
               "type": "paragraph",
               "text": "Hyderabad Real Estate Boom: Top MNCs Lease Over 8.7 Lakh Sq. Ft. of Office Space",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b355",
@@ -8108,7 +8118,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "CM Revanth to inaugurate 2 units of Yadadri power plant today"
+              "text": "CM Revanth to inaugurate 2 units of Yadadri power plant today",
+              "studentFacing": false
             },
             {
               "id": "d28-b467",
@@ -8122,7 +8133,7 @@
               ],
               "type": "paragraph",
               "text": "File:NTPC Ramagundam.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b468",
@@ -8136,7 +8147,7 @@
               ],
               "type": "paragraph",
               "text": "BHEL PEM",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b469",
@@ -8680,7 +8691,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Land donors for Yadadri thermal power plant to be given jobs: Bhatti"
+              "text": "Land donors for Yadadri thermal power plant to be given jobs: Bhatti",
+              "studentFacing": false
             },
             {
               "id": "d28-b499",
@@ -8694,7 +8706,7 @@
               ],
               "type": "paragraph",
               "text": "metroindia.net",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b500",
@@ -8895,7 +8907,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Barragem de concreto cinza sob o céu azul durante o dia foto – Imagem grátis sobre Vale na Unsplash"
+              "text": "Barragem de concreto cinza sob o céu azul durante o dia foto – Imagem grátis sobre Vale na Unsplash",
+              "studentFacing": false
             },
             {
               "id": "d28-b512",
@@ -8908,7 +8921,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "5 Longest Dams In India That Will Amaze You"
+              "text": "5 Longest Dams In India That Will Amaze You",
+              "studentFacing": false
             },
             {
               "id": "d28-b513",
@@ -8922,7 +8936,7 @@
               ],
               "type": "paragraph",
               "text": "6x40 MW Lower Jurala Hydro Electric Power Scheme | VARKS Projects",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b514",
@@ -9182,7 +9196,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana II"
+              "text": "Telangana II",
+              "studentFacing": false
             },
             {
               "id": "d28-b529",
@@ -9195,7 +9210,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Amp Energy installs 7.8 MW solar plant for Hyderabad Metro Rail, ETEnergyworld"
+              "text": "Amp Energy installs 7.8 MW solar plant for Hyderabad Metro Rail, ETEnergyworld",
+              "studentFacing": false
             },
             {
               "id": "d28-b530",
@@ -9209,7 +9225,7 @@
               ],
               "type": "paragraph",
               "text": "NTPC Commissions Additional Capacity at Ramagundam Floating Solar Project | NTPC Limited",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d28-b531",
@@ -9605,7 +9621,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Wind Mills to produce Energy amid agricultural fields in Parigi, Vikarabad District, Telangana, September 6, 2020."
+              "text": "Wind Mills to produce Energy amid agricultural fields in Parigi, Vikarabad District, Telangana, September 6, 2020.",
+              "studentFacing": false
             },
             {
               "id": "d28-b555",
@@ -19037,7 +19054,7 @@
     "extractedParagraphs": 958,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 2,
+    "excludedInterfaceBlocks": 44,
     "questionGroups": 54,
     "mappedBlocks": 1021,
     "spacingBlocks": 1

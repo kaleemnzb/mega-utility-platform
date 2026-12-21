@@ -6,6 +6,7 @@ from io import BytesIO
 from itertools import groupby
 from pathlib import Path
 from zipfile import ZipFile
+from urllib.parse import urlsplit, parse_qs
 
 from lxml import etree
 from docx import Document
@@ -266,7 +267,25 @@ def exclude_graphics(doc, warnings, excluded, controls, errors):
                      "selections or answers before approval.")
 
 
-def blocks_from(doc, day, errors, warnings):
+def full_hyperlink_target(paragraph, doc):
+    """Inspect relationship metadata only; never fetch a link or open media.
+
+    Mixed prose containing a citation is not a full-paragraph result label.
+    """
+    links = paragraph._p.xpath("./w:hyperlink")
+    if len(links) != 1 or not paragraph.text.strip():
+        return ""
+    linked = "".join(node.text or "" for node in links[0].iter(qn("w:t")))
+    if " ".join(linked.split()) != " ".join(paragraph.text.split()):
+        return ""
+    rid = links[0].get(qn("r:id"))
+    rel = doc.part.rels.get(rid)
+    if rel is None or not rel.is_external or not rel.reltype.endswith("/hyperlink"):
+        return ""
+    return rel.target_ref
+
+
+def blocks_from(doc, day, errors, warnings, link_targets=None):
     blocks, counts, counters = [], Counter(), Counter()
     unsupported = {"drawing", "object", "pict", "oMath", "oMathPara", "sdt", "altChunk",
                    "ins", "del", "footnoteReference", "endnoteReference", "fldSimple",
@@ -333,6 +352,10 @@ def blocks_from(doc, day, errors, warnings):
                 errors.add(f"Unmatched Word text at {index}")
             if linked:
                 warnings.add(f"Hyperlink at {index} retained as text")
+                if link_targets is not None and not isinstance(item, Table):
+                    target = full_hyperlink_target(paragraph, doc)
+                    if target:
+                        link_targets[index] = target
         if formatting:
             b["formatting"] = formatting
         blocks.append(b)
@@ -483,7 +506,28 @@ PROTECTED = re.compile(r"(?i)\b(?:PYQs?|previous.year|not verified|authenticity|
                        r"according to|possibly|however|disputed|et al)\b|^(?:source|reference|figure|caption)s?\s*[:\d]|[=±×÷]")
 
 
-def classify_remnants(items, warnings, preliminary=None):
+def image_search_target(target):
+    """A known copied inline image-result thumbnail, not a topical citation."""
+    try:
+        url = urlsplit(target)
+        return (url.scheme == "https" and url.hostname == "images.openai.com"
+                and url.path.startswith("/static-rsc-")
+                and parse_qs(url.query).get("purpose") == ["inline"])
+    except ValueError:
+        return False
+
+
+def linked_host(target):
+    try:
+        url = urlsplit(target)
+        if url.scheme not in {"http", "https"}:
+            return ""
+        return (url.hostname or "").removeprefix("www.").lower()
+    except ValueError:
+        return ""
+
+
+def classify_remnants(items, warnings, preliminary=None, link_targets=None):
     """Classify runs, keeping weak signals visible and all text in the private draft."""
     grouped = {ref for b in items for ref in b.get("questionGroup", {}).get("sourceBlockRefs", [])}
     text = [b.get("text", "").strip() for b in items]
@@ -497,6 +541,24 @@ def classify_remnants(items, warnings, preliminary=None):
     def flag(i, reason, hide=False):
         if eligible(i) and i not in (preliminary or {}) and not flags.get(i, (False,))[0]:
             flags[i] = (hide, reason)
+
+    # Full-paragraph thumbnail links are source evidence, not keyword or
+    # language guesses. Keep question/evidence refs, real headings, captions
+    # and bibliographic prose safe, and retain private review controls.
+    link_targets = link_targets or {}
+    for i, value in enumerate(text):
+        target = link_targets.get(items[i]["source"].get("elementIndex"), "")
+        if not image_search_target(target):
+            continue
+        if not eligible(i):
+            warnings.add(f'{items[i]["id"]}: image-result hyperlink in protected content; review manually')
+            continue
+        flag(i, "verified inline image-search result title", True)
+        if i + 1 < len(items):
+            host = linked_host(link_targets.get(items[i + 1]["source"].get("elementIndex"), ""))
+            if (host and DOMAIN.fullmatch(text[i + 1]) and "+" not in text[i + 1]
+                    and text[i + 1].lower().removeprefix("www.") == host):
+                flag(i + 1, "source website label adjoining verified image result", True)
 
     # A short site label repeated next to a social result is a useful local
     # signal elsewhere in the same document, but only inside a media cluster.
@@ -792,7 +854,8 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     doc = Document(BytesIO(raw))
     exclude_graphics(doc, warnings, [] if excluded_images is None else excluded_images,
                      [] if excluded_controls is None else excluded_controls, errors)
-    blocks, counts = blocks_from(doc, day, errors, warnings)
+    link_targets = {}
+    blocks, counts = blocks_from(doc, day, errors, warnings, link_targets)
     tabs = {t["id"]: dict(title=t["label"], blockRefs=[]) for t in config["navigation"]["studyTabs"]}
     default = "master-notes" if "master-notes" in tabs else next(
         (key for key in tabs if key not in {"pyqs", "mock-test"}), None)
@@ -956,7 +1019,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
     for b in blocks:
         for tab in b["tabs"]:
             tabs[tab]["blockRefs"].append(b["id"])
-    classify_remnants(blocks, warnings, preliminary)
+    classify_remnants(blocks, warnings, preliminary, link_targets)
     counts["excludedInterfaceBlocks"] = sum(b.get("studentFacing") is False for b in blocks)
     if not any(b.get("studentFacing", True) and "metadata" not in b["source"] and
                (b["type"] in ("paragraph", "listItem") and b["text"].strip() or

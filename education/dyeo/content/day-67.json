@@ -588,7 +588,7 @@
               ],
               "type": "paragraph",
               "text": "Village got the gift of Panchayat building, pond and park in the same premises | लखीमपुर-खीरी में ग्राम पंचायत तेंदुआई बनीं मिशाल: गांव को एक ही परिसर में मिली पंचायत भवन, तालाब और पार्क की सौगात - Lakhimpur-Kheri News | Dainik Bhaskar",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d67-b27",
@@ -710,7 +710,7 @@
               ],
               "type": "paragraph",
               "text": "Kumbakonam Mayor: Auto driver becomes first mayor of Kumbakonam - handshake Congress; DMK in shock | Kumbakonam Mayor: கும்பகோணத்தின் முதல் மேயராகும் ஆட்டோ ஓட்டுநர் - கைகொடுத்த காங்கிரஸ்; அதிர்ச்சியில் திமுகவினர்",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d67-b34",
@@ -14876,7 +14876,7 @@
     "extractedParagraphs": 666,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 8,
+    "excludedInterfaceBlocks": 10,
     "questionGroups": 71,
     "mappedBlocks": 703,
     "spacingBlocks": 2

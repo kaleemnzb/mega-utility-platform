@@ -25406,7 +25406,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "NewsBytes - The Tribune"
+              "text": "NewsBytes - The Tribune",
+              "studentFacing": false
             },
             {
               "id": "d17-b1328",
@@ -27862,7 +27863,7 @@
     "extractedParagraphs": 1279,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 11,
+    "excludedInterfaceBlocks": 12,
     "questionGroups": 113,
     "mappedBlocks": 1293,
     "spacingBlocks": 69

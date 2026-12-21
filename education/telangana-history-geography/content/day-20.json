@@ -2255,7 +2255,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Rich tributes pour in for Prof Jayashankar"
+              "text": "Rich tributes pour in for Prof Jayashankar",
+              "studentFacing": false
             },
             {
               "id": "d20-b132",
@@ -2268,7 +2269,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Did You Know These Telugu Patriots Who Fought For The Freedom Of Our C"
+              "text": "Did You Know These Telugu Patriots Who Fought For The Freedom Of Our C",
+              "studentFacing": false
             },
             {
               "id": "d20-b133",
@@ -2281,7 +2283,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Jayashankar breathed Telangana till his last"
+              "text": "Jayashankar breathed Telangana till his last",
+              "studentFacing": false
             },
             {
               "id": "d20-b134",
@@ -2602,7 +2605,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana Yuvajana Sanghala Samithi: Prof K Jaya Shanker (Jayashanker) (Jayashankar)"
+              "text": "Telangana Yuvajana Sanghala Samithi: Prof K Jaya Shanker (Jayashanker) (Jayashankar)",
+              "studentFacing": false
             },
             {
               "id": "d20-b155",
@@ -3538,7 +3542,7 @@
               ],
               "type": "paragraph",
               "text": "Osmania University: ఆర్ట్స్‌ కాలేజీకి ట్రేడ్‌ మార్క్‌ గుర్తింపు | Osmania University Arts College Gets Trademark Recognition as Third Famous Building in India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b206",
@@ -3552,7 +3556,7 @@
               ],
               "type": "paragraph",
               "text": "andhrajyothy.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b207",
@@ -4334,7 +4338,7 @@
               ],
               "type": "paragraph",
               "text": "Bhongir Fort, Telangana | Complete Travel Guide, Budget & Best Time to Visit | TripTales India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b252",
@@ -4348,7 +4352,7 @@
               ],
               "type": "paragraph",
               "text": "Bhongir Fort - Telangana",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b253",
@@ -4362,7 +4366,7 @@
               ],
               "type": "paragraph",
               "text": "File:BHONGIR FORT TOP.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b254",
@@ -4688,7 +4692,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Gaddar set to topple KCR from Telangana lead"
+              "text": "Gaddar set to topple KCR from Telangana lead",
+              "studentFacing": false
             },
             {
               "id": "d20-b273",
@@ -4818,7 +4823,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Jayashankar breathed Telangana till his last"
+              "text": "Jayashankar breathed Telangana till his last",
+              "studentFacing": false
             },
             {
               "id": "d20-b281",
@@ -5771,7 +5777,7 @@
               ],
               "type": "paragraph",
               "text": "Nandini Sidda Reddy : తెలంగాణ అక్షర శిఖరానికి జాతీయ గౌరవం! నందిని సిధారెడ్డిని వరించిన కేంద్ర సాహిత్య పురస్కారం  | telangana poet nandini sidda reddy central sahitya akademi award for animesha",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b338",
@@ -5784,7 +5790,8 @@
                 "practice-recall"
               ],
               "type": "paragraph",
-              "text": "Ande Sri songs: Ande Sri, heartbeat of Telangana statehood movement, state's anthem, dies - India Today"
+              "text": "Ande Sri songs: Ande Sri, heartbeat of Telangana statehood movement, state's anthem, dies - India Today",
+              "studentFacing": false
             },
             {
               "id": "d20-b339",
@@ -5943,7 +5950,7 @@
               ],
               "type": "paragraph",
               "text": "Belli Lalitha: The Nightingale Of The Telangana Resistance | #IndianWomenInHistory",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d20-b347",
@@ -15248,7 +15255,7 @@
     "extractedParagraphs": 786,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 15,
     "questionGroups": 60,
     "mappedBlocks": 798,
     "spacingBlocks": 1

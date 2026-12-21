@@ -556,7 +556,7 @@
               ],
               "type": "paragraph",
               "text": "A New Wave Of Pan-India Dalit Cinema Rooted In The Historic Dalit Struggle For Dignity Is Redefining The Way Caste Is Represented In Indian Films | Homegrown India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b31",
@@ -570,7 +570,7 @@
               ],
               "type": "paragraph",
               "text": "homegrown.co.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b32",
@@ -1138,7 +1138,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "As Hyderabad High Court turns 100, city historians recall rich legacy"
+              "text": "As Hyderabad High Court turns 100, city historians recall rich legacy",
+              "studentFacing": false
             },
             {
               "id": "d19-b63",
@@ -1152,7 +1153,7 @@
               ],
               "type": "paragraph",
               "text": "thenewsminute.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b64",
@@ -1747,7 +1748,7 @@
               ],
               "type": "paragraph",
               "text": "Six-Point Formula for Andhra Pradesh | PDF | Jurisdiction | Supreme Courts",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b101",
@@ -1761,7 +1762,7 @@
               ],
               "type": "paragraph",
               "text": "scribd.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b102",
@@ -3254,7 +3255,8 @@
                 "practice-recall"
               ],
               "type": "paragraph",
-              "text": "The 'unlucky' building spooking an Indian minister - BBC News"
+              "text": "The 'unlucky' building spooking an Indian minister - BBC News",
+              "studentFacing": false
             },
             {
               "id": "d19-b192",
@@ -3268,7 +3270,7 @@
               ],
               "type": "paragraph",
               "text": "feeds.bbci.co.uk",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b193",
@@ -4328,7 +4330,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Maa Bhoomi : तेलंगाना किसान विद्रोह के इतिहास और बलिदान को दर्ज करती एक प्रभावशाली फिल्म - Maa bhoomi an impactful telugu film documenting history and sacrifice of the telangana peasant revolt -"
+              "text": "Maa Bhoomi : तेलंगाना किसान विद्रोह के इतिहास और बलिदान को दर्ज करती एक प्रभावशाली फिल्म - Maa bhoomi an impactful telugu film documenting history and sacrifice of the telangana peasant revolt -",
+              "studentFacing": false
             },
             {
               "id": "d19-b256",
@@ -4342,7 +4345,7 @@
               ],
               "type": "paragraph",
               "text": "kisantak.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b257",
@@ -4999,7 +5002,7 @@
               ],
               "type": "paragraph",
               "text": "జగిత్యాల జైత్ర యాత్రలో గొంతెత్తిన గద్దర్‌ | Jagityala Jaitra Yatra Gaddar",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b296",
@@ -5013,7 +5016,7 @@
               ],
               "type": "paragraph",
               "text": "andhrajyothy.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b297",
@@ -5274,7 +5277,7 @@
               ],
               "type": "paragraph",
               "text": "Population of undivided Karimnagar crosses 36 lakh | The Pioneer",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b313",
@@ -5288,7 +5291,7 @@
               ],
               "type": "paragraph",
               "text": "pynr.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b314",
@@ -6094,7 +6097,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Anthropologist Micheal Yorke Who's Done Research On Adilabad Gond Trib"
+              "text": "Anthropologist Micheal Yorke Who's Done Research On Adilabad Gond Trib",
+              "studentFacing": false
             },
             {
               "id": "d19-b365",
@@ -6108,7 +6112,7 @@
               ],
               "type": "paragraph",
               "text": "chaibisket.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d19-b366",
@@ -15832,7 +15836,7 @@
     "extractedParagraphs": 817,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 17,
     "questionGroups": 60,
     "mappedBlocks": 873,
     "spacingBlocks": 1

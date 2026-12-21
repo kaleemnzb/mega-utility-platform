@@ -778,7 +778,7 @@
               ],
               "type": "paragraph",
               "text": "File:Telangana State English Map.svg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b57",
@@ -792,7 +792,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b58",
@@ -943,7 +943,7 @@
               ],
               "type": "paragraph",
               "text": "File:Telangana State with Prominent Districts.svg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b75",
@@ -957,7 +957,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b76",
@@ -1168,7 +1168,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Deccan Plateau Map and Related Facts - Pan Geography"
+              "text": "Deccan Plateau Map and Related Facts - Pan Geography",
+              "studentFacing": false
             },
             {
               "id": "d1-b92",
@@ -1182,7 +1183,7 @@
               ],
               "type": "paragraph",
               "text": "pangeography.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b93",
@@ -2845,7 +2846,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Dolmens in India - The Ancient Connection"
+              "text": "Dolmens in India - The Ancient Connection",
+              "studentFacing": false
             },
             {
               "id": "d1-b217",
@@ -2859,7 +2861,7 @@
               ],
               "type": "paragraph",
               "text": "Did You Know About Telangana's Mudumal Megalithic Menhirs? | Outlook Traveller",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b218",
@@ -2873,7 +2875,7 @@
               ],
               "type": "paragraph",
               "text": "ASI discovers over 110 megaliths near Malampuzha dam in Kerala",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b219",
@@ -2887,7 +2889,7 @@
               ],
               "type": "paragraph",
               "text": "12",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b220",
@@ -3078,7 +3080,7 @@
               ],
               "type": "paragraph",
               "text": "Did You Know About Telangana's Mudumal Megalithic Menhirs? | Outlook Traveller",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b237",
@@ -3091,7 +3093,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Journeys across Karnataka: Megalithic burial sites of Karnataka"
+              "text": "Journeys across Karnataka: Megalithic burial sites of Karnataka",
+              "studentFacing": false
             },
             {
               "id": "d1-b238",
@@ -3105,7 +3108,7 @@
               ],
               "type": "paragraph",
               "text": "Journeys across Karnataka: Megalithic burial site of Brahmagiri",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b239",
@@ -3119,7 +3122,7 @@
               ],
               "type": "paragraph",
               "text": "10",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b240",
@@ -3470,7 +3473,7 @@
               ],
               "type": "paragraph",
               "text": "Did You Know About Telangana's Mudumal Megalithic Menhirs? | Outlook Traveller",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b265",
@@ -3483,7 +3486,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "A rare find: Archaeologists find south India's largest 'capstone' in Telangana"
+              "text": "A rare find: Archaeologists find south India's largest 'capstone' in Telangana",
+              "studentFacing": false
             },
             {
               "id": "d1-b266",
@@ -3497,7 +3501,7 @@
               ],
               "type": "paragraph",
               "text": "Megalithic relics to be showcased in Hyderabad | Megalithic relics to be showcased in Hyderabad",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b267",
@@ -3511,7 +3515,7 @@
               ],
               "type": "paragraph",
               "text": "8",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b268",
@@ -5671,7 +5675,7 @@
               ],
               "type": "paragraph",
               "text": "UP Archaeological Sites: ASI Monuments | Uttar Pradesh GK",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b429",
@@ -5685,7 +5689,7 @@
               ],
               "type": "paragraph",
               "text": "agridots.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b430",
@@ -5936,7 +5940,7 @@
               ],
               "type": "paragraph",
               "text": "File:A torana, gate to sacred precinct, Warangal Fort Park and Museum, Telangana, India - 7.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b446",
@@ -5950,7 +5954,7 @@
               ],
               "type": "paragraph",
               "text": "11",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d1-b447",
@@ -15735,7 +15739,7 @@
     "extractedParagraphs": 1042,
     "tabularRows": 123,
     "tabularTables": 17,
-    "excludedInterfaceBlocks": 23,
+    "excludedInterfaceBlocks": 45,
     "questionGroups": 66,
     "mappedBlocks": 912,
     "spacingBlocks": 1

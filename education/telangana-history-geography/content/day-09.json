@@ -456,7 +456,7 @@
               ],
               "type": "paragraph",
               "text": "File:Kaapaneedu.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b27",
@@ -470,7 +470,7 @@
               ],
               "type": "paragraph",
               "text": "Musunuri Nayakas - Kapu Community",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b28",
@@ -484,7 +484,7 @@
               ],
               "type": "paragraph",
               "text": "File:Kakatiya Kala Toranam also called Warangal Gate at Warangal Fort Telangana.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b29",
@@ -1007,7 +1007,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Best Places To Visit Near Hyderabad"
+              "text": "Best Places To Visit Near Hyderabad",
+              "studentFacing": false
             },
             {
               "id": "d9-b59",
@@ -1021,7 +1022,7 @@
               ],
               "type": "paragraph",
               "text": "Best Mythological Attractions Near Yadagirigutta | Surendrapuri",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b60",
@@ -1035,7 +1036,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana History for Competitive Exams: కాకతీయానంతర యుగం.. బహమనీ సుల్తాన్లతో పద్మనాయకుల వైరం | Sakshi Education",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b61",
@@ -1436,7 +1437,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "ABOUT US - Kondaveedu Fort"
+              "text": "ABOUT US - Kondaveedu Fort",
+              "studentFacing": false
             },
             {
               "id": "d9-b83",
@@ -1449,7 +1451,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Kondapalli Fort, Kondapalli, AP"
+              "text": "Kondapalli Fort, Kondapalli, AP",
+              "studentFacing": false
             },
             {
               "id": "d9-b84",
@@ -1463,7 +1466,7 @@
               ],
               "type": "paragraph",
               "text": "Andhra Pradesh: India's unknown backwaters destination | Rough Guides",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b85",
@@ -2790,7 +2793,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Best Places To Visit Near Hyderabad"
+              "text": "Best Places To Visit Near Hyderabad",
+              "studentFacing": false
             },
             {
               "id": "d9-b161",
@@ -2804,7 +2808,7 @@
               ],
               "type": "paragraph",
               "text": "outlooktraveller.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b162",
@@ -2926,7 +2930,7 @@
               ],
               "type": "paragraph",
               "text": "Best Mythological Attractions Near Yadagirigutta | Surendrapuri",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b169",
@@ -2940,7 +2944,7 @@
               ],
               "type": "paragraph",
               "text": "surendrapuri.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b170",
@@ -3296,7 +3300,7 @@
               ],
               "type": "paragraph",
               "text": "Best Time to Visit Hampi | Incredible India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b191",
@@ -3310,7 +3314,7 @@
               ],
               "type": "paragraph",
               "text": "WordPress photo 56565a745b | WordPress.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b192",
@@ -3324,7 +3328,7 @@
               ],
               "type": "paragraph",
               "text": "Devaraya I and Vijayanagara Empire",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b193",
@@ -3738,7 +3742,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "48 hours in Gulbarga: unveiling hidden gems"
+              "text": "48 hours in Gulbarga: unveiling hidden gems",
+              "studentFacing": false
             },
             {
               "id": "d9-b218",
@@ -3751,7 +3756,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Bidar Fort"
+              "text": "Bidar Fort",
+              "studentFacing": false
             },
             {
               "id": "d9-b219",
@@ -3765,7 +3771,7 @@
               ],
               "type": "paragraph",
               "text": "File:Map of the Bahmani Sultanate.png - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b220",
@@ -4232,7 +4238,7 @@
               ],
               "type": "paragraph",
               "text": "File:Madarsa Mahmud Gawan-Bidar-Karnataka-PhotoOne.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b245",
@@ -4246,7 +4252,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d9-b246",
@@ -13828,7 +13834,7 @@
     "extractedParagraphs": 707,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 0,
+    "excludedInterfaceBlocks": 21,
     "questionGroups": 50,
     "mappedBlocks": 719,
     "spacingBlocks": 1

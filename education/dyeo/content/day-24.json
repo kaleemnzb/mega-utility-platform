@@ -24156,7 +24156,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Nature As Primary Educator In Rabindranath Tagore’s Santiniketan – Stories From India's Wilds"
+              "text": "Nature As Primary Educator In Rabindranath Tagore’s Santiniketan – Stories From India's Wilds",
+              "studentFacing": false
             },
             {
               "id": "d24-b1311",
@@ -24170,7 +24171,7 @@
               ],
               "type": "paragraph",
               "text": "Santiniketan might be soon included in the UNESCO World Heritage List",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d24-b1312",
@@ -24519,7 +24520,7 @@
               ],
               "type": "paragraph",
               "text": "Cheena Bhavana | Shantiniketan - What to Expect | Timings | Tips - Trip Ideas by MakeMyTrip",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d24-b1329",
@@ -24533,7 +24534,7 @@
               ],
               "type": "paragraph",
               "text": "File:Santiniketan - Upasana Griha.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d24-b1330",
@@ -28754,7 +28755,7 @@
     "extractedParagraphs": 1402,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 9,
+    "excludedInterfaceBlocks": 13,
     "questionGroups": 98,
     "mappedBlocks": 1389,
     "spacingBlocks": 68

@@ -27007,7 +27007,7 @@
               ],
               "type": "paragraph",
               "text": "IOE by decade: 120 years in blogs | UCL Institute of Education",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d31-b1474",
@@ -27121,7 +27121,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Who is Randall Collins - Biography, Contribution and Books"
+              "text": "Who is Randall Collins - Biography, Contribution and Books",
+              "studentFacing": false
             },
             {
               "id": "d31-b1480",
@@ -27269,7 +27270,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Ivan Illich dan Kritiknya atas Kurikulum Merdeka - Historical Meaning"
+              "text": "Ivan Illich dan Kritiknya atas Kurikulum Merdeka - Historical Meaning",
+              "studentFacing": false
             },
             {
               "id": "d31-b1489",
@@ -30008,7 +30010,7 @@
     "extractedParagraphs": 1476,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 10,
+    "excludedInterfaceBlocks": 13,
     "questionGroups": 133,
     "mappedBlocks": 1421,
     "spacingBlocks": 123

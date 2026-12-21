@@ -2571,7 +2571,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Teoría Administrativa – Oficina a su alcance"
+              "text": "Teoría Administrativa – Oficina a su alcance",
+              "studentFacing": false
             },
             {
               "id": "d69-b134",
@@ -3298,7 +3299,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Kounin's Classroom Management Theory: Withitness, Ripple Effect"
+              "text": "Kounin's Classroom Management Theory: Withitness, Ripple Effect",
+              "studentFacing": false
             },
             {
               "id": "d69-b169",
@@ -3806,7 +3808,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Desarrollo de la teoría curricular. Parte 1: Tyler y el propósito de aprendizaje. – \"Voces sobre la educación\""
+              "text": "Desarrollo de la teoría curricular. Parte 1: Tyler y el propósito de aprendizaje. – \"Voces sobre la educación\"",
+              "studentFacing": false
             },
             {
               "id": "d69-b202",
@@ -3979,7 +3982,7 @@
               ],
               "type": "paragraph",
               "text": "ADA INTEGRADORA DE LA UNIDAD II. Evolución del Currículo | Genially",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d69-b213",
@@ -4190,7 +4193,7 @@
               ],
               "type": "paragraph",
               "text": "Jerome Bruner | Educación | EL PAÍS",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d69-b224",
@@ -4718,7 +4721,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes"
+              "text": "Modèles de gestion du changement : 5 cadres éprouvés avec exemples et diagrammes",
+              "studentFacing": false
             },
             {
               "id": "d69-b251",
@@ -16943,7 +16947,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Fernando Bayón"
+              "text": "Fernando Bayón",
+              "studentFacing": false
             },
             {
               "id": "d69-b960",
@@ -18155,7 +18160,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Desarrollo de la teoría curricular. Parte 1: Tyler y el propósito de aprendizaje. – \"Voces sobre la educación\""
+              "text": "Desarrollo de la teoría curricular. Parte 1: Tyler y el propósito de aprendizaje. – \"Voces sobre la educación\"",
+              "studentFacing": false
             },
             {
               "id": "d69-b1026",
@@ -18394,7 +18400,7 @@
               ],
               "type": "paragraph",
               "text": "ADA INTEGRADORA DE LA UNIDAD II. Evolución del Currículo | Genially",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d69-b1040",
@@ -18744,7 +18750,7 @@
               ],
               "type": "paragraph",
               "text": "Джерому Брунеру исполняется 100 лет | THINK COGNITIVE, THINK SCIENCE",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d69-b1059",
@@ -23040,7 +23046,7 @@
     "extractedParagraphs": 1150,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 12,
+    "excludedInterfaceBlocks": 22,
     "questionGroups": 81,
     "mappedBlocks": 1188,
     "spacingBlocks": 10
