@@ -1,0 +1,422 @@
+[
+  {
+    "day": 1,
+    "title": "Growth, Development, Maturation & Maturity",
+    "coverage": "Growth vs Development, Arnold Gesell, Elizabeth Hurlock, Maturation, Piaget, Vygotsky, Kohlberg, Freud, Erikson, Language Development, Aesthetic Development, Life-Span Development (Infancy to Old Age) [+ Crow & Crow, Havighurst, Bronfenbrenner]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 2,
+    "title": "Individual Differences, Heredity & Environment",
+    "coverage": "Cultural & Individual Differences, Francis Galton, Gregor Mendel, John Locke, Nature vs Nurture, Twin & Adoption Studies [+ Woodworth, Anastasi, Jensen, Plomin]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 3,
+    "title": "Intelligence",
+    "coverage": "Binet, Terman, Spearman, Thurstone, Guilford, Gardner, Sternberg, Cattell-Horn, Emotional Intelligence, Daniel Goleman, IQ, Mental Age, Intelligence Tests [+ Wechsler, Raven]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 4,
+    "title": "Learning: Meaning & Nature",
+    "coverage": "Characteristics, Process, Factors Affecting Learning [+ Transfer of Learning, Ebbinghaus, Tolman]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 5,
+    "title": "Behavioural Learning Theories",
+    "coverage": "Thorndike, Pavlov, Watson, Skinner, Trial & Error, Classical Conditioning, Operant Conditioning, Laws of Learning [+ Guthrie, Hull, Miller & Dollard]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 6,
+    "title": "Cognitive Learning Theories",
+    "coverage": "Gestalt Theory, Max Wertheimer, Kurt Koffka, Wolfgang Köhler, Kurt Lewin (Field Theory), Bruner, Transfer of Learning [+ Ausubel, Bandura]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 7,
+    "title": "Motivation",
+    "coverage": "Types, Maslow, Achievement Motivation, Intrinsic & Extrinsic Motivation [+ Hull, Weiner, Deci & Ryan]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 8,
+    "title": "Memory & Forgetting",
+    "coverage": "Memory Process, Types, Ebbinghaus, Forgetting Theories [+ Atkinson-Shiffrin, Craik & Lockhart, Freud]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 9,
+    "title": "Cognition, Thinking & Reasoning",
+    "coverage": "Attention, Perception, Concept Formation, Reflective Thinking, Critical Thinking, Creative Thinking, Problem Solving [+ Wallas, De Bono]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 10,
+    "title": "Personality & Understanding Self",
+    "coverage": "Self Concept, Self-Esteem, Self-Efficacy (Bandura), Carl Rogers, Personality Assessment [+ Projective/Objective Testing]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 11,
+    "title": "Personality Theories",
+    "coverage": "Freud, Jung, Adler, Erikson, Allport, Cattell, Eysenck, Rogers, Maslow [+ Murray]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 12,
+    "title": "Mental Health & Adjustment",
+    "coverage": "Mental Hygiene, Adjustment, Defence Mechanisms [+ Anna Freud]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 13,
+    "title": "Guidance, Counselling & Mentoring",
+    "coverage": "Parsons, Williamson, Rogers, Directive, Non-Directive, Eclectic Counselling, Educational, Vocational & Personal Guidance [+ Thorne, Super, Krumboltz]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 14,
+    "title": "Creativity, Aptitude, Interest & Attitude",
+    "coverage": "Torrance, Creativity, Aptitude, Interest, Attitude [+ Guilford, DAT, Strong/Kuder, Likert/Thurstone]",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 15,
+    "title": "Educational Psychology Revision",
+    "coverage": "PYQs, MCQs, Test, Revision",
+    "unit": "UNIT V — EDUCATIONAL PSYCHOLOGY"
+  },
+  {
+    "day": 16,
+    "title": "Constitution & Education",
+    "coverage": "Preamble, Educational Philosophy, Freedom, Democracy, Right to Education, RTE Act [+ Articles 15, 21A, 28, 29, 30, 45, 46, 51A]",
+    "unit": "UNIT I — EDUCATION & INDIAN CONSTITUTION"
+  },
+  {
+    "day": 17,
+    "title": "Policies, Commissions & Frameworks",
+    "coverage": "Radhakrishnan Commission, Mudaliar Commission, Kothari Commission, NPE 1968, NPE 1986, POA 1992, NEP 2020, NCF 1975, 1988, 2000, 2005, 2023, Telangana Educational Initiatives [+ Yash Pal Committee, National Knowledge Commission]",
+    "unit": "UNIT I — EDUCATION & INDIAN CONSTITUTION"
+  },
+  {
+    "day": 18,
+    "title": "Ancient, Colonial & Post-Colonial Education",
+    "coverage": "Ancient Indian Knowledge Systems, Gurukul, Charter Act 1813, Macaulay Minute, Wood's Despatch, Hunter Commission, Sadler Commission, Hartog Committee, Sargent Plan",
+    "unit": "UNIT II — HISTORICAL FOUNDATIONS"
+  },
+  {
+    "day": 19,
+    "title": "Vedanta, Buddhism & Jainism",
+    "coverage": "Educational Implications, Values, Teaching Methods [+ Shankara, Ramanuja, Buddhist Sangha, Jain Ahimsa/Triratna]",
+    "unit": "UNIT II — HISTORICAL FOUNDATIONS"
+  },
+  {
+    "day": 20,
+    "title": "Islam & Christianity",
+    "coverage": "Educational Contributions, Institutions, Educational Ideas [+ Maktabs, Madrasas, Missionary contributions]",
+    "unit": "UNIT II — HISTORICAL FOUNDATIONS"
+  },
+  {
+    "day": 21,
+    "title": "Epistemology & Knowledge",
+    "coverage": "Mind, Reason, Logic, Thinking in Children, Scientific & Religious Knowledge, Renaissance, Enlightenment, Critique of Eurocentrism [+ Descartes, Locke, Hume]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 22,
+    "title": "Swami Vivekananda",
+    "coverage": "Educational Philosophy, Curriculum, Teacher & Student [+ Man-making Education]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 23,
+    "title": "Mahatma Gandhi",
+    "coverage": "Nai Talim, Basic Education [+ 3Hs, Wardha Scheme]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 24,
+    "title": "Rabindranath Tagore",
+    "coverage": "Santiniketan, Freedom, Naturalism [+ Visva-Bharati, Internationalism]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 25,
+    "title": "Sri Aurobindo",
+    "coverage": "Integral Education [+ Supermind, Evolution, Psychic Being]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 26,
+    "title": "J. Krishnamurti & Jyotirao Phule",
+    "coverage": "Child-Centred Education, Equality, Social Reform [+ Krishnamurti (Freedom from conditioning)]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 27,
+    "title": "Ambedkar, John Dewey & Paulo Freire",
+    "coverage": "Democracy, Pragmatism, Critical Pedagogy, Social Justice [+ Freire (Conscientization)]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 28,
+    "title": "Values, Ethics & Aesthetics",
+    "coverage": "Ethical, Moral, Spiritual Education, Art, Music, Liberal Education [+ Axiology, Kohlberg/Durkheim]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 29,
+    "title": "Comparative Philosophy",
+    "coverage": "Comparison Tables, Quotes, PYQs [+ Plato, Kant, Rousseau]",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 30,
+    "title": "Philosophical Foundations Revision",
+    "coverage": "Test & Revision",
+    "unit": "UNIT III — PHILOSOPHICAL FOUNDATIONS"
+  },
+  {
+    "day": 31,
+    "title": "Sociology of Education",
+    "coverage": "Meaning, Scope, Nature [+ Durkheim, Parsons, Functionalism, Conflict Theory]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 32,
+    "title": "Culture, Socialization & Modernity",
+    "coverage": "Socialization Processes, Cultural Transmission [+ Mead, Cooley, Ogburn (Cultural Lag)]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 33,
+    "title": "Equality, Equity, Diversity & Inclusion",
+    "coverage": "Inclusion, Plurality, Civic Education [+ UNESCO/Salamanca Framework]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 34,
+    "title": "Social Change & Liberalisation",
+    "coverage": "Globalization, Modernization [+ Apple, Lerner]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 35,
+    "title": "Social Justice & Disadvantaged Groups",
+    "coverage": "Gender, SC, ST, OBC, Minorities [+ Butler/Gilligan]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 36,
+    "title": "Public Education & Privatization",
+    "coverage": "Learning Crisis, Public Policy [+ Accountability Models]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 37,
+    "title": "Teacher Autonomy, Accountability & Responsibility",
+    "coverage": "Professional Ethics [+ Teacher as Social Engineer]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 38,
+    "title": "Sustainable Development & Environmental Education",
+    "coverage": "SDGs, Sustainability [+ Deep Ecology, UN 2030 Agenda]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 39,
+    "title": "Economics of Education & Educational Finance",
+    "coverage": "Human Capital Theory, Cost-Benefit Analysis, Cost-Effectiveness Analysis, Educational Investment [+ Schultz]",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 40,
+    "title": "Sociology Revision",
+    "coverage": "Test & Revision",
+    "unit": "UNIT IV — SOCIOLOGICAL FOUNDATIONS"
+  },
+  {
+    "day": 41,
+    "title": "Pedagogical Processes",
+    "coverage": "Teaching-Learning Methods, Innovative Practices [+ Vygotsky, Bloom, Anderson & Krathwohl, Gagne]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 42,
+    "title": "Disciplines of Knowledge & Curriculum",
+    "coverage": "Sciences, Humanities, Curriculum Organization [+ Phenix, Hirst, Tyler/Taba]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 43,
+    "title": "Skill Development & Vocational Education",
+    "coverage": "Employability, Vocationalisation [+ National Skill Framework]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 44,
+    "title": "Measurement, Assessment & Evaluation",
+    "coverage": "Concepts, Types, Tools [+ Scales of Measurement, Formative/Summative, CCE]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 45,
+    "title": "Child, Teacher & Quality Evaluation",
+    "coverage": "Teacher Evaluation, Quality Indicators [+ NAAC/NIRF Standards]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 46,
+    "title": "Educational Research",
+    "coverage": "Types, Variables, Hypothesis, Reliability, Validity, Standardization [+ Kerlinger, Best & Kahn]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 47,
+    "title": "Logical & Statistical Reasoning",
+    "coverage": "Deductive, Inductive, Sampling, Correlation, Hypothesis Testing, Parametric & Non-Parametric Tests [+ ANOVA, t-test, Chi-square]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 48,
+    "title": "Critical Thinking & Creative Imagination",
+    "coverage": "HOTS, Creativity [+ De Bono, Divergent/Convergent Thinking]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 49,
+    "title": "ICT, AI & Digital Technologies",
+    "coverage": "ICT Integration, AI in Education, EdTech [+ Mishra & Koehler (TPCK), Puentedura (SAMR)]",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 50,
+    "title": "Pedagogy & Research Revision",
+    "coverage": "Test & Revision",
+    "unit": "UNIT VI — PEDAGOGY, CURRICULUM, ASSESSMENT & RESEARCH"
+  },
+  {
+    "day": 51,
+    "title": "Mother Tongue, Multilingualism & Language Policy",
+    "coverage": "Language Education [+ Three Language Formula, Chomsky, Krashen]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 52,
+    "title": "Adult, Non-Formal & Lifelong Education",
+    "coverage": "Continuing Education [+ Knowles (Andragogy)]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 53,
+    "title": "Media & Communication in Education",
+    "coverage": "Communication Models, Educational Media [+ Shannon-Weaver, Lasswell, Berlo]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 54,
+    "title": "Health, Yoga & Physical Education",
+    "coverage": "Wellness, School Health [+ Patanjali]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 55,
+    "title": "National Integration & International Understanding",
+    "coverage": "Peace Education, Citizenship [+ UNESCO mandates]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 56,
+    "title": "Early Childhood Care & Education (ECCE)",
+    "coverage": "ECCE Principles & Programmes [+ Montessori, Froebel]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 57,
+    "title": "Exceptional & Inclusive Education",
+    "coverage": "Disabilities, Inclusion [+ PwD Act, RCI norms, Kirk]",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 58,
+    "title": "PART-A Grand Revision",
+    "coverage": "Full Revision & Mock Test",
+    "unit": "UNIT VII — LANGUAGE, HEALTH & LIFELONG EDUCATION"
+  },
+  {
+    "day": 59,
+    "title": "School Education: Present Scenario",
+    "coverage": "National & Telangana Programmes, Policies, Recent Initiatives [+ DISE/UDISE, NAS]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 60,
+    "title": "Educational Management Systems",
+    "coverage": "National, State, District & Sub-District Educational Administration [+ Mintzberg]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 61,
+    "title": "School Management",
+    "coverage": "Mission, Vision, Institutional Development Planning [+ PPBS Planning Model]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 62,
+    "title": "School Performance & Evaluation",
+    "coverage": "Student Learning, Teacher Learning, Professional Development, Community Participation [+ Hallinger (Instructional Leadership)]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 63,
+    "title": "School Quality Management",
+    "coverage": "School Quality, Indicators, TQM, SWOT Analysis, Institutional Appraisal, Accountability, Quality Assurance, Quality Control [+ Deming/Juran]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 64,
+    "title": "Leadership in Educational Management",
+    "coverage": "Leadership Behaviour, Leadership Styles, Transformational Leadership [+ Hersey-Blanchard, Bass]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 65,
+    "title": "Educational Management Theories & Models",
+    "coverage": "Fayol, Taylor, Gulick & Urwick, Human Relations Theory, Systems Theory, Innovation Management [+ Mayo]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 66,
+    "title": "Organizational Behaviour",
+    "coverage": "Group Dynamics, Team Building, Motivation Theories, Self-Management [+ Tuckman, Janis, Herzberg/Vroom]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 67,
+    "title": "Decentralized Management",
+    "coverage": "Decentralized Planning, Local Self Bodies, VEC, Gram Panchayat, Community Participation [+ 73rd/74th Constitutional Amendments]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 68,
+    "title": "Decision Making, Communication & Conflict Management",
+    "coverage": "Decision-Making Process, Organizational Communication, Effective Communication, Interpersonal Relations, Conflict Resolution [+ Simon, Barnard, Thomas-Kilmann]",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 69,
+    "title": "Institutional & Curriculum Management",
+    "coverage": "Classroom Management, Curriculum Transaction, Academic Resources, Curricular & Co-Curricular Activities, Action Research",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  },
+  {
+    "day": 70,
+    "title": "Resource, Finance, Policy & ICT Management",
+    "coverage": "Educational Finance, Cost, Budgeting, Accounting, Auditing, Resource Mobilization, HR Management, Student Support Systems, Infrastructure Management, National Bodies, Centre-State Relations, Inclusion Policies, School Health Policies, ICT in Educational Administration, Grand Revision",
+    "unit": "PAPER-II PART B — EDUCATIONAL LEADERSHIP, ADMINISTRATION & MANAGEMENT"
+  }
+]

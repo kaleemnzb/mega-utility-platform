@@ -102,8 +102,21 @@ assert.equal(top.hidden, true);
 
 // Shared script is also safe on a standalone page without a sidebar.
 runInNewContext(script, { document: { getElementById: id => id === "gg-back-to-top" ? top : null, querySelector: () => heading }, window: win });
-for (const dyEO of ["education/dyeo/index.html", "education/dyeo/day-01/index.html"]) {
-    const html = await readFile(resolve(root, dyEO), "utf8");
-    assert.ok(!html.includes("study-navigation.js"));
+const dyeoRoot = resolve(root, "education/dyeo");
+const dyeoConfig = JSON.parse(await readFile(resolve(dyeoRoot, "config.json"), "utf8"));
+const dyeoDashboard = await readFile(resolve(dyeoRoot, "index.html"), "utf8");
+const dyeoSettings = JSON.parse(dyeoDashboard.match(/const \{sections,published,dayCount,programmeName,firstDay\}=(.+);\n const daysList=/)[1]);
+assert.equal(dyeoSettings.dayCount, 70);
+assert.equal(Object.keys(dyeoSettings.published).length, 70);
+assert.match(dyeoDashboard, /id="gg-sidebar-toggle"/);
+assert.match(dyeoDashboard, /href="syllabus\/"/);
+for (const day of dyeoConfig.navigation.publishedDays) {
+    const n = String(day).padStart(2, "0");
+    const bytes = await readFile(resolve(dyeoRoot, `content/day-${n}.json`));
+    assert.equal(dyeoSettings.published[day].title, JSON.parse(bytes).title.trim());
+    assert.equal(dyeoSettings.published[day].integrity, "sha256-" + createHash("sha256").update(bytes).digest("base64"));
+    const html = await readFile(resolve(dyeoRoot, `day-${n}/index.html`), "utf8");
+    assert.equal((html.match(/study-navigation\.js/g) || []).length, 1);
+    assert.equal((html.match(/id="gg-back-to-top"/g) || []).length, 1);
 }
-console.log("PASS: all 45 actual titles, integrity hashes, day pages, copy protection, sidebar and Top event contracts; legacy DyEO navigation remains opt-in.");
+console.log("PASS: 115 day titles and integrity hashes, shared sidebar and Top controls.");

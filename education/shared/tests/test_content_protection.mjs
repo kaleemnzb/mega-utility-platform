@@ -9,8 +9,14 @@ const programme = resolve(root, "education/telangana-history-geography");
 const config = JSON.parse(await readFile(resolve(programme, "config.json"), "utf8"));
 assert.equal(config.contentProtection, true);
 const paths = ["index.html", ...config.navigation.publishedDays.map(day =>
-  `day-${String(day).padStart(2, "0")}/index.html`)];
+  `day-${String(day).padStart(2, "0")}/index.html`)].map(path => resolve(programme, path));
 assert.equal(paths.length, 46);
+const dyeo = resolve(root, "education/dyeo");
+const dyeoConfig = JSON.parse(await readFile(resolve(dyeo, "config.json"), "utf8"));
+assert.equal(dyeoConfig.contentProtection, true);
+paths.push(...["index.html", "syllabus/index.html", ...dyeoConfig.navigation.publishedDays.map(day =>
+  `day-${String(day).padStart(2, "0")}/index.html`)].map(path => resolve(dyeo, path)));
+assert.equal(paths.length, 118);
 
 class Element {
   constructor({ editable = false, control = false } = {}) {
@@ -57,9 +63,4 @@ for (const path of paths) {
     }
   }
 }
-for (const path of ["education/dyeo/index.html", "education/dyeo/day-01/index.html"]) {
-  const html = await readFile(resolve(root, path), "utf8");
-  assert.ok(!html.includes('id="gg-content-protection-css"'));
-  assert.ok(!html.includes('id="gg-content-protection-js"'));
-}
-console.log(`PASS: protection emitted once and handlers validated on all ${paths.length} Telangana pages; DyEO copy protection remains off.`);
+console.log(`PASS: protection emitted once and handlers validated on all ${paths.length} DyEO and Telangana study pages.`);

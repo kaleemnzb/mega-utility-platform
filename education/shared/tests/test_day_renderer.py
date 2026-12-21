@@ -74,6 +74,31 @@ class DayOneParityTests(unittest.TestCase):
 
 
 class ConfiguredDayTests(unittest.TestCase):
+    def test_dyeo_approved_days(self):
+        root = ROOT / "education/dyeo"
+        config = json.loads((root / "config.json").read_bytes())
+        self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 71)))
+        self.assertIs(config["contentProtection"], True)
+        self.assertIs(config["enhancedNavigation"], True)
+        reviewed = 0
+        for day in config["navigation"]["publishedDays"]:
+            with self.subTest(day=day):
+                data = json.loads((root / f"content/day-{day:02d}.json").read_bytes())
+                page = render_configured_day(data, config)
+                self.assertEqual(page.encode(), (root / f"day-{day:02d}/index.html").read_bytes())
+                for marker in ('id="gg-content-protection-js"', 'id="gg-back-to-top"'):
+                    self.assertEqual(page.count(marker), 1)
+                by_id = {b["id"]: b for part in data["parts"] for sub in part["subsections"] for b in sub["blocks"]}
+                for block in by_id.values():
+                    group = block.get("questionGroup", {})
+                    if group.get("answerStatus") != "reviewed":
+                        continue
+                    reviewed += 1
+                    for r in group["sourceBlockRefs"][-2:]:
+                        self.assertTrue(by_id[r]["source"]["evidenceRefs"])
+                        self.assertTrue(set(by_id[r]["source"]["evidenceRefs"]) <= by_id.keys())
+        self.assertEqual(reviewed, 10)
+
     def test_telangana_approved_days(self):
         root = ROOT / "education/telangana-history-geography"
         config = json.loads((root / "config.json").read_bytes())

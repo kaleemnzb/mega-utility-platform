@@ -8,7 +8,7 @@ from pathlib import Path
 
 EDUCATION = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(EDUCATION / "shared/python"))
-from render_dashboard import render_dashboard
+from render_dashboard import render_dashboard, REFERENCE
 
 
 def programme(folder):
@@ -39,16 +39,21 @@ class DashboardTests(unittest.TestCase):
     def test_reference_sections_and_styles(self):
         config = programme("dyeo")
         page = render_dashboard(config, EDUCATION.parent)
-        reference = (EDUCATION / "dyeo/index.html").read_text(encoding="utf-8")
+        reference = REFERENCE.read_text(encoding="utf-8")
         self.assertIn(reference.split("<style>")[1].split("</style>")[0], page)
         self.assertEqual(len(config["navigation"]["studyTabs"]), 7)
         for tab in config["navigation"]["studyTabs"]:
             self.assertIn(json.dumps(tab), page)
         self.assertIn("/education/dyeo/content/day-01.json", page)
-        self.assertNotIn("day-02.json", page)
-        self.assertNotIn('id="gg-content-protection-js"', page)
-        self.assertNotIn("gg-sidebar-toggle", page)
-        self.assertNotIn("study-navigation.js", page)
+        self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 71)))
+        self.assertEqual(page.encode(), (EDUCATION / "dyeo/index.html").read_bytes())
+        self.assertIn("day-70.json", page)
+        for marker in ('id="gg-content-protection-js"', 'id="gg-sidebar-toggle"', 'id="gg-back-to-top"', 'href="syllabus/"'):
+            self.assertEqual(page.count(marker), 1)
+        disabled = render_dashboard({**config, "enhancedNavigation": False, "contentProtection": False}, EDUCATION.parent)
+        self.assertNotIn('id="gg-content-protection-js"', disabled)
+        self.assertNotIn("gg-sidebar-toggle", disabled)
+        self.assertNotIn("study-navigation.js", disabled)
 
     def test_telangana_publication(self):
         folder = "telangana-history-geography"

@@ -14,7 +14,7 @@ Each content/day-NN.json preserves the ordered parts, subsections and blocks of 
 
 The shared entry point is shared/python/render_day.py. The day_v2 module builds the contents list, metadata, navigation and HTML, using html_rendering for escaping, highlighting, lists, tables and question references. The configured language sets the document language. The canonical route appends day-NN/ to baseUrl. The optional root URL override supports local previews.
 
-The dyeo_v2 module preserves the old Python API and script. Keep the DyEO dashboard, seven tab IDs, source JSON, legal footer, hidden advertising slots and Day 1 HTML unchanged. The byte comparison in shared/tests/test_day_renderer.py is the release gate.
+The dyeo_v2 module preserves the old Python API and script. Keep the seven tab IDs, approved source JSON, legal footer and advertising configuration stable. The shared dashboard template is independent of the generated DyEO dashboard. Byte comparisons in shared/tests/test_day_renderer.py are the release gate.
 
 ## Compatibility
 

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the GyanGem Deputy Educational Officer preparation dashboard, organized by study day and learning section.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#493326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DyEO Preparation Dashboard | GyanGem">
+<meta property="og:description" content="A day-wise study dashboard for Deputy Educational Officer exam preparation.">
+<meta property="og:url" content="https://www.gyangem.com/education/dyeo/">
+<link rel="canonical" href="https://www.gyangem.com/education/dyeo/">
+<title>DyEO Preparation Dashboard | GyanGem</title>
+<style>
+:root{--coffee:#8b5e3c;--coffee-dark:#6f472d;--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--white:#fffdf9;--shadow:0 10px 30px rgba(73,51,38,.07);--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #c38c5c;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ead6bd,#fff5e7);font-size:23px}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:-.6px;color:#493326;line-height:1.1}
+.brand-name span{color:#b57a48}
+.brand-tag{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.header-links{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:750}
+.header-links a{text-decoration:none;color:#665345}
+.header-links a:hover{color:var(--coffee)}
+.page-intro{padding:30px 0 21px}
+.eyebrow{display:inline-block;padding:5px 10px;border:1px solid #e7d8c7;border-radius:99px;background:rgba(255,253,249,.8);color:var(--coffee);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.2px}
+.page-intro p{margin:0;color:var(--muted);font-size:14px}
+.program-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 11px;border-radius:99px;background:#f1e5d7;color:#6f472d;font-size:11px;font-weight:800}
+.program-badge span{display:inline-grid;place-items:center;width:7px;height:7px;border-radius:50%;background:#78916d}
+.dashboard{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start;padding-bottom:44px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.days-panel{padding:15px;position:sticky;top:88px}
+.panel-title{margin:0 0 11px;color:#493326;font-size:15px}
+.days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
+.day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750}
+.day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
+.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.content-column{min-width:0}
+.current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
+.current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.current-day h2{margin:4px 0 0;font-size:21px;line-height:1.25}
+.current-day p{margin:5px 0 0;color:#efdfcf;font-size:12px}
+.study-panel{padding:18px;border-radius:0 0 19px 19px}
+.study-panel h3{margin:0 0 11px;color:#493326;font-size:15px}
+.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.section-button{min-height:43px;padding:9px 11px;background:#f2e7da;color:#5d422f;border-color:#ead9c5;font-size:12px;font-weight:750}
+.reading-panel{margin-top:17px;min-height:245px;padding:21px;border:1px solid var(--green-line);border-radius:15px;background:linear-gradient(140deg,#f0f5eb,#e9f1e3);color:#34402f}
+.reading-kicker{margin:0 0 4px;color:#6e7f63;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.reading-panel h3{margin:0 0 13px;color:#34402f;font-size:20px}
+.reading-body{max-width:78ch;color:#485542;font-size:var(--education-compact-body-size);line-height:var(--education-compact-body-line)}
+.reading-body p{margin:0 0 12px}
+.reading-body ul,.reading-body ol{padding-left:22px}
+.reading-body li{margin:5px 0}
+.reading-body h4,.reading-body h5,.reading-body h6{color:#34402f;line-height:1.35}
+.reading-body h4{margin:20px 0 9px;font-size:16px}
+.reading-body h5{margin:16px 0 7px;font-size:14px}
+.reading-body h6{margin:13px 0 6px;font-size:13px}
+.question-item{margin:13px 0;padding:14px 16px;border:1px solid #d7e2cf;border-radius:12px;background:rgba(255,255,255,.48)}
+.question-item p:last-child{margin-bottom:0}
+.source-list{margin:3px 0;padding-left:23px}
+.source-table-wrap{max-width:100%;overflow:auto;margin:12px 0 17px;border:1px solid #d5e0cd;border-radius:10px;background:rgba(255,255,255,.65)}
+.source-table{width:100%;border-collapse:collapse;font-size:var(--education-compact-table-size);line-height:var(--education-compact-table-line)}
+.source-table th,.source-table td{padding:9px 11px;border-bottom:1px solid #dbe5d4;border-right:1px solid #dbe5d4;text-align:left;vertical-align:top}
+.source-table th{background:#e4eddd;color:#34402f;font-weight:800}
+.source-table tr:last-child td{border-bottom:0}
+.source-table th:last-child,.source-table td:last-child{border-right:0}
+.day-page-link{display:inline-flex;margin-top:9px;padding:7px 11px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.day-page-link:hover{background:rgba(255,255,255,.2)}
+.day-page-link[hidden]{display:none}
+.empty-state{padding:14px 15px;border:1px dashed #b9c8ae;border-radius:11px;background:rgba(255,255,255,.45);color:#63715a;font-size:13px}
+.error-state{color:#785a46}
+.site-footer{border-top:1px solid var(--line);background:rgba(255,253,249,.78);padding:17px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.dashboard{grid-template-columns:1fr}.days-panel{position:static}.days-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:220px}.day-button{text-align:center;padding:8px 5px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+ .key-term{font-weight:750;color:#493326}.concept-highlight{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+</style>
+
+<link rel="stylesheet" href="/ads/ads.css">
+<script src="/ads/ads-config.js" defer></script>
+<script src="/ads/ads.js" defer></script>
+<link rel="stylesheet" href="/assets/site-brand.css">
+</head>
+<body data-gg-ads-eligible="true">
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="../../index.html" aria-label="GyanGem home">
+   <span class="brand-mark" aria-hidden="true">🎓</span>
+   <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Work with smart tools.</span></span>
+  </a>
+  <nav class="header-links" aria-label="Main navigation">
+   <a href="../../index.html">Home</a><a href="../../utility-tools.html">Utility Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="page-intro" aria-labelledby="pageTitle">
+  <span class="eyebrow">Deputy Educational Officer</span>
+  <h1 id="pageTitle">DyEO Preparation</h1>
+  <p>Follow the 70-day learning programme and choose a study section for each day.</p>
+  <span class="program-badge"><span aria-hidden="true"></span> 70-Day Learning Programme</span>
+ </section><div class="gg-ad-slot" data-gg-ad-slot="dyeo-intro" role="complementary" aria-label="Advertisement" hidden></div>
+ <section class="dashboard" aria-label="DyEO study dashboard">
+  <aside class="panel days-panel" aria-labelledby="daysTitle">
+   <h2 class="panel-title" id="daysTitle">Study days</h2>
+   <div class="days-list" id="daysList"></div>
+  </aside>
+  <div class="content-column">
+   <section class="panel" aria-labelledby="currentTopic">
+    <div class="current-day">
+     <small id="dayEyebrow">Day 01 · 70-Day Learning Programme</small>
+     <h2 id="currentTopic">Growth and Development</h2>
+     <p id="daySummary">Select a study section below to begin.</p>
+     <a class="day-page-link" id="dayPageLink" href="day-01/" hidden>Open the full Day 01 study page</a>
+    </div>
+    <div class="study-panel">
+     <h3>Study sections</h3>
+     <div class="section-grid" id="sectionList" role="group" aria-label="Study sections"></div>
+     <section class="reading-panel" aria-live="polite" aria-labelledby="readingTitle">
+      <p class="reading-kicker" id="readingKicker">Day 01</p>
+      <h3 id="readingTitle">Master Notes</h3>
+      <div class="reading-body" id="readingBody"><div class="empty-state">Choose a day and section. Notes will appear here when the approved study content is added.</div></div>
+     </section>
+    </div>
+   </section>
+  </div>
+ </section>
+<div class="gg-ad-slot" data-gg-ad-slot="dyeo-after-navigation" role="complementary" aria-label="Advertisement" hidden></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>DyEO preparation dashboard</span><span><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a></span><span><strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></span></div></footer>
+<script>
+(function(){
+ "use strict";
+ const sections=[
+  {id:"master-notes",label:"Master Notes"},
+  {id:"pyqs",label:"PYQs"},
+  {id:"analytical-questions",label:"Analytical Questions"},
+  {id:"mcq-practice",label:"MCQ Practice"},
+  {id:"revision-points",label:"Revision Points"},
+  {id:"mock-test",label:"Mock Test"},
+  {id:"practice-recall",label:"Practice & Recall"}
+ ];
+ const daysList=document.getElementById("daysList");
+ const sectionList=document.getElementById("sectionList");
+ const topic=document.getElementById("currentTopic");
+ const dayEyebrow=document.getElementById("dayEyebrow");
+ const daySummary=document.getElementById("daySummary");
+ const readingKicker=document.getElementById("readingKicker");
+ const readingTitle=document.getElementById("readingTitle");
+ const readingBody=document.getElementById("readingBody");
+ const dayPageLink=document.getElementById("dayPageLink");
+ let selectedDay=1;
+ let selectedSection="master-notes";
+ let dayData=null;
+ const dayButtons=[];
+ const sectionButtons=[];
+
+ function emptyState(message, isError){
+  const box=document.createElement("div");
+  box.className="empty-state"+(isError?" error-state":"");
+  box.textContent=message;
+  return box;
+ }
+ function addText(parent,tag,text,className){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=text;
+  parent.appendChild(node);
+  return node;
+ }
+ function addEmphasizedText(parent,tag,text){
+  const node=document.createElement(tag);
+  const value=String(text??"");
+  const presentation=dayData&&dayData.presentation?dayData.presentation:{};
+  const kinds=new Map();
+  (presentation.highlightTerms||[]).forEach(term=>kinds.set(term.toLocaleLowerCase(),"mark"));
+  (presentation.boldTerms||[]).forEach(term=>{if(!kinds.has(term.toLocaleLowerCase()))kinds.set(term.toLocaleLowerCase(),"strong")});
+  const terms=[...kinds.keys()].sort((a,b)=>b.length-a.length);
+  if(!terms.length){node.textContent=value;parent.appendChild(node);return node}
+  const lower=value.toLocaleLowerCase();
+  const isWord=char=>!!char&&/[A-Za-z0-9]/.test(char);
+  let cursor=0;
+  while(cursor<value.length){
+   let best=null;
+   for(const term of terms){
+    let start=lower.indexOf(term,cursor);
+    while(start>=0){
+     const end=start+term.length;
+     if(!isWord(value[start-1])&&!isWord(value[end])){
+      if(!best||start<best.start||(start===best.start&&term.length>best.term.length))best={start,end,term};
+      break;
+     }
+     start=lower.indexOf(term,start+1);
+    }
+   }
+   if(!best)break;
+   node.appendChild(document.createTextNode(value.slice(cursor,best.start)));
+   const tagName=kinds.get(best.term);
+   const emphasis=document.createElement(tagName);
+   emphasis.className=tagName==="mark"?"concept-highlight":"key-term";
+   emphasis.textContent=value.slice(best.start,best.end);
+   node.appendChild(emphasis);cursor=best.end;
+  }
+  node.appendChild(document.createTextNode(value.slice(cursor)));
+  parent.appendChild(node);return node;
+ }
+ function collectBlocks(){
+  const byId=new Map();
+  if(!dayData||!Array.isArray(dayData.parts))return byId;
+  dayData.parts.forEach(part=>(part.subsections||[]).forEach(sub=>(sub.blocks||[]).forEach(block=>byId.set(block.id,{block,part,sub}))));
+  return byId;
+ }
+ function renderSourceBlock(parent,block){
+  if(block.type==="sourceSpacing")return;
+  if(block.type==="heading"){
+   addEmphasizedText(parent,"h6",block.text||"");
+   return;
+  }
+  if(block.type==="paragraph"){
+   const p=addEmphasizedText(parent,"p",block.text||"");
+   p.style.whiteSpace="pre-wrap";
+   return;
+  }
+  if(block.type==="listItem"){
+   const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
+   list.className="source-list";
+   if(block.questionType)list.dataset.questionType=block.questionType;
+   const li=addEmphasizedText(list,"li",block.text||"");
+   if(block.list&&block.list.level)li.style.marginLeft=(block.list.level*18)+"px";
+   parent.appendChild(list);
+   return;
+  }
+  if(block.type==="table"){
+   const wrap=document.createElement("div");wrap.className="source-table-wrap";
+   const table=document.createElement("table");table.className="source-table";
+   const body=document.createElement("tbody");
+   (block.rows||[]).forEach((row,rowIndex)=>{
+    const tr=document.createElement("tr");
+    row.forEach(cell=>{
+     const td=document.createElement(rowIndex===0?"th":"td");
+     if(rowIndex===0)td.scope="col";
+     td.style.whiteSpace="pre-wrap";addEmphasizedText(td,"span",cell||"");tr.appendChild(td);
+    });
+    body.appendChild(tr);
+   });
+   table.appendChild(body);wrap.appendChild(table);parent.appendChild(wrap);
+  }
+ }
+ function renderDayBlocks(parent,refs,byId){
+  refs=refs.filter(ref=>{const found=byId.get(ref);return !found||found.block.studentFacing!==false});
+  const used=new Set();
+  let lastPart=null,lastSub=null;
+  for(let refIndex=0;refIndex<refs.length;refIndex++){
+   const ref=refs[refIndex];
+   if(used.has(ref))continue;
+   const found=byId.get(ref);if(!found)continue;
+   const {block,part,sub}=found;
+   if(part.id!==lastPart){
+    addText(parent,"h4",part.title);
+    lastPart=part.id;lastSub=null;
+   }
+   if(sub.id!==lastSub&&sub.number){
+    addText(parent,"h5",sub.title||("Part "+sub.number));
+    lastSub=sub.id;
+   }
+   if(block.questionGroup&&typeof block.questionGroup==="object"){
+    const article=document.createElement("article");article.className="question-item";article.dataset.questionType=block.questionGroup.questionType||"question";
+    (block.questionGroup.sourceBlockRefs||[ref]).forEach(childRef=>{
+     const child=byId.get(childRef);
+     if(child&&child.block.studentFacing!==false)renderSourceBlock(article,child.block);
+     used.add(childRef);
+    });
+    parent.appendChild(article);continue;
+   }
+   if(block.type==="listItem"){
+    const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
+    list.className="source-list";
+    if(block.questionType)list.dataset.questionType=block.questionType;
+    if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;
+    const listId=block.list&&block.list.listId;
+    while(refIndex<refs.length){
+     const next=byId.get(refs[refIndex]);
+     if(!next)break;
+     if(next.block.type==="sourceSpacing"){
+      used.add(refs[refIndex]);refIndex++;continue;
+     }
+     if(next.block.type!=="listItem"||!next.block.list||next.block.list.listId!==listId)break;
+     const li=addEmphasizedText(list,"li",next.block.text||"");
+     if(next.block.list.level)li.style.marginLeft=(next.block.list.level*18)+"px";
+     used.add(refs[refIndex]);refIndex++;
+    }
+    parent.appendChild(list);
+    refIndex--;
+    continue;
+   }
+   used.add(ref);
+   renderSourceBlock(parent,block);
+  }
+ }
+ function renderReading(){
+  const section=dayData&&dayData.tabs&&dayData.tabs[selectedSection];
+  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:"DyEO Preparation");
+  readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
+  readingBody.replaceChildren();
+  if(!dayData){
+   readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
+   return;
+  }
+  if(!section){
+   readingBody.appendChild(emptyState("This study section is not available for the selected day."));
+   return;
+  }
+  const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];
+  if(refs.length)renderDayBlocks(readingBody,refs,collectBlocks());
+  if(!refs.length){
+   readingBody.appendChild(emptyState("This section does not have content yet."));
+  }
+ }
+ function setActiveButtons(){
+  dayButtons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.day)===selectedDay)));
+  sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
+ }
+ function renderSectionButtons(){
+  sectionList.replaceChildren();
+  sectionButtons.length=0;
+  sections.forEach(item=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="section-button";
+   button.dataset.section=item.id;
+   button.setAttribute("aria-pressed","false");
+   button.textContent=item.label;
+   button.addEventListener("click",()=>{
+    selectedSection=item.id;
+    setActiveButtons();
+    renderReading();
+   });
+   sectionList.appendChild(button);
+   sectionButtons.push(button);
+  });
+ }
+ async function loadDay(day){
+  selectedDay=day;
+  dayPageLink.hidden=day!==1;
+  dayData=null;
+  dayEyebrow.textContent="Day "+String(day).padStart(2,"0")+" · 70-Day Learning Programme";
+  topic.textContent=day===1?"Growth and Development":"Day "+String(day).padStart(2,"0");
+  daySummary.textContent="Choose one of the study sections below.";
+  setActiveButtons();
+  renderReading();
+  try{
+   const response=await fetch("content/day-"+String(day).padStart(2,"0")+".json",{cache:"no-store"});
+   if(!response.ok){
+    if(response.status===404)return;
+    throw new Error("Request failed");
+   }
+   const data=await response.json();
+   dayData=data;
+   if(data.title)topic.textContent=data.title;
+   if(data.summary)daySummary.textContent=data.summary;
+   dayPageLink.hidden=day!==1;
+   dayPageLink.href="day-01/";
+   renderReading();
+  }catch(error){
+   readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }
+ }
+ for(let day=1;day<=70;day++){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="day-button";
+  button.dataset.day=String(day);
+  button.setAttribute("aria-pressed","false");
+  button.textContent="Day "+String(day).padStart(2,"0");
+  button.addEventListener("click",()=>loadDay(day));
+  daysList.appendChild(button);
+  dayButtons.push(button);
+ }
+ renderSectionButtons();
+ setActiveButtons();
+ document.getElementById("year").textContent=new Date().getFullYear();
+ loadDay(1);
+})();
+</script>
+</body>
+</html>

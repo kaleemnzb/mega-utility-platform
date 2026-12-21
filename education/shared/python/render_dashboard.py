@@ -1,4 +1,4 @@
-"""Build a static dashboard from the published reference and approved v2.0 days."""
+"""Build a static dashboard from the shared reference and approved v2.0 days."""
 
 import argparse
 import base64
@@ -13,7 +13,7 @@ from gyangem_education.study_navigation import (enhanced_navigation, navigation_
                                                 back_to_top_button, SIDEBAR_TOGGLE)
 from gyangem_education.site_brand import STYLESHEET as BRAND_STYLESHEET, tagline_markup
 
-REFERENCE = Path(__file__).resolve().parents[2] / "dyeo/index.html"
+REFERENCE = Path(__file__).resolve().parents[1] / "templates/dashboard.html.template"
 
 
 def approved_days(config, root):
@@ -142,7 +142,7 @@ def render_dashboard(config, root):
     # Reuse the reference styles, markup, DOM helpers and block/section rendering.
     # Boundaries deliberately fail if the reference structure changes.
     reference = REFERENCE.read_text(encoding="utf-8")
-    # The published reference header is the static template for every programme.
+    # The shared reference header is the static template for every programme.
     if tagline_markup() not in reference or BRAND_STYLESHEET not in reference:
         raise ValueError("Update the shared dashboard reference branding before generation.")
     before, rest = reference.split(" const sections=[")
@@ -173,6 +173,9 @@ def render_dashboard(config, root):
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
     before = before.replace("</head>", content_protection_head(config) + navigation_head(config) + "</head>", 1)
+    if config.get("syllabusPath") == "syllabus/":
+        before = before.replace(' </section><div class="gg-ad-slot"',
+                                ' <p><a class="day-page-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
     if enhanced_navigation(config):
         before = before.replace('<section class="dashboard" aria-label=',
                                 SIDEBAR_TOGGLE + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
