@@ -43,9 +43,10 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 .panel-title{margin:0 0 11px;color:#493326;font-size:15px}
 .days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
 .day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.day-button{padding:9px 11px;font-size:12px;font-weight:750}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750;text-decoration:none}
+.day-button:focus-visible,.section-button:focus-visible{outline:2px solid var(--coffee);outline-offset:2px}
 .day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
-.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.day-button[aria-current="page"],.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
 .content-column{min-width:0}
 .current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
 .current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -169,7 +170,78 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
  <section class="dashboard gg-sidebar-enabled" aria-label="Deputy Educational Officer (DyEO) Preparation study dashboard">
   <aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">
    <h2 class="panel-title" id="daysTitle">Study days</h2>
-   <div class="days-list" id="daysList"></div>
+   <div class="days-list" id="daysList">
+    <a class="day-button" data-day="1" href="/education/dyeo/day-01/" aria-label="Day 01 — Growth, Development, Maturation &amp; Maturity" aria-current="page"><span class="gg-day-number">Day 01</span><span class="gg-day-topic">Growth, Development, Maturation &amp; Maturity</span></a>
+    <a class="day-button" data-day="2" href="/education/dyeo/day-02/" aria-label="Day 02 — Individual Differences, Heredity &amp; Environment"><span class="gg-day-number">Day 02</span><span class="gg-day-topic">Individual Differences, Heredity &amp; Environment</span></a>
+    <a class="day-button" data-day="3" href="/education/dyeo/day-03/" aria-label="Day 03 — Intelligence"><span class="gg-day-number">Day 03</span><span class="gg-day-topic">Intelligence</span></a>
+    <a class="day-button" data-day="4" href="/education/dyeo/day-04/" aria-label="Day 04 — Learning: Meaning &amp; Nature"><span class="gg-day-number">Day 04</span><span class="gg-day-topic">Learning: Meaning &amp; Nature</span></a>
+    <a class="day-button" data-day="5" href="/education/dyeo/day-05/" aria-label="Day 05 — Behavioural Learning Theories"><span class="gg-day-number">Day 05</span><span class="gg-day-topic">Behavioural Learning Theories</span></a>
+    <a class="day-button" data-day="6" href="/education/dyeo/day-06/" aria-label="Day 06 — Cognitive Learning Theories"><span class="gg-day-number">Day 06</span><span class="gg-day-topic">Cognitive Learning Theories</span></a>
+    <a class="day-button" data-day="7" href="/education/dyeo/day-07/" aria-label="Day 07 — Motivation"><span class="gg-day-number">Day 07</span><span class="gg-day-topic">Motivation</span></a>
+    <a class="day-button" data-day="8" href="/education/dyeo/day-08/" aria-label="Day 08 — Memory &amp; Forgetting"><span class="gg-day-number">Day 08</span><span class="gg-day-topic">Memory &amp; Forgetting</span></a>
+    <a class="day-button" data-day="9" href="/education/dyeo/day-09/" aria-label="Day 09 — Cognition, Thinking &amp; Reasoning"><span class="gg-day-number">Day 09</span><span class="gg-day-topic">Cognition, Thinking &amp; Reasoning</span></a>
+    <a class="day-button" data-day="10" href="/education/dyeo/day-10/" aria-label="Day 10 — Personality &amp; Understanding Self"><span class="gg-day-number">Day 10</span><span class="gg-day-topic">Personality &amp; Understanding Self</span></a>
+    <a class="day-button" data-day="11" href="/education/dyeo/day-11/" aria-label="Day 11 — Personality Theories"><span class="gg-day-number">Day 11</span><span class="gg-day-topic">Personality Theories</span></a>
+    <a class="day-button" data-day="12" href="/education/dyeo/day-12/" aria-label="Day 12 — Mental Health &amp; Adjustment"><span class="gg-day-number">Day 12</span><span class="gg-day-topic">Mental Health &amp; Adjustment</span></a>
+    <a class="day-button" data-day="13" href="/education/dyeo/day-13/" aria-label="Day 13 — Guidance, Counselling &amp; Mentoring"><span class="gg-day-number">Day 13</span><span class="gg-day-topic">Guidance, Counselling &amp; Mentoring</span></a>
+    <a class="day-button" data-day="14" href="/education/dyeo/day-14/" aria-label="Day 14 — Creativity, Aptitude, Interest &amp; Attitude"><span class="gg-day-number">Day 14</span><span class="gg-day-topic">Creativity, Aptitude, Interest &amp; Attitude</span></a>
+    <a class="day-button" data-day="15" href="/education/dyeo/day-15/" aria-label="Day 15 — Educational Psychology Revision"><span class="gg-day-number">Day 15</span><span class="gg-day-topic">Educational Psychology Revision</span></a>
+    <a class="day-button" data-day="16" href="/education/dyeo/day-16/" aria-label="Day 16 — Constitution &amp; Education"><span class="gg-day-number">Day 16</span><span class="gg-day-topic">Constitution &amp; Education</span></a>
+    <a class="day-button" data-day="17" href="/education/dyeo/day-17/" aria-label="Day 17 — Policies, Commissions &amp; Frameworks"><span class="gg-day-number">Day 17</span><span class="gg-day-topic">Policies, Commissions &amp; Frameworks</span></a>
+    <a class="day-button" data-day="18" href="/education/dyeo/day-18/" aria-label="Day 18 — Ancient, Colonial &amp; Post-Colonial Education"><span class="gg-day-number">Day 18</span><span class="gg-day-topic">Ancient, Colonial &amp; Post-Colonial Education</span></a>
+    <a class="day-button" data-day="19" href="/education/dyeo/day-19/" aria-label="Day 19 — Vedanta, Buddhism &amp; Jainism"><span class="gg-day-number">Day 19</span><span class="gg-day-topic">Vedanta, Buddhism &amp; Jainism</span></a>
+    <a class="day-button" data-day="20" href="/education/dyeo/day-20/" aria-label="Day 20 — Islam &amp; Christianity"><span class="gg-day-number">Day 20</span><span class="gg-day-topic">Islam &amp; Christianity</span></a>
+    <a class="day-button" data-day="21" href="/education/dyeo/day-21/" aria-label="Day 21 — Epistemology &amp; Knowledge"><span class="gg-day-number">Day 21</span><span class="gg-day-topic">Epistemology &amp; Knowledge</span></a>
+    <a class="day-button" data-day="22" href="/education/dyeo/day-22/" aria-label="Day 22 — Swami Vivekananda"><span class="gg-day-number">Day 22</span><span class="gg-day-topic">Swami Vivekananda</span></a>
+    <a class="day-button" data-day="23" href="/education/dyeo/day-23/" aria-label="Day 23 — Mahatma Gandhi"><span class="gg-day-number">Day 23</span><span class="gg-day-topic">Mahatma Gandhi</span></a>
+    <a class="day-button" data-day="24" href="/education/dyeo/day-24/" aria-label="Day 24 — Rabindranath Tagore"><span class="gg-day-number">Day 24</span><span class="gg-day-topic">Rabindranath Tagore</span></a>
+    <a class="day-button" data-day="25" href="/education/dyeo/day-25/" aria-label="Day 25 — Sri Aurobindo"><span class="gg-day-number">Day 25</span><span class="gg-day-topic">Sri Aurobindo</span></a>
+    <a class="day-button" data-day="26" href="/education/dyeo/day-26/" aria-label="Day 26 — J. Krishnamurti &amp; Jyotirao Phule"><span class="gg-day-number">Day 26</span><span class="gg-day-topic">J. Krishnamurti &amp; Jyotirao Phule</span></a>
+    <a class="day-button" data-day="27" href="/education/dyeo/day-27/" aria-label="Day 27 — Ambedkar, John Dewey &amp; Paulo Freire"><span class="gg-day-number">Day 27</span><span class="gg-day-topic">Ambedkar, John Dewey &amp; Paulo Freire</span></a>
+    <a class="day-button" data-day="28" href="/education/dyeo/day-28/" aria-label="Day 28 — Values, Ethics &amp; Aesthetics"><span class="gg-day-number">Day 28</span><span class="gg-day-topic">Values, Ethics &amp; Aesthetics</span></a>
+    <a class="day-button" data-day="29" href="/education/dyeo/day-29/" aria-label="Day 29 — Comparative Philosophy"><span class="gg-day-number">Day 29</span><span class="gg-day-topic">Comparative Philosophy</span></a>
+    <a class="day-button" data-day="30" href="/education/dyeo/day-30/" aria-label="Day 30 — Philosophical Foundations Revision"><span class="gg-day-number">Day 30</span><span class="gg-day-topic">Philosophical Foundations Revision</span></a>
+    <a class="day-button" data-day="31" href="/education/dyeo/day-31/" aria-label="Day 31 — Sociology of Education"><span class="gg-day-number">Day 31</span><span class="gg-day-topic">Sociology of Education</span></a>
+    <a class="day-button" data-day="32" href="/education/dyeo/day-32/" aria-label="Day 32 — Culture, Socialization &amp; Modernity"><span class="gg-day-number">Day 32</span><span class="gg-day-topic">Culture, Socialization &amp; Modernity</span></a>
+    <a class="day-button" data-day="33" href="/education/dyeo/day-33/" aria-label="Day 33 — Equality, Equity, Diversity &amp; Inclusion"><span class="gg-day-number">Day 33</span><span class="gg-day-topic">Equality, Equity, Diversity &amp; Inclusion</span></a>
+    <a class="day-button" data-day="34" href="/education/dyeo/day-34/" aria-label="Day 34 — Social Change &amp; Liberalisation"><span class="gg-day-number">Day 34</span><span class="gg-day-topic">Social Change &amp; Liberalisation</span></a>
+    <a class="day-button" data-day="35" href="/education/dyeo/day-35/" aria-label="Day 35 — Social Justice &amp; Disadvantaged Groups"><span class="gg-day-number">Day 35</span><span class="gg-day-topic">Social Justice &amp; Disadvantaged Groups</span></a>
+    <a class="day-button" data-day="36" href="/education/dyeo/day-36/" aria-label="Day 36 — Public Education &amp; Privatization"><span class="gg-day-number">Day 36</span><span class="gg-day-topic">Public Education &amp; Privatization</span></a>
+    <a class="day-button" data-day="37" href="/education/dyeo/day-37/" aria-label="Day 37 — Teacher Autonomy, Accountability &amp; Responsibility"><span class="gg-day-number">Day 37</span><span class="gg-day-topic">Teacher Autonomy, Accountability &amp; Responsibility</span></a>
+    <a class="day-button" data-day="38" href="/education/dyeo/day-38/" aria-label="Day 38 — Sustainable Development &amp; Environmental Education"><span class="gg-day-number">Day 38</span><span class="gg-day-topic">Sustainable Development &amp; Environmental Education</span></a>
+    <a class="day-button" data-day="39" href="/education/dyeo/day-39/" aria-label="Day 39 — Economics of Education &amp; Educational Finance"><span class="gg-day-number">Day 39</span><span class="gg-day-topic">Economics of Education &amp; Educational Finance</span></a>
+    <a class="day-button" data-day="40" href="/education/dyeo/day-40/" aria-label="Day 40 — Sociology Revision"><span class="gg-day-number">Day 40</span><span class="gg-day-topic">Sociology Revision</span></a>
+    <a class="day-button" data-day="41" href="/education/dyeo/day-41/" aria-label="Day 41 — Pedagogical Processes"><span class="gg-day-number">Day 41</span><span class="gg-day-topic">Pedagogical Processes</span></a>
+    <a class="day-button" data-day="42" href="/education/dyeo/day-42/" aria-label="Day 42 — Disciplines of Knowledge &amp; Curriculum"><span class="gg-day-number">Day 42</span><span class="gg-day-topic">Disciplines of Knowledge &amp; Curriculum</span></a>
+    <a class="day-button" data-day="43" href="/education/dyeo/day-43/" aria-label="Day 43 — Skill Development &amp; Vocational Education"><span class="gg-day-number">Day 43</span><span class="gg-day-topic">Skill Development &amp; Vocational Education</span></a>
+    <a class="day-button" data-day="44" href="/education/dyeo/day-44/" aria-label="Day 44 — Measurement, Assessment &amp; Evaluation"><span class="gg-day-number">Day 44</span><span class="gg-day-topic">Measurement, Assessment &amp; Evaluation</span></a>
+    <a class="day-button" data-day="45" href="/education/dyeo/day-45/" aria-label="Day 45 — Child, Teacher &amp; Quality Evaluation"><span class="gg-day-number">Day 45</span><span class="gg-day-topic">Child, Teacher &amp; Quality Evaluation</span></a>
+    <a class="day-button" data-day="46" href="/education/dyeo/day-46/" aria-label="Day 46 — Educational Research"><span class="gg-day-number">Day 46</span><span class="gg-day-topic">Educational Research</span></a>
+    <a class="day-button" data-day="47" href="/education/dyeo/day-47/" aria-label="Day 47 — Logical &amp; Statistical Reasoning"><span class="gg-day-number">Day 47</span><span class="gg-day-topic">Logical &amp; Statistical Reasoning</span></a>
+    <a class="day-button" data-day="48" href="/education/dyeo/day-48/" aria-label="Day 48 — Critical Thinking &amp; Creative Imagination"><span class="gg-day-number">Day 48</span><span class="gg-day-topic">Critical Thinking &amp; Creative Imagination</span></a>
+    <a class="day-button" data-day="49" href="/education/dyeo/day-49/" aria-label="Day 49 — ICT, AI &amp; Digital Technologies"><span class="gg-day-number">Day 49</span><span class="gg-day-topic">ICT, AI &amp; Digital Technologies</span></a>
+    <a class="day-button" data-day="50" href="/education/dyeo/day-50/" aria-label="Day 50 — Pedagogy &amp; Research Revision"><span class="gg-day-number">Day 50</span><span class="gg-day-topic">Pedagogy &amp; Research Revision</span></a>
+    <a class="day-button" data-day="51" href="/education/dyeo/day-51/" aria-label="Day 51 — Mother Tongue, Multilingualism &amp; Language Policy"><span class="gg-day-number">Day 51</span><span class="gg-day-topic">Mother Tongue, Multilingualism &amp; Language Policy</span></a>
+    <a class="day-button" data-day="52" href="/education/dyeo/day-52/" aria-label="Day 52 — Adult, Non-Formal &amp; Lifelong Education"><span class="gg-day-number">Day 52</span><span class="gg-day-topic">Adult, Non-Formal &amp; Lifelong Education</span></a>
+    <a class="day-button" data-day="53" href="/education/dyeo/day-53/" aria-label="Day 53 — Media &amp; Communication in Education"><span class="gg-day-number">Day 53</span><span class="gg-day-topic">Media &amp; Communication in Education</span></a>
+    <a class="day-button" data-day="54" href="/education/dyeo/day-54/" aria-label="Day 54 — Health, Yoga &amp; Physical Education"><span class="gg-day-number">Day 54</span><span class="gg-day-topic">Health, Yoga &amp; Physical Education</span></a>
+    <a class="day-button" data-day="55" href="/education/dyeo/day-55/" aria-label="Day 55 — National Integration &amp; International Understanding"><span class="gg-day-number">Day 55</span><span class="gg-day-topic">National Integration &amp; International Understanding</span></a>
+    <a class="day-button" data-day="56" href="/education/dyeo/day-56/" aria-label="Day 56 — Early Childhood Care &amp; Education (ECCE)"><span class="gg-day-number">Day 56</span><span class="gg-day-topic">Early Childhood Care &amp; Education (ECCE)</span></a>
+    <a class="day-button" data-day="57" href="/education/dyeo/day-57/" aria-label="Day 57 — Exceptional &amp; Inclusive Education"><span class="gg-day-number">Day 57</span><span class="gg-day-topic">Exceptional &amp; Inclusive Education</span></a>
+    <a class="day-button" data-day="58" href="/education/dyeo/day-58/" aria-label="Day 58 — PART-A Grand Revision"><span class="gg-day-number">Day 58</span><span class="gg-day-topic">PART-A Grand Revision</span></a>
+    <a class="day-button" data-day="59" href="/education/dyeo/day-59/" aria-label="Day 59 — School Education: Present Scenario"><span class="gg-day-number">Day 59</span><span class="gg-day-topic">School Education: Present Scenario</span></a>
+    <a class="day-button" data-day="60" href="/education/dyeo/day-60/" aria-label="Day 60 — Educational Management Systems"><span class="gg-day-number">Day 60</span><span class="gg-day-topic">Educational Management Systems</span></a>
+    <a class="day-button" data-day="61" href="/education/dyeo/day-61/" aria-label="Day 61 — School Management"><span class="gg-day-number">Day 61</span><span class="gg-day-topic">School Management</span></a>
+    <a class="day-button" data-day="62" href="/education/dyeo/day-62/" aria-label="Day 62 — School Performance &amp; Evaluation"><span class="gg-day-number">Day 62</span><span class="gg-day-topic">School Performance &amp; Evaluation</span></a>
+    <a class="day-button" data-day="63" href="/education/dyeo/day-63/" aria-label="Day 63 — School Quality Management"><span class="gg-day-number">Day 63</span><span class="gg-day-topic">School Quality Management</span></a>
+    <a class="day-button" data-day="64" href="/education/dyeo/day-64/" aria-label="Day 64 — Leadership in Educational Management"><span class="gg-day-number">Day 64</span><span class="gg-day-topic">Leadership in Educational Management</span></a>
+    <a class="day-button" data-day="65" href="/education/dyeo/day-65/" aria-label="Day 65 — Educational Management Theories &amp; Models"><span class="gg-day-number">Day 65</span><span class="gg-day-topic">Educational Management Theories &amp; Models</span></a>
+    <a class="day-button" data-day="66" href="/education/dyeo/day-66/" aria-label="Day 66 — Organizational Behaviour"><span class="gg-day-number">Day 66</span><span class="gg-day-topic">Organizational Behaviour</span></a>
+    <a class="day-button" data-day="67" href="/education/dyeo/day-67/" aria-label="Day 67 — Decentralized Management"><span class="gg-day-number">Day 67</span><span class="gg-day-topic">Decentralized Management</span></a>
+    <a class="day-button" data-day="68" href="/education/dyeo/day-68/" aria-label="Day 68 — Decision Making, Communication &amp; Conflict Management"><span class="gg-day-number">Day 68</span><span class="gg-day-topic">Decision Making, Communication &amp; Conflict Management</span></a>
+    <a class="day-button" data-day="69" href="/education/dyeo/day-69/" aria-label="Day 69 — Institutional &amp; Curriculum Management"><span class="gg-day-number">Day 69</span><span class="gg-day-topic">Institutional &amp; Curriculum Management</span></a>
+    <a class="day-button" data-day="70" href="/education/dyeo/day-70/" aria-label="Day 70 — Resource, Finance, Policy &amp; ICT Management"><span class="gg-day-number">Day 70</span><span class="gg-day-topic">Resource, Finance, Policy &amp; ICT Management</span></a>
+   </div>
   </aside>
   <div class="content-column">
    <section class="panel" aria-labelledby="currentTopic">
@@ -196,7 +268,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
 <script>
 (function(){
  "use strict";
- const {sections,published,dayCount,programmeName,firstDay}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/dyeo/content/day-01.json", "integrity": "sha256-RotbpUBJ03Lu4vO+uQ1PzS49HimLwezJ9eHACLdB2yA=", "route": "day-01/", "title": "Growth, Development, Maturation & Maturity"}, "2": {"path": "/education/dyeo/content/day-02.json", "integrity": "sha256-6jDc4pH0ePtchSJBba8dgoNCu6h1C6xab928b7sVFsk=", "route": "day-02/", "title": "Individual Differences, Heredity & Environment"}, "3": {"path": "/education/dyeo/content/day-03.json", "integrity": "sha256-wfwDXiTY/5TJKf5ZPBD9mzVJQS+wFWxeO2ly6Sed+DQ=", "route": "day-03/", "title": "Intelligence"}, "4": {"path": "/education/dyeo/content/day-04.json", "integrity": "sha256-5jbB5bX9X3tfzQHCu3R6na4puVPemB+QLor89NVSKSM=", "route": "day-04/", "title": "Learning: Meaning & Nature"}, "5": {"path": "/education/dyeo/content/day-05.json", "integrity": "sha256-9+mPQ4+ghesRwu4JC5jhs8cBgWbxoT4uC6XEmJZxpBI=", "route": "day-05/", "title": "Behavioural Learning Theories"}, "6": {"path": "/education/dyeo/content/day-06.json", "integrity": "sha256-vK6f9Y1BrEasjgdbb8w2BsnnkQa7xinmxlLqAbxYoPg=", "route": "day-06/", "title": "Cognitive Learning Theories"}, "7": {"path": "/education/dyeo/content/day-07.json", "integrity": "sha256-/HenIH28Q8mVWoW4/h7ILIgoj3MT451sEiKw6IpC6T4=", "route": "day-07/", "title": "Motivation"}, "8": {"path": "/education/dyeo/content/day-08.json", "integrity": "sha256-h19AAS/6CVHERRiziKrhN9Bag+fW57hRObEsArtAJcM=", "route": "day-08/", "title": "Memory & Forgetting"}, "9": {"path": "/education/dyeo/content/day-09.json", "integrity": "sha256-I1m1l8g4GTZA0Dx/oRxm8091xqp8+b2PEo/lquIr32Y=", "route": "day-09/", "title": "Cognition, Thinking & Reasoning"}, "10": {"path": "/education/dyeo/content/day-10.json", "integrity": "sha256-wzIqrz0VGTevRdOrCned6Cm+STF7Jp2tIfj/cTBIzqY=", "route": "day-10/", "title": "Personality & Understanding Self"}, "11": {"path": "/education/dyeo/content/day-11.json", "integrity": "sha256-E6w2n0vKyeH2Rw56PK+dlgEfABcUwXvOwdluOTBQPPA=", "route": "day-11/", "title": "Personality Theories"}, "12": {"path": "/education/dyeo/content/day-12.json", "integrity": "sha256-Hv3HkjhhyNBOeMir1dTokqNUVg5WjGuzkGzTiaI5l3E=", "route": "day-12/", "title": "Mental Health & Adjustment"}, "13": {"path": "/education/dyeo/content/day-13.json", "integrity": "sha256-+xV0nl18otj3AHt9JaIeCd3kK8/zwiG8Qiv36KPIbwg=", "route": "day-13/", "title": "Guidance, Counselling & Mentoring"}, "14": {"path": "/education/dyeo/content/day-14.json", "integrity": "sha256-v2vGM9d5oSt/yIaCD3eATFA/CAJluv6X5YEF5DkFctw=", "route": "day-14/", "title": "Creativity, Aptitude, Interest & Attitude"}, "15": {"path": "/education/dyeo/content/day-15.json", "integrity": "sha256-ChAf4BWDAJcf+HVUlwcT7AXeDBznaDll+9fdXnXaPa4=", "route": "day-15/", "title": "Educational Psychology Revision"}, "16": {"path": "/education/dyeo/content/day-16.json", "integrity": "sha256-5x1b1fz7lJIyids7m4iNQ7/CCZRz3sdzCwFw/Vco5kI=", "route": "day-16/", "title": "Constitution & Education"}, "17": {"path": "/education/dyeo/content/day-17.json", "integrity": "sha256-IU8YTnGkIoKQqdTVsGQv8a3AW34Kd2bEWSxpvGgM/mM=", "route": "day-17/", "title": "Policies, Commissions & Frameworks"}, "18": {"path": "/education/dyeo/content/day-18.json", "integrity": "sha256-XQ1EgVAw8NrAp2Kkxyzsn6kFhPmfqeUeUnCQR2kLeLY=", "route": "day-18/", "title": "Ancient, Colonial & Post-Colonial Education"}, "19": {"path": "/education/dyeo/content/day-19.json", "integrity": "sha256-ccRxYvyjbG7uq8mDUgiSf7HCIjBc7JxWAh5n1Zvcazk=", "route": "day-19/", "title": "Vedanta, Buddhism & Jainism"}, "20": {"path": "/education/dyeo/content/day-20.json", "integrity": "sha256-nkPc5J7+swOR/X17NBqEXFScCWYtAIIudauiV6oUXOs=", "route": "day-20/", "title": "Islam & Christianity"}, "21": {"path": "/education/dyeo/content/day-21.json", "integrity": "sha256-tAqGnyf3TOkdaEH/Gqp4LlitS5ACcDuiJYtsUeJWB74=", "route": "day-21/", "title": "Epistemology & Knowledge"}, "22": {"path": "/education/dyeo/content/day-22.json", "integrity": "sha256-cYWBFP1wxUUBttaieTlUm+/hczFTae1YIg+PWYoJ6ng=", "route": "day-22/", "title": "Swami Vivekananda"}, "23": {"path": "/education/dyeo/content/day-23.json", "integrity": "sha256-s4K1WpmlH0X3SpPrMRfwhjcS16LXaA2/3kpXb2MoEUs=", "route": "day-23/", "title": "Mahatma Gandhi"}, "24": {"path": "/education/dyeo/content/day-24.json", "integrity": "sha256-aqxYqsRa9hp+XN4YdCcLKdWqMtKGDfJ3pj0wzN+06tI=", "route": "day-24/", "title": "Rabindranath Tagore"}, "25": {"path": "/education/dyeo/content/day-25.json", "integrity": "sha256-0Rdi4pdqLqZay1ydU/CsiLeZo5t5YaYFZLYiJZJsCVE=", "route": "day-25/", "title": "Sri Aurobindo"}, "26": {"path": "/education/dyeo/content/day-26.json", "integrity": "sha256-VXoa23q11sE70vnXfE0S2OpgsCNOdzTH7nD4+iOaPqo=", "route": "day-26/", "title": "J. Krishnamurti & Jyotirao Phule"}, "27": {"path": "/education/dyeo/content/day-27.json", "integrity": "sha256-sSQpEOu65C2VvZYq6BiTnHMzUesxj7pMM31jxb4vLbQ=", "route": "day-27/", "title": "Ambedkar, John Dewey & Paulo Freire"}, "28": {"path": "/education/dyeo/content/day-28.json", "integrity": "sha256-6fEb8Ob8RfR+M8VMbeRG5S3Uv5SVAKAQGOPTKYqXKKg=", "route": "day-28/", "title": "Values, Ethics & Aesthetics"}, "29": {"path": "/education/dyeo/content/day-29.json", "integrity": "sha256-UPoGNOu0icRM+dnS9wyxmPHRzMqwhR4jvswzFTzeAnI=", "route": "day-29/", "title": "Comparative Philosophy"}, "30": {"path": "/education/dyeo/content/day-30.json", "integrity": "sha256-OSCJaL4Whr7vDLRbtol2+S6ifsqW6hgsamKzois8lX4=", "route": "day-30/", "title": "Philosophical Foundations Revision"}, "31": {"path": "/education/dyeo/content/day-31.json", "integrity": "sha256-qicdFJDl2pi9mkGEBTpgayOgHZsDrUH6UOFasWei8TY=", "route": "day-31/", "title": "Sociology of Education"}, "32": {"path": "/education/dyeo/content/day-32.json", "integrity": "sha256-eBL+WK0VvscpuelMRcoIOjydBe06cRsVV7ZYBiKr4/I=", "route": "day-32/", "title": "Culture, Socialization & Modernity"}, "33": {"path": "/education/dyeo/content/day-33.json", "integrity": "sha256-PGqtdQUSu9pp923IfV6B0T3cIAIG03gs9HtubMfYT4g=", "route": "day-33/", "title": "Equality, Equity, Diversity & Inclusion"}, "34": {"path": "/education/dyeo/content/day-34.json", "integrity": "sha256-LyV4qcHvPXd7qaCknKcOCZPK+phEqfITtoaHZUoW7PI=", "route": "day-34/", "title": "Social Change & Liberalisation"}, "35": {"path": "/education/dyeo/content/day-35.json", "integrity": "sha256-XrHg6C/L6vHT4T8wEFf9zjLa5TupdcYhxqx85KcUPHw=", "route": "day-35/", "title": "Social Justice & Disadvantaged Groups"}, "36": {"path": "/education/dyeo/content/day-36.json", "integrity": "sha256-4nsx3G8akjCpTQTzNo3scdkJubyeHWg1RnkD1LEoeXE=", "route": "day-36/", "title": "Public Education & Privatization"}, "37": {"path": "/education/dyeo/content/day-37.json", "integrity": "sha256-utTDdYYeJxq08RpyylPlo6j+x1HihLoNfdn5CLQdelw=", "route": "day-37/", "title": "Teacher Autonomy, Accountability & Responsibility"}, "38": {"path": "/education/dyeo/content/day-38.json", "integrity": "sha256-xsaCDrsCaiuh7E6ABZZv4a0fCei1cS/mx4Xx3RDorNM=", "route": "day-38/", "title": "Sustainable Development & Environmental Education"}, "39": {"path": "/education/dyeo/content/day-39.json", "integrity": "sha256-cEFsxueIte6d50mKVZd/r6s/JJt9mKXqD8u0TqKExsc=", "route": "day-39/", "title": "Economics of Education & Educational Finance"}, "40": {"path": "/education/dyeo/content/day-40.json", "integrity": "sha256-73TR+NrxTmUnUxbAX/YdDAMFadF+KUuyZJPIMxBf46A=", "route": "day-40/", "title": "Sociology Revision"}, "41": {"path": "/education/dyeo/content/day-41.json", "integrity": "sha256-fkYnUT2RI+VemUHPredBBFnn4vZE+/HaOrhig3ORtZM=", "route": "day-41/", "title": "Pedagogical Processes"}, "42": {"path": "/education/dyeo/content/day-42.json", "integrity": "sha256-veslVDK7NDbiBGAe4Td0q82f4foovxL3Wdiy1bvSTsA=", "route": "day-42/", "title": "Disciplines of Knowledge & Curriculum"}, "43": {"path": "/education/dyeo/content/day-43.json", "integrity": "sha256-xXVpLHgSdGNWdP3oLhxcQsq7GIgy9/YiFAPxqOPCeyQ=", "route": "day-43/", "title": "Skill Development & Vocational Education"}, "44": {"path": "/education/dyeo/content/day-44.json", "integrity": "sha256-zOlRYiyZ86MAoFFrhppWbLItkX/NpHFuA3EL2Iwse3E=", "route": "day-44/", "title": "Measurement, Assessment & Evaluation"}, "45": {"path": "/education/dyeo/content/day-45.json", "integrity": "sha256-kiVtP52HyQzwl4E6VG/yaP/rN1SDiAPIDr+oEk16DMM=", "route": "day-45/", "title": "Child, Teacher & Quality Evaluation"}, "46": {"path": "/education/dyeo/content/day-46.json", "integrity": "sha256-PT8tUJNFCYWvx30cEDjBArea/ssgVFSyFENl/WizWHY=", "route": "day-46/", "title": "Educational Research"}, "47": {"path": "/education/dyeo/content/day-47.json", "integrity": "sha256-h0FtUMUR+fHNQ5EqhkbE9zovn5WxJJnBSV9c+k2astU=", "route": "day-47/", "title": "Logical & Statistical Reasoning"}, "48": {"path": "/education/dyeo/content/day-48.json", "integrity": "sha256-SsgOmPz7ZDHDryMQJdI6vYX/Jnkt6IUJ7ZrIa22ThQ0=", "route": "day-48/", "title": "Critical Thinking & Creative Imagination"}, "49": {"path": "/education/dyeo/content/day-49.json", "integrity": "sha256-4kt1vBZzgeUJCDmtGKkJmkZNDJaBQEr0MvVfiIRFdgg=", "route": "day-49/", "title": "ICT, AI & Digital Technologies"}, "50": {"path": "/education/dyeo/content/day-50.json", "integrity": "sha256-9LqTkvIsNh2DNFz70AsK7ekpsaXC0Hf6M+0R0DcDy6g=", "route": "day-50/", "title": "Pedagogy & Research Revision"}, "51": {"path": "/education/dyeo/content/day-51.json", "integrity": "sha256-np93Mcna40NT2ejmTi+7zv1zuvjk7NZhH5uoAM/S5Cs=", "route": "day-51/", "title": "Mother Tongue, Multilingualism & Language Policy"}, "52": {"path": "/education/dyeo/content/day-52.json", "integrity": "sha256-mXxr72F3RDW0iLWnErswBaXg68eVIjslMhfg3kwNBus=", "route": "day-52/", "title": "Adult, Non-Formal & Lifelong Education"}, "53": {"path": "/education/dyeo/content/day-53.json", "integrity": "sha256-+XYvL1B1EoONy0b65QT6mbtUY+UbepiUvp6vaQCU+h0=", "route": "day-53/", "title": "Media & Communication in Education"}, "54": {"path": "/education/dyeo/content/day-54.json", "integrity": "sha256-yVYLcOGznsCa4FdsSnsNPLgYo+3b2jE478Os8+LHVlo=", "route": "day-54/", "title": "Health, Yoga & Physical Education"}, "55": {"path": "/education/dyeo/content/day-55.json", "integrity": "sha256-CfNSlnYPoxVE75gEx2c5XFyAdSffutW67v6yJNpqXe0=", "route": "day-55/", "title": "National Integration & International Understanding"}, "56": {"path": "/education/dyeo/content/day-56.json", "integrity": "sha256-63PY1EOtd6lPE5jp/c5DvLTngrPs6fd5LR0dbxO4JFU=", "route": "day-56/", "title": "Early Childhood Care & Education (ECCE)"}, "57": {"path": "/education/dyeo/content/day-57.json", "integrity": "sha256-3Gr/SQceN8Plmw3zFP1XFoj8Azc3mZVcS6WSnujaZXE=", "route": "day-57/", "title": "Exceptional & Inclusive Education"}, "58": {"path": "/education/dyeo/content/day-58.json", "integrity": "sha256-ZsfKjEDzU96fdMrZrZvJpl7k+1YaPCopPVocPiMwhjo=", "route": "day-58/", "title": "PART-A Grand Revision"}, "59": {"path": "/education/dyeo/content/day-59.json", "integrity": "sha256-thJsr93JTucW6GcaAzfCGF61qdywLHgIUkzgYf74hHA=", "route": "day-59/", "title": "School Education: Present Scenario"}, "60": {"path": "/education/dyeo/content/day-60.json", "integrity": "sha256-k7LJgpC6ns4eVKKPYHBIYXhtFV+W0ZFZQ1b8bv/Mx+s=", "route": "day-60/", "title": "Educational Management Systems"}, "61": {"path": "/education/dyeo/content/day-61.json", "integrity": "sha256-aCzLpD9pw7v8p+CKD7D07zAnHejchqQ+FZFzPWtYJOw=", "route": "day-61/", "title": "School Management"}, "62": {"path": "/education/dyeo/content/day-62.json", "integrity": "sha256-vBWt9PlC//yDpiyAJyzLGe72et70MOFjauhwsjt4ddI=", "route": "day-62/", "title": "School Performance & Evaluation"}, "63": {"path": "/education/dyeo/content/day-63.json", "integrity": "sha256-gT1o91Lws7KgZgOCZhracMsFwGQgE//2NBXZI0nBUWk=", "route": "day-63/", "title": "School Quality Management"}, "64": {"path": "/education/dyeo/content/day-64.json", "integrity": "sha256-3A24V92RQ4o/KXO4/rSZpt6mlVtuVapyBd2mtE8dVhU=", "route": "day-64/", "title": "Leadership in Educational Management"}, "65": {"path": "/education/dyeo/content/day-65.json", "integrity": "sha256-rJAI+k7+OHgrPAmy1rOILRqg1Q/bZEG4ShSGPL3YwTk=", "route": "day-65/", "title": "Educational Management Theories & Models"}, "66": {"path": "/education/dyeo/content/day-66.json", "integrity": "sha256-d+F+Ra+2dwWjcHrcnxifn1uSokeNxQg3fuV3RDvv6R0=", "route": "day-66/", "title": "Organizational Behaviour"}, "67": {"path": "/education/dyeo/content/day-67.json", "integrity": "sha256-4j5Q6WsjtOj44ihI83Nd7XLKUzDlubCsi8mO9MAJiTg=", "route": "day-67/", "title": "Decentralized Management"}, "68": {"path": "/education/dyeo/content/day-68.json", "integrity": "sha256-/K2HqLTdWqikGBYylH93U5qRksB7aujf+zkqR1F6M24=", "route": "day-68/", "title": "Decision Making, Communication & Conflict Management"}, "69": {"path": "/education/dyeo/content/day-69.json", "integrity": "sha256-Xtn5zzU7ZTe0vuw8Jtwjplpfioq2E1TKiY1ZkVPPAE8=", "route": "day-69/", "title": "Institutional & Curriculum Management"}, "70": {"path": "/education/dyeo/content/day-70.json", "integrity": "sha256-/fHRZzDpczjjrRP9VPvR7f4DBEW/WjOeCY7SAxfG3RI=", "route": "day-70/", "title": "Resource, Finance, Policy & ICT Management"}}, "dayCount": 70, "programmeName": "Deputy Educational Officer (DyEO) Preparation", "firstDay": 1};
+ const {sections,published,dayCount,programmeName,firstDay,dashboardPath}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/dyeo/content/day-01.json", "integrity": "sha256-RotbpUBJ03Lu4vO+uQ1PzS49HimLwezJ9eHACLdB2yA=", "route": "day-01/", "title": "Growth, Development, Maturation & Maturity"}, "2": {"path": "/education/dyeo/content/day-02.json", "integrity": "sha256-6jDc4pH0ePtchSJBba8dgoNCu6h1C6xab928b7sVFsk=", "route": "day-02/", "title": "Individual Differences, Heredity & Environment"}, "3": {"path": "/education/dyeo/content/day-03.json", "integrity": "sha256-wfwDXiTY/5TJKf5ZPBD9mzVJQS+wFWxeO2ly6Sed+DQ=", "route": "day-03/", "title": "Intelligence"}, "4": {"path": "/education/dyeo/content/day-04.json", "integrity": "sha256-5jbB5bX9X3tfzQHCu3R6na4puVPemB+QLor89NVSKSM=", "route": "day-04/", "title": "Learning: Meaning & Nature"}, "5": {"path": "/education/dyeo/content/day-05.json", "integrity": "sha256-9+mPQ4+ghesRwu4JC5jhs8cBgWbxoT4uC6XEmJZxpBI=", "route": "day-05/", "title": "Behavioural Learning Theories"}, "6": {"path": "/education/dyeo/content/day-06.json", "integrity": "sha256-vK6f9Y1BrEasjgdbb8w2BsnnkQa7xinmxlLqAbxYoPg=", "route": "day-06/", "title": "Cognitive Learning Theories"}, "7": {"path": "/education/dyeo/content/day-07.json", "integrity": "sha256-/HenIH28Q8mVWoW4/h7ILIgoj3MT451sEiKw6IpC6T4=", "route": "day-07/", "title": "Motivation"}, "8": {"path": "/education/dyeo/content/day-08.json", "integrity": "sha256-h19AAS/6CVHERRiziKrhN9Bag+fW57hRObEsArtAJcM=", "route": "day-08/", "title": "Memory & Forgetting"}, "9": {"path": "/education/dyeo/content/day-09.json", "integrity": "sha256-I1m1l8g4GTZA0Dx/oRxm8091xqp8+b2PEo/lquIr32Y=", "route": "day-09/", "title": "Cognition, Thinking & Reasoning"}, "10": {"path": "/education/dyeo/content/day-10.json", "integrity": "sha256-wzIqrz0VGTevRdOrCned6Cm+STF7Jp2tIfj/cTBIzqY=", "route": "day-10/", "title": "Personality & Understanding Self"}, "11": {"path": "/education/dyeo/content/day-11.json", "integrity": "sha256-E6w2n0vKyeH2Rw56PK+dlgEfABcUwXvOwdluOTBQPPA=", "route": "day-11/", "title": "Personality Theories"}, "12": {"path": "/education/dyeo/content/day-12.json", "integrity": "sha256-Hv3HkjhhyNBOeMir1dTokqNUVg5WjGuzkGzTiaI5l3E=", "route": "day-12/", "title": "Mental Health & Adjustment"}, "13": {"path": "/education/dyeo/content/day-13.json", "integrity": "sha256-+xV0nl18otj3AHt9JaIeCd3kK8/zwiG8Qiv36KPIbwg=", "route": "day-13/", "title": "Guidance, Counselling & Mentoring"}, "14": {"path": "/education/dyeo/content/day-14.json", "integrity": "sha256-v2vGM9d5oSt/yIaCD3eATFA/CAJluv6X5YEF5DkFctw=", "route": "day-14/", "title": "Creativity, Aptitude, Interest & Attitude"}, "15": {"path": "/education/dyeo/content/day-15.json", "integrity": "sha256-ChAf4BWDAJcf+HVUlwcT7AXeDBznaDll+9fdXnXaPa4=", "route": "day-15/", "title": "Educational Psychology Revision"}, "16": {"path": "/education/dyeo/content/day-16.json", "integrity": "sha256-5x1b1fz7lJIyids7m4iNQ7/CCZRz3sdzCwFw/Vco5kI=", "route": "day-16/", "title": "Constitution & Education"}, "17": {"path": "/education/dyeo/content/day-17.json", "integrity": "sha256-IU8YTnGkIoKQqdTVsGQv8a3AW34Kd2bEWSxpvGgM/mM=", "route": "day-17/", "title": "Policies, Commissions & Frameworks"}, "18": {"path": "/education/dyeo/content/day-18.json", "integrity": "sha256-XQ1EgVAw8NrAp2Kkxyzsn6kFhPmfqeUeUnCQR2kLeLY=", "route": "day-18/", "title": "Ancient, Colonial & Post-Colonial Education"}, "19": {"path": "/education/dyeo/content/day-19.json", "integrity": "sha256-ccRxYvyjbG7uq8mDUgiSf7HCIjBc7JxWAh5n1Zvcazk=", "route": "day-19/", "title": "Vedanta, Buddhism & Jainism"}, "20": {"path": "/education/dyeo/content/day-20.json", "integrity": "sha256-nkPc5J7+swOR/X17NBqEXFScCWYtAIIudauiV6oUXOs=", "route": "day-20/", "title": "Islam & Christianity"}, "21": {"path": "/education/dyeo/content/day-21.json", "integrity": "sha256-tAqGnyf3TOkdaEH/Gqp4LlitS5ACcDuiJYtsUeJWB74=", "route": "day-21/", "title": "Epistemology & Knowledge"}, "22": {"path": "/education/dyeo/content/day-22.json", "integrity": "sha256-cYWBFP1wxUUBttaieTlUm+/hczFTae1YIg+PWYoJ6ng=", "route": "day-22/", "title": "Swami Vivekananda"}, "23": {"path": "/education/dyeo/content/day-23.json", "integrity": "sha256-s4K1WpmlH0X3SpPrMRfwhjcS16LXaA2/3kpXb2MoEUs=", "route": "day-23/", "title": "Mahatma Gandhi"}, "24": {"path": "/education/dyeo/content/day-24.json", "integrity": "sha256-aqxYqsRa9hp+XN4YdCcLKdWqMtKGDfJ3pj0wzN+06tI=", "route": "day-24/", "title": "Rabindranath Tagore"}, "25": {"path": "/education/dyeo/content/day-25.json", "integrity": "sha256-0Rdi4pdqLqZay1ydU/CsiLeZo5t5YaYFZLYiJZJsCVE=", "route": "day-25/", "title": "Sri Aurobindo"}, "26": {"path": "/education/dyeo/content/day-26.json", "integrity": "sha256-VXoa23q11sE70vnXfE0S2OpgsCNOdzTH7nD4+iOaPqo=", "route": "day-26/", "title": "J. Krishnamurti & Jyotirao Phule"}, "27": {"path": "/education/dyeo/content/day-27.json", "integrity": "sha256-sSQpEOu65C2VvZYq6BiTnHMzUesxj7pMM31jxb4vLbQ=", "route": "day-27/", "title": "Ambedkar, John Dewey & Paulo Freire"}, "28": {"path": "/education/dyeo/content/day-28.json", "integrity": "sha256-6fEb8Ob8RfR+M8VMbeRG5S3Uv5SVAKAQGOPTKYqXKKg=", "route": "day-28/", "title": "Values, Ethics & Aesthetics"}, "29": {"path": "/education/dyeo/content/day-29.json", "integrity": "sha256-UPoGNOu0icRM+dnS9wyxmPHRzMqwhR4jvswzFTzeAnI=", "route": "day-29/", "title": "Comparative Philosophy"}, "30": {"path": "/education/dyeo/content/day-30.json", "integrity": "sha256-OSCJaL4Whr7vDLRbtol2+S6ifsqW6hgsamKzois8lX4=", "route": "day-30/", "title": "Philosophical Foundations Revision"}, "31": {"path": "/education/dyeo/content/day-31.json", "integrity": "sha256-qicdFJDl2pi9mkGEBTpgayOgHZsDrUH6UOFasWei8TY=", "route": "day-31/", "title": "Sociology of Education"}, "32": {"path": "/education/dyeo/content/day-32.json", "integrity": "sha256-eBL+WK0VvscpuelMRcoIOjydBe06cRsVV7ZYBiKr4/I=", "route": "day-32/", "title": "Culture, Socialization & Modernity"}, "33": {"path": "/education/dyeo/content/day-33.json", "integrity": "sha256-PGqtdQUSu9pp923IfV6B0T3cIAIG03gs9HtubMfYT4g=", "route": "day-33/", "title": "Equality, Equity, Diversity & Inclusion"}, "34": {"path": "/education/dyeo/content/day-34.json", "integrity": "sha256-LyV4qcHvPXd7qaCknKcOCZPK+phEqfITtoaHZUoW7PI=", "route": "day-34/", "title": "Social Change & Liberalisation"}, "35": {"path": "/education/dyeo/content/day-35.json", "integrity": "sha256-XrHg6C/L6vHT4T8wEFf9zjLa5TupdcYhxqx85KcUPHw=", "route": "day-35/", "title": "Social Justice & Disadvantaged Groups"}, "36": {"path": "/education/dyeo/content/day-36.json", "integrity": "sha256-4nsx3G8akjCpTQTzNo3scdkJubyeHWg1RnkD1LEoeXE=", "route": "day-36/", "title": "Public Education & Privatization"}, "37": {"path": "/education/dyeo/content/day-37.json", "integrity": "sha256-utTDdYYeJxq08RpyylPlo6j+x1HihLoNfdn5CLQdelw=", "route": "day-37/", "title": "Teacher Autonomy, Accountability & Responsibility"}, "38": {"path": "/education/dyeo/content/day-38.json", "integrity": "sha256-xsaCDrsCaiuh7E6ABZZv4a0fCei1cS/mx4Xx3RDorNM=", "route": "day-38/", "title": "Sustainable Development & Environmental Education"}, "39": {"path": "/education/dyeo/content/day-39.json", "integrity": "sha256-cEFsxueIte6d50mKVZd/r6s/JJt9mKXqD8u0TqKExsc=", "route": "day-39/", "title": "Economics of Education & Educational Finance"}, "40": {"path": "/education/dyeo/content/day-40.json", "integrity": "sha256-73TR+NrxTmUnUxbAX/YdDAMFadF+KUuyZJPIMxBf46A=", "route": "day-40/", "title": "Sociology Revision"}, "41": {"path": "/education/dyeo/content/day-41.json", "integrity": "sha256-fkYnUT2RI+VemUHPredBBFnn4vZE+/HaOrhig3ORtZM=", "route": "day-41/", "title": "Pedagogical Processes"}, "42": {"path": "/education/dyeo/content/day-42.json", "integrity": "sha256-veslVDK7NDbiBGAe4Td0q82f4foovxL3Wdiy1bvSTsA=", "route": "day-42/", "title": "Disciplines of Knowledge & Curriculum"}, "43": {"path": "/education/dyeo/content/day-43.json", "integrity": "sha256-xXVpLHgSdGNWdP3oLhxcQsq7GIgy9/YiFAPxqOPCeyQ=", "route": "day-43/", "title": "Skill Development & Vocational Education"}, "44": {"path": "/education/dyeo/content/day-44.json", "integrity": "sha256-zOlRYiyZ86MAoFFrhppWbLItkX/NpHFuA3EL2Iwse3E=", "route": "day-44/", "title": "Measurement, Assessment & Evaluation"}, "45": {"path": "/education/dyeo/content/day-45.json", "integrity": "sha256-kiVtP52HyQzwl4E6VG/yaP/rN1SDiAPIDr+oEk16DMM=", "route": "day-45/", "title": "Child, Teacher & Quality Evaluation"}, "46": {"path": "/education/dyeo/content/day-46.json", "integrity": "sha256-PT8tUJNFCYWvx30cEDjBArea/ssgVFSyFENl/WizWHY=", "route": "day-46/", "title": "Educational Research"}, "47": {"path": "/education/dyeo/content/day-47.json", "integrity": "sha256-h0FtUMUR+fHNQ5EqhkbE9zovn5WxJJnBSV9c+k2astU=", "route": "day-47/", "title": "Logical & Statistical Reasoning"}, "48": {"path": "/education/dyeo/content/day-48.json", "integrity": "sha256-SsgOmPz7ZDHDryMQJdI6vYX/Jnkt6IUJ7ZrIa22ThQ0=", "route": "day-48/", "title": "Critical Thinking & Creative Imagination"}, "49": {"path": "/education/dyeo/content/day-49.json", "integrity": "sha256-4kt1vBZzgeUJCDmtGKkJmkZNDJaBQEr0MvVfiIRFdgg=", "route": "day-49/", "title": "ICT, AI & Digital Technologies"}, "50": {"path": "/education/dyeo/content/day-50.json", "integrity": "sha256-9LqTkvIsNh2DNFz70AsK7ekpsaXC0Hf6M+0R0DcDy6g=", "route": "day-50/", "title": "Pedagogy & Research Revision"}, "51": {"path": "/education/dyeo/content/day-51.json", "integrity": "sha256-np93Mcna40NT2ejmTi+7zv1zuvjk7NZhH5uoAM/S5Cs=", "route": "day-51/", "title": "Mother Tongue, Multilingualism & Language Policy"}, "52": {"path": "/education/dyeo/content/day-52.json", "integrity": "sha256-mXxr72F3RDW0iLWnErswBaXg68eVIjslMhfg3kwNBus=", "route": "day-52/", "title": "Adult, Non-Formal & Lifelong Education"}, "53": {"path": "/education/dyeo/content/day-53.json", "integrity": "sha256-+XYvL1B1EoONy0b65QT6mbtUY+UbepiUvp6vaQCU+h0=", "route": "day-53/", "title": "Media & Communication in Education"}, "54": {"path": "/education/dyeo/content/day-54.json", "integrity": "sha256-yVYLcOGznsCa4FdsSnsNPLgYo+3b2jE478Os8+LHVlo=", "route": "day-54/", "title": "Health, Yoga & Physical Education"}, "55": {"path": "/education/dyeo/content/day-55.json", "integrity": "sha256-CfNSlnYPoxVE75gEx2c5XFyAdSffutW67v6yJNpqXe0=", "route": "day-55/", "title": "National Integration & International Understanding"}, "56": {"path": "/education/dyeo/content/day-56.json", "integrity": "sha256-63PY1EOtd6lPE5jp/c5DvLTngrPs6fd5LR0dbxO4JFU=", "route": "day-56/", "title": "Early Childhood Care & Education (ECCE)"}, "57": {"path": "/education/dyeo/content/day-57.json", "integrity": "sha256-3Gr/SQceN8Plmw3zFP1XFoj8Azc3mZVcS6WSnujaZXE=", "route": "day-57/", "title": "Exceptional & Inclusive Education"}, "58": {"path": "/education/dyeo/content/day-58.json", "integrity": "sha256-ZsfKjEDzU96fdMrZrZvJpl7k+1YaPCopPVocPiMwhjo=", "route": "day-58/", "title": "PART-A Grand Revision"}, "59": {"path": "/education/dyeo/content/day-59.json", "integrity": "sha256-thJsr93JTucW6GcaAzfCGF61qdywLHgIUkzgYf74hHA=", "route": "day-59/", "title": "School Education: Present Scenario"}, "60": {"path": "/education/dyeo/content/day-60.json", "integrity": "sha256-k7LJgpC6ns4eVKKPYHBIYXhtFV+W0ZFZQ1b8bv/Mx+s=", "route": "day-60/", "title": "Educational Management Systems"}, "61": {"path": "/education/dyeo/content/day-61.json", "integrity": "sha256-aCzLpD9pw7v8p+CKD7D07zAnHejchqQ+FZFzPWtYJOw=", "route": "day-61/", "title": "School Management"}, "62": {"path": "/education/dyeo/content/day-62.json", "integrity": "sha256-vBWt9PlC//yDpiyAJyzLGe72et70MOFjauhwsjt4ddI=", "route": "day-62/", "title": "School Performance & Evaluation"}, "63": {"path": "/education/dyeo/content/day-63.json", "integrity": "sha256-gT1o91Lws7KgZgOCZhracMsFwGQgE//2NBXZI0nBUWk=", "route": "day-63/", "title": "School Quality Management"}, "64": {"path": "/education/dyeo/content/day-64.json", "integrity": "sha256-3A24V92RQ4o/KXO4/rSZpt6mlVtuVapyBd2mtE8dVhU=", "route": "day-64/", "title": "Leadership in Educational Management"}, "65": {"path": "/education/dyeo/content/day-65.json", "integrity": "sha256-rJAI+k7+OHgrPAmy1rOILRqg1Q/bZEG4ShSGPL3YwTk=", "route": "day-65/", "title": "Educational Management Theories & Models"}, "66": {"path": "/education/dyeo/content/day-66.json", "integrity": "sha256-d+F+Ra+2dwWjcHrcnxifn1uSokeNxQg3fuV3RDvv6R0=", "route": "day-66/", "title": "Organizational Behaviour"}, "67": {"path": "/education/dyeo/content/day-67.json", "integrity": "sha256-4j5Q6WsjtOj44ihI83Nd7XLKUzDlubCsi8mO9MAJiTg=", "route": "day-67/", "title": "Decentralized Management"}, "68": {"path": "/education/dyeo/content/day-68.json", "integrity": "sha256-/K2HqLTdWqikGBYylH93U5qRksB7aujf+zkqR1F6M24=", "route": "day-68/", "title": "Decision Making, Communication & Conflict Management"}, "69": {"path": "/education/dyeo/content/day-69.json", "integrity": "sha256-Xtn5zzU7ZTe0vuw8Jtwjplpfioq2E1TKiY1ZkVPPAE8=", "route": "day-69/", "title": "Institutional & Curriculum Management"}, "70": {"path": "/education/dyeo/content/day-70.json", "integrity": "sha256-/fHRZzDpczjjrRP9VPvR7f4DBEW/WjOeCY7SAxfG3RI=", "route": "day-70/", "title": "Resource, Finance, Policy & ICT Management"}}, "dayCount": 70, "programmeName": "Deputy Educational Officer (DyEO) Preparation", "firstDay": 1, "dashboardPath": "/education/dyeo/"};
  const daysList=document.getElementById("daysList");
  const sectionList=document.getElementById("sectionList");
  const topic=document.getElementById("currentTopic");
@@ -777,7 +849,7 @@ function renderDayBlocks(parent,refs,byId){
   readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
   readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);readingBody.replaceChildren();
   if(!dayData){
-   readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
+   readingBody.appendChild(emptyState(pendingDay===selectedDay?"Loading this day’s study content…":"Study content is unavailable. Choose a study day to try again."));
    return;
   }
   if(!section){
@@ -791,7 +863,10 @@ function renderDayBlocks(parent,refs,byId){
   }
  }
  function setActiveButtons(){
-  dayButtons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.day)===selectedDay)));
+  dayButtons.forEach(link=>{
+   if(Number(link.dataset.day)===selectedDay)link.setAttribute("aria-current","page");
+   else link.removeAttribute("aria-current");
+  });
   sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
  }
  function renderSectionButtons(){
@@ -805,9 +880,7 @@ function renderDayBlocks(parent,refs,byId){
    button.setAttribute("aria-pressed","false");
    button.textContent=item.label;
    button.addEventListener("click",()=>{
-    selectedSection=item.id;
-    setActiveButtons();
-    renderReading();
+    navigateStudy(selectedDay,item.id);
    });
    sectionList.appendChild(button);
    sectionButtons.push(button);
@@ -817,12 +890,15 @@ function renderDayBlocks(parent,refs,byId){
  async function loadDay(day){
   const entry=published[day];
   if(!entry)return;
+  const sequence=++loadSequence;
   selectedDay=day;
+  pendingDay=day;
   dayData=null;
   readingProjection=null;
-  dayPageLink.hidden=true;
-  dayPageLink.removeAttribute("href");
   const label="Day "+String(day).padStart(2,"0");
+  dayPageLink.href=entry.route;
+  dayPageLink.textContent="Open the full "+label+" study page";
+  dayPageLink.hidden=false;
   dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
   topic.textContent=entry.title||label;
   daySummary.textContent="Choose one of the study sections below.";
@@ -832,47 +908,128 @@ function renderDayBlocks(parent,refs,byId){
    const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
    if(!response.ok)throw new Error("Request failed");
    const data=await response.json();
-   if(selectedDay!==day)return;
+   if(sequence!==loadSequence||selectedDay!==day)return;
    dayData=data;
    readingProjection=projectStudyDay(data);
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   dayPageLink.href=entry.route;
-   dayPageLink.textContent="Open the full "+label+" study page";
-   dayPageLink.hidden=false;
    renderReading();
   }catch(error){
-   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+   if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }finally{
+   if(sequence===loadSequence)pendingDay=null;
   }
  }
- for(let day=1;day<=dayCount;day++){
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="day-button";
-  button.dataset.day=String(day);
-  button.disabled=!published[day];
-  button.setAttribute("aria-pressed","false");
-  const dayLabel="Day "+String(day).padStart(2,"0");
-  const dayNumber=document.createElement("span");
-  dayNumber.className="gg-day-number";
-  dayNumber.textContent=dayLabel;
-  button.appendChild(dayNumber);
-  const title=published[day]?.title;
-  if(title){
-   const topicLabel=document.createElement("span");
-   topicLabel.className="gg-day-topic";
-   topicLabel.textContent=title;
-   button.appendChild(topicLabel);
-  }
-  button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);
-  button.addEventListener("click",()=>loadDay(day));
-  daysList.appendChild(button);
-  dayButtons.push(button);
+
+// Shared dashboard navigation. The canonical, static day pages stay separate;
+// a dashboard URL encodes the reading state so refreshes and shares restore it
+// without redirecting or refreshing any advertising slots.
+function createStudyNavigation(browser, published, sections, firstDay, dashboardPath) {
+ const sectionIds=new Set(sections.map(item=>item.id));
+ const firstSection=sections[0].id;
+ const isDay=day=>Number.isSafeInteger(day)&&Object.prototype.hasOwnProperty.call(published,day);
+ const isSection=section=>sectionIds.has(section);
+ function read(){
+  const url=new URL(browser.location.href);
+  const dayParam=url.searchParams.get("day");
+  const sectionParam=url.searchParams.get("section");
+  const parsed=dayParam!==null&&/^\d+$/.test(dayParam)?Number(dayParam):NaN;
+  return {day:isDay(parsed)?parsed:firstDay,
+          section:isSection(sectionParam)?sectionParam:firstSection,
+          explicit:url.searchParams.has("day")||url.searchParams.has("section")};
  }
- renderSectionButtons();
- setActiveButtons();
- document.getElementById("year").textContent=new Date().getFullYear();
- loadDay(firstDay);
+ function write(day,section,mode,explicit=true){
+  if(!isDay(day)||!isSection(section)||!["push","replace"].includes(mode))return false;
+  const url=new URL(browser.location.href);
+  // Canonical dashboard path also normalizes a legacy /index.html address.
+  // Preserve unrelated parameters (e.g. campaign attribution) and fragments.
+  url.pathname=dashboardPath;
+  if(explicit){
+   url.searchParams.set("day",String(day));
+   url.searchParams.set("section",section);
+  }else{
+   url.searchParams.delete("day");
+   url.searchParams.delete("section");
+  }
+  if(url.href===browser.location.href)return true;
+  try{
+   // Merge existing state; do not discard state owned by other site features.
+   const previous=browser.history.state;
+   const state={...(previous&&typeof previous==="object"?previous:{}),ggStudy:{day,section}};
+   browser.history[mode+"State"](state,"",url.href);
+   return true;
+  }catch(error){
+   // Browser restrictions must never stop the existing local reading controls.
+   return false;
+  }
+ }
+ return {read,write,isDay,isSection};
+}
+
+const studyNavigation=createStudyNavigation(window,published,sections,firstDay,dashboardPath);
+const dashboardTitle=document.title;
+let pendingDay=null;
+let loadSequence=0;
+
+function revealCurrentStudyDay(day){
+ const link=dayButtons.find(item=>Number(item.dataset.day)===day);
+ if(!link||!daysList.clientHeight)return;
+ // Scroll only the sidebar, not the entire reading page or keyboard focus.
+ const panel=daysList.getBoundingClientRect(),item=link.getBoundingClientRect();
+ if(item.top<panel.top)daysList.scrollTop+=item.top-panel.top;
+ else if(item.bottom>panel.bottom)daysList.scrollTop+=item.bottom-panel.bottom;
+}
+
+function navigateStudy(day,section,mode="push",explicit=true){
+ if(!studyNavigation.isDay(day)||!studyNavigation.isSection(section))return;
+ const dayChanged=day!==selectedDay;
+ const changed=dayChanged||section!==selectedSection;
+ if(mode!=="none"){
+  // Clicking an already-selected control can make the selection shareable
+  // but must not create a redundant history entry.
+  studyNavigation.write(day,section,mode==="push"&&!changed?"replace":mode,explicit);
+ }
+ selectedSection=section;
+ if(explicit){
+  const label="Day "+String(day).padStart(2,"0");
+  const title=published[day].title;
+  const sectionLabel=sections.find(item=>item.id===section).label;
+  document.title=label+(title?": "+title:"")+" — "+sectionLabel+" | "+dashboardTitle;
+ }else{
+  document.title=dashboardTitle;
+ }
+ if(dayChanged||(!dayData&&pendingDay!==day)){
+  loadDay(day);
+ }else{
+  setActiveButtons();
+  renderReading();
+ }
+ if(dayChanged||mode!=="push")revealCurrentStudyDay(day);
+}
+
+function restoreStudy(mode){
+ const route=studyNavigation.read();
+ navigateStudy(route.day,route.section,mode,route.explicit);
+}
+
+// Published days have real, server-rendered hrefs to canonical study pages.
+// Intercept only ordinary same-tab activation to retain the dashboard;
+// modified clicks, context menus and no-JS navigation keep native link behavior.
+for(const link of daysList.querySelectorAll("a[data-day]")){
+ dayButtons.push(link);
+ link.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const day=Number(link.dataset.day);
+  if(!studyNavigation.isDay(day))return;
+  event.preventDefault();
+  navigateStudy(day,selectedSection);
+ });
+}
+renderSectionButtons();
+window.addEventListener("popstate",()=>restoreStudy("none"));
+document.getElementById("year").textContent=new Date().getFullYear();
+restoreStudy("replace");
+
 })();
 </script>
 <button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>

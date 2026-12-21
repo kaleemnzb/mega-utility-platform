@@ -58,6 +58,20 @@ New day-wise programmes automatically use the shared navigation controls. The da
 
 The shared site-brand helper defines the approved GyanGem.com tagline and stylesheet. Generated day pages render it directly; dashboards inherit it from the DyEO reference header and validate that reference. Static utility and legal page headers use the same caption and `/assets/site-brand.css`. New static pages must include the same brand name and caption. The site-wide branding regression check verifies every public HTML header; backup HTML is not a published page.
 
+## Shareable dashboard routes and crawlable day links
+
+Each published day is emitted into the dashboard's initial HTML as a real link to its existing canonical day page (for example, `/education/dyeo/day-22/`). Unpublished days are disabled and have no link. Ordinary same-tab clicks enhance those links into interactive dashboard navigation; modified clicks and navigation without JavaScript can still open the standalone study page.
+
+The interactive dashboard uses a distinct shareable state URL such as `/education/dyeo/?day=22&section=mcq-practice`. The History API updates the address without reloading the page, and refresh, bookmarked addresses, and browser backward/forward navigation restore the selected published day and configured section. Invalid parameters fall back to the first published day and/or default section. Unrelated query parameters are preserved, and legacy dashboard `index.html` addresses are normalized to the programme directory. The sidebar reveals the selected day without moving the reading page.
+
+This design retains the clean, indexable day URLs, existing canonical metadata and sitemaps without requiring redirects or changing standalone publication. A dashboard state URL remains canonical to the dashboard; selecting another day or section does not manually refresh advertising slots or manufacture ad impressions. For reporting, integrate analytics separately if needed.
+
+Run the dependency-free navigation integration regression after regenerating the dashboards:
+
+```sh
+node education/shared/tests/test_study_deep_links.cjs
+```
+
 ## Generating a day-wise syllabus
 
 Where a programme has approved day-wise syllabus rows, set `syllabusPath` to `syllabus/` and render the rows:

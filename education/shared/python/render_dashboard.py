@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from gyangem_education.day_v2 import validate_configured_day
 from gyangem_education.html_rendering import content_protection_head, esc, reading_css
@@ -48,12 +49,15 @@ _LOAD_DAY = """
  async function loadDay(day){
   const entry=published[day];
   if(!entry)return;
+  const sequence=++loadSequence;
   selectedDay=day;
+  pendingDay=day;
   dayData=null;
   readingProjection=null;
-  dayPageLink.hidden=true;
-  dayPageLink.removeAttribute("href");
   const label="Day "+String(day).padStart(2,"0");
+  dayPageLink.href=entry.route;
+  dayPageLink.textContent="Open the full "+label+" study page";
+  dayPageLink.hidden=false;
   dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
   topic.textContent=label;
   daySummary.textContent="Choose one of the study sections below.";
@@ -63,35 +67,39 @@ _LOAD_DAY = """
    const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
    if(!response.ok)throw new Error("Request failed");
    const data=await response.json();
-   if(selectedDay!==day)return;
+   if(sequence!==loadSequence||selectedDay!==day)return;
    dayData=data;
    readingProjection=projectStudyDay(data);
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   dayPageLink.href=entry.route;
-   dayPageLink.textContent="Open the full "+label+" study page";
-   dayPageLink.hidden=false;
    renderReading();
   }catch(error){
-   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+   if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }finally{
+   if(sequence===loadSequence)pendingDay=null;
   }
  }
 """
 
 
-_DAY_BUTTON_LABEL = """const dayLabel="Day "+String(day).padStart(2,"0");
-  const dayNumber=document.createElement("span");
-  dayNumber.className="gg-day-number";
-  dayNumber.textContent=dayLabel;
-  button.appendChild(dayNumber);
-  const title=published[day]?.title;
-  if(title){
-   const topicLabel=document.createElement("span");
-   topicLabel.className="gg-day-topic";
-   topicLabel.textContent=title;
-   button.appendChild(topicLabel);
-  }
-  button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);"""
+def day_links(published, count, dashboard_path, first, show_titles):
+    """Generate crawlable published-day links; never link an unpublished day."""
+    links = []
+    for day in range(1, count + 1):
+        label = f"Day {day:02d}"
+        entry = published.get(day)
+        if not entry:
+            links.append(f'<button type="button" class="day-button" data-day="{day}" disabled>{label}</button>')
+            continue
+        title = entry.get("title") if show_titles else None
+        text = (f'<span class="gg-day-number">{label}</span>'
+                + (f'<span class="gg-day-topic">{esc(title)}</span>' if title else "")) if show_titles else label
+        current = ' aria-current="page"' if day == first else ""
+        accessible = esc(f"{label} — {title}" if title else label)
+        links.append(f'<a class="day-button" data-day="{day}" href="{esc(dashboard_path + entry["route"])}"'
+                     f' aria-label="{accessible}"{current}>{text}</a>')
+    return "\n    ".join(links)
+
 
 
 def reading_controls(controls):
@@ -106,6 +114,8 @@ def reading_controls(controls):
     controls = controls[:start] + "\n let readingProjection=null;\n" + reading + controls[end:]
     controls = controls.replace('const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];',
                                 'const refs=readingProjection?.tabs[selectedSection]||[];')
+    controls = controls.replace('emptyState("Study content for this day has not been added yet.")',
+                                'emptyState(pendingDay===selectedDay?"Loading this day’s study content…":"Study content is unavailable. Choose a study day to try again.")')
     controls = controls.replace("if(refs.length)renderDayBlocks(readingBody,refs,collectBlocks());",
                                 "if(refs.length){renderDayBlocks(readingBody,refs,collectBlocks());"
                                 "globalThis.GyanGemAssertionRules.highlightAssertionRules(readingBody);}")
@@ -134,8 +144,12 @@ def render_dashboard(config, root):
     _, rest = rest.split(" const daysList=")
     controls, rest = rest.split(" async function loadDay(day){")
     _, buttons = rest.split(" for(let day=1;day<=70;day++){")
+    # Preserve the template closing markup; real day links and the shared
+    # navigation controller replace the old JavaScript-generated button loop.
+    _, closing = buttons.split("})();", 1)
+    dashboard_path = urlsplit(base).path
     settings = json.dumps(dict(sections=tabs, published=published, dayCount=count,
-                               programmeName=config["displayName"], firstDay=first),
+                               programmeName=config["displayName"], firstDay=first, dashboardPath=dashboard_path),
                           ensure_ascii=False).replace("<", r"\u003c")
     changes = {
         '<html lang="en">': f'<html lang="{esc(config["language"])}" data-programme="{esc(config["id"])}">',
@@ -157,6 +171,10 @@ def render_dashboard(config, root):
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
+    before = before.replace('<div class="days-list" id="daysList"></div>',
+                            '<div class="days-list" id="daysList">\n    '
+                            + day_links(published, count, dashboard_path, first, enhanced_navigation(config))
+                            + '\n   </div>', 1)
     before = before.replace("</head>", content_protection_head(config) + navigation_head(config) + "</head>", 1)
     if config.get("syllabusPath") == "syllabus/":
         before = before.replace(' </section><div class="gg-ad-slot"',
@@ -169,20 +187,14 @@ def render_dashboard(config, root):
     controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
-    buttons = buttons.replace('button.dataset.day=String(day);',
-                              'button.dataset.day=String(day);\n  button.disabled=!published[day];')
-    buttons = buttons.replace('loadDay(1);', 'loadDay(firstDay);')
     load_day = _LOAD_DAY
     if enhanced_navigation(config):
-        label_text = 'button.textContent="Day "+String(day).padStart(2,"0");'
-        if buttons.count(label_text) != 1:
-            raise ValueError("Expected the shared day button template.")
-        buttons = buttons.replace(label_text, _DAY_BUTTON_LABEL)
-        buttons = buttons.replace("</body>", back_to_top_button(config) + "</body>", 1)
+        closing = closing.replace("</body>", back_to_top_button(config) + "</body>", 1)
         load_day = load_day.replace("topic.textContent=label;", "topic.textContent=entry.title||label;")
-    return (before + ' const {sections,published,dayCount,programmeName,firstDay}=' + settings
+    navigation = (REFERENCE.parent / 'study_deep_links.js').read_text(encoding='utf-8')
+    return (before + ' const {sections,published,dayCount,programmeName,firstDay,dashboardPath}=' + settings
             + ';\n const daysList=' + controls + load_day
-            + ' for(let day=1;day<=dayCount;day++){' + buttons)
+            + '\n' + navigation + '\n})();' + closing)
 
 
 def main():
