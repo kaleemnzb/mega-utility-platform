@@ -2,6 +2,7 @@
 (function () {
     "use strict";
 
+    if (typeof document === "undefined") return;
     const toggle = document.getElementById("gg-sidebar-toggle");
     const panel = document.getElementById("gg-days-panel");
     const dashboard = panel && panel.closest(".dashboard");
@@ -34,3 +35,12 @@
         });
     }
 })();
+
+/* Existing full study pages already load this shared navigation asset.
+   Load the independent reading aid there without regenerating those pages. */
+if (typeof document !== "undefined" && !globalThis.GyanGemAssertionRules) {
+    const readingAid = document.createElement("script");
+    readingAid.src = "/education/shared/assets/study-assertion-rules.js";
+    readingAid.defer = true;
+    document.head.appendChild(readingAid);
+}
