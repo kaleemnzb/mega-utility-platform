@@ -54,6 +54,8 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn('id="gg-content-protection-js"', disabled)
         self.assertNotIn("gg-sidebar-toggle", disabled)
         self.assertNotIn("study-navigation.js", disabled)
+        self.assertIn("study-assertion-rules.js", disabled)
+        self.assertIn("GyanGemAssertionRules.highlightAssertionRules(readingBody)", disabled)
         self.assertIn("study-navigation.css", disabled)
         self.assertIn("applySourceListMetadata(list,block)", disabled)
 
@@ -77,6 +79,7 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn('id="gg-sidebar-toggle"', original)
         self.assertNotIn('id="gg-back-to-top"', original)
         self.assertNotIn("study-navigation.js", original)
+        self.assertIn("study-assertion-rules.js", original)
 
     def test_planned_programmes(self):
         for folder in ("hindi-sahitya", "computer-science"):
