@@ -1,6 +1,7 @@
 """Dashboard fixtures are generated only in temporary directories."""
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -104,6 +105,51 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("GyanGemAssertionRules.highlightAssertionRules(readingBody)", disabled)
         self.assertIn("study-navigation.css", disabled)
         self.assertIn("applySourceListMetadata(list,block)", disabled)
+
+    def test_syllabus_link_contrast_and_scope(self):
+        # Keep light-surface and dark-header links distinct. Check the actual
+        # shared style values, including hover, instead of only class names.
+        reference = REFERENCE.read_text(encoding="utf-8")
+        style = reference.split("<style>")[1].split("</style>")[0]
+
+        def rule(selector):
+            return dict(item.split(":", 1) for item in
+                        re.search(re.escape(selector) + r"\{([^}]+)\}", style).group(1).split(";")
+                        if item)
+
+        def luminance(color):
+            color = color.lstrip("#")
+            if len(color) == 3:
+                color = "".join(c * 2 for c in color)
+            channels = [int(color[i:i+2], 16) / 255 for i in (0, 2, 4)]
+            linear = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+                      for c in channels]
+            return sum(c * w for c, w in zip(linear, (.2126, .7152, .0722)))
+
+        def contrast(foreground, background):
+            low, high = sorted((luminance(foreground), luminance(background)))
+            return (high + .05) / (low + .05)
+
+        normal = rule(".syllabus-link")
+        hover = {**normal, **rule(".syllabus-link:hover")}
+        for state in (normal, hover):
+            self.assertGreaterEqual(contrast(state["color"], state["background"]), 4.5)
+        self.assertEqual(normal["min-height"], "44px")
+        self.assertIn("outline", rule(".syllabus-link:focus-visible"))
+        self.assertEqual(rule(".current-day .day-page-link")["color"], "#fff")
+        for background in ("#f0f5eb", "#e9f1e3"):
+            self.assertGreaterEqual(contrast(rule(".reading-kicker")["color"], background), 4.5)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = future(root)
+            no_syllabus = render_dashboard(config, root)
+            self.assertNotIn('class="syllabus-link" href=', no_syllabus)
+            config["syllabusPath"] = "syllabus/"
+            page = render_dashboard(config, root)
+            self.assertIn('<a class="syllabus-link" href="syllabus/">View the 5-day syllabus</a>', page)
+            self.assertNotIn('class="day-page-link" href="syllabus/"', page)
+            self.assertIn('class="day-page-link" id="dayPageLink"', page)
 
     def test_telangana_publication(self):
         folder = "telangana-history-geography"

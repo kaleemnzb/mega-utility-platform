@@ -178,7 +178,7 @@ def render_dashboard(config, root):
     before = before.replace("</head>", content_protection_head(config) + navigation_head(config) + "</head>", 1)
     if config.get("syllabusPath") == "syllabus/":
         before = before.replace(' </section><div class="gg-ad-slot"',
-                                ' <p><a class="day-page-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
+                                ' <p><a class="syllabus-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
     if enhanced_navigation(config):
         before = before.replace('<section class="dashboard" aria-label=',
                                 SIDEBAR_TOGGLE + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
