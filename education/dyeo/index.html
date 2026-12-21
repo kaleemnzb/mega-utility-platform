@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-programme="dyeo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the GyanGem Deputy Educational Officer preparation dashboard, organized by study day and learning section.">
+<meta name="description" content="A 70-day Deputy Educational Officer examination preparation programme.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#493326">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DyEO Preparation Dashboard | GyanGem">
-<meta property="og:description" content="A day-wise study dashboard for Deputy Educational Officer exam preparation.">
+<meta property="og:title" content="Deputy Educational Officer (DyEO) Preparation Dashboard | GyanGem">
+<meta property="og:description" content="A 70-day Deputy Educational Officer examination preparation programme.">
 <meta property="og:url" content="https://www.gyangem.com/education/dyeo/">
 <link rel="canonical" href="https://www.gyangem.com/education/dyeo/">
-<title>DyEO Preparation Dashboard | GyanGem</title>
+<title>Deputy Educational Officer (DyEO) Preparation Dashboard | GyanGem</title>
 <style>
 :root{--coffee:#8b5e3c;--coffee-dark:#6f472d;--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--white:#fffdf9;--shadow:0 10px 30px rgba(73,51,38,.07);--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
 *{box-sizing:border-box}
@@ -86,12 +86,64 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 @media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
  .key-term{font-weight:750;color:#493326}.concept-highlight{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reading-normalized {overflow-wrap:anywhere;line-height:1.62}
+.reading-normalized p {margin:0 0 .78em;font-weight:400}
+.reading-normalized .source-list {padding-left:1.55em;margin:.4em 0 1em;line-height:1.55}
+.reading-normalized .source-list li {padding:0;margin:.24em 0;font-weight:400}
+.reading-normalized .source-list.literal {list-style:none;padding-left:0}
+.reading-normalized .literal li {padding-left:1.65em;text-indent:-1.65em}
+.reading-normalized .study-heading {font-size:1.2em;margin:1.25em 0 .48em;color:#3d3024;line-height:1.35}
+.reading-normalized .study-subheading {font-size:1.07em;margin:1em 0 .4em;color:#374c30;line-height:1.4}
+.reading-normalized .study-prompt {font-weight:650;color:#30271f;margin-bottom:.65em}
+.reading-normalized .study-option {padding-left:1.6em;text-indent:-1.35em;margin:.28em 0}
+.reading-normalized .study-answer {border-left:3px solid #578051;padding:.46em .75em;background:#e4efdf;color:#244723;margin:.85em 0 .65em}
+.reading-normalized .study-explanation {margin:.45em 0;color:#40513a}
+.reading-normalized .source-table-wrap,.reading-normalized .table-scroll {overflow-wrap:normal}
+.reading-body.reading-normalized {font-size:clamp(15px,1.1vw,17px);min-width:0}
+.reading-body.reading-normalized h4 {font-size:1.35em;color:#493326}
+@media(max-width:580px){
+ .reading-normalized .question,.reading-normalized .question-item {padding:12px}
+ .reading-normalized .source-list {padding-left:1.3em}
+ .reading-normalized .source-list.literal {padding-left:0}
+}
+.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 </style>
 
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
 <link rel="stylesheet" href="/assets/site-brand.css">
+<style id="gg-content-protection-css">
+body, body * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+</style>
+<script id="gg-content-protection-js">
+(function () {
+    "use strict";
+    function protect(event) {
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest("input, textarea, select") || target.isContentEditable)) return;
+        event.preventDefault();
+    }
+    for (const type of ["contextmenu", "selectstart", "copy"]) {
+        document.addEventListener(type, protect, {capture: true});
+    }
+})();
+</script>
+<link rel="stylesheet" href="/education/shared/assets/study-navigation.css">
+<script src="/education/shared/assets/study-navigation.js" defer></script>
 </head>
 <body data-gg-ads-eligible="true">
 <header class="site-header">
@@ -107,13 +159,15 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 </header>
 <main class="wrap">
  <section class="page-intro" aria-labelledby="pageTitle">
-  <span class="eyebrow">Deputy Educational Officer</span>
-  <h1 id="pageTitle">DyEO Preparation</h1>
-  <p>Follow the 70-day learning programme and choose a study section for each day.</p>
+  <span class="eyebrow">Study programme</span>
+  <h1 id="pageTitle">Deputy Educational Officer (DyEO) Preparation</h1>
+  <p>A 70-day Deputy Educational Officer examination preparation programme.</p>
   <span class="program-badge"><span aria-hidden="true"></span> 70-Day Learning Programme</span>
+ <p><a class="day-page-link" href="syllabus/">View the 70-day syllabus</a></p>
  </section><div class="gg-ad-slot" data-gg-ad-slot="dyeo-intro" role="complementary" aria-label="Advertisement" hidden></div>
- <section class="dashboard" aria-label="DyEO study dashboard">
-  <aside class="panel days-panel" aria-labelledby="daysTitle">
+ <div class="gg-study-toolbar"><button type="button" id="gg-sidebar-toggle" class="gg-sidebar-toggle" aria-controls="gg-days-panel" aria-expanded="true" hidden>Hide study days</button></div>
+ <section class="dashboard gg-sidebar-enabled" aria-label="Deputy Educational Officer (DyEO) Preparation study dashboard">
+  <aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">
    <h2 class="panel-title" id="daysTitle">Study days</h2>
    <div class="days-list" id="daysList"></div>
   </aside>
@@ -121,9 +175,9 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
    <section class="panel" aria-labelledby="currentTopic">
     <div class="current-day">
      <small id="dayEyebrow">Day 01 · 70-Day Learning Programme</small>
-     <h2 id="currentTopic">Growth and Development</h2>
+     <h2 id="currentTopic">Day 01</h2>
      <p id="daySummary">Select a study section below to begin.</p>
-     <a class="day-page-link" id="dayPageLink" href="day-01/" hidden>Open the full Day 01 study page</a>
+     <a class="day-page-link" id="dayPageLink" hidden>Open the full Day 01 study page</a>
     </div>
     <div class="study-panel">
      <h3>Study sections</h3>
@@ -138,19 +192,11 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
   </div>
  </section>
 <div class="gg-ad-slot" data-gg-ad-slot="dyeo-after-navigation" role="complementary" aria-label="Advertisement" hidden></div></main>
-<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>DyEO preparation dashboard</span><span><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a></span><span><strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></span></div></footer>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>Deputy Educational Officer (DyEO) Preparation dashboard</span><span><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a></span><span><strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></span></div></footer>
 <script>
 (function(){
  "use strict";
- const sections=[
-  {id:"master-notes",label:"Master Notes"},
-  {id:"pyqs",label:"PYQs"},
-  {id:"analytical-questions",label:"Analytical Questions"},
-  {id:"mcq-practice",label:"MCQ Practice"},
-  {id:"revision-points",label:"Revision Points"},
-  {id:"mock-test",label:"Mock Test"},
-  {id:"practice-recall",label:"Practice & Recall"}
- ];
+ const {sections,published,dayCount,programmeName,firstDay}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/dyeo/content/day-01.json", "integrity": "sha256-RotbpUBJ03Lu4vO+uQ1PzS49HimLwezJ9eHACLdB2yA=", "route": "day-01/", "title": "Growth, Development, Maturation & Maturity"}, "2": {"path": "/education/dyeo/content/day-02.json", "integrity": "sha256-6jDc4pH0ePtchSJBba8dgoNCu6h1C6xab928b7sVFsk=", "route": "day-02/", "title": "Individual Differences, Heredity & Environment"}, "3": {"path": "/education/dyeo/content/day-03.json", "integrity": "sha256-wfwDXiTY/5TJKf5ZPBD9mzVJQS+wFWxeO2ly6Sed+DQ=", "route": "day-03/", "title": "Intelligence"}, "4": {"path": "/education/dyeo/content/day-04.json", "integrity": "sha256-5jbB5bX9X3tfzQHCu3R6na4puVPemB+QLor89NVSKSM=", "route": "day-04/", "title": "Learning: Meaning & Nature"}, "5": {"path": "/education/dyeo/content/day-05.json", "integrity": "sha256-9+mPQ4+ghesRwu4JC5jhs8cBgWbxoT4uC6XEmJZxpBI=", "route": "day-05/", "title": "Behavioural Learning Theories"}, "6": {"path": "/education/dyeo/content/day-06.json", "integrity": "sha256-vK6f9Y1BrEasjgdbb8w2BsnnkQa7xinmxlLqAbxYoPg=", "route": "day-06/", "title": "Cognitive Learning Theories"}, "7": {"path": "/education/dyeo/content/day-07.json", "integrity": "sha256-/HenIH28Q8mVWoW4/h7ILIgoj3MT451sEiKw6IpC6T4=", "route": "day-07/", "title": "Motivation"}, "8": {"path": "/education/dyeo/content/day-08.json", "integrity": "sha256-h19AAS/6CVHERRiziKrhN9Bag+fW57hRObEsArtAJcM=", "route": "day-08/", "title": "Memory & Forgetting"}, "9": {"path": "/education/dyeo/content/day-09.json", "integrity": "sha256-I1m1l8g4GTZA0Dx/oRxm8091xqp8+b2PEo/lquIr32Y=", "route": "day-09/", "title": "Cognition, Thinking & Reasoning"}, "10": {"path": "/education/dyeo/content/day-10.json", "integrity": "sha256-wzIqrz0VGTevRdOrCned6Cm+STF7Jp2tIfj/cTBIzqY=", "route": "day-10/", "title": "Personality & Understanding Self"}, "11": {"path": "/education/dyeo/content/day-11.json", "integrity": "sha256-E6w2n0vKyeH2Rw56PK+dlgEfABcUwXvOwdluOTBQPPA=", "route": "day-11/", "title": "Personality Theories"}, "12": {"path": "/education/dyeo/content/day-12.json", "integrity": "sha256-Hv3HkjhhyNBOeMir1dTokqNUVg5WjGuzkGzTiaI5l3E=", "route": "day-12/", "title": "Mental Health & Adjustment"}, "13": {"path": "/education/dyeo/content/day-13.json", "integrity": "sha256-+xV0nl18otj3AHt9JaIeCd3kK8/zwiG8Qiv36KPIbwg=", "route": "day-13/", "title": "Guidance, Counselling & Mentoring"}, "14": {"path": "/education/dyeo/content/day-14.json", "integrity": "sha256-v2vGM9d5oSt/yIaCD3eATFA/CAJluv6X5YEF5DkFctw=", "route": "day-14/", "title": "Creativity, Aptitude, Interest & Attitude"}, "15": {"path": "/education/dyeo/content/day-15.json", "integrity": "sha256-ChAf4BWDAJcf+HVUlwcT7AXeDBznaDll+9fdXnXaPa4=", "route": "day-15/", "title": "Educational Psychology Revision"}, "16": {"path": "/education/dyeo/content/day-16.json", "integrity": "sha256-5x1b1fz7lJIyids7m4iNQ7/CCZRz3sdzCwFw/Vco5kI=", "route": "day-16/", "title": "Constitution & Education"}, "17": {"path": "/education/dyeo/content/day-17.json", "integrity": "sha256-IU8YTnGkIoKQqdTVsGQv8a3AW34Kd2bEWSxpvGgM/mM=", "route": "day-17/", "title": "Policies, Commissions & Frameworks"}, "18": {"path": "/education/dyeo/content/day-18.json", "integrity": "sha256-XQ1EgVAw8NrAp2Kkxyzsn6kFhPmfqeUeUnCQR2kLeLY=", "route": "day-18/", "title": "Ancient, Colonial & Post-Colonial Education"}, "19": {"path": "/education/dyeo/content/day-19.json", "integrity": "sha256-ccRxYvyjbG7uq8mDUgiSf7HCIjBc7JxWAh5n1Zvcazk=", "route": "day-19/", "title": "Vedanta, Buddhism & Jainism"}, "20": {"path": "/education/dyeo/content/day-20.json", "integrity": "sha256-nkPc5J7+swOR/X17NBqEXFScCWYtAIIudauiV6oUXOs=", "route": "day-20/", "title": "Islam & Christianity"}, "21": {"path": "/education/dyeo/content/day-21.json", "integrity": "sha256-tAqGnyf3TOkdaEH/Gqp4LlitS5ACcDuiJYtsUeJWB74=", "route": "day-21/", "title": "Epistemology & Knowledge"}, "22": {"path": "/education/dyeo/content/day-22.json", "integrity": "sha256-cYWBFP1wxUUBttaieTlUm+/hczFTae1YIg+PWYoJ6ng=", "route": "day-22/", "title": "Swami Vivekananda"}, "23": {"path": "/education/dyeo/content/day-23.json", "integrity": "sha256-s4K1WpmlH0X3SpPrMRfwhjcS16LXaA2/3kpXb2MoEUs=", "route": "day-23/", "title": "Mahatma Gandhi"}, "24": {"path": "/education/dyeo/content/day-24.json", "integrity": "sha256-aqxYqsRa9hp+XN4YdCcLKdWqMtKGDfJ3pj0wzN+06tI=", "route": "day-24/", "title": "Rabindranath Tagore"}, "25": {"path": "/education/dyeo/content/day-25.json", "integrity": "sha256-0Rdi4pdqLqZay1ydU/CsiLeZo5t5YaYFZLYiJZJsCVE=", "route": "day-25/", "title": "Sri Aurobindo"}, "26": {"path": "/education/dyeo/content/day-26.json", "integrity": "sha256-VXoa23q11sE70vnXfE0S2OpgsCNOdzTH7nD4+iOaPqo=", "route": "day-26/", "title": "J. Krishnamurti & Jyotirao Phule"}, "27": {"path": "/education/dyeo/content/day-27.json", "integrity": "sha256-sSQpEOu65C2VvZYq6BiTnHMzUesxj7pMM31jxb4vLbQ=", "route": "day-27/", "title": "Ambedkar, John Dewey & Paulo Freire"}, "28": {"path": "/education/dyeo/content/day-28.json", "integrity": "sha256-6fEb8Ob8RfR+M8VMbeRG5S3Uv5SVAKAQGOPTKYqXKKg=", "route": "day-28/", "title": "Values, Ethics & Aesthetics"}, "29": {"path": "/education/dyeo/content/day-29.json", "integrity": "sha256-UPoGNOu0icRM+dnS9wyxmPHRzMqwhR4jvswzFTzeAnI=", "route": "day-29/", "title": "Comparative Philosophy"}, "30": {"path": "/education/dyeo/content/day-30.json", "integrity": "sha256-OSCJaL4Whr7vDLRbtol2+S6ifsqW6hgsamKzois8lX4=", "route": "day-30/", "title": "Philosophical Foundations Revision"}, "31": {"path": "/education/dyeo/content/day-31.json", "integrity": "sha256-qicdFJDl2pi9mkGEBTpgayOgHZsDrUH6UOFasWei8TY=", "route": "day-31/", "title": "Sociology of Education"}, "32": {"path": "/education/dyeo/content/day-32.json", "integrity": "sha256-eBL+WK0VvscpuelMRcoIOjydBe06cRsVV7ZYBiKr4/I=", "route": "day-32/", "title": "Culture, Socialization & Modernity"}, "33": {"path": "/education/dyeo/content/day-33.json", "integrity": "sha256-PGqtdQUSu9pp923IfV6B0T3cIAIG03gs9HtubMfYT4g=", "route": "day-33/", "title": "Equality, Equity, Diversity & Inclusion"}, "34": {"path": "/education/dyeo/content/day-34.json", "integrity": "sha256-LyV4qcHvPXd7qaCknKcOCZPK+phEqfITtoaHZUoW7PI=", "route": "day-34/", "title": "Social Change & Liberalisation"}, "35": {"path": "/education/dyeo/content/day-35.json", "integrity": "sha256-XrHg6C/L6vHT4T8wEFf9zjLa5TupdcYhxqx85KcUPHw=", "route": "day-35/", "title": "Social Justice & Disadvantaged Groups"}, "36": {"path": "/education/dyeo/content/day-36.json", "integrity": "sha256-4nsx3G8akjCpTQTzNo3scdkJubyeHWg1RnkD1LEoeXE=", "route": "day-36/", "title": "Public Education & Privatization"}, "37": {"path": "/education/dyeo/content/day-37.json", "integrity": "sha256-utTDdYYeJxq08RpyylPlo6j+x1HihLoNfdn5CLQdelw=", "route": "day-37/", "title": "Teacher Autonomy, Accountability & Responsibility"}, "38": {"path": "/education/dyeo/content/day-38.json", "integrity": "sha256-xsaCDrsCaiuh7E6ABZZv4a0fCei1cS/mx4Xx3RDorNM=", "route": "day-38/", "title": "Sustainable Development & Environmental Education"}, "39": {"path": "/education/dyeo/content/day-39.json", "integrity": "sha256-cEFsxueIte6d50mKVZd/r6s/JJt9mKXqD8u0TqKExsc=", "route": "day-39/", "title": "Economics of Education & Educational Finance"}, "40": {"path": "/education/dyeo/content/day-40.json", "integrity": "sha256-73TR+NrxTmUnUxbAX/YdDAMFadF+KUuyZJPIMxBf46A=", "route": "day-40/", "title": "Sociology Revision"}, "41": {"path": "/education/dyeo/content/day-41.json", "integrity": "sha256-fkYnUT2RI+VemUHPredBBFnn4vZE+/HaOrhig3ORtZM=", "route": "day-41/", "title": "Pedagogical Processes"}, "42": {"path": "/education/dyeo/content/day-42.json", "integrity": "sha256-veslVDK7NDbiBGAe4Td0q82f4foovxL3Wdiy1bvSTsA=", "route": "day-42/", "title": "Disciplines of Knowledge & Curriculum"}, "43": {"path": "/education/dyeo/content/day-43.json", "integrity": "sha256-xXVpLHgSdGNWdP3oLhxcQsq7GIgy9/YiFAPxqOPCeyQ=", "route": "day-43/", "title": "Skill Development & Vocational Education"}, "44": {"path": "/education/dyeo/content/day-44.json", "integrity": "sha256-zOlRYiyZ86MAoFFrhppWbLItkX/NpHFuA3EL2Iwse3E=", "route": "day-44/", "title": "Measurement, Assessment & Evaluation"}, "45": {"path": "/education/dyeo/content/day-45.json", "integrity": "sha256-kiVtP52HyQzwl4E6VG/yaP/rN1SDiAPIDr+oEk16DMM=", "route": "day-45/", "title": "Child, Teacher & Quality Evaluation"}, "46": {"path": "/education/dyeo/content/day-46.json", "integrity": "sha256-PT8tUJNFCYWvx30cEDjBArea/ssgVFSyFENl/WizWHY=", "route": "day-46/", "title": "Educational Research"}, "47": {"path": "/education/dyeo/content/day-47.json", "integrity": "sha256-h0FtUMUR+fHNQ5EqhkbE9zovn5WxJJnBSV9c+k2astU=", "route": "day-47/", "title": "Logical & Statistical Reasoning"}, "48": {"path": "/education/dyeo/content/day-48.json", "integrity": "sha256-SsgOmPz7ZDHDryMQJdI6vYX/Jnkt6IUJ7ZrIa22ThQ0=", "route": "day-48/", "title": "Critical Thinking & Creative Imagination"}, "49": {"path": "/education/dyeo/content/day-49.json", "integrity": "sha256-4kt1vBZzgeUJCDmtGKkJmkZNDJaBQEr0MvVfiIRFdgg=", "route": "day-49/", "title": "ICT, AI & Digital Technologies"}, "50": {"path": "/education/dyeo/content/day-50.json", "integrity": "sha256-9LqTkvIsNh2DNFz70AsK7ekpsaXC0Hf6M+0R0DcDy6g=", "route": "day-50/", "title": "Pedagogy & Research Revision"}, "51": {"path": "/education/dyeo/content/day-51.json", "integrity": "sha256-np93Mcna40NT2ejmTi+7zv1zuvjk7NZhH5uoAM/S5Cs=", "route": "day-51/", "title": "Mother Tongue, Multilingualism & Language Policy"}, "52": {"path": "/education/dyeo/content/day-52.json", "integrity": "sha256-mXxr72F3RDW0iLWnErswBaXg68eVIjslMhfg3kwNBus=", "route": "day-52/", "title": "Adult, Non-Formal & Lifelong Education"}, "53": {"path": "/education/dyeo/content/day-53.json", "integrity": "sha256-+XYvL1B1EoONy0b65QT6mbtUY+UbepiUvp6vaQCU+h0=", "route": "day-53/", "title": "Media & Communication in Education"}, "54": {"path": "/education/dyeo/content/day-54.json", "integrity": "sha256-yVYLcOGznsCa4FdsSnsNPLgYo+3b2jE478Os8+LHVlo=", "route": "day-54/", "title": "Health, Yoga & Physical Education"}, "55": {"path": "/education/dyeo/content/day-55.json", "integrity": "sha256-CfNSlnYPoxVE75gEx2c5XFyAdSffutW67v6yJNpqXe0=", "route": "day-55/", "title": "National Integration & International Understanding"}, "56": {"path": "/education/dyeo/content/day-56.json", "integrity": "sha256-63PY1EOtd6lPE5jp/c5DvLTngrPs6fd5LR0dbxO4JFU=", "route": "day-56/", "title": "Early Childhood Care & Education (ECCE)"}, "57": {"path": "/education/dyeo/content/day-57.json", "integrity": "sha256-3Gr/SQceN8Plmw3zFP1XFoj8Azc3mZVcS6WSnujaZXE=", "route": "day-57/", "title": "Exceptional & Inclusive Education"}, "58": {"path": "/education/dyeo/content/day-58.json", "integrity": "sha256-ZsfKjEDzU96fdMrZrZvJpl7k+1YaPCopPVocPiMwhjo=", "route": "day-58/", "title": "PART-A Grand Revision"}, "59": {"path": "/education/dyeo/content/day-59.json", "integrity": "sha256-thJsr93JTucW6GcaAzfCGF61qdywLHgIUkzgYf74hHA=", "route": "day-59/", "title": "School Education: Present Scenario"}, "60": {"path": "/education/dyeo/content/day-60.json", "integrity": "sha256-k7LJgpC6ns4eVKKPYHBIYXhtFV+W0ZFZQ1b8bv/Mx+s=", "route": "day-60/", "title": "Educational Management Systems"}, "61": {"path": "/education/dyeo/content/day-61.json", "integrity": "sha256-aCzLpD9pw7v8p+CKD7D07zAnHejchqQ+FZFzPWtYJOw=", "route": "day-61/", "title": "School Management"}, "62": {"path": "/education/dyeo/content/day-62.json", "integrity": "sha256-vBWt9PlC//yDpiyAJyzLGe72et70MOFjauhwsjt4ddI=", "route": "day-62/", "title": "School Performance & Evaluation"}, "63": {"path": "/education/dyeo/content/day-63.json", "integrity": "sha256-gT1o91Lws7KgZgOCZhracMsFwGQgE//2NBXZI0nBUWk=", "route": "day-63/", "title": "School Quality Management"}, "64": {"path": "/education/dyeo/content/day-64.json", "integrity": "sha256-3A24V92RQ4o/KXO4/rSZpt6mlVtuVapyBd2mtE8dVhU=", "route": "day-64/", "title": "Leadership in Educational Management"}, "65": {"path": "/education/dyeo/content/day-65.json", "integrity": "sha256-rJAI+k7+OHgrPAmy1rOILRqg1Q/bZEG4ShSGPL3YwTk=", "route": "day-65/", "title": "Educational Management Theories & Models"}, "66": {"path": "/education/dyeo/content/day-66.json", "integrity": "sha256-d+F+Ra+2dwWjcHrcnxifn1uSokeNxQg3fuV3RDvv6R0=", "route": "day-66/", "title": "Organizational Behaviour"}, "67": {"path": "/education/dyeo/content/day-67.json", "integrity": "sha256-4j5Q6WsjtOj44ihI83Nd7XLKUzDlubCsi8mO9MAJiTg=", "route": "day-67/", "title": "Decentralized Management"}, "68": {"path": "/education/dyeo/content/day-68.json", "integrity": "sha256-/K2HqLTdWqikGBYylH93U5qRksB7aujf+zkqR1F6M24=", "route": "day-68/", "title": "Decision Making, Communication & Conflict Management"}, "69": {"path": "/education/dyeo/content/day-69.json", "integrity": "sha256-Xtn5zzU7ZTe0vuw8Jtwjplpfioq2E1TKiY1ZkVPPAE8=", "route": "day-69/", "title": "Institutional & Curriculum Management"}, "70": {"path": "/education/dyeo/content/day-70.json", "integrity": "sha256-/fHRZzDpczjjrRP9VPvR7f4DBEW/WjOeCY7SAxfG3RI=", "route": "day-70/", "title": "Resource, Finance, Policy & ICT Management"}}, "dayCount": 70, "programmeName": "Deputy Educational Officer (DyEO) Preparation", "firstDay": 1};
  const daysList=document.getElementById("daysList");
  const sectionList=document.getElementById("sectionList");
  const topic=document.getElementById("currentTopic");
@@ -160,8 +206,8 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  const readingTitle=document.getElementById("readingTitle");
  const readingBody=document.getElementById("readingBody");
  const dayPageLink=document.getElementById("dayPageLink");
- let selectedDay=1;
- let selectedSection="master-notes";
+ let selectedDay=firstDay;
+ let selectedSection=sections[0].id;
  let dayData=null;
  const dayButtons=[];
  const sectionButtons=[];
@@ -221,22 +267,43 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
   dayData.parts.forEach(part=>(part.subsections||[]).forEach(sub=>(sub.blocks||[]).forEach(block=>byId.set(block.id,{block,part,sub}))));
   return byId;
  }
+ 
+ function studyText(parent,tag,block){
+  if(!dayData.presentation?.reading)return addEmphasizedText(parent,tag,block.text||"");
+  const role=block.readingRole;
+  if(role==="repeat")return;
+  if(role==="heading")tag="h5";
+  const node=document.createElement(tag);
+  if(role)node.className="study-"+role;
+  // Python offsets count Unicode code points, not UTF-16 code units.
+  const text=Array.from(block.text||"");
+  let cursor=0;
+  for(const [start,end,kind] of block.emphasis||[]){
+   if(!["strong","mark"].includes(kind)||start<cursor||end<=start||end>text.length)continue;
+   node.append(text.slice(cursor,start).join(""));
+   addText(node,kind,text.slice(start,end).join(""));
+   cursor=end;
+  }
+  node.append(text.slice(cursor).join(""));
+  parent.appendChild(node);
+  return node;
+ }
  function renderSourceBlock(parent,block){
   if(block.type==="sourceSpacing")return;
   if(block.type==="heading"){
-   addEmphasizedText(parent,"h6",block.text||"");
+   studyText(parent,"h6",block);
    return;
   }
   if(block.type==="paragraph"){
-   const p=addEmphasizedText(parent,"p",block.text||"");
+   const p=studyText(parent,"p",block);
    p.style.whiteSpace="pre-wrap";
    return;
   }
   if(block.type==="listItem"){
    const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
-   list.className="source-list";
+   list.className=block.list?.literal?"source-list literal":"source-list";
    if(block.questionType)list.dataset.questionType=block.questionType;
-   const li=addEmphasizedText(list,"li",block.text||"");
+   const li=studyText(list,"li",block);
    if(block.list&&block.list.level)li.style.marginLeft=(block.list.level*18)+"px";
    parent.appendChild(list);
    return;
@@ -285,7 +352,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
    }
    if(block.type==="listItem"){
     const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
-    list.className="source-list";
+    list.className=block.list?.literal?"source-list literal":"source-list";
     if(block.questionType)list.dataset.questionType=block.questionType;
     if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;
     const listId=block.list&&block.list.listId;
@@ -296,7 +363,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
       used.add(refs[refIndex]);refIndex++;continue;
      }
      if(next.block.type!=="listItem"||!next.block.list||next.block.list.listId!==listId)break;
-     const li=addEmphasizedText(list,"li",next.block.text||"");
+     const li=studyText(list,"li",next.block);
      if(next.block.list.level)li.style.marginLeft=(next.block.list.level*18)+"px";
      used.add(refs[refIndex]);refIndex++;
     }
@@ -310,9 +377,9 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  }
  function renderReading(){
   const section=dayData&&dayData.tabs&&dayData.tabs[selectedSection];
-  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:"DyEO Preparation");
+  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:programmeName);
   readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
-  readingBody.replaceChildren();
+  readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);readingBody.replaceChildren();
   if(!dayData){
    readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
    return;
@@ -350,39 +417,56 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
    sectionButtons.push(button);
   });
  }
+
  async function loadDay(day){
+  const entry=published[day];
+  if(!entry)return;
   selectedDay=day;
-  dayPageLink.hidden=day!==1;
   dayData=null;
-  dayEyebrow.textContent="Day "+String(day).padStart(2,"0")+" · 70-Day Learning Programme";
-  topic.textContent=day===1?"Growth and Development":"Day "+String(day).padStart(2,"0");
+  dayPageLink.hidden=true;
+  dayPageLink.removeAttribute("href");
+  const label="Day "+String(day).padStart(2,"0");
+  dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
+  topic.textContent=entry.title||label;
   daySummary.textContent="Choose one of the study sections below.";
   setActiveButtons();
   renderReading();
   try{
-   const response=await fetch("content/day-"+String(day).padStart(2,"0")+".json",{cache:"no-store"});
-   if(!response.ok){
-    if(response.status===404)return;
-    throw new Error("Request failed");
-   }
+   const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
+   if(!response.ok)throw new Error("Request failed");
    const data=await response.json();
+   if(selectedDay!==day)return;
    dayData=data;
-   if(data.title)topic.textContent=data.title;
+   topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   dayPageLink.hidden=day!==1;
-   dayPageLink.href="day-01/";
+   dayPageLink.href=entry.route;
+   dayPageLink.textContent="Open the full "+label+" study page";
+   dayPageLink.hidden=false;
    renderReading();
   }catch(error){
-   readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+   if(selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
   }
  }
- for(let day=1;day<=70;day++){
+ for(let day=1;day<=dayCount;day++){
   const button=document.createElement("button");
   button.type="button";
   button.className="day-button";
   button.dataset.day=String(day);
+  button.disabled=!published[day];
   button.setAttribute("aria-pressed","false");
-  button.textContent="Day "+String(day).padStart(2,"0");
+  const dayLabel="Day "+String(day).padStart(2,"0");
+  const dayNumber=document.createElement("span");
+  dayNumber.className="gg-day-number";
+  dayNumber.textContent=dayLabel;
+  button.appendChild(dayNumber);
+  const title=published[day]?.title;
+  if(title){
+   const topicLabel=document.createElement("span");
+   topicLabel.className="gg-day-topic";
+   topicLabel.textContent=title;
+   button.appendChild(topicLabel);
+  }
+  button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);
   button.addEventListener("click",()=>loadDay(day));
   daysList.appendChild(button);
   dayButtons.push(button);
@@ -390,8 +474,9 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  renderSectionButtons();
  setActiveButtons();
  document.getElementById("year").textContent=new Date().getFullYear();
- loadDay(1);
+ loadDay(firstDay);
 })();
 </script>
+<button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>
 </body>
 </html>
