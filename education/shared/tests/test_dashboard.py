@@ -54,6 +54,8 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn('id="gg-content-protection-js"', disabled)
         self.assertNotIn("gg-sidebar-toggle", disabled)
         self.assertNotIn("study-navigation.js", disabled)
+        self.assertIn("study-navigation.css", disabled)
+        self.assertIn("applySourceListMetadata(list,block)", disabled)
 
     def test_telangana_publication(self):
         folder = "telangana-history-geography"
