@@ -75,3 +75,13 @@
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
 }
+
+/* Shared study reading layout: align option lines, not just the first line.
+   Separate Word list blocks inside questions retain their source numbering. */
+.reading-normalized :is(p, li).study-option {
+    text-indent: 0;
+    white-space: pre-wrap;
+}
+.reading-normalized :is(.question, .question-item) > .source-list {
+    margin-block: .25em;
+}
