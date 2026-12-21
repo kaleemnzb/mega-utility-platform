@@ -50,6 +50,7 @@ _LOAD_DAY = """
   if(!entry)return;
   selectedDay=day;
   dayData=null;
+  readingProjection=null;
   dayPageLink.hidden=true;
   dayPageLink.removeAttribute("href");
   const label="Day "+String(day).padStart(2,"0");
@@ -64,6 +65,7 @@ _LOAD_DAY = """
    const data=await response.json();
    if(selectedDay!==day)return;
    dayData=data;
+   readingProjection=projectStudyDay(data);
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
    dayPageLink.href=entry.route;
@@ -92,63 +94,17 @@ _DAY_BUTTON_LABEL = """const dayLabel="Day "+String(day).padStart(2,"0");
   button.setAttribute("aria-label",title?dayLabel+" — "+title:dayLabel);"""
 
 
-_STUDY_TEXT = """
- function studyText(parent,tag,block){
-  if(!dayData.presentation?.reading)return addEmphasizedText(parent,tag,block.text||"");
-  const role=block.readingRole;
-  if(role==="repeat")return;
-  if(role==="heading")tag="h5";
-  const node=document.createElement(tag);
-  if(role)node.className="study-"+role;
-  // Python offsets count Unicode code points, not UTF-16 code units.
-  const text=Array.from(block.text||"");
-  let cursor=0;
-  for(const [start,end,kind] of block.emphasis||[]){
-   if(!["strong","mark"].includes(kind)||start<cursor||end<=start||end>text.length)continue;
-   node.append(text.slice(cursor,start).join(""));
-   addText(node,kind,text.slice(start,end).join(""));
-   cursor=end;
-  }
-  node.append(text.slice(cursor).join(""));
-  parent.appendChild(node);
-  return node;
- }
-"""
-
-
-_SOURCE_LIST_METADATA = """
- function applySourceListMetadata(list,block){
-  const meta=block.list||{};
-  list.className=meta.literal?"source-list literal":"source-list";
-  if(list.tagName==="OL"){
-   const start=meta.ordinal??meta.start;
-   if(Number.isInteger(start)&&start>=0)list.start=start;
-   const type={decimal:"1",upperRoman:"I",lowerRoman:"i",upperLetter:"A",lowerLetter:"a"}[meta.format];
-   if(type)list.type=type;
-  }
- }
-"""
-
-
 def reading_controls(controls):
-    controls = controls.replace('function renderSourceBlock(', _STUDY_TEXT + ' function renderSourceBlock(')
-    for parent, tag, block in (("parent", "h6", "block"), ("parent", "p", "block"),
-                               ("list", "li", "block"), ("list", "li", "next.block")):
-        controls = controls.replace(f'addEmphasizedText({parent},"{tag}",{block}.text||"")',
-                                    f'studyText({parent},"{tag}",{block})')
-    # The template uses single lists inside question groups and grouped lists
-    # elsewhere. Both must retain the actual Word ordinal and marker format.
-    marker = 'list.className="source-list";'
-    if controls.count(marker) != 2:
-        raise ValueError("Expected both shared source list constructors.")
-    controls = controls.replace('function renderSourceBlock(', _SOURCE_LIST_METADATA + ' function renderSourceBlock(')
-    controls = controls.replace(marker, 'applySourceListMetadata(list,block);')
-    controls = controls.replace('if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;', '')
-    # Preserve non-consecutive source ordinals after filtering/restarts.
-    controls = controls.replace(
-        'const li=studyText(list,"li",next.block);',
-        'const li=studyText(list,"li",next.block);\n'
-        '     if(li&&list.tagName==="OL"&&Number.isInteger(next.block.list.ordinal))li.value=next.block.list.ordinal;')
+    # Keep the reference shell and navigation, but use one tested implementation
+    # of the section projection and block renderer for every programme.
+    start = controls.index(" function renderSourceBlock(")
+    end = controls.index(" function renderReading()", start)
+    templates = REFERENCE.parent
+    reading = "\n".join((templates / name).read_text(encoding="utf-8")
+                        for name in ("study_projection.js", "study_rendering.js"))
+    controls = controls[:start] + "\n let readingProjection=null;\n" + reading + controls[end:]
+    controls = controls.replace('const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];',
+                                'const refs=readingProjection?.tabs[selectedSection]||[];')
     return controls.replace("readingBody.replaceChildren();",
                             'readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);'
                             'readingBody.replaceChildren();')
