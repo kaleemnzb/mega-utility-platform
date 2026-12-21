@@ -1,6 +1,6 @@
 # GyanGem Education
 
-Every programme uses the same static day-wise v2.0 model. DyEO has 70 study days and only Day 1 is published. [Telangana History, Geography and Movement](telangana-history-geography/) has 45 published days under the programme ID `telangana-studies`. Hindi Sahitya and Computer Science remain planned.
+Every programme uses the same static day-wise v2.0 model. [DyEO](dyeo/) has 70 published study days and a [70-day syllabus](dyeo/syllabus/). [Telangana History, Geography and Movement](telangana-history-geography/) has 45 published days under the programme ID `telangana-studies`. Hindi Sahitya and Computer Science remain planned.
 
 ## Adding a programme
 
@@ -30,7 +30,7 @@ preview=$(mktemp -d)
 python education/shared/python/render_dashboard.py --config education/dyeo/config.json --out "$preview/index.html"
 ```
 
-The generator reads the published DyEO dashboard as its layout and interaction template. It never overwrites an existing file. Use the standard education/<folder>/config.json layout. Set the programme base URL, contentDirectory relative to the site root, dayCount, publishedDays and studyTabs. Match tab IDs to the keys in each v2.0 day’s tabs object. The template uses English interface controls and displays the configured language and Unicode content.
+The generator reads the stable shared dashboard template at shared/templates/dashboard.html.template. It never overwrites an existing file. Use the standard education/<folder>/config.json layout. Set the programme base URL, contentDirectory relative to the site root, dayCount, publishedDays and studyTabs. Match tab IDs to the keys in each v2.0 day’s tabs object. The template uses English interface controls and displays the configured language and Unicode content.
 
 Serve the preview over HTTP at the programme path in a temporary site tree with the configured JSON paths, full day pages and shared assets. The command writes only the dashboard. It requires an active programme with at least one approved day. Every listed file must pass the day renderer’s publication checks. Regenerate after any JSON byte change because browsers check each file against its build-time SHA-256 digest. Keep drafts outside the public site. Disabled navigation cannot restrict direct access to files published on GitHub Pages.
 
@@ -40,8 +40,18 @@ Set `"contentProtection": true` in a day-wise programme configuration to disable
 
 ## Enhanced study navigation
 
-New day-wise programmes automatically use the shared navigation controls. The dashboard reads each published title from the approved day JSON at generation time (no extra requests), displays it with the day number, and offers an expandable/collapsible day list. Unpublished days remain disabled. A floating Top button appears after scrolling on both dashboard and full day pages. Controls retain keyboard focus behaviour and respect reduced-motion preferences. Set `"enhancedNavigation": false` to opt out. The legacy DyEO programme defaults to its original presentation; explicitly opt in and regenerate its dashboard and days in a separate reviewed release. Regenerate pages after changing configuration; no Word reprocessing is needed.
+New day-wise programmes automatically use the shared navigation controls. The dashboard reads each published title from the approved day JSON at generation time (no extra requests), displays it with the day number, and offers an expandable/collapsible day list. Unpublished days remain disabled. A floating Top button appears after scrolling on both dashboard and full day pages. Controls retain keyboard focus behaviour and respect reduced-motion preferences. Set `"enhancedNavigation": false` to opt out. DyEO explicitly opts in to enhanced navigation. An optional syllabusPath of "syllabus/" enables the link to a day-wise syllabus. Regenerate pages after changing configuration; no Word reprocessing is needed.
 
 ## Consistent site branding
 
 The shared site-brand helper defines the approved GyanGem.com tagline and stylesheet. Generated day pages render it directly; dashboards inherit it from the DyEO reference header and validate that reference. Static utility and legal page headers use the same caption and `/assets/site-brand.css`. New static pages must include the same brand name and caption. The site-wide branding regression check verifies every public HTML header; backup HTML is not a published page.
+
+## Generating a day-wise syllabus
+
+Where a programme has approved day-wise syllabus rows, set `syllabusPath` to `syllabus/` and render the rows:
+
+```sh
+python education/shared/python/render_syllabus.py --config education/dyeo/config.json --data education/dyeo/syllabus/content.json --out education/dyeo/syllabus/index.html
+```
+
+Regenerate the dashboard to show its syllabus link. The syllabus is one ordered day list; unit names from the source are contextual information, not a second navigation model.
