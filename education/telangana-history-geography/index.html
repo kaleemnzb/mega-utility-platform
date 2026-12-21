@@ -287,6 +287,17 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
   parent.appendChild(node);
   return node;
  }
+ 
+ function applySourceListMetadata(list,block){
+  const meta=block.list||{};
+  list.className=meta.literal?"source-list literal":"source-list";
+  if(list.tagName==="OL"){
+   const start=meta.ordinal??meta.start;
+   if(Number.isInteger(start)&&start>=0)list.start=start;
+   const type={decimal:"1",upperRoman:"I",lowerRoman:"i",upperLetter:"A",lowerLetter:"a"}[meta.format];
+   if(type)list.type=type;
+  }
+ }
  function renderSourceBlock(parent,block){
   if(block.type==="sourceSpacing")return;
   if(block.type==="heading"){
@@ -300,7 +311,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
   }
   if(block.type==="listItem"){
    const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
-   list.className=block.list?.literal?"source-list literal":"source-list";
+   applySourceListMetadata(list,block);
    if(block.questionType)list.dataset.questionType=block.questionType;
    const li=studyText(list,"li",block);
    if(block.list&&block.list.level)li.style.marginLeft=(block.list.level*18)+"px";
@@ -351,9 +362,9 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
    }
    if(block.type==="listItem"){
     const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
-    list.className=block.list?.literal?"source-list literal":"source-list";
+    applySourceListMetadata(list,block);
     if(block.questionType)list.dataset.questionType=block.questionType;
-    if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;
+    
     const listId=block.list&&block.list.listId;
     while(refIndex<refs.length){
      const next=byId.get(refs[refIndex]);
@@ -363,6 +374,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
      }
      if(next.block.type!=="listItem"||!next.block.list||next.block.list.listId!==listId)break;
      const li=studyText(list,"li",next.block);
+     if(li&&list.tagName==="OL"&&Number.isInteger(next.block.list.ordinal))li.value=next.block.list.ordinal;
      if(next.block.list.level)li.style.marginLeft=(next.block.list.level*18)+"px";
      used.add(refs[refIndex]);refIndex++;
     }
