@@ -141,7 +141,14 @@ async function test(){
  h.day(23).click();await flush();expectSelection(h,23,"mcq-practice","Mahatma Gandhi");
  assert(!h.ids.readingBody.textContent.includes("Could not load"));
  // Validate every published day directly through the real generated dashboard.
- let allDays=0;
+ // Compute availability independently from the projected, approved source
+ // blocks rather than hard-coding today's empty-day inventory. Adding real
+ // PYQs or tests in future must not require changing these expectations.
+ const auditContext={};vm.createContext(auditContext);
+ for(const file of ["assets/study-assertion-rules.js","templates/study_projection.js"])
+  vm.runInContext(fs.readFileSync(path.join(education,"shared",file),"utf8"),auditContext);
+ const daysAvailable={};
+ let allDays=0,hiddenSlots=0;
  for(const [folder,count] of [["dyeo",70],["telangana-history-geography",45]]){
   h=makeHarness(folder,"https://www.gyangem.com/education/"+folder+"/?day=999&section=invalid");
   await flush();expectSelection(h,1,"master-notes");
@@ -149,13 +156,82 @@ async function test(){
    const data=JSON.parse(fs.readFileSync(path.join(education,folder,"content","day-"+String(day).padStart(2,"0")+".json")));
    h.day(day).click();await flush();
    expectSelection(h,day,"master-notes",data.title);
+   const config=JSON.parse(fs.readFileSync(path.join(education,folder,"config.json")));
+   const byId=new Map(data.parts.flatMap(p=>p.subsections.flatMap(sub=>sub.blocks.map(b=>[b.id,b]))));
+   const projection=auditContext.projectStudyDay(data);
+   const expected=config.navigation.studyTabs.filter(tab=>(projection.tabs[tab.id]||[]).some(id=>{
+    const b=byId.get(id);
+    return b&&b.studentFacing!==false&&b.type!=="sourceSpacing"&&b.readingRole!=="repeat"&&
+     (b.type==="table"?b.rows.some(row=>row.some(cell=>String(cell??"").trim())):
+      ["paragraph","heading","listItem"].includes(b.type)?String(b.text??"").trim():true);
+   })).map(tab=>tab.id);
+   (daysAvailable[folder]??={})[day]=expected;
+   const displayed=h.ids.sectionList.children.map(button=>button.dataset.section);
+   assert.deepEqual(displayed,expected,folder+" Day "+day+" exactly populated study sections");
+   hiddenSlots+=config.navigation.studyTabs.length-displayed.length;
    allDays++;
   }
-  h.section("mock-test").click();await flush();
+  const lastSection=daysAvailable[folder][count].find(id=>id==="mock-test")||daysAvailable[folder][count][0];
+  h.section(lastSection).click();await flush();
   const restored=makeHarness(folder,h.url().href);await flush();
-  expectSelection(restored,count,"mock-test");
+  expectSelection(restored,count,lastSection);
   assert.equal(restored.requests.length,1);
  }
+ // Deep links to hidden sections restore real content without adding history.
+ const telDays=daysAvailable["telangana-history-geography"];
+ const emptyPYQ=Object.keys(telDays).map(Number).find(day=>!telDays[day].includes("pyqs"));
+ if(emptyPYQ){
+  h=makeHarness("telangana-history-geography","https://www.gyangem.com/education/telangana-history-geography/?day="+emptyPYQ+"&section=pyqs&utm_source=test");
+  await flush();expectSelection(h,emptyPYQ,"master-notes");assert.equal(h.browser.history.length,1);
+  assert.equal(h.url().searchParams.get("utm_source"),"test");assert(!h.section("pyqs"));
+ }
+ for(const [folder,available] of Object.entries(daysAvailable)){
+  // Find a real populated and adjacent empty mock test in either direction.
+  const from=Object.keys(available).map(Number).find(day=>available[day].includes("mock-test")&&
+   [day+1,day-1].some(other=>available[other]&&!available[other].includes("mock-test")));
+  if(!from)continue;
+  const to=[from+1,from-1].find(other=>available[other]&&!available[other].includes("mock-test"));
+  h=makeHarness(folder,"https://www.gyangem.com/education/"+folder+"/?day="+from+"&section=mock-test");
+  await flush();expectSelection(h,from,"mock-test");
+  const pending=h.defer(to);
+  h.day(to).click();
+  assert.equal(h.ids.sectionList.children.length,0,"Never show the previous day's buttons during loading");
+  pending();await flush();expectSelection(h,to,"master-notes");
+  assert(!h.section("mock-test"));assert.equal(h.browser.history.length,2);
+  h.browser.history.back();await flush();expectSelection(h,from,"mock-test");
+  h.browser.history.forward();await flush();expectSelection(h,to,"master-notes");
+  h.day(from).click();await flush();assert(h.section("mock-test"),"Populated mock test must reappear");
+  h.section("mock-test").click();expectSelection(h,from,"mock-test");
+ }
+
+ // Future-programme availability uses the same projection, not today's day
+ // numbers. Preserve real text/tables, ignore only invisible/blank blocks.
+ const projectionCode=fs.readFileSync(path.join(education,"shared/templates/study_projection.js"),"utf8");
+ const futureContext={};vm.createContext(futureContext);vm.runInContext(projectionCode,futureContext);
+ const futureData={parts:[{id:"p",title:"Future",subsections:[{id:"s",blocks:[
+  {id:"hidden",type:"paragraph",text:"Excluded interface text",studentFacing:false},
+  {id:"spacer",type:"sourceSpacing"},
+  {id:"repeat",type:"heading",readingRole:"repeat",text:"Repeated heading"},
+  {id:"blank",type:"paragraph",text:"   "},
+  {id:"emptytable",type:"table",rows:[[""," "]]},
+  {id:"pyq",type:"paragraph",text:"Verified future PYQ"},
+  {id:"mock",type:"table",rows:[["Test","Answer"],["1","A"]]},
+  {id:"custom",type:"listItem",text:"Future Hindi Sahitya learning material",list:{format:"bullet"}}
+ ]}]}],tabs:{
+  "master-notes":{blockRefs:["hidden","spacer","repeat","blank","emptytable"]},
+  "pyqs":{blockRefs:["pyq"]},"mock-test":{blockRefs:["mock"]},
+  "custom":{blockRefs:["custom"]},"empty":{blockRefs:[]}
+ }};
+ const futureTabs=Object.keys(futureData.tabs).map(id=>({id}));
+ const original=JSON.stringify(futureData);
+ const futureProjection=futureContext.projectStudyDay(futureData);
+ assert.deepEqual(Array.from(futureContext.availableStudySections(futureData,futureProjection,futureTabs)),["pyqs","mock-test","custom"]);
+ assert.equal(JSON.stringify(futureData),original,"Availability must never change source data");
+ // First populated custom section is preferred if Master Notes is absent.
+ const resolveCode=fs.readFileSync(path.join(education,"shared/templates/study_deep_links.js"),"utf8").split("function resolveVisibleSection(")[1].split("function navigateStudy(")[0];
+ const resolveContext={visibleSections:["custom","pyqs"]};vm.createContext(resolveContext);vm.runInContext("function resolveVisibleSection("+resolveCode,resolveContext);
+ assert.equal(resolveContext.resolveVisibleSection("empty"),"custom");
+ assert.equal(resolveContext.resolveVisibleSection("pyqs"),"pyqs");
  // Sparse publication and custom sections for future subjects.
  const helpers=fs.readFileSync(path.join(education,"shared/templates/study_deep_links.js"),"utf8").split("const studyNavigation=")[0];
  const ctx={URL};vm.createContext(ctx);vm.runInContext(helpers,ctx);
@@ -166,6 +242,6 @@ async function test(){
  assert.equal(route.write(4,"recall","replace"),true);
  assert.equal(new URL(sparse.location.href).pathname,"/education/art/");
  assert.equal(route.read().day,4);assert.equal(route.read().section,"recall");
- console.log("Deep link integration passed:",{allDays,backForward:true,refreshShare:true,staleFetch:true,unpublishedDayGuard:true,canonicalLinks:true});
+ console.log("Deep link integration passed:",{allDays,hiddenSlots,backForward:true,refreshShare:true,staleFetch:true,unpublishedDayGuard:true,canonicalLinks:true,futureSectionAvailability:true});
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

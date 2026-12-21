@@ -286,6 +286,8 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
  let selectedDay=firstDay;
  let selectedSection=sections[0].id;
  let dayData=null;
+ // null means loading/unavailable; an array means a successfully projected day.
+ let visibleSections=null;
  const dayButtons=[];
  const sectionButtons=[];
 
@@ -727,6 +729,26 @@ function projectStudyDay(data) {
  return {tabs,groupRefs,detached,boundary,falseGroups};
 }
 
+
+// Availability is determined from what students can actually read after
+// projection, not from the raw tab mappings or fixed programme-specific rules.
+// Keep the original tabs, references and every approved source block intact.
+function availableStudySections(data,projection,configuredSections){
+ const blocks=new Map();
+ for(const part of data.parts||[])for(const sub of part.subsections||[])
+  for(const b of sub.blocks||[])blocks.set(b.id,b);
+ const readable=ref=>{
+  const b=blocks.get(ref);
+  if(!b||b.studentFacing===false||b.type==="sourceSpacing"||b.readingRole==="repeat")return false;
+  if(b.type==="table")return (b.rows||[]).some(row=>row.some(cell=>String(cell??"").trim()!==""));
+  // For possible future structured content, be conservative: keep a populated
+  // approved block visible rather than hiding a section we do not understand.
+  if(!["paragraph","heading","listItem"].includes(b.type))return true;
+  return String(b.text??"").trim()!=="";
+ };
+ return configuredSections.filter(section=>(projection.tabs[section.id]||[]).some(readable)).map(section=>section.id);
+}
+
 // DOM rendering of the read-only study projection.
 function studyText(parent,tag,block){
  if(!dayData.presentation?.reading){
@@ -890,6 +912,11 @@ function renderDayBlocks(parent,refs,byId){
    readingBody.appendChild(emptyState(pendingDay===selectedDay?"Loading this day’s study content…":"Study content is unavailable. Choose a study day to try again."));
    return;
   }
+  if(visibleSections?.length===0){
+   readingTitle.textContent="Study material";
+   readingBody.appendChild(emptyState("No study sections are available for this day. Open the full study page to review the source material."));
+   return;
+  }
   if(!section){
    readingBody.appendChild(emptyState("This study section is not available for the selected day."));
    return;
@@ -910,7 +937,7 @@ function renderDayBlocks(parent,refs,byId){
  function renderSectionButtons(){
   sectionList.replaceChildren();
   sectionButtons.length=0;
-  sections.forEach(item=>{
+  sections.filter(item=>visibleSections?.includes(item.id)).forEach(item=>{
    const button=document.createElement("button");
    button.type="button";
    button.className="section-button";
@@ -933,6 +960,8 @@ function renderDayBlocks(parent,refs,byId){
   pendingDay=day;
   dayData=null;
   readingProjection=null;
+  visibleSections=null;
+  renderSectionButtons();
   const label="Day "+String(day).padStart(2,"0");
   dayPageLink.href=entry.route;
   dayPageLink.textContent="Open the full "+label+" study page";
@@ -949,9 +978,19 @@ function renderDayBlocks(parent,refs,byId){
    if(sequence!==loadSequence||selectedDay!==day)return;
    dayData=data;
    readingProjection=projectStudyDay(data);
+   visibleSections=availableStudySections(data,readingProjection,sections);
+   renderSectionButtons();
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   renderReading();
+   // An old deep link or a day switch may request an empty section.
+   // Replace the current entry (not push another entry) with actual content.
+   const section=resolveVisibleSection(selectedSection);
+   if(section!==selectedSection){
+    navigateStudy(day,section,"replace",studyNavigation.read().explicit);
+   }else{
+    setActiveButtons();
+    renderReading();
+   }
   }catch(error){
    if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
   }finally{
@@ -1018,9 +1057,23 @@ function revealCurrentStudyDay(day){
  else if(item.bottom>panel.bottom)daysList.scrollTop+=item.bottom-panel.bottom;
 }
 
+function resolveVisibleSection(section){
+ // Prefer Master Notes when present; future custom programmes fall back to
+ // their first configured populated section. Do not guess while loading.
+ if(!visibleSections?.length||visibleSections.includes(section))return section;
+ return visibleSections.includes("master-notes")?"master-notes":visibleSections[0];
+}
+
 function navigateStudy(day,section,mode="push",explicit=true){
  if(!studyNavigation.isDay(day)||!studyNavigation.isSection(section))return;
  const dayChanged=day!==selectedDay;
+ if(!dayChanged&&dayData){
+  const resolved=resolveVisibleSection(section);
+  // Back/forward to an obsolete empty-section URL must resolve without
+  // creating an extra browser-history entry.
+  if(resolved!==section&&mode==="none")mode="replace";
+  section=resolved;
+ }
  const changed=dayChanged||section!==selectedSection;
  if(mode!=="none"){
   // Clicking an already-selected control can make the selection shareable

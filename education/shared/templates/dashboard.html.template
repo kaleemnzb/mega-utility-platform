@@ -169,6 +169,8 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  let selectedDay=1;
  let selectedSection="master-notes";
  let dayData=null;
+ // null means loading/unavailable; an array means a successfully projected day.
+ let visibleSections=null;
  const dayButtons=[];
  const sectionButtons=[];
 
@@ -323,6 +325,11 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
    readingBody.appendChild(emptyState("Study content for this day has not been added yet."));
    return;
   }
+  if(visibleSections?.length===0){
+   readingTitle.textContent="Study material";
+   readingBody.appendChild(emptyState("No study sections are available for this day. Open the full study page to review the source material."));
+   return;
+  }
   if(!section){
    readingBody.appendChild(emptyState("This study section is not available for the selected day."));
    return;
@@ -343,7 +350,7 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
  function renderSectionButtons(){
   sectionList.replaceChildren();
   sectionButtons.length=0;
-  sections.forEach(item=>{
+  sections.filter(item=>visibleSections?.includes(item.id)).forEach(item=>{
    const button=document.createElement("button");
    button.type="button";
    button.className="section-button";

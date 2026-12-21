@@ -54,6 +54,8 @@ _LOAD_DAY = """
   pendingDay=day;
   dayData=null;
   readingProjection=null;
+  visibleSections=null;
+  renderSectionButtons();
   const label="Day "+String(day).padStart(2,"0");
   dayPageLink.href=entry.route;
   dayPageLink.textContent="Open the full "+label+" study page";
@@ -70,9 +72,19 @@ _LOAD_DAY = """
    if(sequence!==loadSequence||selectedDay!==day)return;
    dayData=data;
    readingProjection=projectStudyDay(data);
+   visibleSections=availableStudySections(data,readingProjection,sections);
+   renderSectionButtons();
    topic.textContent=data.title||label;
    if(data.summary)daySummary.textContent=data.summary;
-   renderReading();
+   // An old deep link or a day switch may request an empty section.
+   // Replace the current entry (not push another entry) with actual content.
+   const section=resolveVisibleSection(selectedSection);
+   if(section!==selectedSection){
+    navigateStudy(day,section,"replace",studyNavigation.read().explicit);
+   }else{
+    setActiveButtons();
+    renderReading();
+   }
   }catch(error){
    if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
   }finally{

@@ -57,9 +57,23 @@ function revealCurrentStudyDay(day){
  else if(item.bottom>panel.bottom)daysList.scrollTop+=item.bottom-panel.bottom;
 }
 
+function resolveVisibleSection(section){
+ // Prefer Master Notes when present; future custom programmes fall back to
+ // their first configured populated section. Do not guess while loading.
+ if(!visibleSections?.length||visibleSections.includes(section))return section;
+ return visibleSections.includes("master-notes")?"master-notes":visibleSections[0];
+}
+
 function navigateStudy(day,section,mode="push",explicit=true){
  if(!studyNavigation.isDay(day)||!studyNavigation.isSection(section))return;
  const dayChanged=day!==selectedDay;
+ if(!dayChanged&&dayData){
+  const resolved=resolveVisibleSection(section);
+  // Back/forward to an obsolete empty-section URL must resolve without
+  // creating an extra browser-history entry.
+  if(resolved!==section&&mode==="none")mode="replace";
+  section=resolved;
+ }
  const changed=dayChanged||section!==selectedSection;
  if(mode!=="none"){
   // Clicking an already-selected control can make the selection shareable

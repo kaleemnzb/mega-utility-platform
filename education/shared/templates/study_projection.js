@@ -213,3 +213,23 @@ function projectStudyDay(data) {
  // the preceding question's answer/explanation styling.
  return {tabs,groupRefs,detached,boundary,falseGroups};
 }
+
+
+// Availability is determined from what students can actually read after
+// projection, not from the raw tab mappings or fixed programme-specific rules.
+// Keep the original tabs, references and every approved source block intact.
+function availableStudySections(data,projection,configuredSections){
+ const blocks=new Map();
+ for(const part of data.parts||[])for(const sub of part.subsections||[])
+  for(const b of sub.blocks||[])blocks.set(b.id,b);
+ const readable=ref=>{
+  const b=blocks.get(ref);
+  if(!b||b.studentFacing===false||b.type==="sourceSpacing"||b.readingRole==="repeat")return false;
+  if(b.type==="table")return (b.rows||[]).some(row=>row.some(cell=>String(cell??"").trim()!==""));
+  // For possible future structured content, be conservative: keep a populated
+  // approved block visible rather than hiding a section we do not understand.
+  if(!["paragraph","heading","listItem"].includes(b.type))return true;
+  return String(b.text??"").trim()!=="";
+ };
+ return configuredSections.filter(section=>(projection.tabs[section.id]||[]).some(readable)).map(section=>section.id);
+}
