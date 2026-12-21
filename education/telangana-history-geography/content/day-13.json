@@ -290,7 +290,7 @@
               ],
               "type": "paragraph",
               "text": "'The Residency.', Hyderabad, 1895 | Online Collection | National Army Museum, London",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b17",
@@ -304,7 +304,7 @@
               ],
               "type": "paragraph",
               "text": "Mir Tahniyath Ali Khan, Afzal-ud-Daula, Asaf Jah V, Nizam Of Hyderabad | Royal indian, India, Ancient india",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b20",
@@ -732,7 +732,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Attributed to? A Sorgato : Venezia - Sir Mir Turab Ali Khan, Salar Jung I (1829-83)"
+              "text": "Attributed to? A Sorgato : Venezia - Sir Mir Turab Ali Khan, Salar Jung I (1829-83)",
+              "studentFacing": false
             },
             {
               "id": "d13-b44",
@@ -746,7 +747,7 @@
               ],
               "type": "paragraph",
               "text": "rct.uk",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b45",
@@ -1467,7 +1468,7 @@
               ],
               "type": "paragraph",
               "text": "Nizams: The story of Turrebaz Khan, the forgotten hero | Hyderabad News - Times of India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b87",
@@ -1481,7 +1482,7 @@
               ],
               "type": "paragraph",
               "text": "'The Residency.', Hyderabad, 1895 | Online Collection | National Army Museum, London",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b88",
@@ -1495,7 +1496,7 @@
               ],
               "type": "paragraph",
               "text": "British Residency",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b89",
@@ -1810,7 +1811,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "British Residency in Hyderabad - c1880's - Old Indian Photos"
+              "text": "British Residency in Hyderabad - c1880's - Old Indian Photos",
+              "studentFacing": false
             },
             {
               "id": "d13-b109",
@@ -1824,7 +1826,7 @@
               ],
               "type": "paragraph",
               "text": "oldindianphotos.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b110",
@@ -2231,7 +2233,7 @@
               ],
               "type": "paragraph",
               "text": "🗡️ The Forgotten Warrior of 1857: The Saint Who Challenged the Empire | History",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b134",
@@ -2245,7 +2247,7 @@
               ],
               "type": "paragraph",
               "text": "vocal.media",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b135",
@@ -2662,7 +2664,8 @@
                 "practice-recall"
               ],
               "type": "paragraph",
-              "text": "British Residency, Hyderabad, Secunderabad: Visitor Guide 2025"
+              "text": "British Residency, Hyderabad, Secunderabad: Visitor Guide 2025",
+              "studentFacing": false
             },
             {
               "id": "d13-b158",
@@ -2676,7 +2679,7 @@
               ],
               "type": "paragraph",
               "text": "'The Residency.', Hyderabad, 1895 | Online Collection | National Army Museum, London",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b159",
@@ -3460,7 +3463,8 @@
                 "practice-recall"
               ],
               "type": "paragraph",
-              "text": "On Ramji Gond’s martyrdom anniversary, a retelling of the 19th-century legend"
+              "text": "On Ramji Gond’s martyrdom anniversary, a retelling of the 19th-century legend",
+              "studentFacing": false
             },
             {
               "id": "d13-b210",
@@ -3474,7 +3478,7 @@
               ],
               "type": "paragraph",
               "text": "thenewsminute.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b211",
@@ -5338,7 +5342,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Map of the Indian Rebellion (Sepoy Mutiny) of 1857 - World History Encyclopedia"
+              "text": "Map of the Indian Rebellion (Sepoy Mutiny) of 1857 - World History Encyclopedia",
+              "studentFacing": false
             },
             {
               "id": "d13-b315",
@@ -5351,7 +5356,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Why Did the Sepoys Rebel in 1857?"
+              "text": "Why Did the Sepoys Rebel in 1857?",
+              "studentFacing": false
             },
             {
               "id": "d13-b316",
@@ -5365,7 +5371,7 @@
               ],
               "type": "paragraph",
               "text": "Today 165 years ago on 10 May 1857 Indian Revolution of 1857 began. 165 years old picture of barrack... - Gujarat History | Rattibha",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d13-b317",
@@ -12674,7 +12680,7 @@
     "extractedParagraphs": 667,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 2,
+    "excludedInterfaceBlocks": 20,
     "questionGroups": 50,
     "mappedBlocks": 676,
     "spacingBlocks": 1

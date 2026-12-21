@@ -24274,7 +24274,7 @@
               ],
               "type": "paragraph",
               "text": "Genetics | The Partnership in Education",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1467",
@@ -24288,7 +24288,7 @@
               ],
               "type": "paragraph",
               "text": "thepartnershipineducation.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1468",
@@ -24963,7 +24963,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Nature vs Nurture in Education: What Teachers Need to Know"
+              "text": "Nature vs Nurture in Education: What Teachers Need to Know",
+              "studentFacing": false
             },
             {
               "id": "d2-b1504",
@@ -24977,7 +24978,7 @@
               ],
               "type": "paragraph",
               "text": "structural-learning.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1505",
@@ -25800,7 +25801,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Sutori"
+              "text": "Sutori",
+              "studentFacing": false
             },
             {
               "id": "d2-b1550",
@@ -25814,7 +25816,7 @@
               ],
               "type": "paragraph",
               "text": "sutori.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1551",
@@ -25993,7 +25995,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Developmental Behavior Genetics Lab"
+              "text": "Developmental Behavior Genetics Lab",
+              "studentFacing": false
             },
             {
               "id": "d2-b1561",
@@ -26007,7 +26010,7 @@
               ],
               "type": "paragraph",
               "text": "labs.la.utexas.edu",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1562",
@@ -26186,7 +26189,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Arthur Jensen"
+              "text": "Arthur Jensen",
+              "studentFacing": false
             },
             {
               "id": "d2-b1572",
@@ -26200,7 +26204,7 @@
               ],
               "type": "paragraph",
               "text": "splcenter.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1573",
@@ -26417,7 +26421,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Robert Plomin Receives Grawemeyer Award for Behavioral Genetics Research – Association for Psychological Science – APS"
+              "text": "Robert Plomin Receives Grawemeyer Award for Behavioral Genetics Research – Association for Psychological Science – APS",
+              "studentFacing": false
             },
             {
               "id": "d2-b1585",
@@ -26431,7 +26436,7 @@
               ],
               "type": "paragraph",
               "text": "psychologicalscience.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1586",
@@ -26966,7 +26971,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "PPT - Nature and Nurture in Psychology PowerPoint Presentation, free download - ID:458752"
+              "text": "PPT - Nature and Nurture in Psychology PowerPoint Presentation, free download - ID:458752",
+              "studentFacing": false
             },
             {
               "id": "d2-b1615",
@@ -26980,7 +26986,7 @@
               ],
               "type": "paragraph",
               "text": "slideserve.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d2-b1616",
@@ -30823,7 +30829,7 @@
     "extractedParagraphs": 1650,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 8,
+    "excludedInterfaceBlocks": 22,
     "questionGroups": 137,
     "mappedBlocks": 1454,
     "spacingBlocks": 257

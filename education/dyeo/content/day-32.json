@@ -25741,7 +25741,7 @@
               ],
               "type": "paragraph",
               "text": "Fashion + Duality. By Marcy Desroche | by CUNY Fashion Studies | CUNY Fashion | Medium",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d32-b1395",
@@ -25871,7 +25871,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Ontolojik güvenlik/güvensizlik • Momentum Sağlık"
+              "text": "Ontolojik güvenlik/güvensizlik • Momentum Sağlık",
+              "studentFacing": false
             },
             {
               "id": "d32-b1403",
@@ -26001,7 +26002,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Biografia di Zygmunt Bauman, vita e storia"
+              "text": "Biografia di Zygmunt Bauman, vita e storia",
+              "studentFacing": false
             },
             {
               "id": "d32-b1411",
@@ -26594,7 +26596,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Ogburn, William Fielding : Photographic Archive : The University of Chicago"
+              "text": "Ogburn, William Fielding : Photographic Archive : The University of Chicago",
+              "studentFacing": false
             },
             {
               "id": "d32-b1441",
@@ -29538,7 +29541,7 @@
     "extractedParagraphs": 1447,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 8,
+    "excludedInterfaceBlocks": 12,
     "questionGroups": 118,
     "mappedBlocks": 1437,
     "spacingBlocks": 73

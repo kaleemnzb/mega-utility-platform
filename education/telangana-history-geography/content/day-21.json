@@ -868,7 +868,7 @@
               ],
               "type": "paragraph",
               "text": "TRS Formation Day: నేటితో టీఆర్ఎస్‌కు 20 ఏళ్లు.. గమ్యాన్ని ముద్దాడిన టీఆర్ఎస్‌ | TRS Formation Day: Today is the 20th Anniversary of Telangana Rashtra Samithi (TRS)",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d21-b49",
@@ -1377,7 +1377,7 @@
               ],
               "type": "paragraph",
               "text": "TRS Formation Day: నేటితో టీఆర్ఎస్‌కు 20 ఏళ్లు.. గమ్యాన్ని ముద్దాడిన టీఆర్ఎస్‌ | TRS Formation Day: Today is the 20th Anniversary of Telangana Rashtra Samithi (TRS)",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d21-b78",
@@ -1391,7 +1391,7 @@
               ],
               "type": "paragraph",
               "text": "hmtvlive.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d21-b79",
@@ -1749,7 +1749,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana"
+              "text": "Telangana",
+              "studentFacing": false
             },
             {
               "id": "d21-b101",
@@ -2524,7 +2525,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Chief Minister of the Indian state of An"
+              "text": "Chief Minister of the Indian state of An",
+              "studentFacing": false
             },
             {
               "id": "d21-b149",
@@ -2537,7 +2539,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Opposition Congress party leader for the"
+              "text": "Opposition Congress party leader for the",
+              "studentFacing": false
             },
             {
               "id": "d21-b150",
@@ -2551,7 +2554,7 @@
               ],
               "type": "paragraph",
               "text": "Indian opposition leader and Congress pa",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d21-b151",
@@ -3253,7 +3256,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "FSM 2025"
+              "text": "FSM 2025",
+              "studentFacing": false
             },
             {
               "id": "d21-b195",
@@ -3971,7 +3975,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Indian Defence Minister Pranab Mukherjee"
+              "text": "Indian Defence Minister Pranab Mukherjee",
+              "studentFacing": false
             },
             {
               "id": "d21-b237",
@@ -5431,7 +5436,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Prof Jayashankar: Telangana’s Guiding Star in Struggle - Telangana Today"
+              "text": "Prof Jayashankar: Telangana’s Guiding Star in Struggle - Telangana Today",
+              "studentFacing": false
             },
             {
               "id": "d21-b324",
@@ -13423,7 +13429,7 @@
     "extractedParagraphs": 696,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 2,
+    "excludedInterfaceBlocks": 12,
     "questionGroups": 56,
     "mappedBlocks": 748,
     "spacingBlocks": 1

@@ -2548,7 +2548,7 @@
               ],
               "type": "paragraph",
               "text": "Facility Management Services in Hyderabad | PropSquare",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d29-b139",
@@ -2561,7 +2561,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Revanth’s Mega GHMC Sets Rolling With Merger of 51 Gram Panchayats"
+              "text": "Revanth’s Mega GHMC Sets Rolling With Merger of 51 Gram Panchayats",
+              "studentFacing": false
             },
             {
               "id": "d29-b140",
@@ -2575,7 +2576,7 @@
               ],
               "type": "paragraph",
               "text": "Metro Expansion is Impacting Property Values in Hyderabad",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d29-b141",
@@ -3038,7 +3039,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "HITEC City - New Real Estate Investment Hub in Hyderabad"
+              "text": "HITEC City - New Real Estate Investment Hub in Hyderabad",
+              "studentFacing": false
             },
             {
               "id": "d29-b167",
@@ -3051,7 +3053,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Revanth’s Mega GHMC Sets Rolling With Merger of 51 Gram Panchayats"
+              "text": "Revanth’s Mega GHMC Sets Rolling With Merger of 51 Gram Panchayats",
+              "studentFacing": false
             },
             {
               "id": "d29-b168",
@@ -3065,7 +3068,7 @@
               ],
               "type": "paragraph",
               "text": "Via the largest Metro station in the country - Eight important facts about the Hyderabad Metro | The Economic Times",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d29-b169",
@@ -3763,7 +3766,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Kawal Tiger Reserve Jungle safari resumes; charges revised upward – Hyderabad Mail"
+              "text": "Kawal Tiger Reserve Jungle safari resumes; charges revised upward – Hyderabad Mail",
+              "studentFacing": false
             },
             {
               "id": "d29-b200",
@@ -3802,7 +3806,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Tigers spotted frequently at Amrabad Tiger Reserve safari – Hyderabad Mail"
+              "text": "Tigers spotted frequently at Amrabad Tiger Reserve safari – Hyderabad Mail",
+              "studentFacing": false
             },
             {
               "id": "d29-b203",
@@ -3842,7 +3847,7 @@
               ],
               "type": "paragraph",
               "text": "Ananthagiri Hills | LBB",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d29-b206",
@@ -3881,7 +3886,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Weathering 40 floods, Godavari Bridge in Bhadrachalam completes 60 years"
+              "text": "Weathering 40 floods, Godavari Bridge in Bhadrachalam completes 60 years",
+              "studentFacing": false
             },
             {
               "id": "d29-b209",
@@ -3920,7 +3926,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Alampur - Places to Visit, Activities & Travel Tips"
+              "text": "Alampur - Places to Visit, Activities & Travel Tips",
+              "studentFacing": false
             },
             {
               "id": "d29-b212",
@@ -12646,7 +12653,7 @@
     "extractedParagraphs": 594,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 12,
     "questionGroups": 60,
     "mappedBlocks": 651,
     "spacingBlocks": 1

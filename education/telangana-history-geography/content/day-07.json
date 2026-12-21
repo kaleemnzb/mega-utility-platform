@@ -1232,7 +1232,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Carved figure, Temple complex, Warangal fort, Warangal, Telangana, India"
+              "text": "Carved figure, Temple complex, Warangal fort, Warangal, Telangana, India",
+              "studentFacing": false
             },
             {
               "id": "d7-b73",
@@ -1245,7 +1246,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "The Kakatiya Trail: Unearthing Telangana's Ancient Dynasty"
+              "text": "The Kakatiya Trail: Unearthing Telangana's Ancient Dynasty",
+              "studentFacing": false
             },
             {
               "id": "d7-b74",
@@ -1259,7 +1261,7 @@
               ],
               "type": "paragraph",
               "text": "File:A torana, gate to sacred precinct, Warangal Fort Park and Museum, Telangana, India - 7.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b75",
@@ -1696,7 +1698,7 @@
               ],
               "type": "paragraph",
               "text": "File:Kakatiya Kala Toranam also called Warangal Gate at Warangal Fort Telangana.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b100",
@@ -1710,7 +1712,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b101",
@@ -2514,7 +2516,7 @@
               ],
               "type": "paragraph",
               "text": "File:Historic Ramappa Lake-11.JPG - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b148",
@@ -2527,7 +2529,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Pakhal Lake – (Accommodation, History, Images, Resort, Distance)"
+              "text": "Pakhal Lake – (Accommodation, History, Images, Resort, Distance)",
+              "studentFacing": false
             },
             {
               "id": "d7-b149",
@@ -2541,7 +2544,7 @@
               ],
               "type": "paragraph",
               "text": "Tanks revived under Mission Kakatiya remain sturdy in floods - Mission Telangana",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b150",
@@ -2825,7 +2828,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "mindtrip"
+              "text": "mindtrip",
+              "studentFacing": false
             },
             {
               "id": "d7-b166",
@@ -2839,7 +2843,7 @@
               ],
               "type": "paragraph",
               "text": "mindtrip.ai",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b167",
@@ -3563,7 +3567,7 @@
               ],
               "type": "paragraph",
               "text": "UPSC Prelims 2017 | History: Which one of the following was a very important seaport in the Kakatiya kingdom?",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b208",
@@ -3577,7 +3581,7 @@
               ],
               "type": "paragraph",
               "text": "dalvoy.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b209",
@@ -4574,7 +4578,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Meet India’s first female superhero – Rani Rudrama Devi"
+              "text": "Meet India’s first female superhero – Rani Rudrama Devi",
+              "studentFacing": false
             },
             {
               "id": "d7-b268",
@@ -4588,7 +4593,7 @@
               ],
               "type": "paragraph",
               "text": "newsgram.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b269",
@@ -5064,7 +5069,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Inscription of Manmagandagopala found in Nellore"
+              "text": "Inscription of Manmagandagopala found in Nellore",
+              "studentFacing": false
             },
             {
               "id": "d7-b297",
@@ -5078,7 +5084,7 @@
               ],
               "type": "paragraph",
               "text": "deccanchronicle.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b298",
@@ -6119,7 +6125,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Proud Moment for India Ramappa Temple and Dholavira Site Become a UNESCO World Heritage Site - Tripoto"
+              "text": "Proud Moment for India Ramappa Temple and Dholavira Site Become a UNESCO World Heritage Site - Tripoto",
+              "studentFacing": false
             },
             {
               "id": "d7-b354",
@@ -6132,7 +6139,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Ramappa Temple: Legacy of the Kakatiyas"
+              "text": "Ramappa Temple: Legacy of the Kakatiyas",
+              "studentFacing": false
             },
             {
               "id": "d7-b355",
@@ -6146,7 +6154,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana Tourism",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b356",
@@ -14225,7 +14233,7 @@
               ],
               "type": "paragraph",
               "text": "Telugu Lessa | The City & The City",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d7-b843",
@@ -16464,7 +16472,7 @@
     "extractedParagraphs": 900,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 21,
     "questionGroups": 52,
     "mappedBlocks": 914,
     "spacingBlocks": 1

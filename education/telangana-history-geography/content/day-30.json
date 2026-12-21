@@ -495,7 +495,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "What will you be asked during first phase of Census 2027? See full list of questions| India News"
+              "text": "What will you be asked during first phase of Census 2027? See full list of questions| India News",
+              "studentFacing": false
             },
             {
               "id": "d30-b27",
@@ -509,7 +510,7 @@
               ],
               "type": "paragraph",
               "text": "hindustantimes.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b28",
@@ -803,7 +804,7 @@
               ],
               "type": "paragraph",
               "text": "File:Telangana-map-eng-svg.svg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b43",
@@ -817,7 +818,7 @@
               ],
               "type": "paragraph",
               "text": "commons.wikimedia.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b44",
@@ -1861,7 +1862,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "When newly-wed women meet snake god: Telangana tribal man captures Nagoba Jatara fest"
+              "text": "When newly-wed women meet snake god: Telangana tribal man captures Nagoba Jatara fest",
+              "studentFacing": false
             },
             {
               "id": "d30-b105",
@@ -1875,7 +1877,7 @@
               ],
               "type": "paragraph",
               "text": "thenewsminute.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b106",
@@ -2187,7 +2189,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Districts in Telangana - OpenStreetMap Wiki"
+              "text": "Districts in Telangana - OpenStreetMap Wiki",
+              "studentFacing": false
             },
             {
               "id": "d30-b121",
@@ -2201,7 +2204,7 @@
               ],
               "type": "paragraph",
               "text": "wiki.openstreetmap.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b122",
@@ -2719,7 +2722,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "A Journey to Document the Life and Dance of Telangana's Gonds"
+              "text": "A Journey to Document the Life and Dance of Telangana's Gonds",
+              "studentFacing": false
             },
             {
               "id": "d30-b151",
@@ -2733,7 +2737,7 @@
               ],
               "type": "paragraph",
               "text": "thebetterindia.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b152",
@@ -3195,7 +3199,7 @@
               ],
               "type": "paragraph",
               "text": "Sammakka Sarakka Jatara The Tribal Fair Of Telangana | Outlook Traveller",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b179",
@@ -3209,7 +3213,7 @@
               ],
               "type": "paragraph",
               "text": "outlooktraveller.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b180",
@@ -3646,7 +3650,7 @@
               ],
               "type": "paragraph",
               "text": "బంజారాల ఎస్టీ గుర్తింపునకు 50 ఏళ్లు | Banjara Community Completes 50 Years of ST Recognition Golden Jubilee Celebrations Planned in Telangana",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b206",
@@ -3660,7 +3664,7 @@
               ],
               "type": "paragraph",
               "text": "andhrajyothy.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b207",
@@ -4140,7 +4144,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "An Open Letter from the Chenchu tribe of Amrabad tiger Reserve - Survival International"
+              "text": "An Open Letter from the Chenchu tribe of Amrabad tiger Reserve - Survival International",
+              "studentFacing": false
             },
             {
               "id": "d30-b235",
@@ -4154,7 +4159,7 @@
               ],
               "type": "paragraph",
               "text": "survivalinternational.org",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b236",
@@ -4590,7 +4595,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Adilabad :: Kolam tribe women – Travelogues"
+              "text": "Adilabad :: Kolam tribe women – Travelogues",
+              "studentFacing": false
             },
             {
               "id": "d30-b262",
@@ -4604,7 +4610,7 @@
               ],
               "type": "paragraph",
               "text": "floatstheboat.wordpress.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b263",
@@ -4957,7 +4963,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Naikpod Masks Tradition Revived by New Generation"
+              "text": "Naikpod Masks Tradition Revived by New Generation",
+              "studentFacing": false
             },
             {
               "id": "d30-b284",
@@ -4971,7 +4978,7 @@
               ],
               "type": "paragraph",
               "text": "deccanchronicle.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b285",
@@ -5331,7 +5338,7 @@
               ],
               "type": "paragraph",
               "text": "Adilabad District Toti Tribe People Tattoo Tradition full details In Telugu | Adilabad News: చుక్క బొట్టు వేస్తే గాని అక్కడి అమ్మాయిలకు పెళ్లి జరగదు, తరతరాలుగా అదే సాంప్రదాయం",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b306",
@@ -5345,7 +5352,7 @@
               ],
               "type": "paragraph",
               "text": "telugu.abplive.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b307",
@@ -5571,7 +5578,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Ground report: Polavaram will submerge this AP hamlet, but residents refuse to leave"
+              "text": "Ground report: Polavaram will submerge this AP hamlet, but residents refuse to leave",
+              "studentFacing": false
             },
             {
               "id": "d30-b321",
@@ -5585,7 +5593,7 @@
               ],
               "type": "paragraph",
               "text": "thenewsminute.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b322",
@@ -7202,7 +7210,7 @@
               ],
               "type": "paragraph",
               "text": "x.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b410",
@@ -7817,7 +7825,7 @@
               ],
               "type": "paragraph",
               "text": "Mega tribal festival begins at Medaram | Mega tribal festival begins at Medaram",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b444",
@@ -7831,7 +7839,7 @@
               ],
               "type": "paragraph",
               "text": "deccanchronicle.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b445",
@@ -7967,7 +7975,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Nag Panchami 2025 — Unique Snake Festivals In India That Are Just As Fascinating"
+              "text": "Nag Panchami 2025 — Unique Snake Festivals In India That Are Just As Fascinating",
+              "studentFacing": false
             },
             {
               "id": "d30-b453",
@@ -7981,7 +7990,7 @@
               ],
               "type": "paragraph",
               "text": "news.abplive.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b454",
@@ -8330,7 +8339,7 @@
               ],
               "type": "paragraph",
               "text": "x.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b475",
@@ -11422,7 +11431,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Age Pyramid: Understanding Population Demographics"
+              "text": "Age Pyramid: Understanding Population Demographics",
+              "studentFacing": false
             },
             {
               "id": "d30-b649",
@@ -11436,7 +11446,7 @@
               ],
               "type": "paragraph",
               "text": "skywork.ai",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d30-b650",
@@ -20532,7 +20542,7 @@
     "extractedParagraphs": 1033,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 3,
+    "excludedInterfaceBlocks": 35,
     "questionGroups": 60,
     "mappedBlocks": 1094,
     "spacingBlocks": 1

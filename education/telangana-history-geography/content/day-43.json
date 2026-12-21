@@ -3154,7 +3154,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Tanks revived under Mission Kakatiya remain sturdy in floods - Mission Telangana"
+              "text": "Tanks revived under Mission Kakatiya remain sturdy in floods - Mission Telangana",
+              "studentFacing": false
             },
             {
               "id": "d43-b173",
@@ -3168,7 +3169,7 @@
               ],
               "type": "paragraph",
               "text": "The road to water neutrality: A race we can win | Novartis India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b174",
@@ -3182,7 +3183,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana Govt’s ‘Mission Kakatiya’ to Get Funding Boost",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b175",
@@ -3623,7 +3624,7 @@
               ],
               "type": "paragraph",
               "text": "Hyderabad Tech Hub: Complete Guide to India's Emerging Technology Capital | Innoworks Software Solutions",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b200",
@@ -3637,7 +3638,7 @@
               ],
               "type": "paragraph",
               "text": "Life Sciences R&D Spaces in Hyderabad India | Genome Valley",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b201",
@@ -3651,7 +3652,7 @@
               ],
               "type": "paragraph",
               "text": "About Neuland Laboratories Ltd. | CPHI Online",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b202",
@@ -4726,7 +4727,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Hussain Sagar Lake, The Heart Of Hyderabad. - Tripoto"
+              "text": "Hussain Sagar Lake, The Heart Of Hyderabad. - Tripoto",
+              "studentFacing": false
             },
             {
               "id": "d43-b264",
@@ -4740,7 +4742,7 @@
               ],
               "type": "paragraph",
               "text": "tripoto.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b265",
@@ -6360,7 +6362,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana Rajiv Aarogyasri Scheme | Govt Schemes India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b352",
@@ -6374,7 +6376,7 @@
               ],
               "type": "paragraph",
               "text": "govtschemes.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b353",
@@ -7129,7 +7131,7 @@
               ],
               "type": "paragraph",
               "text": "DAY NRLM Scheme: డ్వాక్రా మహిళలకు బంపర్ ఆఫర్.. పూచీకత్తు లేకుండా రూ. 10 లక్షల లోన్.. వడ్డీ రాయితీ కూడా! | How to Get Rs 10 Lakh Loan Without Collateral Under DAY NRLM Scheme for Dwacra Women",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b396",
@@ -7143,7 +7145,7 @@
               ],
               "type": "paragraph",
               "text": "telugu.abplive.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b397",
@@ -7751,7 +7753,7 @@
               ],
               "type": "paragraph",
               "text": "మహిళలకు ఉచిత బస్సు ప్రయాణంలో ఇక ఇది తప్పనిసరి, తాజా నిర్ణయం..!! | RTC officials clarifies over identity cards changes in Free bus scheme - Telugu Oneindia",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b434",
@@ -7765,7 +7767,7 @@
               ],
               "type": "paragraph",
               "text": "telugu.oneindia.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b435",
@@ -7949,7 +7951,7 @@
               ],
               "type": "paragraph",
               "text": "కూసుమంచిలో ‘ఇందిరమ్మ’ నమూనా ఇల్లు | Telangana construction of indirammas model house in kusumanchi completed | Sakshi",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b446",
@@ -7963,7 +7965,7 @@
               ],
               "type": "paragraph",
               "text": "sakshi.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d43-b447",
@@ -18107,7 +18109,7 @@
     "extractedParagraphs": 889,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 17,
     "questionGroups": 56,
     "mappedBlocks": 952,
     "spacingBlocks": 0

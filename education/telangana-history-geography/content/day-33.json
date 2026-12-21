@@ -2164,7 +2164,7 @@
               ],
               "type": "paragraph",
               "text": "Palm Leaf | c u r i o",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b121",
@@ -2268,7 +2268,7 @@
               ],
               "type": "paragraph",
               "text": "City of Books: Hyderabad’s Heritage of Urdu Libraries | Sahapedia",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b127",
@@ -2371,7 +2371,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "How can Dakhni reinstate its linguistic identity?"
+              "text": "How can Dakhni reinstate its linguistic identity?",
+              "studentFacing": false
             },
             {
               "id": "d33-b133",
@@ -2475,7 +2476,7 @@
               ],
               "type": "paragraph",
               "text": "Free Gondi painting training for tribal youth | Free Gondi painting training for tribal youth",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b139",
@@ -4961,7 +4962,7 @@
               ],
               "type": "paragraph",
               "text": "Jonna Rotte, Vanasthalipuram, Hyderabad | Zomato",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b279",
@@ -4974,7 +4975,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Sakinalu (Plain) – Flavours of Telugu"
+              "text": "Sakinalu (Plain) – Flavours of Telugu",
+              "studentFacing": false
             },
             {
               "id": "d33-b280",
@@ -4988,7 +4990,7 @@
               ],
               "type": "paragraph",
               "text": "5 Must-Try Traditional Dishes Of Telangana Cuisine | Herzindagi",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b281",
@@ -5234,7 +5236,7 @@
               ],
               "type": "paragraph",
               "text": "Charminar Biryani House | Authentic Hyderabadi Biryani in Karimnagar",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b293",
@@ -5248,7 +5250,7 @@
               ],
               "type": "paragraph",
               "text": "Indian Recipes | ProperMasala",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b294",
@@ -5262,7 +5264,7 @@
               ],
               "type": "paragraph",
               "text": "4 Hyderabadi Dishes That Everyone Must Try",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b295",
@@ -5535,7 +5537,7 @@
               ],
               "type": "paragraph",
               "text": "File:Traditional attire of Banjara(Lambadi) community in Rangareddy, Telangana district.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b310",
@@ -5549,7 +5551,7 @@
               ],
               "type": "paragraph",
               "text": "10 Khada dupatta ideas | khada dupatta, indian wedding outfits, pakistani bridal dresses",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b311",
@@ -5563,7 +5565,7 @@
               ],
               "type": "paragraph",
               "text": "Traditional Hyderabadi Sherwani for Groom 2026 | Kaadambini",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b312",
@@ -5949,7 +5951,7 @@
               ],
               "type": "paragraph",
               "text": "బంజారాల ఎస్టీ గుర్తింపునకు 50 ఏళ్లు | Banjara Community Completes 50 Years of ST Recognition Golden Jubilee Celebrations Planned in Telangana",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b334",
@@ -5963,7 +5965,7 @@
               ],
               "type": "paragraph",
               "text": "andhrajyothy.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b335",
@@ -6465,7 +6467,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Bathukamma gaiety in Hyderabad from today"
+              "text": "Bathukamma gaiety in Hyderabad from today",
+              "studentFacing": false
             },
             {
               "id": "d33-b363",
@@ -6505,7 +6508,7 @@
               ],
               "type": "paragraph",
               "text": "Events & Festivals in India | A Ministry of Tourism Initiative",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b366",
@@ -6545,7 +6548,7 @@
               ],
               "type": "paragraph",
               "text": "File:Dappu performance in Janapada Jathara (2019) 04.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b369",
@@ -6585,7 +6588,7 @@
               ],
               "type": "paragraph",
               "text": "File:Burrakatha performance in Janapada Jathara (2019) 01.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b372",
@@ -7324,7 +7327,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Telangana Tourism"
+              "text": "Telangana Tourism",
+              "studentFacing": false
             },
             {
               "id": "d33-b413",
@@ -7337,7 +7341,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "How a Telangana family is preserving & modernising ancient Cheriyal painting"
+              "text": "How a Telangana family is preserving & modernising ancient Cheriyal painting",
+              "studentFacing": false
             },
             {
               "id": "d33-b414",
@@ -7351,7 +7356,7 @@
               ],
               "type": "paragraph",
               "text": "Stunning Peacock silver filigree of karimnagar– Gi Heritage",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d33-b415",
@@ -16863,7 +16868,7 @@
     "extractedParagraphs": 884,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 0,
+    "excludedInterfaceBlocks": 22,
     "questionGroups": 60,
     "mappedBlocks": 901,
     "spacingBlocks": 1

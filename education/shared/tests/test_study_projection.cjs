@@ -123,6 +123,15 @@ for(const folder of ["dyeo","telangana-history-geography"]){
    assert(!projection.tabs["mcq-practice"].includes("d43-b1144"));
    assert(!projection.tabs["mcq-practice"].includes("d43-b1180"));
   }
+  if(folder==="telangana-history-geography"&&day===19){
+   for(const id of ["d19-b30","d19-b31"]){
+    assert.equal(byId.get(id).studentFacing,false,"Image-search remnant must stay hidden");
+    assert(!Object.values(projection.tabs).flat().includes(id),"Hidden remnant leaked into study tabs");
+   }
+   for(const id of ["d19-b29","d19-b32","d19-b33"]){
+    assert(projection.tabs["master-notes"].includes(id),"Genuine Jai Andhra Movement material lost: "+id);
+   }
+  }
   if(folder==="telangana-history-geography"&&day===1){
    assert(projection.tabs["revision-points"].includes("d1-b965"),"Telangana master revision must not inherit MCQ scope");
    assert(!projection.tabs["mcq-practice"].includes("d1-b965"));

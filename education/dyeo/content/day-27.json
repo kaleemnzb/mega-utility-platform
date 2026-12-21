@@ -22154,7 +22154,7 @@
               ],
               "type": "paragraph",
               "text": "babasaheb ambedkar News : Read Latest News on babasaheb ambedkar , Photos, Live Interviews and Videos Online",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d27-b1196",
@@ -22724,7 +22724,8 @@
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "▷ La teoría educativa de John Dewey: una guía completa ★ Teoría Online"
+              "text": "▷ La teoría educativa de John Dewey: una guía completa ★ Teoría Online",
+              "studentFacing": false
             },
             {
               "id": "d27-b1222",
@@ -23564,7 +23565,7 @@
               ],
               "type": "paragraph",
               "text": "Educación y Calidad | por Paulo Freire | Bloghemia",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d27-b1268",
@@ -26912,7 +26913,7 @@
     "extractedParagraphs": 1293,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 10,
+    "excludedInterfaceBlocks": 13,
     "questionGroups": 84,
     "mappedBlocks": 1238,
     "spacingBlocks": 108

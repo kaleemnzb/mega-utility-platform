@@ -55,6 +55,65 @@ class StudioTests(unittest.TestCase):
         schedule.add_table(1, 1).cell(0, 0).text = "Private detail"
         schedule.save(self.schedule)
 
+    def test_image_result_metadata_and_citation_protection(self):
+        from docx.opc.constants import RELATIONSHIP_TYPE as RT
+        from docx.oxml.ns import qn
+        doc = Document()
+        doc.add_heading("Main notes", 1)
+        doc.add_paragraph("Jai Andhra Movement")
+        def hyperlink(p, title, target):
+            rel_id = doc.part.relate_to(target, RT.HYPERLINK, is_external=True)
+            node = OxmlElement("w:hyperlink")
+            node.set(qn("r:id"), rel_id)
+            run = OxmlElement("w:r")
+            text = OxmlElement("w:t")
+            text.text = title
+            run.append(text)
+            node.append(run)
+            p._p.append(node)
+        thumbnail = "https://images.openai.com/static-rsc-4/example?purpose=inline"
+        hyperlink(doc.add_paragraph(), "Unrelated cinema article | Example media", thumbnail)
+        hyperlink(doc.add_paragraph(), "example.com", "https://example.com/article")
+        hyperlink(doc.add_paragraph(), "Another gallery thumbnail", thumbnail)
+        doc.add_heading("Meaning and background", 2)
+        doc.add_paragraph("The movement was a political agitation.")
+        hyperlink(doc.add_paragraph(), "Original research article | Journal", "https://journal.example.org/article")
+        hyperlink(doc.add_paragraph(), "journal.example.org", "https://journal.example.org/article")
+        p = doc.add_paragraph("Educational material with a linked ")
+        hyperlink(p, "illustration", thumbnail)
+        hyperlink(doc.add_paragraph(), "Unverified lookalike", "https://images.openai.com.example.org/static-rsc-4/example?purpose=inline")
+        hyperlink(doc.add_paragraph(), "example.org", "https://example.org/article")
+        doc.add_heading("Practice questions", 1)
+        doc.add_paragraph("Q1. Choose the correct answer.")
+        hyperlink(doc.add_paragraph(), "A. A relevant choice", thumbnail)
+        doc.add_paragraph("B. Another choice")
+        doc.add_paragraph("Correct answer: A")
+        doc.save(self.day)
+        from copy import deepcopy
+        from gyangem_education.day_v2 import render_day
+        data, errors, warnings = extract(self.day.read_bytes(), 1, self.config)
+        self.assertFalse(errors)
+        items = {b.get("text",""): b for b in blocks(data)}
+        for value in ("Unrelated cinema article | Example media", "example.com", "Another gallery thumbnail"):
+            self.assertIs(items[value]["studentFacing"], False)
+            self.assertIn("reviewGroup", items[value])
+        for value in ("Jai Andhra Movement", "Meaning and background", "The movement was a political agitation.",
+                      "Original research article | Journal", "journal.example.org",
+                      "Educational material with a linked illustration", "Unverified lookalike", "example.org",
+                      "A. A relevant choice"):
+            self.assertIsNot(items[value].get("studentFacing"), False, value)
+        self.assertTrue(any("verified inline image-search result" in w for w in warnings))
+        config = deepcopy(self.config)
+        config["publicationStatus"] = "active"
+        config["navigation"].update(dayCount=1, publishedDays=[1])
+        data["source"]["contentStatus"] = "source-complete"
+        preview = render_day(data, config)
+        self.assertNotIn("Unrelated cinema article", preview)
+        self.assertIn("Original research article", preview)
+        for value in ("Unrelated cinema article | Example media", "example.com", "Another gallery thumbnail"):
+            items[value]["studentFacing"] = True
+        self.assertIn("Unrelated cinema article", render_day(data, config))
+
     def checkbox_document(self, *, prop="", extra="", guid="5512D116", reltype="control"):
         doc = Document(self.day)
         xml = (f'<ax:ocx xmlns:ax="http://schemas.microsoft.com/office/2006/activeX" '

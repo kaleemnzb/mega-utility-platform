@@ -1522,7 +1522,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Social Movements in Hyderabad Deccan"
+              "text": "Social Movements in Hyderabad Deccan",
+              "studentFacing": false
             },
             {
               "id": "d14-b88",
@@ -1536,7 +1537,7 @@
               ],
               "type": "paragraph",
               "text": "untold.town",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b89",
@@ -2420,7 +2421,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "How Not to Write a Dalit Memoir - The Wire"
+              "text": "How Not to Write a Dalit Memoir - The Wire",
+              "studentFacing": false
             },
             {
               "id": "d14-b141",
@@ -2434,7 +2436,7 @@
               ],
               "type": "paragraph",
               "text": "m.thewire.in",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b142",
@@ -2836,7 +2838,7 @@
               ],
               "type": "paragraph",
               "text": "For the Ruthless Abolition of the Caste System - MR Online",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b165",
@@ -2850,7 +2852,7 @@
               ],
               "type": "paragraph",
               "text": "How Not to Write a Dalit Memoir - The Wire",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b166",
@@ -4133,7 +4135,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Tributes Paid to Chakali Ilamma on Her Birth Anniversary"
+              "text": "Tributes Paid to Chakali Ilamma on Her Birth Anniversary",
+              "studentFacing": false
             },
             {
               "id": "d14-b243",
@@ -4445,7 +4448,7 @@
               ],
               "type": "paragraph",
               "text": "Doddi Komaraiah తెలంగాణ వేగు చుక్క | Telangana Martyrdom Doddi Komaraiah death anniversary | Sakshi",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b264",
@@ -4794,7 +4797,7 @@
               ],
               "type": "paragraph",
               "text": "PS Photos | Sundarayya Vignana Kendram",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b286",
@@ -4879,7 +4882,7 @@
               ],
               "type": "paragraph",
               "text": "The #RazakarMovie ending credits features many of those who fought against the Nizam and Razakars. O... - Lone Wolf Ratnakar | Rattibha",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b291",
@@ -4963,7 +4966,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Remembering Telangana’s Ravi Narayan Reddy, the 1st to enter India’s Parliament"
+              "text": "Remembering Telangana’s Ravi Narayan Reddy, the 1st to enter India’s Parliament",
+              "studentFacing": false
             },
             {
               "id": "d14-b296",
@@ -5048,7 +5052,7 @@
               ],
               "type": "paragraph",
               "text": "Telangana Armed Struggle And The Path Of Indian Revolution: Buy Telangana Armed Struggle And The Path Of Indian Revolution by Comrade Devulapalli Venkateshwara Rao at Low Price in India | Flipkart.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b301",
@@ -5114,7 +5118,7 @@
               ],
               "type": "paragraph",
               "text": "Makhdoom Mohiuddin Shayari Collection | Poetistic",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d14-b305",
@@ -6171,7 +6175,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Gloria Steinem: An American Feminist In India"
+              "text": "Gloria Steinem: An American Feminist In India",
+              "studentFacing": false
             },
             {
               "id": "d14-b367",
@@ -15305,7 +15310,7 @@
     "extractedParagraphs": 849,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 2,
+    "excludedInterfaceBlocks": 16,
     "questionGroups": 30,
     "mappedBlocks": 862,
     "spacingBlocks": 1

@@ -430,7 +430,7 @@
               ],
               "type": "paragraph",
               "text": "File:Hyderabad district map 1951.svg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b25",
@@ -444,7 +444,7 @@
               ],
               "type": "paragraph",
               "text": "File:First cabinet of Hyderabad State with the Nizam of Hyderabad, Mir Osman Ali Khan.jpg - Wikimedia Commons",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b26",
@@ -458,7 +458,7 @@
               ],
               "type": "paragraph",
               "text": "Indian annexation of Hyderabad - September 13, 1948 | Important Events on September 13th in History - CalendarZ",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b27",
@@ -1014,7 +1014,7 @@
               ],
               "type": "paragraph",
               "text": "Liberation of Hyderabad Samsthan | Leaders of The Movement",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b59",
@@ -1959,7 +1959,7 @@
               ],
               "type": "paragraph",
               "text": "Mulki movement: సిటీ కాలేజ్‌ ఘటనలు.. Group-1 ప్రత్యేకం | The first phase of the Mulki movement was the City College incident ms spl",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b114",
@@ -1973,7 +1973,7 @@
               ],
               "type": "paragraph",
               "text": "Liberation of Hyderabad Samsthan | Nationalist Movement",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b115",
@@ -2212,7 +2212,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "100 yrs of City College: Once prestigious, now forgotten"
+              "text": "100 yrs of City College: Once prestigious, now forgotten",
+              "studentFacing": false
             },
             {
               "id": "d16-b127",
@@ -2226,7 +2227,7 @@
               ],
               "type": "paragraph",
               "text": "newindianexpress.com",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b128",
@@ -2413,7 +2414,7 @@
               ],
               "type": "paragraph",
               "text": "The Judiciary I Served eBook by P. Jaganmohan Reddy - EPUB | Rakuten Kobo India",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b140",
@@ -2988,7 +2989,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Daily limit exceeded"
+              "text": "Daily limit exceeded",
+              "studentFacing": false
             },
             {
               "id": "d16-b174",
@@ -3002,7 +3004,7 @@
               ],
               "type": "paragraph",
               "text": "ebay.co.uk",
-              "studentFacing": true
+              "studentFacing": false
             },
             {
               "id": "d16-b175",
@@ -3662,7 +3664,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "sep 1, 1955 - Fazal Ali Commission / SRC Commission submits report Sep, 1955 (Timeline)"
+              "text": "sep 1, 1955 - Fazal Ali Commission / SRC Commission submits report Sep, 1955 (Timeline)",
+              "studentFacing": false
             },
             {
               "id": "d16-b213",
@@ -14197,7 +14200,7 @@
     "extractedParagraphs": 786,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 1,
+    "excludedInterfaceBlocks": 13,
     "questionGroups": 54,
     "mappedBlocks": 797,
     "spacingBlocks": 1
