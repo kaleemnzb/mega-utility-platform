@@ -486,7 +486,7 @@ def tabular(blocks, counts, warnings):
 
 QUIZ_CONTROL = r"(?:(?:submit|reveal) all (?:[1-9]\d{0,3} )?answers|reset practice test)"
 UI = re.compile(rf"(?i)(?:{QUIZ_CONTROL}(?:\s*(?:[|•]\s*)?{QUIZ_CONTROL})*|bot verification|skip to (?:main )?content|open in new tab|copy link|"
-                r"retake (?:test|quiz)|submit quiz|your (?:self-assessment|quiz) score|"
+                r"(?:retake|retry) (?:test|quiz)|submit (?:quiz|answers)|your (?:self-assessment|quiz) score|"
                 r"\d+\s*/\s*\d+\s+answered|search by image|view more images|open image in new tab|visit site|related images|copy image address|show more results|view all images|open link in new tab|back to results|next question|submit answer|try again|quiz completed)")
 REMNANT = re.compile(r"(?i)^file:.*\.(?:svg|png|jpe?g)|\b(?:stock (?:photo|image)|videos? .*download|"
                       r"image results|images may be subject to copyright|stock photos?|getty images|shutterstock|wikimedia commons|on X$)|^\d+$|^[\w.-]+\.(?:com|org|io|in|net)(?:\+\d+)?$")
@@ -740,6 +740,70 @@ def has_choice_sequence(candidates):
     return False
 
 
+ASSESSMENT_CUE = re.compile(r"(?i)^(?:\d+[.)]\s*)?(?:(?:day \d+\s*[–—:-]\s*|final day \d+\s+)?(?:final (?:examination )?)?self[- ]assessment|test your understanding|(?:quick |day \d+ )?knowledge (?:test|check))$")
+ASSESSMENT_FEEDBACK = re.compile(r"(?i)^(?:correct!?|incorrect!?|(?:score:\s*)?\d+\s*/\s*\d+(?:\s+(?:correct|answered))?)$")
+CORRECT_CHOICE = re.compile(r"(?i)^correct\s*[–—:-]\s*(\S.*)$")
+
+
+def unlabelled_assessment_options(blocks, headings, structural):
+    """Infer labels only in an explicit quiz run with repeated compact choices.
+
+    Do not guess answers from bare feedback, infer a fourth option, or treat
+    ordinary explanation paragraphs as choices. Keep original text untouched.
+    """
+    visible = [(i, b) for i, b in enumerate(blocks)
+               if b["type"] != "sourceSpacing" and b.get("studentFacing") is not False]
+    def text(pos):
+        return visible[pos][1].get("text", "").strip() if pos < len(visible) else ""
+    def prompt(value):
+        return bool(value.endswith("?") and (QUESTION.match(value) or NUMBER.match(value)))
+    def choice(pos):
+        i, b = visible[pos]
+        value = text(pos)
+        return (i not in structural and b["type"] in {"paragraph", "heading"}
+                and 0 < len(value) <= 80 and len(value.split()) <= 8
+                and not (prompt(value) or ANSWER.match(value) or EXPLANATION.match(value)
+                         or CORRECT_CHOICE.match(value) or ASSESSMENT_FEEDBACK.fullmatch(value)
+                         or UI.fullmatch(value) or ASSESSMENT_CUE.fullmatch(value)
+                         or VERDICT.match(value) or re.search(r"[!?。！？।\n:;]", value)
+                         or value.endswith(".") or re.match(r"(?i)^\s*\(?[A-H][.)]\s+", value)
+                         and not INITIALS.match(value)))
+    found = {}
+    for pos in range(len(visible)):
+        if not ASSESSMENT_CUE.fullmatch(text(pos)):
+            continue
+        # Only nearby numbered question runs, never a later chapter.
+        start = next((j for j in range(pos+1, min(pos+9, len(visible)))
+                      if prompt(text(j))), None)
+        if start is None or any(visible[j][0] in structural for j in range(pos+1, start)):
+            continue
+        run = []
+        j = start
+        while j < len(visible) and prompt(text(j)):
+            k = j+1
+            while k < len(visible) and k-j <= 4 and choice(k):
+                k += 1
+            if k-j not in (4, 5):
+                break
+            end = text(k)
+            if not (prompt(end) or ASSESSMENT_FEEDBACK.fullmatch(end)
+                    or CORRECT_CHOICE.match(end) or UI.fullmatch(end)):
+                break
+            candidates = [visible[a][0] for a in range(j+1, k)]
+            if len({text(a).casefold() for a in range(j+1, k)}) != len(candidates):
+                break
+            run.append((visible[j][0], candidates))
+            if not prompt(end):
+                k += 1
+            j = k
+        # Two adjacent prompts of the same arity provide structural evidence.
+        # A solitary question without explicit labels remains review-only.
+        if len(run) >= 2 and len({len(options) for _, options in run}) == 1:
+            for anchor, options in run:
+                found[anchor] = options
+    return found
+
+
 def group_question(items, tab, tabs, warnings, assessment):
     if not items:
         return
@@ -766,6 +830,20 @@ def group_question(items, tab, tabs, warnings, assessment):
                         or (REMNANT.search(text) and not text.isdigit())):
             warnings.add(f"{waiting}: empty answer label")
             waiting = None
+        if b.get("optionLabel") and not answer:
+            b["readingRole"] = "option"
+            options.add(b["optionLabel"].lower())
+            continue
+        feedback = CORRECT_CHOICE.match(text) if assessment and options else None
+        if feedback:
+            matches = [x for x in items[1:] if x.get("optionLabel")
+                       and x.get("text", "").strip().casefold() == feedback[1].strip().casefold()]
+            if len(matches) == 1:
+                b["readingRole"] = "answer"
+                b["answerLabel"] = matches[0]["optionLabel"]
+                answer = b["id"]
+                keys.add(matches[0]["optionLabel"].lower())
+                continue
         if label or waiting:
             if label:
                 pending_framework = bool(label["framework"])
@@ -893,6 +971,11 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
             preliminary[i] = flag
     structural = numbered_parts(blocks, config, day, warnings, audit, other_day)
     headings = sections(blocks, rules, tabs, default, warnings, structural)
+    inferred = unlabelled_assessment_options(blocks, headings, structural)
+    for anchor, choices in inferred.items():
+        for choice_index, choice in enumerate(choices):
+            headings.pop(choice, None)
+            blocks[choice]["optionLabel"] = chr(65 + choice_index)
     parts, pending = [], []
     active = default
     assessment = False
@@ -938,7 +1021,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
                          and (not pending or answered_pending)
                          and (TASK.match(text) or text.endswith("?") or re.search(r"_{2,}", text))
                          and answer_evidence(near, text))
-        is_question = explicit or split or grounded or matching_set(blocks, i) or (not continuation and i not in headings and numbered and b["type"] != "heading"
+        is_question = i in inferred or explicit or split or grounded or matching_set(blocks, i) or (not continuation and i not in headings and numbered and b["type"] != "heading"
                                    and active != "revision-points" and numbered_prompt
                                    and (active in QUESTION_TABS or ANSWER.match(following)
                                         or text.endswith("?") and OPTION.match(following)))
@@ -948,9 +1031,11 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
                  or OPTION.match(following) or any(OPTION.match(x.get("text", "")) for x in pending[1:]))
         # A and B may both look like personal names to the standalone option
         # matcher. Check the same sequence before splitting at a lettered heading.
+        if pending and b.get("optionLabel"):
+            option = True
         if pending and not option and MCQ_OPTION.match(text):
             option = has_choice_sequence(pending[1:] + blocks[i:i+2])
-        if pending and VERDICT.match(text):
+        if pending and (VERDICT.match(text) or assessment and CORRECT_CHOICE.match(text)):
             option = True
         if option and not re.search(r"(?i)master revision|revision points|high.yield mcqs|mock test|memory links|mnemonics", text):
             headings.pop(i, None)
@@ -993,7 +1078,7 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
             active = matches[0] if matches else default
             if profile(config) and current_part == "5" and active == "mcq-practice" and "mock-test" in tabs:
                 active = "mock-test"
-            assessment = bool(re.search(r"(?i)\bself[- ]assessment\b", text))
+            assessment = bool(re.search(r"(?i)\bself[- ]assessment\b", text) or ASSESSMENT_CUE.fullmatch(text))
             b["type"] = "heading"
         elif subhead and b["type"] == "paragraph":
             b["type"] = "heading"
@@ -1006,10 +1091,12 @@ def extract(raw, day, config, scheduled="", rules=None, *, excluded_images=None,
         if b["type"] == "sourceSpacing":
             continue
         b["tabs"] = [active]
-        if "metadata" not in b["source"] and (UI.fullmatch(text) or assessment and re.fullmatch(r"(?i)correct!?|incorrect!?|\d+\s*/\s*\d+", text)):
+        if "metadata" not in b["source"] and (UI.fullmatch(text) or assessment and ASSESSMENT_FEEDBACK.fullmatch(text)):
             b["studentFacing"] = False
             continue
         if is_question:
+            if i in inferred:
+                assessment = True
             pending = [b]
         elif pending:
             pending.append(b)

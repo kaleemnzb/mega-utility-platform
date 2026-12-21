@@ -96,7 +96,9 @@ for(const folder of ["dyeo","telangana-history-geography"]){
      const cells=descendants(node).filter(n=>["TH","TD"].includes(n.tagName)).map(n=>n.textContent);
      same(cells,b.rows.flat(),folder+" Day "+day+" table cells changed "+b.id);totals.tables++;
     }else{
-     assert.equal(node.textContent,b.text||"",folder+" Day "+day+" text altered "+b.id);
+     const expectedText=b.readingRole==="option"&&b.optionLabel?b.optionLabel+". "+b.text:
+      b.readingRole==="answer"&&b.answerLabel?"Correct answer: "+b.answerLabel+". "+b.text.replace(/^correct\s*[–—:-]\s*/i,""):b.text||"";
+     assert.equal(node.textContent,expectedText,folder+" Day "+day+" text altered "+b.id);
      if(b.type==="listItem"&&b.list?.format!=="bullet"&&Number.isInteger(b.list?.ordinal)){
       assert.equal(node.tagName,"LI");assert.equal(node.attributes.value,String(b.list.ordinal),folder+" Day "+day+" incorrect list value "+b.id);totals.ordinals++;
      }
@@ -122,6 +124,32 @@ for(const folder of ["dyeo","telangana-history-geography"]){
    for(const id of ["d43-b1130","d43-b1178"])assert(projection.falseGroups.has(id),"Revision heading falsely recognized as MCQ: "+id);
    assert(!projection.tabs["mcq-practice"].includes("d43-b1144"));
    assert(!projection.tabs["mcq-practice"].includes("d43-b1180"));
+  }
+  if(folder==="telangana-history-geography"){
+   const recovered={1:{990:"B",997:"B",1004:"C",1011:"A",1018:"D"},
+    8:{924:"B",929:"C",934:"B"},10:{875:"B",882:"C",889:"C",896:"B",903:"C"},
+    12:{934:"A",939:"B",944:"C",949:"B",954:"C"},18:{780:"A",785:"B",790:"C",795:"B",800:"C"},
+    20:{745:"A",750:"A",755:"A",760:"A",765:"A",770:"A"}}[day]||{};
+   for(const [number,key] of Object.entries(recovered)){
+    const id="d"+day+"-b"+number,group=byId.get(id).questionGroup;
+    assert.equal(group.questionType,"mcq");
+    assert(["explicit","reviewed"].includes(group.answerStatus));
+    const refs=projection.groupRefs.get(id);
+    const options=refs.map(ref=>byId.get(ref)).filter(b=>b.readingRole==="option");
+    assert.equal(options.length,[8,12].includes(day)?3:4);
+    assert(options.every((b,i)=>(b.optionLabel||b.text[0])==="ABCD"[i]));
+    const answer=refs.map(ref=>byId.get(ref)).find(b=>b.readingRole==="answer");
+    assert(answer&&(answer.answerLabel===key||answer.text.startsWith("Correct answer: "+key+".")));
+    assert(refs.some(ref=>byId.get(ref).readingRole==="explanation"));
+    for(const ref of refs){
+     assert(projection.tabs["mcq-practice"].includes(ref));
+     for(const tab of ["master-notes","revision-points","practice-recall"])assert(!projection.tabs[tab].includes(ref));
+    }
+    const root=render(data,projection,"mcq-practice");
+    const article=descendants(root).find(n=>n.classList.contains("question-item")&&n.children.some(x=>x.dataset.sourceBlock===id));
+    assert(article,"Assessment must render as a single MCQ item");
+    assert.equal(article.children.filter(x=>x.classList.contains("study-option")).length,options.length);
+   }
   }
   if(folder==="telangana-history-geography"&&day===19){
    for(const id of ["d19-b30","d19-b31"]){

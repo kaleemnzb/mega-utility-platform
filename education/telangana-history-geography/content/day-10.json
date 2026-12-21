@@ -15647,7 +15647,7 @@
             },
             {
               "id": "d10-b875",
-              "sequence": 875,
+              "sequence": 874,
               "source": {
                 "elementIndex": 875,
                 "paragraph": 852
@@ -15660,20 +15660,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d10-b875",
                   "d10-b876",
                   "d10-b877",
                   "d10-b878",
                   "d10-b879",
+                  "d10-b875-recovered-answer",
                   "d10-b881"
                 ]
               }
             },
             {
               "id": "d10-b876",
-              "sequence": 876,
+              "sequence": 875,
               "source": {
                 "elementIndex": 876,
                 "paragraph": 853
@@ -15687,7 +15688,7 @@
             },
             {
               "id": "d10-b877",
-              "sequence": 877,
+              "sequence": 876,
               "source": {
                 "elementIndex": 877,
                 "paragraph": 854
@@ -15701,7 +15702,7 @@
             },
             {
               "id": "d10-b878",
-              "sequence": 878,
+              "sequence": 877,
               "source": {
                 "elementIndex": 878,
                 "paragraph": 855
@@ -15715,7 +15716,7 @@
             },
             {
               "id": "d10-b879",
-              "sequence": 879,
+              "sequence": 878,
               "source": {
                 "elementIndex": 879,
                 "paragraph": 856
@@ -15728,8 +15729,24 @@
               "readingRole": "option"
             },
             {
+              "id": "d10-b875-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: B. Sultan Quli",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d10-b881"
+                ]
+              },
+              "sequence": 879
+            },
+            {
               "id": "d10-b881",
-              "sequence": 881,
+              "sequence": 880,
               "source": {
                 "elementIndex": 881,
                 "paragraph": 858
@@ -15743,7 +15760,7 @@
             },
             {
               "id": "d10-b882",
-              "sequence": 882,
+              "sequence": 881,
               "source": {
                 "elementIndex": 882,
                 "paragraph": 859
@@ -15756,20 +15773,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d10-b882",
                   "d10-b883",
                   "d10-b884",
                   "d10-b885",
                   "d10-b886",
+                  "d10-b882-recovered-answer",
                   "d10-b888"
                 ]
               }
             },
             {
               "id": "d10-b883",
-              "sequence": 883,
+              "sequence": 882,
               "source": {
                 "elementIndex": 883,
                 "paragraph": 860
@@ -15783,7 +15801,7 @@
             },
             {
               "id": "d10-b884",
-              "sequence": 884,
+              "sequence": 883,
               "source": {
                 "elementIndex": 884,
                 "paragraph": 861
@@ -15797,7 +15815,7 @@
             },
             {
               "id": "d10-b885",
-              "sequence": 885,
+              "sequence": 884,
               "source": {
                 "elementIndex": 885,
                 "paragraph": 862
@@ -15811,7 +15829,7 @@
             },
             {
               "id": "d10-b886",
-              "sequence": 886,
+              "sequence": 885,
               "source": {
                 "elementIndex": 886,
                 "paragraph": 863
@@ -15824,8 +15842,24 @@
               "readingRole": "option"
             },
             {
+              "id": "d10-b882-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: C. Muhammad Quli",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d10-b888"
+                ]
+              },
+              "sequence": 886
+            },
+            {
               "id": "d10-b888",
-              "sequence": 888,
+              "sequence": 887,
               "source": {
                 "elementIndex": 888,
                 "paragraph": 865
@@ -15839,7 +15873,7 @@
             },
             {
               "id": "d10-b889",
-              "sequence": 889,
+              "sequence": 888,
               "source": {
                 "elementIndex": 889,
                 "paragraph": 866
@@ -15852,20 +15886,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d10-b889",
                   "d10-b890",
                   "d10-b891",
                   "d10-b892",
                   "d10-b893",
+                  "d10-b889-recovered-answer",
                   "d10-b895"
                 ]
               }
             },
             {
               "id": "d10-b890",
-              "sequence": 890,
+              "sequence": 889,
               "source": {
                 "elementIndex": 890,
                 "paragraph": 867
@@ -15879,7 +15914,7 @@
             },
             {
               "id": "d10-b891",
-              "sequence": 891,
+              "sequence": 890,
               "source": {
                 "elementIndex": 891,
                 "paragraph": 868
@@ -15893,7 +15928,7 @@
             },
             {
               "id": "d10-b892",
-              "sequence": 892,
+              "sequence": 891,
               "source": {
                 "elementIndex": 892,
                 "paragraph": 869
@@ -15907,7 +15942,7 @@
             },
             {
               "id": "d10-b893",
-              "sequence": 893,
+              "sequence": 892,
               "source": {
                 "elementIndex": 893,
                 "paragraph": 870
@@ -15920,8 +15955,24 @@
               "readingRole": "option"
             },
             {
+              "id": "d10-b889-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: C. 1632",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d10-b895"
+                ]
+              },
+              "sequence": 893
+            },
+            {
               "id": "d10-b895",
-              "sequence": 895,
+              "sequence": 894,
               "source": {
                 "elementIndex": 895,
                 "paragraph": 872
@@ -15935,7 +15986,7 @@
             },
             {
               "id": "d10-b896",
-              "sequence": 896,
+              "sequence": 895,
               "source": {
                 "elementIndex": 896,
                 "paragraph": 873
@@ -15948,20 +15999,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d10-b896",
                   "d10-b897",
                   "d10-b898",
                   "d10-b899",
                   "d10-b900",
+                  "d10-b896-recovered-answer",
                   "d10-b902"
                 ]
               }
             },
             {
               "id": "d10-b897",
-              "sequence": 897,
+              "sequence": 896,
               "source": {
                 "elementIndex": 897,
                 "paragraph": 874
@@ -15975,7 +16027,7 @@
             },
             {
               "id": "d10-b898",
-              "sequence": 898,
+              "sequence": 897,
               "source": {
                 "elementIndex": 898,
                 "paragraph": 875
@@ -15989,7 +16041,7 @@
             },
             {
               "id": "d10-b899",
-              "sequence": 899,
+              "sequence": 898,
               "source": {
                 "elementIndex": 899,
                 "paragraph": 876
@@ -16003,7 +16055,7 @@
             },
             {
               "id": "d10-b900",
-              "sequence": 900,
+              "sequence": 899,
               "source": {
                 "elementIndex": 900,
                 "paragraph": 877
@@ -16016,8 +16068,24 @@
               "readingRole": "option"
             },
             {
+              "id": "d10-b896-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: B. Tana Shah",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d10-b902"
+                ]
+              },
+              "sequence": 900
+            },
+            {
               "id": "d10-b902",
-              "sequence": 902,
+              "sequence": 901,
               "source": {
                 "elementIndex": 902,
                 "paragraph": 879
@@ -16031,7 +16099,7 @@
             },
             {
               "id": "d10-b903",
-              "sequence": 903,
+              "sequence": 902,
               "source": {
                 "elementIndex": 903,
                 "paragraph": 880
@@ -16044,20 +16112,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d10-b903",
                   "d10-b904",
                   "d10-b905",
                   "d10-b906",
                   "d10-b907",
+                  "d10-b903-recovered-answer",
                   "d10-b909"
                 ]
               }
             },
             {
               "id": "d10-b904",
-              "sequence": 904,
+              "sequence": 903,
               "source": {
                 "elementIndex": 904,
                 "paragraph": 881
@@ -16071,7 +16140,7 @@
             },
             {
               "id": "d10-b905",
-              "sequence": 905,
+              "sequence": 904,
               "source": {
                 "elementIndex": 905,
                 "paragraph": 882
@@ -16085,7 +16154,7 @@
             },
             {
               "id": "d10-b906",
-              "sequence": 906,
+              "sequence": 905,
               "source": {
                 "elementIndex": 906,
                 "paragraph": 883
@@ -16099,7 +16168,7 @@
             },
             {
               "id": "d10-b907",
-              "sequence": 907,
+              "sequence": 906,
               "source": {
                 "elementIndex": 907,
                 "paragraph": 884
@@ -16112,8 +16181,24 @@
               "readingRole": "option"
             },
             {
+              "id": "d10-b903-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: C. Musi",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d10-b909"
+                ]
+              },
+              "sequence": 907
+            },
+            {
               "id": "d10-b909",
-              "sequence": 909,
+              "sequence": 908,
               "source": {
                 "elementIndex": 909,
                 "paragraph": 886
@@ -16127,7 +16212,7 @@
             },
             {
               "id": "d10-b911",
-              "sequence": 911,
+              "sequence": 909,
               "source": {
                 "elementIndex": 911,
                 "paragraph": 888
@@ -16140,7 +16225,7 @@
             },
             {
               "id": "d10-b912",
-              "sequence": 912,
+              "sequence": 910,
               "source": {
                 "elementIndex": 912,
                 "paragraph": 889
@@ -16153,7 +16238,7 @@
             },
             {
               "id": "d10-b913",
-              "sequence": 913,
+              "sequence": 911,
               "source": {
                 "elementIndex": 913,
                 "paragraph": 890
@@ -16168,7 +16253,7 @@
             },
             {
               "id": "d10-b914",
-              "sequence": 914,
+              "sequence": 912,
               "source": {
                 "elementIndex": 914,
                 "paragraph": 891
@@ -16187,7 +16272,7 @@
             },
             {
               "id": "d10-b915",
-              "sequence": 915,
+              "sequence": 913,
               "source": {
                 "elementIndex": 915,
                 "paragraph": 892
@@ -16206,7 +16291,7 @@
             },
             {
               "id": "d10-b916",
-              "sequence": 916,
+              "sequence": 914,
               "source": {
                 "elementIndex": 916,
                 "paragraph": 893
@@ -16225,7 +16310,7 @@
             },
             {
               "id": "d10-b917",
-              "sequence": 917,
+              "sequence": 915,
               "source": {
                 "elementIndex": 917,
                 "paragraph": 894
@@ -16244,7 +16329,7 @@
             },
             {
               "id": "d10-b918",
-              "sequence": 918,
+              "sequence": 916,
               "source": {
                 "elementIndex": 918,
                 "paragraph": 895
@@ -16263,7 +16348,7 @@
             },
             {
               "id": "d10-b919",
-              "sequence": 919,
+              "sequence": 917,
               "source": {
                 "elementIndex": 919,
                 "paragraph": 896
@@ -16282,7 +16367,7 @@
             },
             {
               "id": "d10-b920",
-              "sequence": 920,
+              "sequence": 918,
               "source": {
                 "elementIndex": 920,
                 "paragraph": 897
@@ -16301,7 +16386,7 @@
             },
             {
               "id": "d10-b921",
-              "sequence": 921,
+              "sequence": 919,
               "source": {
                 "elementIndex": 921,
                 "paragraph": 898
@@ -16320,7 +16405,7 @@
             },
             {
               "id": "d10-b922",
-              "sequence": 922,
+              "sequence": 920,
               "source": {
                 "elementIndex": 922,
                 "paragraph": 899
@@ -16339,7 +16424,7 @@
             },
             {
               "id": "d10-b923",
-              "sequence": 923,
+              "sequence": 921,
               "source": {
                 "elementIndex": 923,
                 "paragraph": 900
@@ -16358,7 +16443,7 @@
             },
             {
               "id": "d10-b924",
-              "sequence": 924,
+              "sequence": 922,
               "source": {
                 "elementIndex": 924,
                 "paragraph": 901
@@ -16371,7 +16456,7 @@
             },
             {
               "id": "d10-b925",
-              "sequence": 925,
+              "sequence": 923,
               "source": {
                 "elementIndex": 925,
                 "paragraph": 902
@@ -16384,7 +16469,7 @@
             },
             {
               "id": "d10-b926",
-              "sequence": 926,
+              "sequence": 924,
               "source": {
                 "elementIndex": 926,
                 "paragraph": 903
@@ -16399,7 +16484,7 @@
             },
             {
               "id": "d10-b927",
-              "sequence": 927,
+              "sequence": 925,
               "source": {
                 "elementIndex": 927,
                 "paragraph": 904
@@ -16418,7 +16503,7 @@
             },
             {
               "id": "d10-b928",
-              "sequence": 928,
+              "sequence": 926,
               "source": {
                 "elementIndex": 928,
                 "paragraph": 905
@@ -16437,7 +16522,7 @@
             },
             {
               "id": "d10-b929",
-              "sequence": 929,
+              "sequence": 927,
               "source": {
                 "elementIndex": 929,
                 "paragraph": 906
@@ -16451,7 +16536,7 @@
             },
             {
               "id": "d10-b930",
-              "sequence": 930,
+              "sequence": 928,
               "source": {
                 "elementIndex": 930,
                 "paragraph": 907
@@ -16470,7 +16555,7 @@
             },
             {
               "id": "d10-b931",
-              "sequence": 931,
+              "sequence": 929,
               "source": {
                 "elementIndex": 931,
                 "paragraph": 908
@@ -16483,7 +16568,7 @@
             },
             {
               "id": "d10-b932",
-              "sequence": 932,
+              "sequence": 930,
               "source": {
                 "elementIndex": 932,
                 "paragraph": 909
@@ -16502,7 +16587,7 @@
             },
             {
               "id": "d10-b933",
-              "sequence": 933,
+              "sequence": 931,
               "source": {
                 "elementIndex": 933,
                 "paragraph": 910
@@ -16516,7 +16601,7 @@
             },
             {
               "id": "d10-b934",
-              "sequence": 934,
+              "sequence": 932,
               "source": {
                 "elementIndex": 934,
                 "paragraph": 911
@@ -16999,30 +17084,35 @@
         "d10-b877",
         "d10-b878",
         "d10-b879",
+        "d10-b875-recovered-answer",
         "d10-b881",
         "d10-b882",
         "d10-b883",
         "d10-b884",
         "d10-b885",
         "d10-b886",
+        "d10-b882-recovered-answer",
         "d10-b888",
         "d10-b889",
         "d10-b890",
         "d10-b891",
         "d10-b892",
         "d10-b893",
+        "d10-b889-recovered-answer",
         "d10-b895",
         "d10-b896",
         "d10-b897",
         "d10-b898",
         "d10-b899",
         "d10-b900",
+        "d10-b896-recovered-answer",
         "d10-b902",
         "d10-b903",
         "d10-b904",
         "d10-b905",
         "d10-b906",
         "d10-b907",
+        "d10-b903-recovered-answer",
         "d10-b909",
         "d10-b911",
         "d10-b912"
@@ -17509,16 +17599,16 @@
     "tables": 23,
     "bodyParagraphsIncludingCells": 1348,
     "extractedParagraphsIncludingCells": 1348,
-    "extractedBlocks": 927,
+    "extractedBlocks": 932,
     "sourceParagraphs": 911,
     "sourceTables": 23,
     "extractedTables": 23,
     "extractedParagraphs": 911,
     "tabularRows": 0,
     "tabularTables": 0,
-    "excludedInterfaceBlocks": 45,
+    "excludedInterfaceBlocks": 38,
     "questionGroups": 66,
-    "mappedBlocks": 926,
+    "mappedBlocks": 931,
     "spacingBlocks": 1
   },
   "presentation": {

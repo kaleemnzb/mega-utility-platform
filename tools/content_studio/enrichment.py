@@ -46,7 +46,8 @@ def packet(session, day):
                 continue
             context[ref] = child.get("text") or child.get("rows", [])
             if child.get("readingRole") == "option":
-                for line in child["text"].splitlines():
+                lines = [f'{child["optionLabel"]}. {child["text"]}'] if child.get("optionLabel") else child["text"].splitlines()
+                for line in lines:
                     match = MCQ_OPTION.match(line)
                     if not match or not line[match.end():].strip() or match[1].upper() in options:
                         ambiguous = True

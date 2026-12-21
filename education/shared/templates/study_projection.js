@@ -1,4 +1,7 @@
 // Read-only study-tab projection. Source JSON and approval hashes stay intact.
+function assessmentHeading(text){
+ return /^(?:\d+[.)]\s*)?(?:(?:day \d+\s*[–—:-]\s*|final day \d+\s+)?(?:final (?:examination )?)?self[- ]assessment|test your understanding|(?:quick |day \d+ )?knowledge (?:test|check))$/i.test((text||"").trim());
+}
 // Match complete, recognizable study-section labels, never topic keywords in prose.
 function studySection(text) {
  const label=(text||"").trim().replace(/[:.]+$/,"")
@@ -105,6 +108,30 @@ function projectStudyDay(data) {
    tabs.add(section);
   }
   assignments.set(block.id,tabs);
+ }
+ // An actual MCQ assessment belongs with its heading and short quiz
+ // instructions, not with the preceding revision topic. Require a nearby
+ // confirmed MCQ; never classify a short-answer self-assessment as an MCQ.
+ for(let i=0;i<blocks.length;i++){
+  const heading=blocks[i];
+  if(!assignments.has(heading.id)||!assessmentHeading(heading.text)||heading.questionGroup)continue;
+  const intro=[heading];
+  for(let j=i+1;j<Math.min(i+9,blocks.length);j++){
+   const next=blocks[j];
+   if(next.type==="sourceSpacing"||next.studentFacing===false)continue;
+   if(!assignments.has(next.id))break;
+   if(next.questionGroup){
+    if(next.questionGroup.questionType==="mcq"&&!assignments.get(next.id).has("mock-test")&&!assignments.get(next.id).has("pyqs")){
+     for(const item of intro){
+      const keep=[...assignments.get(item.id)].filter(tab=>tab==="pyqs"||!standard.includes(tab));
+      assignments.set(item.id,new Set(["mcq-practice",...keep]));
+     }
+    }
+    break;
+   }
+   if(next.questionGroup||!(assessmentHeading(next.text)||/^(?:\d+ questions?|test your (?:day \d+ preparation|recall without referring to the notes\.?)|attempt without looking at the notes\. select one answer per question\.?)$/i.test((next.text||"").trim())))break;
+   intro.push(next);
+  }
  }
  for(const block of blocks){
   const group=block.questionGroup;
