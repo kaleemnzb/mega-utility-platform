@@ -152,6 +152,32 @@ function projectStudyDay(data) {
    }
   }
  }
+ // Keep an explicit shared answer-code legend with the immediately
+ // following assertion–reason question set (including question tables).
+ // This fixes sources where the heading/questions were assigned to MCQ
+ // Practice but the directions remained in Master Notes.
+ if(globalThis.GyanGemAssertionRules){
+  const rules=globalThis.GyanGemAssertionRules;
+  for(const part of data.parts||[]){
+   const units=(part.subsections||[]).flatMap(sub=>sub.blocks||[])
+    .filter(b=>assignments.has(b.id)&&b.type!=="sourceSpacing"&&b.readingRole!=="repeat")
+    .map(b=>({
+     id:b.id,text:(b.text||"").trim().split(/\r?\n/).map(t=>t.trim()).filter(Boolean),
+     barrier:b.type==="table",assertionTable:b.type==="table"&&rules.isAssertionTable(b.rows?.[0]||[])
+    }));
+   for(const run of rules.findAssertionRuleRuns(units)){
+    const target=assignments.get(units[run.following].id);
+    if(!target?.size)continue;
+    const start=run.headingIndex>=0?run.headingIndex:run.start;
+    for(const unit of units.slice(start,run.end+1)){
+     const old=assignments.get(unit.id);
+     if(!old)continue;
+     const keep=[...old].filter(tab=>tab==="pyqs"||!standard.includes(tab));
+     assignments.set(unit.id,new Set([...target,...keep]));
+    }
+   }
+  }
+ }
  const tabs=Object.fromEntries(tabIds.map(tab=>[tab,[]]));
  for(const block of blocks){
   for(const tab of assignments.get(block.id)||[])tabs[tab]?.push(block.id);

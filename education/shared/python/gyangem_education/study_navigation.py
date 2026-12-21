@@ -9,7 +9,7 @@ def navigation_head(config):
     # Reading layout is shared even for programmes that opt out of navigation.
     stylesheet = '<link rel="stylesheet" href="/education/shared/assets/study-navigation.css">\n'
     if not enhanced_navigation(config):
-        return stylesheet
+        return stylesheet + '<script src="/education/shared/assets/study-assertion-rules.js" defer></script>\n'
     return stylesheet + '<script src="/education/shared/assets/study-navigation.js" defer></script>\n'
 
 
