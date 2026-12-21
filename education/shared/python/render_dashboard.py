@@ -100,11 +100,15 @@ def reading_controls(controls):
     start = controls.index(" function renderSourceBlock(")
     end = controls.index(" function renderReading()", start)
     templates = REFERENCE.parent
-    reading = "\n".join((templates / name).read_text(encoding="utf-8")
-                        for name in ("study_projection.js", "study_rendering.js"))
+    reading = "\n".join(path.read_text(encoding="utf-8") for path in (
+        templates.parent / "assets/study-assertion-rules.js",
+        templates / "study_projection.js", templates / "study_rendering.js"))
     controls = controls[:start] + "\n let readingProjection=null;\n" + reading + controls[end:]
     controls = controls.replace('const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];',
                                 'const refs=readingProjection?.tabs[selectedSection]||[];')
+    controls = controls.replace("if(refs.length)renderDayBlocks(readingBody,refs,collectBlocks());",
+                                "if(refs.length){renderDayBlocks(readingBody,refs,collectBlocks());"
+                                "globalThis.GyanGemAssertionRules.highlightAssertionRules(readingBody);}")
     return controls.replace("readingBody.replaceChildren();",
                             'readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);'
                             'readingBody.replaceChildren();')
