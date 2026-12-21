@@ -116,14 +116,39 @@ _STUDY_TEXT = """
 """
 
 
+_SOURCE_LIST_METADATA = """
+ function applySourceListMetadata(list,block){
+  const meta=block.list||{};
+  list.className=meta.literal?"source-list literal":"source-list";
+  if(list.tagName==="OL"){
+   const start=meta.ordinal??meta.start;
+   if(Number.isInteger(start)&&start>=0)list.start=start;
+   const type={decimal:"1",upperRoman:"I",lowerRoman:"i",upperLetter:"A",lowerLetter:"a"}[meta.format];
+   if(type)list.type=type;
+  }
+ }
+"""
+
+
 def reading_controls(controls):
     controls = controls.replace('function renderSourceBlock(', _STUDY_TEXT + ' function renderSourceBlock(')
     for parent, tag, block in (("parent", "h6", "block"), ("parent", "p", "block"),
                                ("list", "li", "block"), ("list", "li", "next.block")):
         controls = controls.replace(f'addEmphasizedText({parent},"{tag}",{block}.text||"")',
                                     f'studyText({parent},"{tag}",{block})')
-    controls = controls.replace('list.className="source-list";',
-                                'list.className=block.list?.literal?"source-list literal":"source-list";')
+    # The template uses single lists inside question groups and grouped lists
+    # elsewhere. Both must retain the actual Word ordinal and marker format.
+    marker = 'list.className="source-list";'
+    if controls.count(marker) != 2:
+        raise ValueError("Expected both shared source list constructors.")
+    controls = controls.replace('function renderSourceBlock(', _SOURCE_LIST_METADATA + ' function renderSourceBlock(')
+    controls = controls.replace(marker, 'applySourceListMetadata(list,block);')
+    controls = controls.replace('if(list.tagName==="OL"&&block.list&&block.list.ordinal>1)list.start=block.list.ordinal;', '')
+    # Preserve non-consecutive source ordinals after filtering/restarts.
+    controls = controls.replace(
+        'const li=studyText(list,"li",next.block);',
+        'const li=studyText(list,"li",next.block);\n'
+        '     if(li&&list.tagName==="OL"&&Number.isInteger(next.block.list.ordinal))li.value=next.block.list.ordinal;')
     return controls.replace("readingBody.replaceChildren();",
                             'readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);'
                             'readingBody.replaceChildren();')
