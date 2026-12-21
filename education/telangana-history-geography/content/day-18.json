@@ -13538,7 +13538,7 @@
             },
             {
               "id": "d18-b780",
-              "sequence": 780,
+              "sequence": 779,
               "source": {
                 "elementIndex": 780,
                 "paragraph": 769
@@ -13551,19 +13551,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d18-b780",
                   "d18-b781",
                   "d18-b782",
                   "d18-b783",
-                  "d18-b784"
+                  "d18-b784",
+                  "d18-b780-recovered-answer",
+                  "d18-b780-recovered-explanation"
                 ]
               }
             },
             {
               "id": "d18-b781",
-              "sequence": 781,
+              "sequence": 780,
               "source": {
                 "elementIndex": 781,
                 "paragraph": 770
@@ -13577,7 +13579,7 @@
             },
             {
               "id": "d18-b782",
-              "sequence": 782,
+              "sequence": 781,
               "source": {
                 "elementIndex": 782,
                 "paragraph": 771
@@ -13591,7 +13593,7 @@
             },
             {
               "id": "d18-b783",
-              "sequence": 783,
+              "sequence": 782,
               "source": {
                 "elementIndex": 783,
                 "paragraph": 772
@@ -13605,7 +13607,7 @@
             },
             {
               "id": "d18-b784",
-              "sequence": 784,
+              "sequence": 783,
               "source": {
                 "elementIndex": 784,
                 "paragraph": 773
@@ -13618,8 +13620,40 @@
               "readingRole": "option"
             },
             {
+              "id": "d18-b780-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: A. Annabathula Ravindranath",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b750"
+                ]
+              },
+              "sequence": 784
+            },
+            {
+              "id": "d18-b780-recovered-explanation",
+              "type": "paragraph",
+              "text": "Explanation: Annabathula Ravindranath began his hunger strike at Khammam on 8 January 1969.",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "explanation",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b750"
+                ]
+              },
+              "sequence": 785
+            },
+            {
               "id": "d18-b785",
-              "sequence": 785,
+              "sequence": 786,
               "source": {
                 "elementIndex": 785,
                 "paragraph": 774
@@ -13632,19 +13666,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d18-b785",
                   "d18-b786",
                   "d18-b787",
                   "d18-b788",
-                  "d18-b789"
+                  "d18-b789",
+                  "d18-b785-recovered-answer",
+                  "d18-b785-recovered-explanation"
                 ]
               }
             },
             {
               "id": "d18-b786",
-              "sequence": 786,
+              "sequence": 787,
               "source": {
                 "elementIndex": 786,
                 "paragraph": 775
@@ -13658,7 +13694,7 @@
             },
             {
               "id": "d18-b787",
-              "sequence": 787,
+              "sequence": 788,
               "source": {
                 "elementIndex": 787,
                 "paragraph": 776
@@ -13672,7 +13708,7 @@
             },
             {
               "id": "d18-b788",
-              "sequence": 788,
+              "sequence": 789,
               "source": {
                 "elementIndex": 788,
                 "paragraph": 777
@@ -13686,7 +13722,7 @@
             },
             {
               "id": "d18-b789",
-              "sequence": 789,
+              "sequence": 790,
               "source": {
                 "elementIndex": 789,
                 "paragraph": 778
@@ -13699,8 +13735,40 @@
               "readingRole": "option"
             },
             {
+              "id": "d18-b785-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: B. Madan Mohan",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b756"
+                ]
+              },
+              "sequence": 791
+            },
+            {
+              "id": "d18-b785-recovered-explanation",
+              "type": "paragraph",
+              "text": "Explanation: Madan Mohan was the initial president of the Telangana Praja Samithi (TPS).",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "explanation",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b756"
+                ]
+              },
+              "sequence": 792
+            },
+            {
               "id": "d18-b790",
-              "sequence": 790,
+              "sequence": 793,
               "source": {
                 "elementIndex": 790,
                 "paragraph": 779
@@ -13713,19 +13781,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d18-b790",
                   "d18-b791",
                   "d18-b792",
                   "d18-b793",
-                  "d18-b794"
+                  "d18-b794",
+                  "d18-b790-recovered-answer",
+                  "d18-b790-recovered-explanation"
                 ]
               }
             },
             {
               "id": "d18-b791",
-              "sequence": 791,
+              "sequence": 794,
               "source": {
                 "elementIndex": 791,
                 "paragraph": 780
@@ -13739,7 +13809,7 @@
             },
             {
               "id": "d18-b792",
-              "sequence": 792,
+              "sequence": 795,
               "source": {
                 "elementIndex": 792,
                 "paragraph": 781
@@ -13753,7 +13823,7 @@
             },
             {
               "id": "d18-b793",
-              "sequence": 793,
+              "sequence": 796,
               "source": {
                 "elementIndex": 793,
                 "paragraph": 782
@@ -13767,7 +13837,7 @@
             },
             {
               "id": "d18-b794",
-              "sequence": 794,
+              "sequence": 797,
               "source": {
                 "elementIndex": 794,
                 "paragraph": 783
@@ -13780,8 +13850,42 @@
               "readingRole": "option"
             },
             {
+              "id": "d18-b790-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: C. 11 April 1969",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b235",
+                  "d18-b295"
+                ]
+              },
+              "sequence": 798
+            },
+            {
+              "id": "d18-b790-recovered-explanation",
+              "type": "paragraph",
+              "text": "Explanation: Prime Minister Indira Gandhi announced the Eight-Point Formula on 11 April 1969.",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "explanation",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b235",
+                  "d18-b295"
+                ]
+              },
+              "sequence": 799
+            },
+            {
               "id": "d18-b795",
-              "sequence": 795,
+              "sequence": 800,
               "source": {
                 "elementIndex": 795,
                 "paragraph": 784
@@ -13794,19 +13898,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d18-b795",
                   "d18-b796",
                   "d18-b797",
                   "d18-b798",
-                  "d18-b799"
+                  "d18-b799",
+                  "d18-b795-recovered-answer",
+                  "d18-b795-recovered-explanation"
                 ]
               }
             },
             {
               "id": "d18-b796",
-              "sequence": 796,
+              "sequence": 801,
               "source": {
                 "elementIndex": 796,
                 "paragraph": 785
@@ -13820,7 +13926,7 @@
             },
             {
               "id": "d18-b797",
-              "sequence": 797,
+              "sequence": 802,
               "source": {
                 "elementIndex": 797,
                 "paragraph": 786
@@ -13834,7 +13940,7 @@
             },
             {
               "id": "d18-b798",
-              "sequence": 798,
+              "sequence": 803,
               "source": {
                 "elementIndex": 798,
                 "paragraph": 787
@@ -13848,7 +13954,7 @@
             },
             {
               "id": "d18-b799",
-              "sequence": 799,
+              "sequence": 804,
               "source": {
                 "elementIndex": 799,
                 "paragraph": 788
@@ -13861,8 +13967,42 @@
               "readingRole": "option"
             },
             {
+              "id": "d18-b795-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: B. 10",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b203",
+                  "d18-b768"
+                ]
+              },
+              "sequence": 805
+            },
+            {
+              "id": "d18-b795-recovered-explanation",
+              "type": "paragraph",
+              "text": "Explanation: TPS won 10 of the 14 Lok Sabha seats in Telangana in the 1971 general elections.",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "explanation",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b203",
+                  "d18-b768"
+                ]
+              },
+              "sequence": 806
+            },
+            {
               "id": "d18-b800",
-              "sequence": 800,
+              "sequence": 807,
               "source": {
                 "elementIndex": 800,
                 "paragraph": 789
@@ -13875,20 +14015,21 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "self-assessment",
+                "answerStatus": "reviewed",
                 "sourceBlockRefs": [
                   "d18-b800",
                   "d18-b801",
                   "d18-b802",
                   "d18-b803",
                   "d18-b804",
-                  "d18-b805"
+                  "d18-b800-recovered-answer",
+                  "d18-b800-recovered-explanation"
                 ]
               }
             },
             {
               "id": "d18-b801",
-              "sequence": 801,
+              "sequence": 808,
               "source": {
                 "elementIndex": 801,
                 "paragraph": 790
@@ -13902,7 +14043,7 @@
             },
             {
               "id": "d18-b802",
-              "sequence": 802,
+              "sequence": 809,
               "source": {
                 "elementIndex": 802,
                 "paragraph": 791
@@ -13916,7 +14057,7 @@
             },
             {
               "id": "d18-b803",
-              "sequence": 803,
+              "sequence": 810,
               "source": {
                 "elementIndex": 803,
                 "paragraph": 792
@@ -13930,7 +14071,7 @@
             },
             {
               "id": "d18-b804",
-              "sequence": 804,
+              "sequence": 811,
               "source": {
                 "elementIndex": 804,
                 "paragraph": 793
@@ -13943,8 +14084,42 @@
               "readingRole": "option"
             },
             {
+              "id": "d18-b800-recovered-answer",
+              "type": "paragraph",
+              "text": "Correct answer: C. 27 November 1972",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "answer",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b309",
+                  "d18-b766"
+                ]
+              },
+              "sequence": 812
+            },
+            {
+              "id": "d18-b800-recovered-explanation",
+              "type": "paragraph",
+              "text": "Explanation: The Five-Point Formula was announced on 27 November 1972, distinct from the Eight-Point Formula of 1969.",
+              "tabs": [
+                "mcq-practice"
+              ],
+              "readingRole": "explanation",
+              "source": {
+                "kind": "same-day-evidence",
+                "evidenceRefs": [
+                  "d18-b309",
+                  "d18-b766"
+                ]
+              },
+              "sequence": 813
+            },
+            {
               "id": "d18-b805",
-              "sequence": 805,
+              "sequence": 814,
               "source": {
                 "elementIndex": 805,
                 "paragraph": 794
@@ -13954,11 +14129,12 @@
               ],
               "type": "paragraph",
               "text": "Submit answers",
-              "readingRole": "explanation"
+              "readingRole": "explanation",
+              "studentFacing": false
             },
             {
               "id": "d18-b806",
-              "sequence": 806,
+              "sequence": 815,
               "source": {
                 "elementIndex": 806,
                 "paragraph": 795
@@ -13973,7 +14149,7 @@
             },
             {
               "id": "d18-b807",
-              "sequence": 807,
+              "sequence": 816,
               "source": {
                 "elementIndex": 807,
                 "paragraph": 796
@@ -13986,7 +14162,7 @@
             },
             {
               "id": "d18-b808",
-              "sequence": 808,
+              "sequence": 817,
               "source": {
                 "elementIndex": 808,
                 "paragraph": 797
@@ -14005,7 +14181,7 @@
             },
             {
               "id": "d18-b809",
-              "sequence": 809,
+              "sequence": 818,
               "source": {
                 "elementIndex": 809,
                 "paragraph": 798
@@ -14024,7 +14200,7 @@
             },
             {
               "id": "d18-b810",
-              "sequence": 810,
+              "sequence": 819,
               "source": {
                 "elementIndex": 810,
                 "paragraph": 799
@@ -14043,7 +14219,7 @@
             },
             {
               "id": "d18-b811",
-              "sequence": 811,
+              "sequence": 820,
               "source": {
                 "elementIndex": 811,
                 "paragraph": 800
@@ -14062,7 +14238,7 @@
             },
             {
               "id": "d18-b812",
-              "sequence": 812,
+              "sequence": 821,
               "source": {
                 "elementIndex": 812,
                 "paragraph": 801
@@ -14076,7 +14252,7 @@
             },
             {
               "id": "d18-b813",
-              "sequence": 813,
+              "sequence": 822,
               "source": {
                 "elementIndex": 813,
                 "paragraph": 802
@@ -14109,7 +14285,7 @@
           "blocks": [
             {
               "id": "d18-b814",
-              "sequence": 814,
+              "sequence": 823,
               "source": {
                 "elementIndex": 814,
                 "paragraph": 803
@@ -14123,7 +14299,7 @@
             },
             {
               "id": "d18-b815",
-              "sequence": 815,
+              "sequence": 824,
               "source": {
                 "elementIndex": 815,
                 "paragraph": 804
@@ -14156,7 +14332,7 @@
           "blocks": [
             {
               "id": "d18-b816",
-              "sequence": 816,
+              "sequence": 825,
               "source": {
                 "elementIndex": 816,
                 "paragraph": 805
@@ -14170,7 +14346,7 @@
             },
             {
               "id": "d18-b817",
-              "sequence": 817,
+              "sequence": 826,
               "source": {
                 "elementIndex": 817,
                 "paragraph": 806
@@ -14203,7 +14379,7 @@
           "blocks": [
             {
               "id": "d18-b818",
-              "sequence": 818,
+              "sequence": 827,
               "source": {
                 "elementIndex": 818,
                 "paragraph": 807
@@ -14217,7 +14393,7 @@
             },
             {
               "id": "d18-b819",
-              "sequence": 819,
+              "sequence": 828,
               "source": {
                 "elementIndex": 819,
                 "paragraph": 808
@@ -14250,7 +14426,7 @@
           "blocks": [
             {
               "id": "d18-b820",
-              "sequence": 820,
+              "sequence": 829,
               "source": {
                 "elementIndex": 820,
                 "paragraph": 809
@@ -14264,7 +14440,7 @@
             },
             {
               "id": "d18-b821",
-              "sequence": 821,
+              "sequence": 830,
               "source": {
                 "elementIndex": 821,
                 "paragraph": 810
@@ -14277,7 +14453,7 @@
             },
             {
               "id": "d18-b822",
-              "sequence": 822,
+              "sequence": 831,
               "source": {
                 "elementIndex": 822,
                 "paragraph": 811
@@ -14290,7 +14466,7 @@
             },
             {
               "id": "d18-b823",
-              "sequence": 823,
+              "sequence": 832,
               "source": {
                 "elementIndex": 823,
                 "paragraph": 812
@@ -14855,26 +15031,36 @@
         "d18-b782",
         "d18-b783",
         "d18-b784",
+        "d18-b780-recovered-answer",
+        "d18-b780-recovered-explanation",
         "d18-b785",
         "d18-b786",
         "d18-b787",
         "d18-b788",
         "d18-b789",
+        "d18-b785-recovered-answer",
+        "d18-b785-recovered-explanation",
         "d18-b790",
         "d18-b791",
         "d18-b792",
         "d18-b793",
         "d18-b794",
+        "d18-b790-recovered-answer",
+        "d18-b790-recovered-explanation",
         "d18-b795",
         "d18-b796",
         "d18-b797",
         "d18-b798",
         "d18-b799",
+        "d18-b795-recovered-answer",
+        "d18-b795-recovered-explanation",
         "d18-b800",
         "d18-b801",
         "d18-b802",
         "d18-b803",
         "d18-b804",
+        "d18-b800-recovered-answer",
+        "d18-b800-recovered-explanation",
         "d18-b805",
         "d18-b806",
         "d18-b807",
@@ -15173,7 +15359,7 @@
     "tables": 11,
     "bodyParagraphsIncludingCells": 998,
     "extractedParagraphsIncludingCells": 998,
-    "extractedBlocks": 822,
+    "extractedBlocks": 832,
     "sourceParagraphs": 812,
     "sourceTables": 11,
     "extractedTables": 11,
@@ -15182,7 +15368,7 @@
     "tabularTables": 0,
     "excludedInterfaceBlocks": 10,
     "questionGroups": 66,
-    "mappedBlocks": 821,
+    "mappedBlocks": 831,
     "spacingBlocks": 1
   },
   "presentation": {

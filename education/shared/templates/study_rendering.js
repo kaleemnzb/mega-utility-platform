@@ -11,6 +11,12 @@ function studyText(parent,tag,block){
  const node=document.createElement(tag);
  if(role)node.className="study-"+role;
  node.dataset.sourceBlock=block.id;
+ if(role==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^correct\s*[–—:-]\s*\S/i.test(block.text||"")){
+  node.append("Correct answer: "+block.answerLabel+". "+block.text.replace(/^correct\s*[–—:-]\s*/i,""));
+  parent.appendChild(node);
+  return node;
+ }
+ if(role==="option"&&/^[A-H]$/.test(block.optionLabel||""))node.append(block.optionLabel+". ");
  // Python offsets count Unicode code points, not UTF-16 code units.
  const text=Array.from(block.text||"");
  let cursor=0;

@@ -15,6 +15,8 @@ for (const part of data.parts) for (const sub of part.subsections) for (const bl
 function node(tag) {
     return {
         tagName: tag.toUpperCase(), children: [], style: {}, dataset: {},
+        get childNodes() { return this.children; },
+        setAttribute(name, value) { this[name] = ["start", "value"].includes(name) ? Number(value) : value; },
         appendChild(child) { this.children.push(child); return child; },
         append(value) { this.children.push(value); },
         set textContent(value) { this.children = [value]; },
@@ -42,8 +44,9 @@ for (const folder of ["dyeo", "telangana-history-geography"]) {
         const article = parent.children.find(c => c.tagName === "ARTICLE");
         assert.ok(article);
         const lists = article.children.filter(c => c.tagName === "OL");
-        assert.deepEqual(lists.map(c => c.start), [1, 2, 3]);
-        assert.deepEqual(lists.map(c => c.type), ["1", "1", "1"]);
+        assert.deepEqual(lists.map(c => c.start), [1]);
+        assert.deepEqual(lists.flatMap(c => c.children.map(li => li.value)), [1, 2, 3]);
+        assert.deepEqual(lists.map(c => c.type), ["1"]);
         const choice = article.children.find(c => c.className === "study-option");
         assert.equal(choice.textContent, refs.map(r => byId.get(r).block).find(b => b.readingRole === "option").text);
         assert.equal(choice.style.whiteSpace, "pre-wrap");
