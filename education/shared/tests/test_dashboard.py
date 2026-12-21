@@ -4,6 +4,8 @@ import json
 import sys
 import tempfile
 import unittest
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 from pathlib import Path
 
 EDUCATION = Path(__file__).resolve().parents[2]
@@ -35,6 +37,49 @@ def future(root):
     return config
 
 
+class DayLinks(HTMLParser):
+    def __init__(self, page):
+        super().__init__(convert_charrefs=True)
+        self.links = {}
+        self.disabled = {}
+        self.canonicals = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
+        if "day-button" not in attrs.get("class", "").split():
+            return
+        day = int(attrs["data-day"])
+        if tag == "a":
+            if day in self.links:
+                raise AssertionError("Duplicate day link")
+            self.links[day] = attrs
+        elif tag == "button" and "disabled" in attrs:
+            self.disabled[day] = attrs
+        else:
+            raise AssertionError("Unexpected published or unpublished day element")
+
+
+def check_links(test, page, config):
+    parsed = DayLinks(page)
+    nav = config["navigation"]
+    published = set(nav["publishedDays"])
+    test.assertEqual(set(parsed.links), published)
+    test.assertEqual(set(parsed.disabled), set(range(1, nav["dayCount"] + 1)) - published)
+    base = config["baseUrl"].rstrip("/") + "/"
+    test.assertEqual(parsed.canonicals, [base])
+    directory = urlsplit(base).path
+    for day, link in parsed.links.items():
+        test.assertEqual(link["href"], directory + nav["dayRoutePattern"].format(day=day))
+        test.assertNotIn("?", link["href"])
+        test.assertEqual(link.get("aria-current"), "page" if day == min(published) else None)
+    test.assertIn("function createStudyNavigation(", page)
+    test.assertIn('window.addEventListener("popstate"', page)
+    return parsed
+
+
 class DashboardTests(unittest.TestCase):
     def test_reference_sections_and_styles(self):
         config = programme("dyeo")
@@ -48,6 +93,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 71)))
         self.assertEqual(page.encode(), (EDUCATION / "dyeo/index.html").read_bytes())
         self.assertIn("day-70.json", page)
+        check_links(self, page, config)
         for marker in ('id="gg-content-protection-js"', 'id="gg-sidebar-toggle"', 'id="gg-back-to-top"', 'href="syllabus/"'):
             self.assertEqual(page.count(marker), 1)
         disabled = render_dashboard({**config, "enhancedNavigation": False, "contentProtection": False}, EDUCATION.parent)
@@ -67,6 +113,7 @@ class DashboardTests(unittest.TestCase):
         self.assertIs(config["contentProtection"], True)
         page = render_dashboard(config, EDUCATION.parent)
         self.assertEqual(page.encode(), (EDUCATION / folder / "index.html").read_bytes())
+        check_links(self, page, config)
         for marker in ('id="gg-content-protection-css"', 'id="gg-content-protection-js"'):
             self.assertEqual(page.count(marker), 1)
         self.assertNotIn('id="gg-content-protection-js"',
@@ -100,7 +147,9 @@ class DashboardTests(unittest.TestCase):
             self.assertIn('id="gg-sidebar-toggle"', page)
             self.assertIn('id="gg-back-to-top"', page)
             self.assertIn('"title": "कला 4"', page)
-            self.assertIn("button.disabled=!published[day]", page)
+            parsed = check_links(self, page, config)
+            self.assertEqual(set(parsed.disabled), {1, 3, 5})
+            self.assertIn("कला 4", parsed.links[4]["aria-label"])
             # Titles must be treated only as text, even if a source contains HTML.
             path = root / config["contentDirectory"] / "day-04.json"
             data = json.loads(path.read_text())
@@ -109,7 +158,8 @@ class DashboardTests(unittest.TestCase):
             safe = render_dashboard(config, root)
             self.assertNotIn(data["title"], safe)
             self.assertIn(r"\u003c/script>", safe)
-            self.assertIn("topicLabel.textContent=title", safe)
+            self.assertIn("&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;", safe)
+            self.assertEqual(DayLinks(safe).links[4]["aria-label"], "Day 04 — " + data["title"])
             path = root / config["contentDirectory"] / "day-02.json"
             original = json.loads(path.read_text())
             for changes in (dict(day=4), dict(programmeId="other"), dict(parts=[]),
