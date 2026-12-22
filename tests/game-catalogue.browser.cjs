@@ -119,17 +119,42 @@ async function runGame(p, slug, preview){
     }
   }
   if(process.argv[2]==='three'||!process.argv[2]){
-    const p=await browser.newPage({viewport:{width:375,height:812}});
-    await p.route('https://code.jquery.com/**',r=>r.fulfill({path:jquery,contentType:'text/javascript'}));
-    await p.goto(base+'/utility-tools.html');await p.locator('[data-category="games"]').first().click();
-    const cards=p.locator('#toolsListGrid .game-card');assert.equal(await cards.count(),11);
-    const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
-    assert.equal(await cards.locator('img.game-preview').count(),11);
     assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All eleven preview files must exist');
-    {
+    for(const [width,columns] of [[1440,4],[1024,4],[900,2],[640,2],[375,1]]){
+      const p=await browser.newPage({viewport:{width,height:900}});
+      await p.route('https://code.jquery.com/**',r=>r.fulfill({path:jquery,contentType:'text/javascript'}));
+      await p.goto(base+'/utility-tools.html');
+      const rootGrid=p.locator('#toolsListGrid');
+      async function checkLayout(grid,cards,expected){
+        assert.equal(await cards.count(),expected);
+        const layout=await grid.evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.split(/\\s+/).length,rect:el.getBoundingClientRect().toJSON()}));
+        assert.equal(layout.display,'grid','Filtered or grouped cards must keep the responsive grid');
+        assert.equal(layout.columns,columns,'Correct responsive column count');
+        const rects=await cards.evaluateAll(els=>els.map(el=>({card:el.getBoundingClientRect().toJSON(),image:el.querySelector('.game-preview').getBoundingClientRect().toJSON(),fit:getComputedStyle(el.querySelector('.game-preview')).objectFit})));
+        for(const item of rects){
+          assert(item.card.width<=layout.rect.width/columns+2,'Card stretched past its allocated column');
+          assert(item.image.height<=181 && item.image.height>=150,'Gameplay screenshot must stay compact');
+          assert(item.image.width<=item.card.width && item.fit==='contain','Gameplay image must preserve proportions within its card');
+          assert(item.card.left>=layout.rect.left-2&&item.card.right<=layout.rect.right+2,'Card must fit directory');
+        }
+        if(expected>=columns){
+          const first=rects.slice(0,columns);
+          assert(first.every(x=>Math.abs(x.card.top-first[0].card.top)<5),'First-row cards must align horizontally');
+          if(columns>1)assert(first[1].card.left>first[0].card.left,'Cards must appear side by side');
+        }
+      }
+      const grouped=rootGrid.locator('#tool-category-games .tools-category-grid');
+      await checkLayout(grouped,grouped.locator('.game-card'),11);
+      await p.locator('[data-category="games"]').first().click();
+      const cards=rootGrid.locator('.game-card');await checkLayout(rootGrid,cards,11);
+      const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
+      assert.equal(await cards.locator('img.game-preview').count(),11);
       for(const img of await cards.locator('img').all()){await img.scrollIntoViewIfNeeded();await p.waitForFunction(e=>e.complete&&e.naturalWidth>0,await img.elementHandle());}
+      await p.locator('#categoryFilter').selectOption('all');await checkLayout(grouped,grouped.locator('.game-card'),11);
+      await p.locator('#directorySearch').fill('Bring Chick Home');await checkLayout(rootGrid,rootGrid.locator('.game-card'),1);
+      await p.locator('#categoryFilter').selectOption('games');await checkLayout(rootGrid,rootGrid.locator('.game-card'),11);
+      console.log('PASS game catalogue '+width+'px: '+columns+' columns, compact previews, grouped/category/search views and links');await p.close();
     }
-    console.log('PASS game catalogue: 11 actual links and preview images');await p.close();
   }
  }finally{await browser.close();server.close();}
  assert.deepEqual(failures,[]);
