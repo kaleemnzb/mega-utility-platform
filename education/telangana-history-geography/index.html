@@ -150,6 +150,56 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
 </script>
 <link rel="stylesheet" href="/education/shared/assets/study-navigation.css">
 <script src="/education/shared/assets/study-navigation.js" defer></script>
+<style id="gg-map-toolbar-style">
+.gg-study-toolbar.gg-map-toolbar {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 10px;
+}
+.gg-map-toolbar > .gg-sidebar-toggle,
+.gg-map-toolbar > .gg-maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 14px;
+    margin: 0;
+    border: 1px solid #5a3825;
+    border-radius: 12px;
+    background: #694730;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.gg-map-toolbar > .gg-sidebar-toggle:hover,
+.gg-map-toolbar > .gg-maps-link:hover {
+    background: #533621;
+    color: #fff;
+    text-decoration: none;
+}
+.gg-map-toolbar > .gg-sidebar-toggle:focus-visible,
+.gg-map-toolbar > .gg-maps-link:focus-visible {
+    outline: 3px solid #c38c5c;
+    outline-offset: 3px;
+}
+.gg-map-toolbar > [hidden] { display: none !important; }
+@media (max-width: 420px) {
+    .gg-study-toolbar.gg-map-toolbar { gap: 8px; }
+    .gg-map-toolbar > .gg-sidebar-toggle,
+    .gg-map-toolbar > .gg-maps-link { padding-inline: 10px; }
+}
+</style>
 </head>
 <body data-gg-ads-eligible="true">
 <header class="site-header">
@@ -170,7 +220,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
   <p>Study Telangana history, geography and the statehood movement in 45 days with daily notes, practice questions and revision.</p>
   <span class="program-badge"><span aria-hidden="true"></span> 45-Day Learning Programme</span>
  </section><div class="gg-ad-slot" data-gg-ad-slot="dyeo-intro" role="complementary" aria-label="Advertisement" hidden></div>
- <div class="gg-study-toolbar"><button type="button" id="gg-sidebar-toggle" class="gg-sidebar-toggle" aria-controls="gg-days-panel" aria-expanded="true" hidden>Hide study days</button><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>
+ <div class="gg-study-toolbar gg-map-toolbar"><button type="button" id="gg-sidebar-toggle" class="gg-sidebar-toggle" aria-controls="gg-days-panel" aria-expanded="true" hidden>Hide study days</button><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>
  <section class="dashboard gg-sidebar-enabled" aria-label="Telangana History, Geography and Movement study dashboard">
   <aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">
    <h2 class="panel-title" id="daysTitle">Study days</h2>

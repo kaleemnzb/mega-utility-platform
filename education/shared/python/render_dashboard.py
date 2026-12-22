@@ -158,6 +158,61 @@ def has_published_maps(config, root):
         return False
 
 
+# The map toolbar is generated with the page so a cached older shared stylesheet
+# cannot leave an unstyled link or remove spacing. Keep the href for navigation.
+_MAP_TOOLBAR_STYLE = """<style id="gg-map-toolbar-style">
+.gg-study-toolbar.gg-map-toolbar {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 10px;
+}
+.gg-map-toolbar > .gg-sidebar-toggle,
+.gg-map-toolbar > .gg-maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 14px;
+    margin: 0;
+    border: 1px solid #5a3825;
+    border-radius: 12px;
+    background: #694730;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.gg-map-toolbar > .gg-sidebar-toggle:hover,
+.gg-map-toolbar > .gg-maps-link:hover {
+    background: #533621;
+    color: #fff;
+    text-decoration: none;
+}
+.gg-map-toolbar > .gg-sidebar-toggle:focus-visible,
+.gg-map-toolbar > .gg-maps-link:focus-visible {
+    outline: 3px solid #c38c5c;
+    outline-offset: 3px;
+}
+.gg-map-toolbar > [hidden] { display: none !important; }
+@media (max-width: 420px) {
+    .gg-study-toolbar.gg-map-toolbar { gap: 8px; }
+    .gg-map-toolbar > .gg-sidebar-toggle,
+    .gg-map-toolbar > .gg-maps-link { padding-inline: 10px; }
+}
+</style>
+"""
+
+
 def render_dashboard(config, root):
     base, published = approved_days(config, root)
     nav = config["navigation"]
@@ -214,9 +269,14 @@ def render_dashboard(config, root):
         before = before.replace(' </section><div class="gg-ad-slot"',
                                 ' <p><a class="syllabus-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
     published_maps = has_published_maps(config, root)
+    if published_maps:
+        before = before.replace("</head>", _MAP_TOOLBAR_STYLE + "</head>", 1)
     maps_link = '<a class="gg-maps-link" href="maps/">Interactive Maps</a>'
     if enhanced_navigation(config):
-        toolbar = SIDEBAR_TOGGLE.replace("</div>", maps_link + "</div>", 1) if published_maps else SIDEBAR_TOGGLE
+        toolbar = SIDEBAR_TOGGLE
+        if published_maps:
+            toolbar = toolbar.replace('class="gg-study-toolbar"', 'class="gg-study-toolbar gg-map-toolbar"', 1)
+            toolbar = toolbar.replace("</div>", maps_link + "</div>", 1)
         before = before.replace('<section class="dashboard" aria-label=',
                                 toolbar + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
         before = before.replace('<aside class="panel days-panel" aria-labelledby="daysTitle">',
@@ -224,7 +284,7 @@ def render_dashboard(config, root):
     elif published_maps:
         # Keep the map catalogue accessible even when the programme opts out of the day toggle.
         before = before.replace('<section class="dashboard" aria-label=',
-                                '<div class="gg-study-toolbar">' + maps_link + '</div>\n <section class="dashboard" aria-label=', 1)
+                                '<div class="gg-study-toolbar gg-map-toolbar">' + maps_link + '</div>\n <section class="dashboard" aria-label=', 1)
     controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
