@@ -73,3 +73,14 @@ test('Real WAV and LAME MP3 worker encodes media with correct signatures and fad
   if(process.env.GG_TEST_OUTPUT){fs.mkdirSync(process.env.GG_TEST_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.GG_TEST_OUTPUT,`encoder-${bitrate}.${format}`),b);}
  }
 });
+
+test('Large recording mode separates uploaded size from decoded memory, and both tools cap input at 100 MB',()=>{
+ const c=vm.createContext({window:{}});vm.runInContext(read('libs/large-audio.js'),c);
+ assert.equal(c.window.GyanGemLargeAudio.needsStreaming(10,48000),false);
+ assert.equal(c.window.GyanGemLargeAudio.needsStreaming(3000,48000),true);
+ assert.equal(c.window.GyanGemLargeAudio.DECODE_BUDGET,256*1024*1024);
+ for(const f of ['audio-cutter.html','video-cutter.html']){
+  assert.match(read(f),/file\.size\s*>\s*100\*1024\*1024/);
+  assert.match(read(f),/Maximum (?:audio|video) file size is 100 MB/);
+ }
+});

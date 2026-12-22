@@ -788,7 +788,7 @@
             </svg>
           </div>
           <h2>Drag &amp; drop your audio file here</h2>
-          <p>Supports MP3, WAV, AAC, M4A, OGG, FLAC &amp; all browser-decodeable audio formats.</p>
+          <p>Supports MP3, WAV, AAC, M4A, OGG, FLAC &amp; all browser-decodeable audio formats. Maximum file size: 100 MB.</p>
           <span class="gg-ac-btn gg-ac-btn--primary">Choose Audio File</span>
           <input id="ggAcFileInput" class="gg-ac-file-input" type="file" accept="audio/*,.mp3,.wav,.aac,.m4a,.ogg,.flac" />
         </div>
@@ -823,6 +823,9 @@
 
       <!-- Workspace -->
       <div id="ggAcWorkspace" class="gg-ac-hidden">
+        <div id="ggAcLargeModeNotice" class="gg-ac-hidden" role="status" style="padding:12px;margin:0 0 12px;border-radius:10px;background:#f9edcf;color:#4e342e;font-size:.9rem;line-height:1.5">
+          <strong>Large recording mode</strong> — select a range with the time fields or timeline. The recording is played directly from your device instead of decoding it all into memory. WAV/MP3 export processes the selected range at playback speed (keep this tab open); timing may vary slightly from the normal sample-accurate mode. The full waveform is not generated.
+        </div>
         <!-- 2. Interactive Waveform & Playback -->
         <section class="gg-ac-card" aria-labelledby="ggAcWaveHeading">
           <div class="gg-ac-card-header">
@@ -1001,7 +1004,7 @@
           <div class="gg-ac-step">
             <div class="gg-ac-step-num">1</div>
             <h3>Upload Audio</h3>
-            <p>Drop a file or browse your device. Everything is decoded locally in your browser memory.</p>
+            <p>Drop a file or browse your device. All files are processed locally in your browser. Long recordings use a low-memory playback and export mode.</p>
           </div>
           <div class="gg-ac-step">
             <div class="gg-ac-step-num">2</div>
@@ -1028,6 +1031,7 @@
   </div>
 
   <script src="libs/lame.min.js"></script>
+  <script src="libs/large-audio.js"></script>
   <script>
     (function (window, document) {
       "use strict";
@@ -1141,7 +1145,7 @@
           draggingHandle: null,
           worker: null,
           outputUrl: null,
-          hasLameJs: false, workerUrl: null, loadToken: 0, fadeGain: null
+          hasLameJs: false, workerUrl: null, loadToken: 0, fadeGain: null, streamMedia: null, streamSource: null, streamJob: null, playGeneration: 0
         },
 
         el: {},
@@ -1168,6 +1172,7 @@
             metaSampleRate: id("ggAcMetaSampleRate"),
             metaChannels: id("ggAcMetaChannels"),
             workspace: id("ggAcWorkspace"),
+            largeModeNotice: id("ggAcLargeModeNotice"),
             zoomOutBtn: id("ggAcZoomOutBtn"),
             zoomSlider: id("ggAcZoomSlider"),
             zoomInBtn: id("ggAcZoomInBtn"),
@@ -1444,7 +1449,7 @@
             return;
           }
 
-          if (file.size > 100*1024*1024) { this.showError("Choose an audio file below 100 MB to protect browser memory."); return; }
+          if (file.size > 100*1024*1024) { this.showError("Maximum audio file size is 100 MB. Please choose a file at or below 100 MB."); return; }
           const ext = (file.name.split(".").pop() || "").toLowerCase();
           const allowed = ["mp3", "wav", "aac", "m4a", "ogg", "flac", "opus", "webm"];
           if (!file.type.startsWith("audio/") && !allowed.includes(ext)) {
@@ -1452,11 +1457,20 @@
             return;
           }
 
-          this.showInfo("Decoding audio locally in your browser…");
+          this.releaseStreamMedia();
+          this.state.audioBuffer = null;
+          this.showInfo("Checking recording duration locally…");
+          let media = null;
           try {
             const ctx = this.ensureAudioCtx();
+            media = await window.GyanGemLargeAudio.probe(file);
+            if(token!==this.state.loadToken){window.GyanGemLargeAudio.dispose(media);return;}
+            if(media && window.GyanGemLargeAudio.needsStreaming(media.duration,ctx.sampleRate)){
+              this.openStreamMedia(file,ext,media,ctx);return;
+            }
+            this.showInfo("Decoding audio locally in your browser…");
             const arrayBuffer = await file.arrayBuffer();
-            if(token!==this.state.loadToken)return;
+            if(token!==this.state.loadToken){window.GyanGemLargeAudio.dispose(media);return;}
             // Decode PCM WAV at its source rate when the browser supports it.
             let decoder=ctx;
             const header=new DataView(arrayBuffer);
@@ -1473,38 +1487,61 @@
               }
             }
             const decoded = await decoder.decodeAudioData(arrayBuffer);
-            if(token!==this.state.loadToken)return;
-            if(decoded.length*decoded.numberOfChannels*4>256*1024*1024)throw new Error("Decoded audio is too large. Choose a shorter recording.");
-
-            this.state.file = file;
-            this.state.audioBuffer = decoded;
-            this.state.startTime = 0;
-            this.state.endTime = decoded.duration;
-            this.state.playCurrentTime = 0;
-
-            this.el.metaName.textContent = file.name;
-            this.el.metaFormat.textContent = file.type || ext.toUpperCase();
-            this.el.metaSize.textContent = this.formatBytes(file.size);
-            this.el.metaDuration.textContent = this.formatTime(decoded.duration);
-            this.el.metaSampleRate.textContent = `${decoded.sampleRate.toLocaleString()} Hz`;
-            this.el.metaChannels.textContent = decoded.numberOfChannels === 1 ? "Mono (1)" : decoded.numberOfChannels === 2 ? "Stereo (2)" : `${decoded.numberOfChannels} channels`;
-
-            const base = file.name.replace(/\.[^/.]+$/, "");
-            this.el.filenameInput.value = `${base}-trimmed`;
-
-            this.el.dropzone.classList.add("gg-ac-hidden");
-            this.el.newFileBtn.classList.remove("gg-ac-hidden");
-            this.el.metadata.classList.remove("gg-ac-hidden");
-            this.el.workspace.classList.remove("gg-ac-hidden");
-            this.el.resultCard.classList.add("gg-ac-hidden");
-            this.clearMessages();
-
-            this.syncTrimUI();
-            this.updatePlayheadUI(0);
-            this.drawWaveform();
+            if(token!==this.state.loadToken){window.GyanGemLargeAudio.dispose(media);return;}
+            if(decoded.length*decoded.numberOfChannels*4>window.GyanGemLargeAudio.DECODE_BUDGET){
+              if(media){this.openStreamMedia(file,ext,media,ctx);return;}
+              throw new Error("This recording expands beyond the normal audio memory budget and cannot be played by the browser. Try a browser-playable M4A, MP3, WAV or a shorter recording.");
+            }
+            window.GyanGemLargeAudio.dispose(media);media=null;
+            this.openLoadedAudio(file,ext,decoded,false);
           } catch (err) {
-            if(token===this.state.loadToken)this.showError(err.message || "Unable to decode this audio file in your browser.");
+            if(token!==this.state.loadToken){window.GyanGemLargeAudio.dispose(media);return;}
+            if(media){
+              this.openStreamMedia(file,ext,media,this.ensureAudioCtx());return;
+            }
+            this.showError(err.message || "Unable to decode this audio file in your browser.");
           }
+        },
+
+        releaseStreamMedia: function () {
+          if(this.state.streamSource){this.state.streamSource.disconnect();this.state.streamSource=null;}
+          if(this.state.streamMedia){
+            this.state.streamMedia.audio.onended=null;this.state.streamMedia.audio.ontimeupdate=null;
+            window.GyanGemLargeAudio.dispose(this.state.streamMedia);
+            this.state.streamMedia=null;
+          }
+          this.el.largeModeNotice.classList.add("gg-ac-hidden");
+        },
+
+        openStreamMedia: function(file,ext,media,ctx){
+          this.state.streamMedia=media;
+          this.openLoadedAudio(file,ext,{duration:media.duration,sampleRate:ctx.sampleRate,streaming:true},true);
+        },
+
+        openLoadedAudio: function(file,ext,decoded,streaming){
+          this.state.file = file;
+          this.state.audioBuffer = decoded;
+          this.state.startTime = 0;
+          this.state.endTime = decoded.duration;
+          this.state.playCurrentTime = 0;
+          this.el.metaName.textContent = file.name;
+          this.el.metaFormat.textContent = file.type || ext.toUpperCase();
+          this.el.metaSize.textContent = this.formatBytes(file.size);
+          this.el.metaDuration.textContent = this.formatTime(decoded.duration);
+          this.el.metaSampleRate.textContent = decoded.sampleRate.toLocaleString() + (streaming ? " Hz (export rate)" : " Hz");
+          this.el.metaChannels.textContent = streaming ? "Detected during export" : decoded.numberOfChannels === 1 ? "Mono (1)" : decoded.numberOfChannels === 2 ? "Stereo (2)" : decoded.numberOfChannels + " channels";
+          const base = file.name.replace(/\.[^/.]+$/, "");
+          this.el.filenameInput.value = base + "-trimmed";
+          this.el.dropzone.classList.add("gg-ac-hidden");
+          this.el.newFileBtn.classList.remove("gg-ac-hidden");
+          this.el.metadata.classList.remove("gg-ac-hidden");
+          this.el.workspace.classList.remove("gg-ac-hidden");
+          this.el.resultCard.classList.add("gg-ac-hidden");
+          this.el.largeModeNotice.classList.toggle("gg-ac-hidden",!streaming);
+          this.clearMessages();
+          this.syncTrimUI();
+          this.updatePlayheadUI(0);
+          this.drawWaveform();
         },
 
         drawWaveform: function () {
@@ -1532,6 +1569,15 @@
           ctx.lineTo(width, height / 2);
           ctx.stroke();
 
+          if(buf.streaming){
+            ctx.fillStyle="#E2D6C3";
+            ctx.font="13px system-ui, sans-serif";
+            ctx.textAlign="left";
+            ctx.fillText("Large recording • use timeline or exact time fields",16,Math.max(22,height/2-14));
+            canvas.setAttribute("aria-label","Timeline for large recording; waveform unavailable in low-memory mode");
+            return;
+          }
+          canvas.setAttribute("aria-label","Audio waveform");
           const channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i));
           const amp=height*.44,mid=height/2,columns=Math.min(width,canvas.width);
           ctx.fillStyle="#C9972C";
@@ -1606,7 +1652,8 @@
         },
 
         startPlayback: function (selectionOnly, seekOffset) {
-          if (!this.state.audioBuffer) return;
+          if (!this.state.audioBuffer || this.state.streamJob) return;
+          if(this.state.streamMedia){this.startStreamPlayback(selectionOnly,seekOffset);return;}
           this.stopSourceOnly();
 
           const ctx = this.ensureAudioCtx();
@@ -1664,7 +1711,49 @@
           this.tickPlayhead();
         },
 
+        startStreamPlayback: async function(selectionOnly,seekOffset){
+          this.stopSourceOnly();
+          const media=this.state.streamMedia, generation=this.state.playGeneration;
+          if(!media)return;
+          const audio=media.audio,ctx=this.ensureAudioCtx();
+          const offset=seekOffset ?? (selectionOnly?this.state.startTime:this.state.playCurrentTime);
+          const end=selectionOnly?this.state.endTime:media.duration;
+          if(offset>=end){this.state.isPlaying=false;return;}
+          try{
+            if(!this.state.streamSource)this.state.streamSource=ctx.createMediaElementSource(audio);
+            const gain=ctx.createGain(),volume=ctx.createGain();
+            volume.gain.value=this.state.isMuted?0:this.state.volume;
+            this.state.streamSource.connect(gain);gain.connect(volume);volume.connect(ctx.destination);
+            this.state.fadeGain=gain;this.state.gainNode=volume;
+            this.state.playStartOffset=offset;this.state.playCurrentTime=offset;
+            this.state.isPreviewSelection=selectionOnly;this.state.isPlaying=true;
+            audio.currentTime=offset;
+            audio.onended=()=>this.finishStreamPlayback();
+            audio.ontimeupdate=()=>{if(this.state.isPlaying&&this.state.streamMedia===media&&selectionOnly&&audio.currentTime>=this.state.endTime)this.finishStreamPlayback();};
+            await audio.play();
+            if(generation!==this.state.playGeneration||media!==this.state.streamMedia)return;
+            this.tickPlayhead();
+          }catch(err){
+            if(generation===this.state.playGeneration){this.stopSourceOnly();this.state.isPlaying=false;this.showError("Unable to play this recording. "+(err.message||"Please try again."));}
+          }
+        },
+
+        finishStreamPlayback: function(){
+          if(!this.state.isPlaying)return;
+          const selection=this.state.isPreviewSelection;
+          this.state.isPlaying=false;this.stopSourceOnly();
+          this.state.playCurrentTime=selection?this.state.startTime:0;
+          this.updatePlayheadUI(this.state.playCurrentTime);
+          if(selection&&this.el.loopToggle.checked)this.startPlayback(true);
+        },
+
         stopSourceOnly: function () {
+          this.state.playGeneration++;
+          if(this.state.streamMedia){
+            const audio=this.state.streamMedia.audio;
+            audio.onended=null;audio.ontimeupdate=null;audio.pause();
+            if(this.state.streamSource)this.state.streamSource.disconnect();
+          }
           if (this.state.rafId) {
             cancelAnimationFrame(this.state.rafId);
             this.state.rafId = null;
@@ -1681,7 +1770,7 @@
         pausePlayback: function () {
           if (!this.state.isPlaying) return;
           const elapsed = this.state.audioCtx.currentTime - this.state.playStartCtxTime;
-          this.state.playCurrentTime = this.state.playStartOffset + elapsed;
+          this.state.playCurrentTime = this.state.streamMedia?this.state.streamMedia.audio.currentTime:this.state.playStartOffset + elapsed;
           this.state.isPlaying = false;
           this.stopSourceOnly();
         },
@@ -1705,6 +1794,22 @@
 
         tickPlayhead: function () {
           if (!this.state.isPlaying || !this.state.audioCtx) return;
+          if(this.state.streamMedia){
+            const audio=this.state.streamMedia.audio,curr=audio.currentTime;
+            if(this.state.isPreviewSelection&&curr>=this.state.endTime){this.finishStreamPlayback();return;}
+            if(this.state.fadeGain){
+              let level=1;
+              if(this.state.isPreviewSelection){
+                const dur=this.state.endTime-this.state.playStartOffset;
+                const fades=this.getClampedFades(dur);
+                if(fades.fadeIn>0)level=Math.min(level,Math.max(0,(curr-this.state.playStartOffset)/fades.fadeIn));
+                if(fades.fadeOut>0)level=Math.min(level,Math.max(0,(this.state.endTime-curr)/fades.fadeOut));
+              }
+              this.state.fadeGain.gain.setValueAtTime(level,this.state.audioCtx.currentTime);
+            }
+            this.state.playCurrentTime=curr;this.updatePlayheadUI(curr);
+            this.state.rafId=requestAnimationFrame(()=>this.tickPlayhead());return;
+          }
           const elapsed = this.state.audioCtx.currentTime - this.state.playStartCtxTime;
           const curr = this.state.playStartOffset + elapsed;
           this.state.playCurrentTime = curr;
@@ -1721,7 +1826,7 @@
 
         exportAudio: function () {
           const buf = this.state.audioBuffer;
-          if (!buf || this.state.worker) return;
+          if (!buf || this.state.worker || this.state.streamJob) return;
           this.clearMessages();
 
           const format = this.el.formatSelect.value;
@@ -1729,6 +1834,8 @@
             this.showError("The local MP3 encoder did not load. Please export as WAV instead.");
             return;
           }
+
+          if(buf.streaming){this.exportStreamAudio(format);return;}
 
           if(format==="mp3"&&(buf.numberOfChannels>2||![8000,11025,12000,16000,22050,24000,32000,44100,48000].includes(buf.sampleRate))){
             this.showError("MP3 supports mono/stereo at standard sample rates up to 48 kHz. Export this recording as WAV.");return;
@@ -1748,8 +1855,10 @@
           const fadeOutFrames = Math.floor(fadeOut * sr);
 
           const channels = [];
-          for (let c = 0; c < buf.numberOfChannels; c++) {
-            channels.push(buf.getChannelData(c).slice(startSample, endSample));
+          try {
+            for (let c = 0; c < buf.numberOfChannels; c++) channels.push(buf.getChannelData(c).slice(startSample, endSample));
+          } catch(err) {
+            this.showError("Not enough browser memory for this selection. Choose a shorter segment.");return;
           }
 
           this.el.exportBtn.disabled = true;
@@ -1807,7 +1916,48 @@
           try {worker.postMessage({channels,sampleRate:sr,numFrames,fadeInFrames,fadeOutFrames,format,bitrate:Number(this.el.bitrateSelect.value),encoderUrl:new URL("libs/lame.min.js",document.baseURI).href},channels.map(c=>c.buffer));}catch(_){worker.onerror();}
         },
 
+        exportStreamAudio: function(format){
+          const media=this.state.streamMedia;
+          if(!media)return;
+          const start=this.state.startTime,end=this.state.endTime;
+          if(end<=start){this.showError("Choose a valid audio range.");return;}
+          const fades=this.getClampedFades(end-start);
+          const filenameBase=(this.el.filenameInput.value.trim()||"gyangem-audio-trimmed").replace(/[^a-zA-Z0-9_\-. ]/g,"_").replace(/\.(wav|mp3)$/i,"");
+          const filename=filenameBase+"."+format;
+          this.stopPlayback();
+          this.el.exportBtn.disabled=true;
+          this.el.cancelBtn.classList.remove("gg-ac-hidden");
+          this.el.progressBox.classList.remove("gg-ac-hidden");
+          this.el.resultCard.classList.add("gg-ac-hidden");
+          this.updateProgress(0,"Preparing low-memory export. Keep this tab open…");
+          const job=window.GyanGemLargeAudio.exportSelection({
+            ctx:this.ensureAudioCtx(),url:media.url,start,end,format,bitrate:Number(this.el.bitrateSelect.value),
+            fadeIn:fades.fadeIn,fadeOut:fades.fadeOut,encoderUrl:new URL("libs/lame.min.js",document.baseURI).href,
+            onProgress:pct=>{if(this.state.streamJob===job)this.updateProgress(pct,"Capturing selected audio… "+pct+"%");}
+          });
+          this.state.streamJob=job;
+          job.promise.then(result=>{
+            if(this.state.streamJob!==job)return;
+            this.state.streamJob=null;
+            if(this.state.outputUrl)URL.revokeObjectURL(this.state.outputUrl);
+            this.state.outputUrl=URL.createObjectURL(result.blob);
+            this.el.downloadLink.href=this.state.outputUrl;this.el.downloadLink.download=filename;
+            this.el.resultMeta.textContent=filename+" • "+this.formatBytes(result.blob.size)+" • "+result.sampleRate.toLocaleString()+" Hz • "+result.channels+"ch • "+this.formatTime(result.frames/result.sampleRate);
+            this.el.metaChannels.textContent=result.channels+(result.channels===1?" (Mono)":" channels");
+            this.updateProgress(100,"Export complete!");
+            this.el.resultCard.classList.remove("gg-ac-hidden");
+            this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");
+          }).catch(err=>{
+            if(this.state.streamJob!==job)return;
+            this.state.streamJob=null;
+            this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");
+            this.el.progressBox.classList.add("gg-ac-hidden");
+            this.showError(err.message||"Large-file export failed. Try a shorter selection.");
+          });
+        },
+
         cancelExport: function () {
+          if(this.state.streamJob){const job=this.state.streamJob;this.state.streamJob=null;job.cancel();}
           if (this.state.worker) {
             this.state.worker.terminate();
             this.state.worker = null;
@@ -1833,6 +1983,7 @@
             URL.revokeObjectURL(this.state.outputUrl);
             this.state.outputUrl = null;
           }
+          this.releaseStreamMedia();
           this.state.audioBuffer = null;
           this.state.file = null;
           this.el.fileInput.value = "";

@@ -10,6 +10,7 @@ on:
       - utility-tools.html
       - sitemap.xml
       - 'libs/lame*'
+      - 'libs/large-audio.js'
       - 'tests/media-games*'
       - '.github/workflows/media-games-check.yml'
   workflow_dispatch:
@@ -32,8 +33,10 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/gg-browser" --no-save --no-package-lock playwright@1.56.1
           "$RUNNER_TEMP/gg-browser/node_modules/.bin/playwright" install --with-deps chromium
+          command -v google-chrome || "$RUNNER_TEMP/gg-browser/node_modules/.bin/playwright" install chrome
           command -v ffmpeg && command -v ffprobe || sudo apt-get install -y ffmpeg
       - name: Exercise real browser and media downloads
         env:
           NODE_PATH: ${{ runner.temp }}/gg-browser/node_modules
+          GG_MEDIA_BROWSER_CHANNEL: chrome
         run: node tests/media-games.browser.cjs
