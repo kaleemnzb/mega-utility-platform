@@ -93,17 +93,116 @@
   function parentNames(f) {return f.properties.parents || [];}
   function adjustLabels() {
     if (!camera || !current) return;
+    // Keep geographic anchors unchanged and place names in free space when
+    // necessary. Short leaders tie displaced names to the correct polygon.
     const ratio = Math.max(camera.w / Math.max(svg.clientWidth,1),camera.h / Math.max(svg.clientHeight,1));
-    const font = ratio*12, occupied=[];
-    for (const {f,t,x,y} of [...labelNodes].sort((a,b)=>(b.f===selected?1:0)-(a.f===selected?1:0))) {
+    const font = ratio*(svg.clientWidth < 350 ? 10 : svg.clientWidth < 520 ? 11 : 12);
+    const enabled = mode!=="practice" && $("label-toggle").checked;
+    if(!enabled) {
+      for(const {t,line} of labelNodes){t.style.display="none";line.style.display="none";}
+      return;
+    }
+    const within = (b, margin=0) => b[0]>=camera.x+margin && b[1]>=camera.y+margin &&
+      b[2]<=camera.x+camera.w-margin && b[3]<=camera.y+camera.h-margin;
+    const bounds=(x,y,w,h)=>[x-w/2,y-h/2,x+w/2,y+h/2];
+    const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+    // Prefer positions near the anchor. Angular sampling and multi-line
+    // labels make crowded mobile maps substantially easier to read.
+    const offsets=[[0,0]];
+    for(let radius=.75;radius<=7;radius+=.5)
+      for(let i=0;i<16;i++){const a=i*Math.PI/8;offsets.push([Math.cos(a)*radius,Math.sin(a)*radius]);}
+    const active=[];
+    for(const item of labelNodes) {
+      const {f,t,line,x,y}=item;
       t.setAttribute("font-size",font);
-      t.setAttribute("stroke-width",font*.32);
-      const width = t.textContent.length*font*.55;
-      const b=[x-width/2,y-font*.6,x+width/2,y+font*.6];
-      const collision=occupied.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-      const shown=mode!=="practice" && $("label-toggle").checked && (!collision || f===selected);
-      t.style.display=shown?"":"none";
-      if(shown)occupied.push(b);
+      t.setAttribute("stroke-width",font*.30);
+      line.style.display="none";
+      if(!within([x,y,x,y])){t.style.display="none";continue;}
+      const parts=[];
+      for(const word of f.properties.name.split(" ")){
+        if(parts.length && (parts[parts.length-1]+" "+word).length<=14)
+          parts[parts.length-1]+=" "+word;
+        else parts.push(word);
+      }
+      // Only wrap longer names, to keep compact names on a single line.
+      const words=f.properties.name.length<=16?[f.properties.name]:parts;
+      // Cache glyph measurements and tspans; panning does not rebuild labels
+      // or force synchronous text measurement on every pointer movement.
+      if(!item.spans){
+        item.spans=words.map(word=>{const span=el("tspan",{x,y});span.textContent=word;return span;});
+        t.replaceChildren(...item.spans);
+        t.style.display="";
+        item.widthFactors=item.spans.map((span,i)=>{
+          const measured=typeof span.getComputedTextLength==="function"?span.getComputedTextLength():0;
+          return measured?measured/font:words[i].length*.62;
+        });
+      }
+      const spans=item.spans;
+      const w=(Math.max(...item.widthFactors)+.42)*font,h=font*(spans.length*1.05+.18);
+      t.style.display="none";
+      const candidates=[];
+      for(const [dx,dy] of offsets){
+        // Clamp at map edges so western/eastern districts can still place
+        // their names without clipping outside the SVG.
+        const xx=Math.max(camera.x+w/2+font*.1,Math.min(camera.x+camera.w-w/2-font*.1,x+dx*font));
+        const yy=Math.max(camera.y+h/2+font*.1,Math.min(camera.y+camera.h-h/2-font*.1,y+dy*font));
+        const b=bounds(xx,yy,w,h);
+        if(within(b)&&Math.hypot(xx-x,yy-y)<=7.5*font)candidates.push({xx,yy,b,distance:Math.hypot(xx-x,yy-y)});
+      }
+      // Selected district always receives first priority; constrained edge and
+      // large labels then compete fairly before unconstrained names.
+      candidates.sort((a,b)=>a.distance-b.distance);
+      active.push({...item,spans,w,h,candidates});
+    }
+    // Deduplicate clamped positions and rank by available alternatives. Penalise
+    // covering another district's anchor so callouts stay geographically clear.
+    for(const item of active) {
+      const seen=new Set();
+      item.candidates=item.candidates.filter(c=>{const key=c.xx.toFixed(2)+","+c.yy.toFixed(2);if(seen.has(key))return false;seen.add(key);return true;});
+      for(const c of item.candidates) {
+        c.cost=c.distance+font*.9*active.filter(other=>other!==item&&overlaps(c.b,[other.x-font*.1,other.y-font*.1,other.x+font*.1,other.y+font*.1])).length;
+      }
+      item.candidates.sort((a,b)=>a.cost-b.cost);
+    }
+    // If the preferred packing cannot fit every onscreen name, try a few
+    // deterministic orders before hiding anything. The real geometry test
+    // covers all 33 labels on small as well as desktop map viewports.
+    const priority=(a,b)=>(b.f===selected?1:0)-(a.f===selected?1:0);
+    const orderings=[
+      (a,b)=>a.candidates.length-b.candidates.length||b.w*b.h-a.w*a.h,
+      (a,b)=>b.w*b.h-a.w*a.h||a.candidates.length-b.candidates.length,
+      (a,b)=>a.x-b.x||a.y-b.y,
+      (a,b)=>b.x-a.x||a.y-b.y,
+      (a,b)=>a.y-b.y||a.x-b.x,
+      (a,b)=>b.y-a.y||a.x-b.x
+    ];
+    let best=[],bestCost=Infinity;
+    for(const order of orderings) {
+      const occupied=[],placed=[];
+      let cost=0;
+      for(const item of [...active].sort((a,b)=>priority(a,b)||order(a,b)||a.f.properties.name.localeCompare(b.f.properties.name))){
+        let place=item.candidates.find(c=>!occupied.some(o=>overlaps(c.b,o)));
+        if(!place&&item.f===selected)place=item.candidates[0];
+        if(!place)continue;
+        occupied.push(place.b);placed.push({item,place});cost+=place.cost;
+      }
+      if(placed.length>best.length||(placed.length===best.length&&cost<bestCost)){best=placed;bestCost=cost;}
+      if(best.length===active.length)break;
+    }
+    for(const {item:{t,line,x,y,spans},place} of best){
+      t.setAttribute("x",place.xx);t.setAttribute("y",place.yy);
+      for(let i=0;i<spans.length;i++){
+        spans[i].setAttribute("x",place.xx);
+        spans[i].setAttribute("y",place.yy+(i-(spans.length-1)/2)*font*1.05);
+      }
+      t.style.display="";
+      if(place.distance>font*.45){
+        // Stop the connector at the closest edge of the label box.
+        line.setAttribute("x1",x);line.setAttribute("y1",y);
+        line.setAttribute("x2",Math.max(place.b[0],Math.min(place.b[2],x)));
+        line.setAttribute("y2",Math.max(place.b[1],Math.min(place.b[3],y)));
+        line.style.display="";
+      }
     }
   }
   function showCamera() {
@@ -184,9 +283,14 @@
       p.setAttribute("aria-label",title.textContent);
       geom.append(p);pathNodes.push({f,p});
       const [x,y]=project(f.properties.label);
-      const t=el("text",{x,y,class:"map-label"});
-      t.textContent=f.properties.name;labels.append(t);labelNodes.push({f,t,x,y});
+      const t=el("text",{x,y,class:"map-label","data-name":f.properties.name});
+      const line=el("line",{class:"map-label-leader","data-name":f.properties.name});
+      t.textContent=f.properties.name;line.style.display="none";
+      labelNodes.push({f,t,line,x,y});
     }
+    // Leaders sit underneath all names and never intercept map clicks.
+    for(const {line} of labelNodes)labels.append(line);
+    for(const {t} of labelNodes)labels.append(t);
     if(current.id!==config.referenceEra && $("outline-toggle").checked && mode==="explore"){
       for(const f of reference.features)outlines.append(el("path",{d:pathFor(f),class:"parent-outline","fill-rule":"evenodd"}));
     }

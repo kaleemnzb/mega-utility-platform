@@ -403,20 +403,12 @@
                   "Information"
                 ],
                 [
-                  "Approximate northern latitude",
-                  "15°46′ N"
+                  "Latitude range",
+                  "15°46′ N to 19°47′ N"
                 ],
                 [
-                  "Approximate southern latitude",
-                  "19°47′ N"
-                ],
-                [
-                  "Approximate western longitude",
-                  "77°16′ E"
-                ],
-                [
-                  "Approximate eastern longitude",
-                  "81°43′ E"
+                  "Longitude range",
+                  "77°16′ E to 81°43′ E"
                 ],
                 [
                   "Total geographical area",
@@ -448,7 +440,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Important: These are approximate geographical extremes of the state, not the coordinates of Hyderabad."
+              "text": "Important: These are approximate geographical extremes of the state, not the coordinates of Hyderabad. Coordinate source: Telangana Irrigation & CAD Department, Palamuru Rangareddy Lift Irrigation Scheme final EIA report, chapter 1, section 1.1 (also reported by ICAR-CRIDA). Different official publications give slightly different approximate extents; use this cited range consistently."
             },
             {
               "id": "d23-b24",

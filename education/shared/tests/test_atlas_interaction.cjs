@@ -35,6 +35,25 @@ async function count(n){await until(()=>get("map-geometries").children.length===
   await count(n);assert.ok(get("map-status").textContent.includes(n+" districts displayed"));
   assert.equal(get("map-outlines").children.length,year==="2014"?0:10);
  }
+ // Real geometry, representative phone/desktop widths and height; ensure
+ // Narayanpet can never disappear solely because a neighbouring label wins.
+ for(const [width,height] of [[300,370],[320,370],[360,400],[390,420],[480,450],[768,550],[1024,650]]){
+  map.clientWidth=width;map.clientHeight=height;await win.emit("resize");
+  const shown=get("map-labels").children.filter(l=>l.tagName==="text"&&l.style.display!=="none");
+  const names=shown.map(l=>l.dataset.name);
+  console.log("Label coverage",width,height,names.length,"/33",get("map-labels").children.filter(l=>l.tagName==="text"&&l.style.display==="none").map(l=>l.dataset.name));
+  assert.equal(names.length,33,"Hidden district label at "+width);
+  assert.ok(names.includes("Narayanpet"),"Narayanpet missing at "+width);
+  assert.ok(names.includes("Mahabubnagar"),"Neighbouring district label missing at "+width);
+  assert.equal(new Set(names).size,33);
+  const leaders=get("map-labels").children.filter(l=>l.tagName==="line"&&l.style.display!=="none");
+  assert.ok(leaders.every(l=>names.includes(l.dataset.name)),"Leader without visible district name");
+ }
+ map.clientWidth=390;map.clientHeight=420;await win.emit("resize");
+ get("label-toggle").checked=false;await get("label-toggle").emit("change");
+ assert.ok(get("map-labels").children.every(l=>l.style.display==="none"));
+ get("label-toggle").checked=true;await get("label-toggle").emit("change");
+ assert.equal(get("map-labels").children.filter(l=>l.tagName==="text"&&l.style.display!=="none").length,33);
  get("district-search").value="mulugu";await get("district-search").emit("input");
  assert.equal(get("district-select").children.length,2);
  get("district-select").value="Mulugu";await get("district-select").emit("change");

@@ -1,8 +1,36 @@
 /* Shared dashboard and day-page navigation. Leave all educational text and controls intact. */
-.gg-study-toolbar:has(#gg-sidebar-toggle:not([hidden])) {
+.gg-study-toolbar:has(#gg-sidebar-toggle:not([hidden])),
+.gg-study-toolbar:has(.gg-maps-link) {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: flex-start;
     margin: 0 0 10px;
+}
+/* Same height and spacing as the day toggle; maps appear immediately to its right.
+   At very narrow widths or large text sizes wrapping prevents horizontal overflow. */
+.gg-maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid #8b5e3c;
+    border-radius: 12px;
+    color: #694730;
+    background: #f1e5d7;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+.gg-maps-link:hover { background: #e6d4c1; text-decoration: underline; }
+.gg-maps-link:focus-visible { outline: 3px solid #c38c5c; outline-offset: 3px; }
+@media (max-width: 420px) {
+    .gg-study-toolbar { gap: 6px; }
+    .gg-study-toolbar .gg-sidebar-toggle, .gg-maps-link { padding-inline: 9px; }
 }
 .gg-sidebar-toggle,
 .gg-back-to-top {
