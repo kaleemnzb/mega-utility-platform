@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snakes &amp; Ladders | GyanGem</title>
+<style>
+:root{--bg:#c6edb0;--a:#e6f8d8;--b:#d3f0bd;--or:#f57c00;--p1:#1565c0;--p2:#d81b60;--s:min(94vw,540px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Fredoka',system-ui,sans-serif;color:#000;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0 24px}
+h1{margin:0;font-size:1.7rem;font-weight:700}
+.bar{width:var(--s);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.chip{flex:1;min-width:120px;padding:8px 12px;border-radius:14px;background:#fff8;border:3px solid transparent;display:flex;align-items:center;gap:8px;font-weight:700;transition:.2s}
+.chip i{width:18px;height:18px;border-radius:50%;border:2px solid #000;display:inline-block}
+.chip.on{border-color:#000;background:#fff;transform:scale(1.04)}
+.chip small{margin-left:auto;font-weight:500}
+.wrap{width:var(--s);padding:0 14px 0 14px;overflow:visible}
+#board{position:relative;width:var(--s);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);border:4px solid #000;border-radius:10px;background:var(--a);margin-left:-14px}
+.c{position:relative;background:var(--a)}
+.c.alt{background:var(--b)}
+.c span{position:absolute;left:4px;bottom:1px;font-weight:700;font-size:calc(var(--s)/10*.27);color:#000;line-height:1}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tok{position:absolute;width:5.4%;aspect-ratio:1;border-radius:50%;border:3px solid #000;transform:translate(-50%,-50%);transition:left .2s ease,top .2s ease;z-index:3;box-shadow:0 3px 0 #0004}
+.tok.slow{transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1)}
+@keyframes hop{50%{transform:translate(-50%,-90%) scale(1.2)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+.ctl{display:flex;align-items:center;gap:16px;width:var(--s);justify-content:center}
+#die{width:84px;height:84px;border-radius:18px;border:4px solid #000;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;cursor:pointer;box-shadow:0 5px 0 #000;font:inherit}
+#die:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+#die:disabled{opacity:.6;cursor:default}
+#die:focus-visible,button:focus-visible{outline:4px solid #000;outline-offset:3px}
+#die.roll{animation:shake .12s infinite}
+#die b{width:100%;height:100%;border-radius:50%;background:#000;transform:scale(.62)}
+#go{background:var(--or);color:#000;border:4px solid #000;border-radius:14px;padding:16px 26px;font:700 1.25rem 'Fredoka',system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #000}
+#go:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+#go:disabled{opacity:.5;cursor:default}
+#msg{min-height:1.6em;font-weight:700;font-size:1.1rem;text-align:center;padding:0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.row button{font:500 .95rem 'Fredoka',system-ui,sans-serif;background:#fff9;border:2px solid #000;border-radius:10px;padding:6px 12px;cursor:pointer;color:#000}
+.row button.sel{background:#000;color:#fff}
+#win{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column;gap:14px;color:#fff;text-align:center}
+#win.show{display:flex}
+#win h2{font-size:2.6rem;margin:0}
+#win button{background:var(--or);border:4px solid #000;border-radius:14px;padding:14px 28px;font:700 1.2rem 'Fredoka',system-ui,sans-serif;cursor:pointer}
+.cf{position:fixed;top:-20px;width:10px;height:14px;animation:fall linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}.tok{transition:none}}
+</style><meta name="description" content="Play the traditional Snakes and Ladders board game against the computer or a second player.">
+<link rel="canonical" href="https://www.gyangem.com/snakes-and-ladders.html">
+<style>
+.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
+.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
+</style>
+</head>
+<body>
+<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="utility-tools.html">← Utility Tools</a></nav>
+<h1>Snakes & Ladders</h1>
+<div class="bar" id="bar"></div>
+<div class="wrap"><div id="board" role="img" aria-label="Snakes and Ladders board, squares 1 to 100"></div></div>
+<div id="msg" aria-live="polite"></div>
+<div class="ctl"><button id="die" aria-label="Dice"></button><button id="go">Roll dice</button></div>
+<div class="row" id="modes"></div>
+<div id="win"><h2 id="wt"></h2><div id="ws"></div><button id="again">Play again</button></div>
+<script>
+const L={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91};
+const S={16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
+const SC=['#6a1b9a','#00695c','#b71c1c'];
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ctr=n=>{const r=Math.floor((n-1)/10),c=r%2?9-(n-1)%10:(n-1)%10;return[c*10+5,(9-r)*10+5]};
+const board=$('board');
+let mode='cpu',P=[],turn=0,busy=false,over=false,mute=false,wins={},round=0;
+try{wins=JSON.parse(localStorage.getItem('sl_wins')||'{}')}catch(e){}
+// board
+for(let i=0;i<10;i++){const r=9-i;for(let c=0;c<10;c++){const n=r%2?r*10+(9-c)+1:r*10+c+1;const d=document.createElement('div');d.setAttribute('aria-label','Square '+n);d.className='c'+((r+c)%2?' alt':'');d.innerHTML='<span>'+n+'</span>';board.appendChild(d)}}
+// art
+let svg='';
+Object.entries(L).forEach(([a,b])=>{const[x1,y1]=ctr(+a),[x2,y2]=ctr(+b),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len*1.5,ny=dx/len*1.5;
+svg+=`<g stroke="#f57c00" stroke-linecap="round"><line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" stroke-width="1"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}" stroke-width="1"/>`;
+for(let t=3;t<len-1;t+=3.6){const px=x1+dx*t/len,py=y1+dy*t/len;svg+=`<line x1="${px+nx}" y1="${py+ny}" x2="${px-nx}" y2="${py-ny}" stroke-width=".75"/>`}svg+='</g>'});
+Object.entries(S).forEach(([h,t],k)=>{const[x1,y1]=ctr(+h),[x2,y2]=ctr(+t),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,col=SC[k%3],w=len>40?4:3;let d='';
+for(let i=0;i<=30;i++){const u=i/30,o=Math.sin(u*Math.PI*w)*3*(.35+.65*u>1?1:.35+.65*u+.0);d+=(i?'L':'M')+(x1+dx*u+nx*o).toFixed(1)+' '+(y1+dy*u+ny*o).toFixed(1)}
+svg+=`<path d="${d}" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff6" stroke-width=".6" stroke-dasharray="1 1.6" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="2.5" fill="${col}" stroke="#000" stroke-width=".6"/><circle cx="${x1-.9}" cy="${y1-.6}" r=".7" fill="#fff"/><circle cx="${x1+.9}" cy="${y1-.6}" r=".7" fill="#fff"/><circle cx="${x1-.9}" cy="${y1-.6}" r=".3"/><circle cx="${x1+.9}" cy="${y1-.6}" r=".3"/>`});
+board.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 100 100" aria-hidden="true">${svg}</svg>`);
+// audio
+let ac;function beep(f,d=.1,t='square',delay=0,v=.06){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;const s=ac.currentTime+delay;o.connect(g);g.connect(ac.destination);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={hop:p=>beep(300+p*4,.07,'triangle'),roll:()=>{for(let i=0;i<5;i++)beep(150+Math.random()*200,.05,'square',i*.09)},ladder:()=>[392,523,659,784,1047].forEach((f,i)=>beep(f,.15,'triangle',i*.08)),snake:()=>[600,480,380,280,180].forEach((f,i)=>beep(f,.18,'sawtooth',i*.09)),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>beep(f,.22,'triangle',i*.12))};
+// ui
+function pips(n){const m={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];$('die').setAttribute('aria-label','Dice: '+n);$('die').innerHTML=Array.from({length:9},(_,i)=>m.includes(i)?'<b></b>':'<i></i>').join('')}
+function bar(){$('bar').innerHTML=P.map((p,i)=>`<div class="chip${i===turn&&!over?' on':''}"><i style="background:${p.color}"></i>${p.name}<small>${p.pos}/100 · ${wins[p.name]||0} wins</small></div>`).join('')}
+function place(p,slow){const t=p.el;t.classList.toggle('slow',!!slow);let[x,y]=p.pos?ctr(p.pos):[p.id?8:2,97];const same=P.length>1&&P[0].pos===P[1].pos&&p.pos>0;if(same){x+=p.id?2:-2}t.style.left=x+'%';t.style.top=y+'%'}
+function hop(p){p.el.style.animation='none';void p.el.offsetWidth;p.el.style.animation='hop .2s'}
+function msg(t){$('msg').textContent=t}
+function setBtn(on){$('go').disabled=!on;$('die').disabled=!on}
+function newGame(){round++;$('die').classList.remove('roll');document.querySelectorAll('.cf').forEach(e=>e.remove());board.querySelectorAll('.tok').forEach(e=>e.remove());const cpu=mode==='cpu';
+P=[{name:cpu?'You':'Player 1',color:'#1565c0',pos:0,cpu:false,id:0},{name:cpu?'Computer':'Player 2',color:'#d81b60',pos:0,cpu:cpu,id:1}];
+P.forEach(p=>{const e=document.createElement('div');e.className='tok';e.style.background=p.color;board.appendChild(e);p.el=e;place(p)});
+turn=0;over=false;busy=false;$('win').classList.remove('show');pips(1);bar();setBtn(true);msg('Roll a 6 to get an extra turn. Land exactly on 100 to win.');
+$('modes').innerHTML=`<button class="${cpu?'sel':''}" data-m="cpu">vs Computer</button><button class="${cpu?'':'sel'}" data-m="two">2 players</button><button data-m="mute">${mute?'Sound off':'Sound on'}</button><button data-m="new">New game</button>`}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;if(m==='mute'){mute=!mute;e.target.textContent=mute?'Sound off':'Sound on';return}if(m==='new'){newGame();return}mode=m;newGame()};
+async function roll(){if(busy||over)return;busy=true;setBtn(false);const game=round,p=P[turn],d=$('die');d.classList.add('roll');sfx.roll();
+for(let i=0;i<7;i++){pips(1+Math.floor(Math.random()*6));await sleep(80);if(game!==round)return}
+d.classList.remove('roll');const n=1+Math.floor(Math.random()*6);pips(n);await sleep(250);if(game!==round)return;
+if(p.pos+n>100){msg(`${p.name} rolled ${n}. Needs exactly ${100-p.pos} to finish.`);await sleep(800);if(game!==round)return;return next(false,game)}
+msg(`${p.name} rolled ${n}`);
+for(let i=0;i<n;i++){p.pos++;place(p);hop(p);sfx.hop(p.pos);bar();await sleep(230);if(game!==round)return}
+if(p.pos===100)return win(p);
+if(L[p.pos]){msg(`Ladder! ${p.name} climbs to ${L[p.pos]}`);await sleep(350);if(game!==round)return;p.pos=L[p.pos];place(p,true);sfx.ladder();bar();await sleep(1000);if(game!==round)return}
+else if(S[p.pos]){msg(`Snake! ${p.name} slides to ${S[p.pos]}`);p.el.classList.add('shake');sfx.snake();await sleep(500);if(game!==round)return;p.el.classList.remove('shake');p.pos=S[p.pos];place(p,true);bar();await sleep(1000);if(game!==round)return}
+if(p.pos===100)return win(p);
+place(p);P.forEach(q=>place(q));
+next(n===6,game)}
+async function next(again,game=round){if(game!==round)return;P.forEach(q=>place(q));if(again){msg(`${P[turn].name} rolled a 6 and goes again!`)}else turn=(turn+1)%P.length;bar();busy=false;const c=P[turn];setBtn(!c.cpu);if(c.cpu){await sleep(800);if(game===round&&!over&&P[turn].cpu)roll()}}
+function win(p){over=true;busy=false;wins[p.name]=(wins[p.name]||0)+1;try{localStorage.setItem('sl_wins',JSON.stringify(wins))}catch(e){}
+bar();sfx.win();$('wt').textContent=p.cpu?'Computer wins':`${p.name} wins!`;$('ws').textContent=p.cpu?'Rematch? The snakes were not on your side.':'Nice rolling. Go again?';$('win').classList.add('show');
+for(let i=0;i<60;i++){const c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=['#f57c00','#1565c0','#d81b60','#fdd835','#43a047'][i%5];c.style.animationDuration=2+Math.random()*2+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}
+$('again').focus()}
+$('go').onclick=roll;$('die').onclick=roll;$('again').onclick=newGame;
+newGame();
+</script>
+</body></html>

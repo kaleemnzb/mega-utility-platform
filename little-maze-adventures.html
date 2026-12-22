@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Maze Adventures | GyanGem</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1e293b;background:#f8fafc}
+*{box-sizing:border-box}body{margin:0;padding:20px}.app{max-width:900px;margin:auto}
+.hero{padding:28px;border-radius:22px;background:linear-gradient(130deg,#dbeafe,#dcfce7);margin-bottom:16px}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:#1e40af}.hero h1{font-size:clamp(2rem,5vw,3rem);margin:8px 0}.hero p{margin:0;color:#475569}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-bottom:16px}
+h2{font-size:1.1rem;margin:0 0 14px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.level{border:2px solid #e2e8f0;border-radius:12px;padding:12px 6px;background:#fff;font-weight:800;color:#475569;cursor:pointer}
+.level.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}.level:disabled{opacity:.45;cursor:not-allowed}
+.sub{display:block;font-size:.75rem;font-weight:500;margin-top:4px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stat{background:#f8fafc;border-radius:11px;padding:10px 12px}.label{font-size:.7rem;color:#64748b}.value{font-weight:900;font-size:1.2rem}
+.board-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+canvas{touch-action:none;display:block;width:100%;height:auto;border:2px solid #bbf7d0;border-radius:12px;background:#f0fdf4}
+.notice{margin-top:12px;min-height:46px;border-radius:12px;background:#eff6ff;color:#1e40af;padding:12px;font-weight:700}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.action{border:0;border-radius:12px;padding:12px 14px;font-weight:800;cursor:pointer;background:#f1f5f9;color:#334155}
+.primary{background:#2563eb;color:white}.green{background:#16a34a;color:white}
+.controls{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px);gap:5px;justify-content:center}
+.controls button{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;font-size:21px;font-weight:900;cursor:pointer}
+.tips{background:#f8fafc;border-radius:12px;padding:15px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.win{background:#f0fdf4;border-color:#86efac;text-align:center}.win h2{font-size:1.6rem}.hidden{display:none}
+.small{font-size:.82rem;color:#64748b}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:540px){body{padding:10px}.hero{padding:20px}.panel{padding:13px}.bottom{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.levels{gap:6px}.level{font-size:.85rem}}
+</style>
+<meta name="description" content="Explore solvable mazes, practice spatial reasoning, and download printable A4 maze puzzles.">
+<link rel="canonical" href="https://www.gyangem.com/little-maze-adventures.html">
+<style>
+.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
+.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
+</style>
+</head>
+<body>
+<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="utility-tools.html">← Utility Tools</a></nav>
+<main class="app">
+<header class="hero">
+ <div class="eyebrow">PLAY · THINK · EXPLORE</div>
+ <h1>Little Maze Adventures 🐻</h1>
+ <p>Can you find your way through the maze and reach the treasure?</p>
+</header>
+<section class="panel">
+ <h2>Choose your challenge</h2>
+ <div class="levels">
+  <button class="level active" data-level="0">🟢 Easy<span class="sub">7 × 7</span></button>
+  <button class="level" data-level="1" disabled>🟡 Medium<span class="sub">13 × 13</span></button>
+  <button class="level" data-level="2" disabled>🔴 Hard<span class="sub">19 × 19</span></button>
+ </div>
+ <p class="small">Complete each level to unlock the next one. Every new maze is different!</p>
+</section>
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><div class="label">LEVEL</div><div class="value" id="levelstat">Easy</div></div>
+  <div class="stat"><div class="label">MOVES</div><div class="value" id="moves">0</div></div>
+  <div class="stat"><div class="label">TIME</div><div class="value" id="time">00:00</div></div>
+ </div>
+ <div class="board-title"><h2 style="margin:0">Your maze 🧩</h2><span class="small" id="maze-size">7 × 7 grid</span></div>
+ <canvas id="maze" width="560" height="560" role="img" aria-label="Maze. Use arrow keys to move from START to FINISH."></canvas>
+ <div id="status" class="notice" role="status" aria-live="polite">Ready, explorer? Use the arrow keys to begin!</div>
+ <div class="actions">
+  <button class="action" id="newmaze">🔄 New Maze</button>
+  <button class="action" id="hint">💡 Hint</button>
+  <button class="action primary" id="download">📄 Download Maze PDF</button>
+ </div>
+ <p class="small">The PDF contains a printable maze with start and finish markers. No internet connection or extra library is needed.</p>
+</section>
+<section class="panel">
+ <h2>Move your explorer</h2>
+ <div class="bottom">
+  <div>
+   <p class="small">On a computer, use ← ↑ ↓ → on your keyboard. On a touchscreen, swipe the maze or tap the buttons.</p>
+   <div class="controls" aria-label="Movement controls">
+    <span></span><button data-dir="up" aria-label="Move up">↑</button><span></span>
+    <button data-dir="left" aria-label="Move left">←</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button>
+   </div>
+  </div>
+  <div class="tips">
+   <strong>🌟 Maze tips</strong>
+   <p class="small">🟢 Start at the green square.</p><p class="small">🧱 Walls block your way.</p><p class="small">⭐ Reach the golden finish.</p><p class="small">🏆 Finish to unlock the next challenge.</p>
+  </div>
+ </div>
+</section>
+<section class="panel win hidden" id="winbox">
+ <div style="font-size:2.5rem">🏆🎉</div><h2 id="win-title">Amazing work!</h2>
+ <p id="win-text">You solved the maze!</p><button class="action green" id="nextlevel">Next Challenge ➜</button>
+</section>
+</main>
+<script>
+(() => {
+'use strict';
+const canvas=document.getElementById('maze'),ctx=canvas.getContext('2d');
+const levels=[{name:'Easy',n:7},{name:'Medium',n:13},{name:'Hard',n:19}];
+let level=0,grid=[],player={x:0,y:0},moves=0,won=false,startedAt=0,elapsed=0,timer=null,unlocked=0;
+try { unlocked=Math.max(0,Math.min(2,Number(localStorage.getItem('gg-maze-unlocked'))||0)); } catch (_) {}
+const $=id=>document.getElementById(id),levelButtons=[...document.querySelectorAll('.level')];
+// Wall order is top, right, bottom, left for generation, drawing and movement.
+const dirs=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function generate(n){
+ const g=Array.from({length:n},()=>Array.from({length:n},()=>({w:[true,true,true,true],seen:false})));
+ const stack=[[0,0]];g[0][0].seen=true;
+ while(stack.length){
+  const [x,y]=stack[stack.length-1];
+  const opts=shuffle(dirs.slice()).filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<n&&ny<n&&!g[ny][nx].seen});
+  if(!opts.length){stack.pop();continue}
+  const [dx,dy,d,opp]=opts[0],nx=x+dx,ny=y+dy;
+  g[y][x].w[d]=false;g[ny][nx].w[opp]=false;g[ny][nx].seen=true;stack.push([nx,ny]);
+ }
+ return g;
+}
+function updateTime(){const t=elapsed+(startedAt?Math.floor((Date.now()-startedAt)/1000):0);$('time').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function stopClock(){if(startedAt)elapsed+=Math.floor((Date.now()-startedAt)/1000);startedAt=0;clearInterval(timer);timer=null;updateTime()}
+function startClock(){if(startedAt||won)return;startedAt=Date.now();timer=setInterval(updateTime,500)}
+function setStatus(s){$('status').textContent=s}
+function draw(){
+ const n=grid.length,W=560,pad=n>=19?5:8,cell=(W-pad*2)/n;
+ ctx.clearRect(0,0,W,W);ctx.fillStyle='#f0fdf4';ctx.fillRect(0,0,W,W);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){ctx.fillStyle=(x+y)%2?'#f0fdf4':'#e8f8eb';ctx.fillRect(pad+x*cell,pad+y*cell,cell,cell)}
+ ctx.fillStyle='#bbf7d0';ctx.fillRect(pad+cell*.07,pad+cell*.07,cell*.86,cell*.86);
+ ctx.fillStyle='#fde68a';ctx.fillRect(pad+(n-1)*cell+cell*.07,pad+(n-1)*cell+cell*.07,cell*.86,cell*.86);
+ ctx.beginPath();ctx.strokeStyle='#24533b';ctx.lineWidth=n>=19?2.6:n>=13?3.2:4;ctx.lineCap='round';ctx.lineJoin='round';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const c=grid[y][x],xx=pad+x*cell,yy=pad+y*cell;
+  if(c.w[0]){ctx.moveTo(xx,yy);ctx.lineTo(xx+cell,yy)}
+  if(c.w[1]){ctx.moveTo(xx+cell,yy);ctx.lineTo(xx+cell,yy+cell)}
+  if(c.w[2]){ctx.moveTo(xx,yy+cell);ctx.lineTo(xx+cell,yy+cell)}
+  if(c.w[3]){ctx.moveTo(xx,yy);ctx.lineTo(xx,yy+cell)}
+ }
+ ctx.stroke();
+ ctx.strokeStyle='#f0fdf4';ctx.lineWidth=n>=19?4:6;ctx.beginPath();
+ ctx.moveTo(pad+cell*.18,pad);ctx.lineTo(pad+cell*.82,pad);
+ ctx.moveTo(pad+n*cell-cell*.82,pad+n*cell);ctx.lineTo(pad+n*cell-cell*.18,pad+n*cell);ctx.stroke();
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='bold '+Math.max(8,Math.min(13,cell*.23))+'px system-ui';
+ ctx.fillStyle='#166534';ctx.fillText('START',pad+cell/2,pad+cell*.69);
+ ctx.fillStyle='#92400e';ctx.fillText('FINISH',pad+(n-.5)*cell,pad+(n-.5)*cell+cell*.29);
+ ctx.font=Math.max(13,Math.min(29,cell*.62))+'px system-ui';ctx.fillText('⭐',pad+(n-.5)*cell,pad+(n-.5)*cell-cell*.18);
+ ctx.font=Math.max(13,Math.min(28,cell*.60))+'px system-ui';ctx.fillText('🧒',pad+(player.x+.5)*cell,pad+(player.y+.5)*cell);
+}
+function updateUI(){
+ $('levelstat').textContent=levels[level].name;$('moves').textContent=moves;$('maze-size').textContent=grid.length+' × '+grid.length+' grid';
+ levelButtons.forEach((b,i)=>{b.disabled=i>unlocked;b.classList.toggle('active',i===level)});
+}
+function newMaze(){
+ grid=generate(levels[level].n);player={x:0,y:0};moves=0;won=false;elapsed=0;startedAt=0;clearInterval(timer);timer=null;updateTime();
+ $('winbox').classList.add('hidden');updateUI();draw();setStatus('Ready, explorer? Use the arrow keys to begin!');
+}
+function move(dir){
+ if(won)return;
+ const map={up:[0,-1,0],right:[1,0,1],down:[0,1,2],left:[-1,0,3]},m=map[dir];if(!m)return;
+ const [dx,dy,wall]=m,c=grid[player.y][player.x],nx=player.x+dx,ny=player.y+dy;
+ if(c.w[wall]){setStatus('🧱 A wall is blocking the way. Try another direction!');return}
+ if(nx<0||ny<0||ny>=grid.length||nx>=grid.length){setStatus('Find your way through the maze!');return}
+ startClock();player={x:nx,y:ny};moves++;updateUI();draw();
+ if(nx===grid.length-1&&ny===grid.length-1){
+  won=true;stopClock();unlocked=Math.max(unlocked,Math.min(2,level+1));try{localStorage.setItem("gg-maze-unlocked",String(unlocked))}catch(_){}
+  $('winbox').classList.remove('hidden');$('win-title').textContent=level===2?'🏆 Maze Master!':'🎉 Level Complete!';
+  $('win-text').textContent='You reached the finish in '+moves+' moves and '+$('time').textContent+'. Brilliant problem-solving!';
+  $('nextlevel').textContent=level===2?'🎮 Play Hard Again':'Next Challenge ➜';updateUI();setStatus('🌟 Fantastic! You found the finish.');
+ }else setStatus('Keep going! You are doing great. ⭐');
+}
+levelButtons.forEach((b,i)=>b.addEventListener('click',()=>{if(i<=unlocked){level=i;newMaze()}}));
+$('newmaze').addEventListener('click',newMaze);
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.dir)));
+$('nextlevel').addEventListener('click',()=>{if(level<2){level++;newMaze();canvas.scrollIntoView({behavior:'smooth',block:'center'})}else newMaze()});
+document.addEventListener('keydown',e=>{
+ const map={ArrowUp:'up',ArrowRight:'right',ArrowDown:'down',ArrowLeft:'left'};
+ if(map[e.key]&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();move(map[e.key])}
+});
+function pdfEscape(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function makePDF(){
+ const n=grid.length,pageW=595.28,pageH=841.89,margin=42,mazeSize=Math.min(pageW-2*margin,pageH-190),cell=mazeSize/n,ox=(pageW-mazeSize)/2,oy=pageH-120-mazeSize;
+ const ops=[];
+ function line(x1,y1,x2,y2){ops.push(`${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`)}
+ function rect(x,y,w,h,r,g,b){ops.push(`${r} ${g} ${b} rg ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`)}
+ function txt(x,y,size,s){ops.push(`BT /F1 ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${pdfEscape(s)}) Tj ET`)}
+ ops.push('0.08 0.22 0.17 rg');txt(margin,pageH-55,23,'LITTLE MAZE ADVENTURES');
+ ops.push('0.25 0.35 0.31 rg');txt(margin,pageH-77,11,levels[level].name+' Level  |  '+n+' x '+n+' Maze');
+ rect(ox+cell*.08,oy+mazeSize-cell*.92,cell*.84,cell*.84,.75,.93,.81);
+ rect(ox+mazeSize-cell*.92,oy+cell*.08,cell*.84,cell*.84,.99,.88,.58);
+ ops.push('0.14 0.31 0.22 RG',(n>=19?1.2:1.7)+' w');
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const c=grid[y][x],xx=ox+x*cell,yy=oy+(n-1-y)*cell;
+  if(c.w[0])line(xx,yy+cell,xx+cell,yy+cell);
+  if(c.w[1])line(xx+cell,yy,xx+cell,yy+cell);
+  if(c.w[2])line(xx,yy,xx+cell,yy);
+  if(c.w[3])line(xx,yy,xx,yy+cell);
+ }
+ ops.push('1 1 1 RG','4 w');
+ line(ox+cell*.18,oy+mazeSize,ox+cell*.82,oy+mazeSize);
+ line(ox+mazeSize-cell*.82,oy,ox+mazeSize-cell*.18,oy);
+ ops.push('0.08 0.36 0.19 rg');txt(ox+cell*.13,oy+mazeSize-cell*.72,Math.max(5,Math.min(9,cell*.2)),'START');
+ ops.push('0.55 0.30 0.04 rg');txt(ox+mazeSize-cell*.93,oy+cell*.28,Math.max(5,Math.min(9,cell*.2)),'FINISH');
+ ops.push('0.25 0.35 0.31 rg');txt(margin,oy-31,12,'Can you find your way from START to FINISH?');
+ txt(margin,oy-49,9,'Use a pencil to trace your path through the maze.');
+ txt(margin,oy-68,9,'Name: __________________________     Date: ______________');
+ txt(margin,36,8,'Little Maze Adventures  |  Have fun exploring!');
+ const stream=ops.join('\n')+'\n',enc=s=>new TextEncoder().encode(s);
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+ `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>`,
+ '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${enc(stream).length} >>\nstream\n${stream}endstream`];
+ let pdf='%PDF-1.4\n%MAZE\n';const offsets=[0];
+ objects.forEach((obj,i)=>{offsets.push(enc(pdf).length);pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ const xref=enc(pdf).length;pdf+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+ for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ const blob=new Blob([enc(pdf)],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Little-Maze-'+levels[level].name+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ setStatus('📄 Your '+levels[level].name.toLowerCase()+' maze PDF is ready to download and print!');
+}
+$('download').addEventListener('click',makePDF);
+$('hint').addEventListener('click',()=>{
+ if(won)return;
+ const n=grid.length, q=[[player.x,player.y,null]],seen=new Set([player.x+','+player.y]),names=['up','right','down','left'];
+ for(let i=0;i<q.length;i++){
+  const [x,y,first]=q[i];
+  if(x===n-1&&y===n-1){setStatus('💡 Try moving '+names[first]+'.');return}
+  for(const [dx,dy,d] of dirs){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx>=0&&ny>=0&&nx<n&&ny<n&&!grid[y][x].w[d]&&!seen.has(k)){seen.add(k);q.push([nx,ny,first===null?d:first])}}
+ }
+});
+let touchStart=null;
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchStart=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}});
+canvas.addEventListener('pointerup',e=>{if(!touchStart)return;const dx=e.clientX-touchStart[0],dy=e.clientY-touchStart[1];touchStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+canvas.addEventListener('pointercancel',()=>touchStart=null);
+
+newMaze();
+})();
+</script>
+</body>
+</html>

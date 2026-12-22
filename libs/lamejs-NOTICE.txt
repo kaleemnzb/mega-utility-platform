@@ -1,0 +1,13 @@
+GyanGem uses the unmodified lamejs 1.2.1 standalone JavaScript encoder,
+by Alex Zhukov and the LAME contributors, under GNU LGPL 3.0.
+The encoder is a separate, replaceable file: lame.min.js.
+
+Upstream project: https://github.com/zhuker/lamejs
+LAME project: https://lame.sourceforge.io/
+Exact upstream revision: 582bbba6a12f981b984d8fb9e1874499fed85675
+Corresponding source (including build files):
+https://github.com/zhuker/lamejs/archive/582bbba6a12f981b984d8fb9e1874499fed85675.zip
+
+The original upstream LICENSE and GPL/LGPL texts accompany this file.
+No changes have been made to the library. GyanGem's application code is
+separate from the library; users may replace it with a compatible version.
