@@ -1,0 +1,12 @@
+{
+  "title": "Telangana Interactive Atlas",
+  "maps": [
+    {
+      "id": "districts",
+      "path": "districts/",
+      "title": "Historical district reorganisation",
+      "description": "Explore the 10, 31 and 33 district arrangements, compare old boundaries, and practise identifying districts.",
+      "published": true
+    }
+  ]
+}

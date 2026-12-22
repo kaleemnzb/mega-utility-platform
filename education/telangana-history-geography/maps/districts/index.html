@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telangana District Map 2014, 2016 &amp; 2019 | GyanGem</title>
+<meta name="description" content="Explore Telangana’s historical 10, 31 and 33 district maps, compare district boundaries and names, and practise map identification.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#493326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telangana District Map 2014, 2016 &amp; 2019 | GyanGem">
+<meta property="og:description" content="Explore Telangana’s historical 10, 31 and 33 district maps, compare district boundaries and names, and practise map identification.">
+<meta property="og:url" content="https://www.gyangem.com/education/telangana-history-geography/maps/districts/">
+<link rel="canonical" href="https://www.gyangem.com/education/telangana-history-geography/maps/districts/">
+<link rel="stylesheet" href="/assets/site-brand.css">
+<link rel="stylesheet" href="/education/shared/atlas/atlas.css">
+<script src="/education/shared/atlas/atlas.js" defer></script>
+</head>
+<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="GyanGem home"><span class="brand-mark" aria-hidden="true">🎓</span><span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Work with smart tools.</span></span></a><nav class="header-links" aria-label="Main navigation"><a href="/">Home</a><a href="/utility-tools.html">Utility Tools</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Telangana Studies</a><span aria-hidden="true">›</span><a href="../">Interactive Maps</a><span aria-hidden="true">›</span><span aria-current="page">District reorganisation</span></nav>
+<h1>Telangana districts: 2014, 2016 and 2019</h1>
+<p class="intro">Compare the original ten districts with the later 31- and 33-district arrangements. Select any district to explore its historical relationships or practise identifying locations on the map.</p>
+<div class="timeline" id="era-controls" role="group" aria-label="District arrangement" aria-busy="true">
+<button type="button" data-era="2014" aria-pressed="false"><strong>2014</strong><small>10 districts</small></button>
+<button type="button" data-era="2016" aria-pressed="false"><strong>2016</strong><small>31 districts</small></button>
+<button type="button" data-era="2019" aria-pressed="true"><strong>2019</strong><small>33 districts</small></button>
+</div>
+<p class="notice" id="era-description">The 2016 boundaries are reconstructed from the later dataset, not an independently surveyed 2016 layer. All boundaries are educational approximations.</p>
+<fieldset id="atlas-controls" disabled>
+<legend class="visually-hidden">Interactive map controls</legend>
+<div class="atlas-grid">
+<section class="panel map-panel" aria-label="Interactive district map">
+<div class="map-controls">
+<div id="mode-controls" class="mode-controls" role="group" aria-label="Study mode"><button type="button" data-mode="explore" aria-pressed="true">Explore</button><button type="button" data-mode="practice" aria-pressed="false">Practice</button></div>
+<button type="button" id="reset-map">Reset map</button>
+<label><input type="checkbox" id="label-toggle" checked> District labels</label>
+<label><input type="checkbox" id="outline-toggle" checked> 2014 outline</label>
+<label><input type="checkbox" id="related-toggle" checked> Highlight related districts</label>
+</div>
+<div class="search-controls" id="search-controls"><label for="district-search">Search districts<input type="search" id="district-search" placeholder="Type a district name" autocomplete="off"></label><label for="district-select">Matching districts<select id="district-select"><option value="">Loading districts…</option></select></label></div>
+<div class="map-frame">
+<svg id="atlas-map" data-config="config.json" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Telangana district map. Use the district search or select a district. Use arrow keys to pan and plus or minus to zoom." tabindex="0" preserveAspectRatio="xMidYMid meet">
+<g id="map-geometries"></g><g id="map-outlines" aria-hidden="true"></g><g id="map-labels" aria-hidden="true"></g>
+</svg>
+<div class="zoom-controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button></div>
+</div>
+<div class="legend"><span><i class="line"></i> Original boundaries</span><span><i class="line later"></i> Later district boundaries</span><span>Fill = dominant original district overlap</span></div>
+<p id="map-status" role="status" aria-live="polite">Loading map boundaries…</p>
+</section>
+<aside class="side">
+<section class="panel details" id="district-detail"><h2>District information</h2><p>Select or search a district to see its historical relationships.</p></section>
+<section class="panel" id="quiz-panel" hidden><h2>Map practice</h2><p id="quiz-question"></p><p id="quiz-feedback" role="status" aria-live="polite"></p><button type="button" id="quiz-next" disabled>Next question</button></section>
+<section class="panel" id="color-panel"><h2>Original district colour key</h2><div class="color-key" id="color-key"></div></section>
+<section class="panel"><h2>Study notes</h2><ul><li><a href="../../day-29/">Day 29 — Districts and Administrative Geography</a></li><li><a href="../../day-32/">Day 32 — Geography Integrated Revision and Map Practice</a></li></ul></section>
+</aside>
+</div>
+</fieldset>
+<button type="button" id="retry-map" hidden>Retry loading the map</button>
+<noscript><p class="notice">Enable JavaScript to use the interactive map. The district lists and history below remain available.</p></noscript>
+<section class="panel content"><h2>District reorganisation at a glance</h2>
+<p>Telangana began with ten districts in 2014. The creation of 21 additional districts in 2016 increased the count to 31. Mulugu and Narayanpet were created in 2019, bringing the total to 33.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Effective date</th><th scope="col">Districts</th><th scope="col">District names</th></tr></thead><tbody><tr><th scope="row">2014</th><td>2 June 2014</td><td>10</td><td>Adilabad, Hyderabad, Karimnagar, Khammam, Mahabubnagar, Medak, Nalgonda, Nizamabad, Ranga Reddy, Warangal</td></tr>
+<tr><th scope="row">2016</th><td>11 October 2016</td><td>31</td><td>Adilabad, Bhadradri Kothagudem, Hyderabad, Jagtial, Jangaon, Jayashankar Bhupalapally, Jogulamba Gadwal, Kamareddy, Karimnagar, Khammam, Kumuram Bheem Asifabad, Mahabubabad, Mahabubnagar, Mancherial, Medak, Medchal Malkajgiri, Nagarkurnool, Nalgonda, Nirmal, Nizamabad, Peddapalli, Rajanna Sircilla, Ranga Reddy, Sangareddy, Siddipet, Suryapet, Vikarabad, Wanaparthy, Warangal Rural, Warangal Urban, Yadadri Bhuvanagiri</td></tr>
+<tr><th scope="row">2019</th><td>17 February 2019</td><td>33</td><td>Adilabad, Bhadradri Kothagudem, Hyderabad, Jagtial, Jangaon, Jayashankar Bhupalapally, Jogulamba Gadwal, Kamareddy, Karimnagar, Khammam, Kumuram Bheem Asifabad, Mahabubabad, Mahabubnagar, Mancherial, Medak, Medchal Malkajgiri, Mulugu, Nagarkurnool, Nalgonda, Narayanpet, Nirmal, Nizamabad, Peddapalli, Rajanna Sircilla, Ranga Reddy, Sangareddy, Siddipet, Suryapet, Vikarabad, Wanaparthy, Warangal Rural, Warangal Urban, Yadadri Bhuvanagiri</td></tr></tbody></table></div>
+<p>Period names Warangal Urban and Warangal Rural are retained in the historical views rather than applying later renamings retroactively.</p>
+</section>
+<section class="panel content"><h2>Sources and boundary limitations</h2>
+<ul>
+<li><a href="https://www.ecostat.telangana.gov.in/PDF/PUBLICATIONS/Socio_Economic_2019.pdf">Government of Telangana, Socio Economic Outlook 2019</a> — district counts and effective dates.</li>
+<li><a href="https://cdn.s3waas.gov.in/s343feaeeecd7b2fe2ae2e26d917b6477d/uploads/2019/04/2019040159.pdf">Narayanpet final notification</a> and <a href="https://cdnbbsr.s3waas.gov.in/s3ec04735143e9ff8c47def504f1ba0442/uploads/2023/11/2023111518.pdf">Mulugu final notification</a> — predecessor districts.</li>
+<li><a href="https://github.com/gggodhwani/telangana_boundaries">Telangana Boundaries</a> (Gaurav Godhwani, MIT) — pre-reorganisation ten-district geometry extracted from the Telangana Tank Information System. The file is not dated precisely to 2 June 2014.</li>
+<li><a href="https://github.com/datta07/INDIAN-SHAPEFILES">INDIAN-SHAPEFILES</a> (MIT) — 33-district geometry with 2016/2019 dataset attributes; see <a href="data/SOURCES.txt">processing and attribution notes</a>.</li>
+</ul>
+<p>2016 is reconstructed by geographically dissolving the two new districts into their respective 2016 predecessors. It preserves the 2019 statewide footprint; it cannot certify all intermediate changes to mandal or village boundaries. The map is for exam revision, not legal, cadastral or navigation use. Overlaps with old districts are computed geometrically (at least 2% of the later district area), not asserted as legally complete predecessor lists.</p>
+</section>
+</main>
+</body>
+</html>

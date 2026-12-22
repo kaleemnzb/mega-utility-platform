@@ -1,0 +1,29 @@
+{
+  "title": "Telangana district reorganisation",
+  "defaultEra": "2019",
+  "referenceEra": "2014",
+  "eras": [
+    {"id":"2014","count":10,"title":"2014 · 10 districts","source":"data/2014.geojson.gz","description":"Original ten-district structure. Educational boundary data depicting the pre-reorganisation districts; not a survey of the exact boundaries on 2 June 2014."},
+    {"id":"2016","count":31,"title":"2016 · 31 districts","source":"data/2019.geojson.gz","omit":["Mulugu","Narayanpet"],"replacementSource":"data/2016-merges.geojson.gz","description":"Reconstructed 31-district arrangement: Mulugu is merged into Jayashankar Bhupalapally and Narayanpet into Mahabubnagar. This preserves the later statewide footprint; it is not an independently dated October 2016 boundary survey."},
+    {"id":"2019","count":33,"title":"2019 · 33 districts","source":"data/2019.geojson.gz","description":"33-district arrangement after the 17 February 2019 creation of Mulugu and Narayanpet. Uses period names Warangal Urban and Warangal Rural."}
+  ],
+  "palette": {
+    "Adilabad":"#d9e8f6","Hyderabad":"#f9d8bc","Karimnagar":"#d8ebd0","Khammam":"#e9d9ef","Mahabubnagar":"#f6d3dd","Medak":"#cce8e6","Nalgonda":"#efe4b9","Nizamabad":"#e2d9f4","Ranga Reddy":"#eed0b1","Warangal":"#d5e2ee"
+  },
+  "aliases": {
+    "Kumuram Bheem Asifabad":["Komaram Bheem","Komaram Bheem Asifabad","Asifabad"],
+    "Jayashankar Bhupalapally":["Jayashankar","Jayashankar Bhupalpally","Bhupalpally"],
+    "Ranga Reddy":["Rangareddy"],
+    "Jagtial":["Jagitial","Jagityal"],
+    "Jangaon":["Jangoan"],
+    "Warangal Urban":["Hanumakonda","Hanamkonda"],
+    "Warangal Rural":["Warangal"],
+    "Medchal Malkajgiri":["Medchal-Malkajgiri"]
+  },
+  "splitNotes":{
+    "Mulugu":"Created on 17 February 2019 from Jayashankar Bhupalapally district.",
+    "Narayanpet":"Created on 17 February 2019 from Mahabubnagar district.",
+    "Warangal Urban":"Period name used in 2016 and 2019 layers; now associated with Hanumakonda.",
+    "Warangal Rural":"Period name used in 2016 and 2019 layers; now associated with Warangal."
+  }
+}

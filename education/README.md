@@ -81,3 +81,40 @@ python education/shared/python/render_syllabus.py --config education/dyeo/config
 ```
 
 Regenerate the dashboard to show its syllabus link. The syllabus is one ordered day list; unit names from the source are contextual information, not a second navigation model.
+
+## Optional interactive atlas
+
+For a day-wise programme with published geographical resources, optionally set
+`"mapsPath": "maps/"` in its programme config. Provide `maps/index.html` and
+`maps/catalog.json` with a `maps` array. Each published entry has `path` (a
+single relative directory such as `districts/`), `published: true`, title and
+description; the entry must have a real `index.html`. The dashboard only
+advertises the atlas when these conditions hold. Future subjects without
+published maps retain their existing navigation. Never add empty map tabs or
+change source lesson JSON just to integrate map pages.
+
+The shared, dependency-free `education/shared/atlas/atlas.js` and
+`atlas.css` implement local GeoJSON rendering, year/layer switches,
+search, zoom/pan, original-boundary overlays, relationship highlighting,
+identification practice and shareable year/district URLs. Each map's
+configuration specifies its eras, dataset sources, expected counts, optional
+polygon replacements, palette and aliases; data is downloaded only when
+visiting the map, not while studying the day notes. The district page's static
+history and source links are readable without JavaScript. Use distinct,
+canonical URLs and add only real published map pages to the sitemap.
+
+Telangana's first map has ten-district and 33-district source layers, plus two
+true merged polygon replacements for the reconstructed 31-district view.
+See `maps/districts/data/SOURCES.txt` under Telangana for licenses, provenance,
+limitations and notifications. Do not describe the reconstruction as an
+independently verified survey of October 2016. Before adding more layers,
+verify the source permissions, dates, names and geography; retain license
+notices and avoid external runtime downloads.
+
+Regression commands:
+```sh
+python -m unittest discover -s education/shared/tests -p 'test_atlas.py'
+node education/shared/tests/test_atlas_interaction.cjs
+```
+For polygon validity and union/coverage checks, also run `test_atlas.py` with
+Python GDAL/GEOS bindings installed. The GIS test is skipped when unavailable.
