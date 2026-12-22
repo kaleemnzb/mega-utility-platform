@@ -1273,7 +1273,7 @@
         try {
           const blob = new Blob([workerCode], { type: "application/javascript" });
           const url = URL.createObjectURL(blob);
-          return new Worker(url);
+          try { return new Worker(url); } finally { URL.revokeObjectURL(url); }
         } catch (_) {
           return null;
         }
@@ -2158,7 +2158,11 @@
           const idxs = Array.from({ length: n * n }, (_, i) => i).sort(() => Math.random() - 0.5);
           for (const i of idxs) {
             if (clues <= keep) break;
-            puz[i] = 0; clues--;
+            const backup = puz[i];
+            puz[i] = 0;
+            const checked = solveAndCountLocal(puz, n, 2, 30);
+            if (checked.count === 1 && !checked.timedOut) clues--;
+            else puz[i] = backup;
           }
           list.push({ puzzle: puz, solution: sol });
         }
@@ -2447,7 +2451,8 @@
           return;
         }
         const res = solveAndCountLocal(state.solverGrid, n, 2, 3000);
-        if (res.count === 0) els.solverStatus.innerHTML = "❌ <strong>Unsolvable:</strong> No valid solution exists.";
+        if (res.timedOut && res.count < 2) els.solverStatus.textContent = "Verification timed out. Uniqueness has not been established.";
+        else if (res.count === 0) els.solverStatus.innerHTML = "❌ <strong>Unsolvable:</strong> No valid solution exists.";
         else if (res.count === 1) els.solverStatus.innerHTML = "✅ <strong>Valid &amp; Unique:</strong> Exactly 1 solution exists!";
         else els.solverStatus.innerHTML = "⚠️ <strong>Multiple Solutions:</strong> More than 1 valid solution exists.";
       });
@@ -2462,12 +2467,12 @@
         }
         const res = solveAndCountLocal(state.solverGrid, n, 2, 4000);
         if (res.count === 0) {
-          els.solverStatus.innerHTML = "❌ No valid solution found.";
+          els.solverStatus.textContent = res.timedOut ? "Search timed out before a solution was found." : "No valid solution found.";
           Sound.error();
         } else {
           state.solverGrid = res.solution;
           renderSolverBoard();
-          els.solverStatus.innerHTML = res.count === 1
+          els.solverStatus.innerHTML = res.timedOut && res.count < 2 ? "Solved locally. Uniqueness could not be verified before timeout." : res.count === 1
             ? "✅ <strong>Solved!</strong> Unique solution found locally."
             : "⚠️ <strong>Solved!</strong> Note: This puzzle had multiple valid solutions.";
           Sound.win();

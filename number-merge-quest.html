@@ -1014,6 +1014,7 @@
         kbFocus: { r: 2, c: 2 },
         kbActive: false,
         animLock: false,
+        boardVersion: 0,
         history: [],
         lastAnim: null        // { merged: {r,c}, spawned: {r,c}, invalid: {r,c} }
       };
@@ -1253,6 +1254,8 @@
       }
 
       function startNewGame(diffKey = state.difficulty, keepLevel = false) {
+        state.boardVersion++;
+        state.animLock = false;
         const cfg = DIFFICULTIES[diffKey];
         state.difficulty = diffKey;
         state.grid = generateInitialGrid(diffKey);
@@ -1282,6 +1285,8 @@
       }
 
       function restartCurrentLevel() {
+        state.boardVersion++;
+        state.animLock = false;
         const cfg = DIFFICULTIES[state.difficulty];
         state.grid = generateInitialGrid(state.difficulty);
         state.moves = 0;
@@ -1368,6 +1373,7 @@
 
       function performMerge(from, to) {
         state.animLock = true;
+        const version = state.boardVersion;
         pushUndoSnapshot();
 
         const mergedVal = state.grid[to.r][to.c] * 2;
@@ -1408,6 +1414,7 @@
         render();
 
         setTimeout(() => {
+          if (state.boardVersion !== version) return;
           state.lastAnim = null;
           state.animLock = false;
 

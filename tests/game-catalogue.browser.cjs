@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const jquery = require.resolve('jquery/dist/jquery.min.js');
 const groups = {
@@ -25,15 +24,9 @@ async function snap(p, slug, selector){
   await locator.scrollIntoViewIfNeeded();
   const buf=await locator.screenshot({type:'jpeg',quality:52,scale:'css',animations:'allow'});
   assert(buf.length>1000 && buf.length<350000,'Screenshot size');
-  if(!fs.existsSync(file)){
-    const sha=crypto.createHash('sha1').update('blob '+buf.length+'\0').update(buf).digest('hex');
-    const pieces=buf.toString('base64').match(/.{1,1800}/g);
-    console.log('GG_HASH|'+slug+'|'+sha+'|'+buf.length);
-    pieces.forEach((v,i)=>console.log('GG_PREVIEW|'+slug+'|'+i+'|'+pieces.length+'|'+v));
-  } else {
-    const saved=fs.readFileSync(file);
-    assert(saved[0]===255&&saved[1]===216&&saved.length>1000,'Committed JPEG valid');
-  }
+  assert(fs.existsSync(file), 'Missing committed gameplay preview: '+slug);
+  const saved=fs.readFileSync(file);
+  assert(saved[0]===255&&saved[1]===216&&saved.length>1000,'Committed JPEG valid');
 }
 async function choose(p,id,val){await p.locator('#'+id).selectOption(val);}
 async function click(p,id){await p.locator('#'+id).click();}
@@ -111,7 +104,7 @@ async function runGame(p, slug, preview){
  const failures=[];
  try{
   for(const slug of groups[process.argv[2]]||slugs){
-    for(const viewport of [{width:640,height:960},{width:375,height:812}]){
+    for(const viewport of [{width:1200,height:900},{width:640,height:960},{width:375,height:812}]){
       const ctx=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:viewport.width===375,isMobile:viewport.width===375});
       const p=await ctx.newPage();const errors=[],external=[];
       p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base)||u.startsWith('blob:')||u.startsWith('data:'))return r.continue();external.push(u);return r.abort();});
@@ -132,7 +125,8 @@ async function runGame(p, slug, preview){
     const cards=p.locator('#toolsListGrid .game-card');assert.equal(await cards.count(),11);
     const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
     assert.equal(await cards.locator('img.game-preview').count(),11);
-    if(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg')))){
+    assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All eleven preview files must exist');
+    {
       for(const img of await cards.locator('img').all()){await img.scrollIntoViewIfNeeded();await p.waitForFunction(e=>e.complete&&e.naturalWidth>0,await img.elementHandle());}
     }
     console.log('PASS game catalogue: 11 actual links and preview images');await p.close();

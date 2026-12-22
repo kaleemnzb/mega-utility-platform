@@ -1528,7 +1528,7 @@
   }
 
   gridEl.addEventListener("pointerup", endDrag);
-  gridEl.addEventListener("pointercancel", () => { updateSelectionHighlight([]); dragStart = null; dragCells = []; });
+  gridEl.addEventListener("pointercancel", () => { isDragging = false; updateSelectionHighlight([]); dragStart = null; dragCells = []; });
   window.addEventListener("pointerup", endDrag);
 
   function handleVictory() {
