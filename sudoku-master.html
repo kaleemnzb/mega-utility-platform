@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GyanGem Sudoku Master — Play, Learn, Solve & Print</title>
+  <style>
+    /* =====================================================================
+       GyanGem Theme Tokens (Light & Dark)
+       ===================================================================== */
+    :root {
+      --bg-page: #FAF5EC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F3EAD8;
+      --bg-board: #4A3222;
+      --bg-cell: #FFFFFF;
+      --bg-cell-given: #F6EFE2;
+      --bg-cell-related: #F9F1DF;
+      --bg-cell-match: #F2E0B2;
+      --bg-cell-selected: #E8C97A;
+      --bg-cell-hint: #D7F0DC;
+      --bg-cell-hint-elim: #FADBD8;
+      --bg-cell-error: #FDE2E0;
+      --text-primary: #2D1E14;
+      --text-secondary: #5E4332;
+      --text-muted: #846A58;
+      --text-given: #2D1E14;
+      --text-user: #1D5B8A;
+      --text-error: #C0392B;
+      --accent-brown: #4A3222;
+      --accent-gold: #C89B3C;
+      --accent-gold-bright: #E5B952;
+      --accent-gold-dark: #9B7421;
+      --accent-green: #2E7D4F;
+      --border-light: rgba(74, 50, 34, 0.16);
+      --border-cell: #C9B99F;
+      --border-box: #4A3222;
+      --shadow-card: 0 6px 20px rgba(74, 50, 34, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #1A120D;
+      --bg-surface: #281C15;
+      --bg-surface-2: #35261C;
+      --bg-board: #120C08;
+      --bg-cell: #2E2118;
+      --bg-cell-given: #3A2A1F;
+      --bg-cell-related: #36271D;
+      --bg-cell-match: #523E1E;
+      --bg-cell-selected: #6F531D;
+      --bg-cell-hint: #1F452E;
+      --bg-cell-hint-elim: #572420;
+      --bg-cell-error: #5E221F;
+      --text-primary: #FAF5EC;
+      --text-secondary: #E0CEB3;
+      --text-muted: #B0987E;
+      --text-given: #FAF5EC;
+      --text-user: #7EC8FF;
+      --text-error: #FF8274;
+      --accent-brown: #4A3222;
+      --accent-gold: #D9AC4A;
+      --accent-gold-bright: #F0C764;
+      --accent-gold-dark: #9B7421;
+      --accent-green: #58B97E;
+      --border-light: rgba(217, 172, 74, 0.18);
+      --border-cell: #574133;
+      --border-box: #D9AC4A;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-gold-bright);
+      outline-offset: 2px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       Header & Navigation Tabs
+       ===================================================================== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: clamp(1rem, 3.2vw, 1.32rem);
+      line-height: 1.15;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-brown);
+      color: #FAF5EC;
+      border-color: var(--accent-gold);
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: var(--accent-gold);
+      color: #1A120D;
+    }
+
+    .header-tools {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover { filter: brightness(0.95); }
+
+    /* =====================================================================
+       Mode Views & Cards
+       ===================================================================== */
+    .mode-view { display: none; }
+    .mode-view.active { display: block; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .play-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Controls & Buttons */
+    .btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      transition: transform 0.08s ease, filter 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn.primary {
+      background: linear-gradient(180deg, var(--accent-gold-bright), var(--accent-gold));
+      border-color: var(--accent-gold-dark);
+      color: #2D1E14;
+      font-weight: 800;
+    }
+
+    .btn.brown {
+      background: var(--accent-brown);
+      border-color: var(--accent-brown);
+      color: #FAF5EC;
+    }
+
+    .btn.danger {
+      background: #C0392B;
+      border-color: #962D22;
+      color: #FFFFFF;
+    }
+
+    .btn.active-toggle {
+      background: var(--accent-brown);
+      color: #FAF5EC;
+      border-color: var(--accent-gold);
+    }
+
+    html[data-theme="dark"] .btn.active-toggle {
+      background: var(--accent-gold);
+      color: #1A120D;
+    }
+
+    /* Status strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Config inline row */
+    .config-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .config-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .field select, .field input[type="text"], .field input[type="number"] {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       Sudoku Board Container (Zoomable / Panable for 16x16)
+       ===================================================================== */
+    .board-zoom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .board-scroll-viewport {
+      width: 100%;
+      overflow: auto;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      max-height: 76vh;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sudoku-grid {
+      display: grid;
+      background: var(--border-box);
+      border: 3px solid var(--border-box);
+      border-radius: 6px;
+      gap: 1px;
+      user-select: none;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      position: relative;
+      transform-origin: top left;
+    }
+
+    .sudoku-grid.size-16 {
+      max-width: 720px;
+    }
+
+    .cell {
+      background: var(--bg-cell);
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      color: var(--text-user);
+      font-weight: 700;
+      line-height: 1;
+      transition: background 0.1s ease;
+    }
+
+    .cell.given {
+      background: var(--bg-cell-given);
+      color: var(--text-given);
+      font-weight: 900;
+    }
+
+    .cell.related { background: var(--bg-cell-related); }
+    .cell.match   { background: var(--bg-cell-match); }
+    .cell.hint-focus { background: var(--bg-cell-hint); box-shadow: inset 0 0 0 2px var(--accent-green); }
+    .cell.hint-elim  { background: var(--bg-cell-hint-elim); }
+    .cell.error   { background: var(--bg-cell-error); color: var(--text-error); }
+    .cell.selected {
+      background: var(--bg-cell-selected);
+      box-shadow: inset 0 0 0 2.5px var(--accent-brown);
+      z-index: 2;
+    }
+    html[data-theme="dark"] .cell.selected {
+      box-shadow: inset 0 0 0 2.5px var(--accent-gold-bright);
+    }
+
+    /* Thick subgrid borders via inline border classes */
+    .cell.b-right  { border-right: 2.5px solid var(--border-box); }
+    .cell.b-bottom { border-bottom: 2.5px solid var(--border-box); }
+
+    .cell-val {
+      font-size: clamp(1rem, 4.2vw, 1.85rem);
+      pointer-events: none;
+    }
+    .sudoku-grid.size-4 .cell-val  { font-size: clamp(1.35rem, 6vw, 2.5rem); }
+    .sudoku-grid.size-6 .cell-val  { font-size: clamp(1.15rem, 5vw, 2.1rem); }
+    .sudoku-grid.size-9 .cell-val  { font-size: clamp(0.95rem, 4vw, 1.7rem); }
+    .sudoku-grid.size-16 .cell-val { font-size: clamp(0.68rem, 2.1vw, 1.05rem); }
+
+    .cell-notes {
+      position: absolute;
+      inset: 1px;
+      display: grid;
+      pointer-events: none;
+      align-items: center;
+      justify-items: center;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .cell-notes span {
+      font-size: 0.56rem;
+    }
+    .sudoku-grid.size-4 .cell-notes span { font-size: 0.72rem; }
+    .sudoku-grid.size-6 .cell-notes span { font-size: 0.62rem; }
+    .sudoku-grid.size-16 .cell-notes span { font-size: 0.42rem; }
+
+    /* Generating Overlay */
+    .board-stage-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .gen-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 30, 20, 0.82);
+      backdrop-filter: blur(3px);
+      border-radius: var(--radius-md);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #FAF5EC;
+      z-index: 15;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .gen-overlay.visible { display: flex; }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid rgba(250, 245, 236, 0.25);
+      border-top-color: var(--accent-gold-bright);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =====================================================================
+       Number Pad & Side Tools
+       ===================================================================== */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .numpad.pad-4  { grid-template-columns: repeat(4, 1fr); }
+    .numpad.pad-6  { grid-template-columns: repeat(3, 1fr); }
+    .numpad.pad-9  { grid-template-columns: repeat(3, 1fr); }
+    .numpad.pad-16 { grid-template-columns: repeat(4, 1fr); }
+
+    .num-btn {
+      padding: 10px 4px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .num-btn small {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .num-btn:hover { background: var(--bg-cell-match); }
+    .num-btn.completed { opacity: 0.42; }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Hint Card */
+    .hint-box {
+      display: none;
+      background: var(--bg-surface-2);
+      border: 2px solid var(--accent-green);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      margin-top: 10px;
+    }
+
+    .hint-box.visible { display: block; }
+
+    .hint-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: var(--accent-green);
+    }
+
+    .hint-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Solver & Worksheet Layouts */
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) {
+      .ws-grid { grid-template-columns: 1fr; }
+    }
+
+    .solver-status {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 4px solid var(--accent-gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* Stats Table */
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .stats-table th, .stats-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+
+    .stats-table th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 18, 13, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 2.5px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #2D1E14;
+      color: #F0C764;
+      border: 2px solid #C89B3C;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Styles */
+    .print-area { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .app, .modal-backdrop, .toast, #confettiCanvas { display: none !important; }
+      .print-area { display: block !important; width: 100%; }
+      .print-page { page-break-after: always; padding: 12mm; }
+      .print-page:last-child { page-break-after: auto; }
+      .print-header { display: flex; justify-content: space-between; border-bottom: 2px solid #4A3222; padding-bottom: 6px; margin-bottom: 12px; font-size: 12px; }
+      .print-puzzles { display: grid; gap: 14px; }
+      .print-grid { border-collapse: collapse; margin: 0 auto; }
+      .print-grid td { border: 1px solid #888; text-align: center; font-weight: 700; color: #000; }
+      .print-grid td.pb-r { border-right: 2.5px solid #000; }
+      .print-grid td.pb-b { border-bottom: 2.5px solid #000; }
+    }
+  </style>
+<meta name="description" content="Play, solve and print Sudoku puzzles with multiple grid sizes, hints and pencil notes.">
+<link rel="canonical" href="https://www.gyangem.com/sudoku-master.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGem" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E5B952"/>
+              <stop offset="60%" stop-color="#C89B3C"/>
+              <stop offset="100%" stop-color="#7A5618"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,22 46,58 18,58 8,22" fill="url(#gGem)" stroke="#4A3222" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="21" y="21" width="22" height="22" fill="none" stroke="#2D1E14" stroke-width="2.5"/>
+          <line x1="28.3" y1="21" x2="28.3" y2="43" stroke="#2D1E14" stroke-width="1.5"/>
+          <line x1="35.6" y1="21" x2="35.6" y2="43" stroke="#2D1E14" stroke-width="1.5"/>
+          <line x1="21" y1="28.3" x2="43" y2="28.3" stroke="#2D1E14" stroke-width="1.5"/>
+          <line x1="21" y1="35.6" x2="43" y2="35.6" stroke="#2D1E14" stroke-width="1.5"/>
+        </svg>
+        <div class="brand-title">
+          <span>GyanGem.com</span>
+          <h1>Sudoku Master</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Application modes">
+        <button class="tab-btn active" data-tab="play" role="tab" aria-selected="true">Play</button>
+        <button class="tab-btn" data-tab="solver" role="tab" aria-selected="false">Solver</button>
+        <button class="tab-btn" data-tab="worksheets" role="tab" aria-selected="false">Worksheets (PDF)</button>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn" id="btnStats" title="Progress & Stats" aria-label="Progress and statistics">📊</button>
+        <button class="icon-btn" id="btnTheme" title="Toggle Light/Dark Mode" aria-label="Toggle theme">🌙</button>
+        <button class="icon-btn" id="btnMute" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         TAB 1: PLAY MODE
+         ================================================================= -->
+    <section id="view-play" class="mode-view active">
+      <div class="play-layout">
+        <div class="card">
+          <!-- Board Config -->
+          <div class="config-row">
+            <div class="field">
+              <label for="playSize">Board Size</label>
+              <select id="playSize">
+                <option value="4">4 × 4 (2×2)</option>
+                <option value="6">6 × 6 (2×3)</option>
+                <option value="9" selected>9 × 9 (3×3)</option>
+                <option value="16">16 × 16 (4×4)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="playDiff">Difficulty</label>
+              <select id="playDiff">
+                <option value="beginner">Beginner</option>
+                <option value="easy" selected>Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+            <div class="field" id="symModeField" style="display:none;">
+              <label for="sym16Mode">16×16 Symbols</label>
+              <select id="sym16Mode">
+                <option value="hex" selected>1–9, A–G</option>
+                <option value="num">1–16</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button class="btn primary" id="btnNewPuzzle">✨ New Puzzle</button>
+            </div>
+          </div>
+
+          <!-- Status Strip -->
+          <div class="status-strip">
+            <div class="status-metrics">
+              <span class="metric-pill" id="statTimer">⏱ 00:00</span>
+              <span class="metric-pill" id="statMistakes">Mistakes: 0</span>
+              <span class="metric-pill" id="statHints">Hints: 0</span>
+              <span class="metric-pill" id="statPct">0%</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn" id="btnPause" style="min-height:30px; padding:3px 10px; font-size:0.76rem;">⏸ Pause</button>
+            </div>
+          </div>
+
+          <!-- Zoom Bar -->
+          <div class="board-zoom-bar">
+            <span id="puzzleMetaLabel">Standard 9×9 • Unique Solution</span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button class="btn" id="btnZoomOut" style="min-height:26px; padding:2px 8px;">−</button>
+              <span id="zoomLabel">100%</span>
+              <button class="btn" id="btnZoomIn" style="min-height:26px; padding:2px 8px;">+</button>
+              <button class="btn" id="btnZoomReset" style="min-height:26px; padding:2px 8px;">Reset</button>
+            </div>
+          </div>
+
+          <!-- Board Stage -->
+          <div class="board-stage-wrap">
+            <div class="board-scroll-viewport" id="playViewport">
+              <div class="sudoku-grid size-9" id="playGrid" role="grid" aria-label="Sudoku game board"></div>
+            </div>
+
+            <!-- Web Worker Generating Overlay -->
+            <div class="gen-overlay" id="genOverlay">
+              <div class="spinner"></div>
+              <div style="font-weight:800; font-size:1rem;" id="genStatusText">Generating unique puzzle...</div>
+              <button class="btn danger" id="btnCancelGen">Cancel Generation</button>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div class="gen-overlay" id="pauseOverlay">
+              <div style="font-size:2rem;">⏸</div>
+              <div style="font-weight:800; font-size:1.15rem;">Game Paused</div>
+              <button class="btn primary" id="btnResumeOverlay">Resume Puzzle</button>
+            </div>
+          </div>
+
+          <!-- Educational Hint Box -->
+          <div class="hint-box" id="hintBox" role="region" aria-label="Educational hint explanation">
+            <h3 id="hintTitle">💡 Logical Hint</h3>
+            <div id="hintDesc"></div>
+            <div class="hint-actions">
+              <button class="btn primary" id="btnApplyHint">Apply Hint</button>
+              <button class="btn" id="btnDismissHint">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Panel -->
+        <aside class="side-panel">
+          <div class="card">
+            <div class="tool-grid" style="margin-bottom:8px;">
+              <button class="btn" id="btnUndo" disabled>↩ Undo</button>
+              <button class="btn" id="btnRedo" disabled>↪ Redo</button>
+              <button class="btn" id="btnNotes">✏️ Notes: OFF</button>
+              <button class="btn" id="btnErase">🧹 Erase</button>
+            </div>
+            <div class="numpad pad-9" id="playNumpad"></div>
+            <div class="tool-grid" style="margin-top:8px;">
+              <button class="btn primary" id="btnHint">💡 Smart Hint</button>
+              <button class="btn" id="btnAutoNotes">📝 Fill Notes</button>
+              <button class="btn" id="btnCheck">✅ Check</button>
+              <button class="btn" id="btnRestart">🔄 Restart</button>
+              <button class="btn danger" id="btnReveal" style="grid-column: span 2;">👁 Reveal Solution</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <span>Highlight Conflicts / Mistakes</span>
+                <input type="checkbox" id="chkMistakes" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Auto-Eliminate Notes</span>
+                <input type="checkbox" id="chkAutoElim" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Mistake Limit (3 max)</span>
+                <input type="checkbox" id="chkMistakeLimit" />
+              </label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: SOLVER MODE
+         ================================================================= -->
+    <section id="view-solver" class="mode-view">
+      <div class="play-layout">
+        <div class="card">
+          <div class="config-row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="field">
+              <label for="solverSize">Board Size</label>
+              <select id="solverSize">
+                <option value="4">4 × 4</option>
+                <option value="6">6 × 6</option>
+                <option value="9" selected>9 × 9</option>
+                <option value="16">16 × 16</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button class="btn primary" id="btnSolvePuzzle">⚡ Solve Locally</button>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button class="btn" id="btnValidateSolver">🔍 Validate</button>
+            </div>
+          </div>
+
+          <div class="board-scroll-viewport">
+            <div class="sudoku-grid size-9" id="solverGrid" role="grid" aria-label="Sudoku solver board"></div>
+          </div>
+
+          <div class="solver-status" id="solverStatus">
+            Enter a puzzle from a newspaper, textbook, or worksheet, then click <strong>Validate</strong> or <strong>Solve Locally</strong>.
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card">
+            <div class="numpad pad-9" id="solverNumpad"></div>
+            <div class="tool-grid" style="margin-top:8px;">
+              <button class="btn" id="btnSolverErase">🧹 Erase</button>
+              <button class="btn" id="btnSolverCopy">📋 Copy Grid</button>
+              <button class="btn danger" id="btnSolverClear" style="grid-column: span 2;">🗑 Clear Board</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 3: WORKSHEETS (PRINTABLE A4 PDF)
+         ================================================================= -->
+    <section id="view-worksheets" class="mode-view">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1.2rem; color:var(--accent-gold);">Printable A4 Sudoku Worksheets</h2>
+        <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-secondary);">
+          Generate genuine downloadable A4 PDF worksheets 100% offline in your browser—complete with GyanGem branding, Student Name / Class / Date headers, and optional Answer Key pages.
+        </p>
+
+        <div class="ws-grid">
+          <div class="field">
+            <label for="wsSize">Board Size</label>
+            <select id="wsSize">
+              <option value="4">4 × 4 (Beginner Kids)</option>
+              <option value="6">6 × 6 (Intermediate)</option>
+              <option value="9" selected>9 × 9 (Standard)</option>
+              <option value="16">16 × 16 (Advanced)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wsDiff">Difficulty</label>
+            <select id="wsDiff">
+              <option value="beginner">Beginner</option>
+              <option value="easy" selected>Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wsCount">Puzzles per Worksheet</label>
+            <select id="wsCount">
+              <option value="1">1 Puzzle (Large)</option>
+              <option value="2" selected>2 Puzzles</option>
+              <option value="4">4 Puzzles</option>
+              <option value="6">6 Puzzles (4×4, 6×6, 9×9)</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:center;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem; text-transform:none; color:var(--text-primary);">
+              <input type="checkbox" id="wsIncludeAns" checked />
+              Include separate Answer Key page(s)
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn primary" id="btnDownloadPdf">📥 Download A4 PDF</button>
+          <button class="btn brown" id="btnPrintWs">🖨 Print Worksheet</button>
+        </div>
+
+        <div class="solver-status" id="wsStatus" style="margin-top:12px;">
+          Ready to generate worksheets. All PDF binary construction runs locally with zero external libraries.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden Browser Print Area -->
+  <div class="print-area" id="printArea"></div>
+
+  <!-- Stats Modal -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="statsTitle" style="margin:0;">📊 Saved Progress &amp; Records</h2>
+        <button class="icon-btn" id="btnCloseStats" aria-label="Close">✕</button>
+      </div>
+      <div id="statsBody" style="max-height:55vh; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn danger" id="btnClearStats">Clear Saved Progress</button>
+        <button class="btn primary" id="btnStatsDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (Reveal Solution / Clear Stats) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:380px; text-align:center;">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMsg" style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 16px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn danger" id="btnConfirmYes">Yes, Proceed</button>
+        <button class="btn" id="btnConfirmNo">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         Constants & Board Geometry
+         ===================================================================== */
+      const STORAGE_STATE = "gyangem_sudoku_state_v1";
+      const STORAGE_STATS = "gyangem_sudoku_stats_v1";
+
+      const BOX_DIMS = {
+        4:  { br: 2, bc: 2 },
+        6:  { br: 2, bc: 3 },
+        9:  { br: 3, bc: 3 },
+        16: { br: 4, bc: 4 }
+      };
+
+      const HEX_SYMBOLS = ["","1","2","3","4","5","6","7","8","9","A","B","C","D","E","F","G"];
+
+      /* =====================================================================
+         Web Audio API Sound Effects
+         ===================================================================== */
+      const Sound = {
+        ctx: null,
+        muted: false,
+        ensure() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        tone(freq, dur, type = "sine", vol = 0.09, slide = null) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            if (slide) osc.frequency.exponentialRampToValueAtTime(slide, ctx.currentTime + dur);
+            g.gain.setValueAtTime(vol, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + dur);
+          } catch (_) {}
+        },
+        tap()   { this.tone(520, 0.05, "triangle", 0.07); },
+        place() { this.tone(440, 0.07, "sine", 0.09, 580); },
+        error() { this.tone(200, 0.14, "sawtooth", 0.07, 130); },
+        hint()  { this.tone(660, 0.1, "triangle", 0.09, 880); },
+        win()   {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.tone(f, 0.22, "triangle", 0.12), i * 85);
+          });
+        }
+      };
+
+      /* =====================================================================
+         Confetti Canvas
+         ===================================================================== */
+      const Confetti = {
+        canvas: document.getElementById("confettiCanvas"),
+        ctx: null,
+        parts: [],
+        raf: null,
+        launch() {
+          if (!this.ctx) this.ctx = this.canvas.getContext("2d");
+          const w = (this.canvas.width = window.innerWidth);
+          const h = (this.canvas.height = window.innerHeight);
+          const cols = ["#C89B3C", "#E5B952", "#4A3222", "#2E7D4F", "#C0392B", "#1D5B8A"];
+          for (let i = 0; i < 100; i++) {
+            this.parts.push({
+              x: w * 0.5 + (Math.random() - 0.5) * w * 0.4,
+              y: h * 0.25,
+              vx: (Math.random() - 0.5) * 10,
+              vy: -Math.random() * 8 - 3,
+              g: 0.22,
+              s: 6 + Math.random() * 5,
+              c: cols[i % cols.length],
+              life: 1
+            });
+          }
+          if (!this.raf) this.loop();
+        },
+        loop() {
+          const ctx = this.ctx, w = this.canvas.width, h = this.canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          this.parts = this.parts.filter(p => {
+            p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life -= 0.009;
+            if (p.life <= 0 || p.y > h + 20) return false;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.c;
+            ctx.fillRect(p.x, p.y, p.s, p.s * 0.65);
+            return true;
+          });
+          if (this.parts.length > 0) this.raf = requestAnimationFrame(() => this.loop());
+          else { this.raf = null; ctx.clearRect(0, 0, w, h); }
+        }
+      };
+
+      /* =====================================================================
+         Embedded Web Worker (Non-Blocking Puzzle Generation & Uniqueness)
+         ===================================================================== */
+      const workerCode = `
+        const BOX_DIMS = { 4:{br:2,bc:2}, 6:{br:2,bc:3}, 9:{br:3,bc:3}, 16:{br:4,bc:4} };
+
+        function shuffle(arr) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        }
+
+        function createFullGrid(n) {
+          const { br, bc } = BOX_DIMS[n];
+          // Start from valid Latin-pattern Sudoku base and randomly permute bands/stacks/symbols
+          const pattern = (r, c) => (bc * (r % br) + Math.floor(r / br) + c) % n;
+          const rBase = [...Array(br).keys()];
+          const cBase = [...Array(bc).keys()];
+          const rBands = shuffle([...Array(n / br).keys()]);
+          const cStacks = shuffle([...Array(n / bc).keys()]);
+          const rows = [];
+          for (const g of rBands) for (const r of shuffle([...rBase])) rows.push(g * br + r);
+          const cols = [];
+          for (const g of cStacks) for (const c of shuffle([...cBase])) cols.push(g * bc + c);
+          const nums = shuffle([...Array(n).keys()].map(x => x + 1));
+
+          const grid = Array(n * n).fill(0);
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              grid[r * n + c] = nums[pattern(rows[r], cols[c])];
+            }
+          }
+          return grid;
+        }
+
+        function isValidMove(grid, n, idx, val) {
+          const { br, bc } = BOX_DIMS[n];
+          const r = Math.floor(idx / n), c = idx % n;
+          for (let i = 0; i < n; i++) {
+            if (grid[r * n + i] === val) return false;
+            if (grid[i * n + c] === val) return false;
+          }
+          const r0 = Math.floor(r / br) * br, c0 = Math.floor(c / bc) * bc;
+          for (let dr = 0; dr < br; dr++) {
+            for (let dc = 0; dc < bc; dc++) {
+              if (grid[(r0 + dr) * n + (c0 + dc)] === val) return false;
+            }
+          }
+          return true;
+        }
+
+        function countSolutions(puzzle, n, limit = 2, deadline = Infinity) {
+          const grid = puzzle.slice();
+          let count = 0;
+
+          function solve() {
+            if (count >= limit || Date.now() > deadline) return;
+            // MRV heuristic
+            let bestIdx = -1, bestCands = null;
+            for (let i = 0; i < grid.length; i++) {
+              if (grid[i] !== 0) continue;
+              const cands = [];
+              for (let v = 1; v <= n; v++) {
+                if (isValidMove(grid, n, i, v)) cands.push(v);
+              }
+              if (cands.length === 0) return;
+              if (bestCands === null || cands.length < bestCands.length) {
+                bestIdx = i; bestCands = cands;
+                if (cands.length === 1) break;
+              }
+            }
+            if (bestIdx === -1) { count++; return; }
+            for (const v of bestCands) {
+              grid[bestIdx] = v;
+              solve();
+              grid[bestIdx] = 0;
+              if (count >= limit || Date.now() > deadline) return;
+            }
+          }
+          solve();
+          return Date.now() > deadline && count < limit ? -1 : count;
+        }
+
+        function targetClues(n, diff) {
+          const total = n * n;
+          const ratios = {
+            beginner: n === 4 ? 0.62 : n === 6 ? 0.60 : n === 9 ? 0.56 : 0.68,
+            easy:     n === 4 ? 0.50 : n === 6 ? 0.50 : n === 9 ? 0.48 : 0.60,
+            medium:   n === 4 ? 0.42 : n === 6 ? 0.42 : n === 9 ? 0.40 : 0.54,
+            hard:     n === 4 ? 0.36 : n === 6 ? 0.36 : n === 9 ? 0.34 : 0.49,
+            expert:   n === 4 ? 0.32 : n === 6 ? 0.31 : n === 9 ? 0.29 : 0.45
+          };
+          return Math.max(n, Math.round(total * (ratios[diff] || 0.45)));
+        }
+
+        self.onmessage = function(e) {
+          const { n, diff, jobId, timeoutMs } = e.data;
+          const deadline = Date.now() + (timeoutMs || 5000);
+          const solution = createFullGrid(n);
+          const puzzle = solution.slice();
+          const target = targetClues(n, diff);
+          const indices = shuffle([...Array(n * n).keys()]);
+          let clues = n * n;
+
+          for (const idx of indices) {
+            if (clues <= target || Date.now() > deadline) break;
+            const backup = puzzle[idx];
+            puzzle[idx] = 0;
+            // Fast uniqueness check with per-step time budget for 16x16
+            const stepDeadline = n === 16 ? Math.min(deadline, Date.now() + 90) : deadline;
+            const sols = countSolutions(puzzle, n, 2, stepDeadline);
+            if (sols !== 1) {
+              puzzle[idx] = backup;
+            } else {
+              clues--;
+            }
+          }
+
+          self.postMessage({ jobId, puzzle, solution, clues, n, diff });
+        };
+      `;
+
+      let worker = null;
+      let workerJobCounter = 0;
+      let activeJobId = 0;
+
+      function createWorker() {
+        try {
+          const blob = new Blob([workerCode], { type: "application/javascript" });
+          const url = URL.createObjectURL(blob);
+          return new Worker(url);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      /* =====================================================================
+         Local Solver & Validation Helpers
+         ===================================================================== */
+      function isPlacementValid(grid, n, idx, val) {
+        const { br, bc } = BOX_DIMS[n];
+        const r = Math.floor(idx / n), c = idx % n;
+        for (let i = 0; i < n; i++) {
+          const ri = r * n + i;
+          if (ri !== idx && grid[ri] === val) return false;
+          const ci = i * n + c;
+          if (ci !== idx && grid[ci] === val) return false;
+        }
+        const r0 = Math.floor(r / br) * br, c0 = Math.floor(c / bc) * bc;
+        for (let dr = 0; dr < br; dr++) {
+          for (let dc = 0; dc < bc; dc++) {
+            const bi = (r0 + dr) * n + (c0 + dc);
+            if (bi !== idx && grid[bi] === val) return false;
+          }
+        }
+        return true;
+      }
+
+      function getCandidates(grid, n, idx) {
+        if (grid[idx] !== 0) return [];
+        const cands = [];
+        for (let v = 1; v <= n; v++) {
+          if (isPlacementValid(grid, n, idx, v)) cands.push(v);
+        }
+        return cands;
+      }
+
+      function getConflictsSet(grid, n) {
+        const conflicts = new Set();
+        for (let i = 0; i < grid.length; i++) {
+          const v = grid[i];
+          if (v === 0) continue;
+          if (!isPlacementValid(grid, n, i, v)) conflicts.add(i);
+        }
+        return conflicts;
+      }
+
+      function solveAndCountLocal(puzzle, n, maxSolutions = 2, maxMs = 4000) {
+        const deadline = Date.now() + maxMs;
+        const grid = puzzle.slice();
+        let count = 0;
+        let firstSolution = null;
+
+        function bt() {
+          if (count >= maxSolutions || Date.now() > deadline) return;
+          let bestIdx = -1, bestCands = null;
+          for (let i = 0; i < grid.length; i++) {
+            if (grid[i] !== 0) continue;
+            const cands = getCandidates(grid, n, i);
+            if (cands.length === 0) return;
+            if (bestCands === null || cands.length < bestCands.length) {
+              bestIdx = i; bestCands = cands;
+              if (cands.length === 1) break;
+            }
+          }
+          if (bestIdx === -1) {
+            count++;
+            if (!firstSolution) firstSolution = grid.slice();
+            return;
+          }
+          for (const v of bestCands) {
+            grid[bestIdx] = v;
+            bt();
+            grid[bestIdx] = 0;
+            if (count >= maxSolutions || Date.now() > deadline) return;
+          }
+        }
+        bt();
+        return { count, solution: firstSolution, timedOut: Date.now() > deadline };
+      }
+
+      /* =====================================================================
+         Real Educational Logical Hint Engine
+         ===================================================================== */
+      function getUnits(n) {
+        const { br, bc } = BOX_DIMS[n];
+        const units = [];
+        for (let r = 0; r < n; r++) {
+          const cells = [];
+          for (let c = 0; c < n; c++) cells.push(r * n + c);
+          units.push({ type: "Row", num: r + 1, cells });
+        }
+        for (let c = 0; c < n; c++) {
+          const cells = [];
+          for (let r = 0; r < n; r++) cells.push(r * n + c);
+          units.push({ type: "Column", num: c + 1, cells });
+        }
+        let bNum = 1;
+        for (let r0 = 0; r0 < n; r0 += br) {
+          for (let c0 = 0; c0 < n; c0 += bc) {
+            const cells = [];
+            for (let dr = 0; dr < br; dr++) {
+              for (let dc = 0; dc < bc; dc++) cells.push((r0 + dr) * n + (c0 + dc));
+            }
+            units.push({ type: "Box", num: bNum++, cells });
+          }
+        }
+        return units;
+      }
+
+      function findLogicalHint(grid, notes, n) {
+        const fmt = v => formatSymbol(v, n);
+        const units = getUnits(n);
+
+        // Compute current candidate map
+        const cands = Array.from({ length: n * n }, (_, i) => {
+          if (grid[i] !== 0) return [];
+          return getCandidates(grid, n, i);
+        });
+
+        // 1. Naked Single
+        for (let i = 0; i < n * n; i++) {
+          if (grid[i] === 0 && cands[i].length === 1) {
+            const v = cands[i][0];
+            const r = Math.floor(i / n) + 1, c = (i % n) + 1;
+            return {
+              technique: "Naked Single",
+              action: "place",
+              index: i,
+              value: v,
+              focusCells: [i],
+              elimCells: [],
+              explanation: `Cell (Row ${r}, Col ${c}) has only one legal candidate remaining: <strong>${fmt(v)}</strong>. Every other symbol is already present in its row, column, or box.`
+            };
+          }
+        }
+
+        // 2. Hidden Single
+        for (const u of units) {
+          for (let v = 1; v <= n; v++) {
+            const spots = u.cells.filter(i => grid[i] === 0 && cands[i].includes(v));
+            if (spots.length === 1) {
+              const i = spots[0];
+              const r = Math.floor(i / n) + 1, c = (i % n) + 1;
+              return {
+                technique: "Hidden Single",
+                action: "place",
+                index: i,
+                value: v,
+                focusCells: [i],
+                elimCells: [],
+                explanation: `In <strong>${u.type} ${u.num}</strong>, symbol <strong>${fmt(v)}</strong> can only be placed in cell (Row ${r}, Col ${c}).`
+              };
+            }
+          }
+        }
+
+        // 3. Naked Pair
+        for (const u of units) {
+          const pairs = u.cells.filter(i => grid[i] === 0 && cands[i].length === 2);
+          for (let a = 0; a < pairs.length; a++) {
+            for (let b = a + 1; b < pairs.length; b++) {
+              const i1 = pairs[a], i2 = pairs[b];
+              if (cands[i1][0] === cands[i2][0] && cands[i1][1] === cands[i2][1]) {
+                const pairVals = cands[i1];
+                const elims = u.cells.filter(i => i !== i1 && i !== i2 && grid[i] === 0 && pairVals.some(v => cands[i].includes(v)));
+                if (elims.length > 0) {
+                  return {
+                    technique: "Naked Pair",
+                    action: "elim",
+                    focusCells: [i1, i2],
+                    elimCells: elims,
+                    elimValues: pairVals,
+                    explanation: `In <strong>${u.type} ${u.num}</strong>, two cells can only contain <strong>{${fmt(pairVals[0])}, ${fmt(pairVals[1])}}</strong>. Therefore, those two symbols can be eliminated from the other cells in ${u.type} ${u.num}.`
+                  };
+                }
+              }
+            }
+          }
+        }
+
+        // 4. Hidden Pair
+        for (const u of units) {
+          const posByVal = {};
+          for (let v = 1; v <= n; v++) {
+            const spots = u.cells.filter(i => grid[i] === 0 && cands[i].includes(v));
+            if (spots.length === 2) posByVal[v] = spots;
+          }
+          const vals = Object.keys(posByVal).map(Number);
+          for (let a = 0; a < vals.length; a++) {
+            for (let b = a + 1; b < vals.length; b++) {
+              const v1 = vals[a], v2 = vals[b];
+              const p1 = posByVal[v1], p2 = posByVal[v2];
+              if (p1[0] === p2[0] && p1[1] === p2[1]) {
+                const [i1, i2] = p1;
+                const extra1 = cands[i1].filter(x => x !== v1 && x !== v2);
+                const extra2 = cands[i2].filter(x => x !== v1 && x !== v2);
+                if (extra1.length > 0 || extra2.length > 0) {
+                  return {
+                    technique: "Hidden Pair",
+                    action: "elim",
+                    focusCells: [i1, i2],
+                    elimCells: [i1, i2],
+                    keepOnly: [v1, v2],
+                    explanation: `In <strong>${u.type} ${u.num}</strong>, symbols <strong>${fmt(v1)}</strong> and <strong>${fmt(v2)}</strong> only fit in those two highlighted cells. Remove all other candidates from them.`
+                  };
+                }
+              }
+            }
+          }
+        }
+
+        // 5. Locked Candidates (Pointing in Boxes)
+        const { br, bc } = BOX_DIMS[n];
+        for (const u of units.filter(x => x.type === "Box")) {
+          for (let v = 1; v <= n; v++) {
+            const spots = u.cells.filter(i => grid[i] === 0 && cands[i].includes(v));
+            if (spots.length < 2) continue;
+            const rows = new Set(spots.map(i => Math.floor(i / n)));
+            const cols = new Set(spots.map(i => i % n));
+            if (rows.size === 1) {
+              const r = [...rows][0];
+              const elims = [];
+              for (let c = 0; c < n; c++) {
+                const idx = r * n + c;
+                if (!u.cells.includes(idx) && grid[idx] === 0 && cands[idx].includes(v)) elims.push(idx);
+              }
+              if (elims.length > 0) {
+                return {
+                  technique: "Locked Candidates (Pointing)",
+                  action: "elim",
+                  focusCells: spots,
+                  elimCells: elims,
+                  elimValues: [v],
+                  explanation: `In <strong>Box ${u.num}</strong>, symbol <strong>${fmt(v)}</strong> is confined to Row ${r + 1}. Eliminate ${fmt(v)} from the rest of Row ${r + 1}.`
+                };
+              }
+            }
+            if (cols.size === 1) {
+              const c = [...cols][0];
+              const elims = [];
+              for (let r = 0; r < n; r++) {
+                const idx = r * n + c;
+                if (!u.cells.includes(idx) && grid[idx] === 0 && cands[idx].includes(v)) elims.push(idx);
+              }
+              if (elims.length > 0) {
+                return {
+                  technique: "Locked Candidates (Pointing)",
+                  action: "elim",
+                  focusCells: spots,
+                  elimCells: elims,
+                  elimValues: [v],
+                  explanation: `In <strong>Box ${u.num}</strong>, symbol <strong>${fmt(v)}</strong> is confined to Column ${c + 1}. Eliminate ${fmt(v)} from the rest of Column ${c + 1}.`
+                };
+              }
+            }
+          }
+        }
+
+        // Fallback honest guided cell reveal
+        return null;
+      }
+
+      /* =====================================================================
+         Application State
+         ===================================================================== */
+      const state = {
+        activeTab: "play",
+        theme: "light",
+        sym16Mode: "hex",
+        zoom: 1,
+        // Play state
+        size: 9,
+        diff: "easy",
+        puzzle: [],
+        solution: [],
+        grid: [],
+        notes: [],
+        selected: -1,
+        notesMode: false,
+        undoStack: [],
+        redoStack: [],
+        seconds: 0,
+        timerId: null,
+        paused: false,
+        completed: false,
+        mistakes: 0,
+        hintsUsed: 0,
+        highlightMistakes: true,
+        autoElim: true,
+        mistakeLimitOn: false,
+        activeHint: null,
+        // Solver state
+        solverSize: 9,
+        solverGrid: Array(81).fill(0),
+        solverSelected: -1,
+        // Stats
+        stats: {}
+      };
+
+      function formatSymbol(val, n = state.size) {
+        if (!val) return "";
+        if (n === 16 && state.sym16Mode === "hex") return HEX_SYMBOLS[val] || String(val);
+        return String(val);
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      /* =====================================================================
+         DOM References
+         ===================================================================== */
+      const els = {
+        tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
+        views: {
+          play: document.getElementById("view-play"),
+          solver: document.getElementById("view-solver"),
+          worksheets: document.getElementById("view-worksheets")
+        },
+        btnStats: document.getElementById("btnStats"),
+        btnTheme: document.getElementById("btnTheme"),
+        btnMute: document.getElementById("btnMute"),
+        playSize: document.getElementById("playSize"),
+        playDiff: document.getElementById("playDiff"),
+        symModeField: document.getElementById("symModeField"),
+        sym16Mode: document.getElementById("sym16Mode"),
+        btnNewPuzzle: document.getElementById("btnNewPuzzle"),
+        statTimer: document.getElementById("statTimer"),
+        statMistakes: document.getElementById("statMistakes"),
+        statHints: document.getElementById("statHints"),
+        statPct: document.getElementById("statPct"),
+        btnPause: document.getElementById("btnPause"),
+        btnZoomOut: document.getElementById("btnZoomOut"),
+        btnZoomIn: document.getElementById("btnZoomIn"),
+        btnZoomReset: document.getElementById("btnZoomReset"),
+        zoomLabel: document.getElementById("zoomLabel"),
+        puzzleMetaLabel: document.getElementById("puzzleMetaLabel"),
+        playGrid: document.getElementById("playGrid"),
+        playNumpad: document.getElementById("playNumpad"),
+        genOverlay: document.getElementById("genOverlay"),
+        genStatusText: document.getElementById("genStatusText"),
+        btnCancelGen: document.getElementById("btnCancelGen"),
+        pauseOverlay: document.getElementById("pauseOverlay"),
+        btnResumeOverlay: document.getElementById("btnResumeOverlay"),
+        hintBox: document.getElementById("hintBox"),
+        hintTitle: document.getElementById("hintTitle"),
+        hintDesc: document.getElementById("hintDesc"),
+        btnApplyHint: document.getElementById("btnApplyHint"),
+        btnDismissHint: document.getElementById("btnDismissHint"),
+        btnUndo: document.getElementById("btnUndo"),
+        btnRedo: document.getElementById("btnRedo"),
+        btnNotes: document.getElementById("btnNotes"),
+        btnErase: document.getElementById("btnErase"),
+        btnHint: document.getElementById("btnHint"),
+        btnAutoNotes: document.getElementById("btnAutoNotes"),
+        btnCheck: document.getElementById("btnCheck"),
+        btnRestart: document.getElementById("btnRestart"),
+        btnReveal: document.getElementById("btnReveal"),
+        chkMistakes: document.getElementById("chkMistakes"),
+        chkAutoElim: document.getElementById("chkAutoElim"),
+        chkMistakeLimit: document.getElementById("chkMistakeLimit"),
+        // Solver
+        solverSize: document.getElementById("solverSize"),
+        solverGrid: document.getElementById("solverGrid"),
+        solverNumpad: document.getElementById("solverNumpad"),
+        solverStatus: document.getElementById("solverStatus"),
+        btnSolvePuzzle: document.getElementById("btnSolvePuzzle"),
+        btnValidateSolver: document.getElementById("btnValidateSolver"),
+        btnSolverErase: document.getElementById("btnSolverErase"),
+        btnSolverCopy: document.getElementById("btnSolverCopy"),
+        btnSolverClear: document.getElementById("btnSolverClear"),
+        // Worksheets
+        wsSize: document.getElementById("wsSize"),
+        wsDiff: document.getElementById("wsDiff"),
+        wsCount: document.getElementById("wsCount"),
+        wsIncludeAns: document.getElementById("wsIncludeAns"),
+        btnDownloadPdf: document.getElementById("btnDownloadPdf"),
+        btnPrintWs: document.getElementById("btnPrintWs"),
+        wsStatus: document.getElementById("wsStatus"),
+        printArea: document.getElementById("printArea"),
+        // Modals
+        statsModal: document.getElementById("statsModal"),
+        statsBody: document.getElementById("statsBody"),
+        btnCloseStats: document.getElementById("btnCloseStats"),
+        btnClearStats: document.getElementById("btnClearStats"),
+        btnStatsDone: document.getElementById("btnStatsDone"),
+        confirmModal: document.getElementById("confirmModal"),
+        confirmTitle: document.getElementById("confirmTitle"),
+        confirmMsg: document.getElementById("confirmMsg"),
+        btnConfirmYes: document.getElementById("btnConfirmYes"),
+        btnConfirmNo: document.getElementById("btnConfirmNo"),
+        toast: document.getElementById("toast")
+      };
+
+      /* =====================================================================
+         Toast & Confirm Dialog
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+      }
+
+      let confirmCallback = null;
+      function askConfirm(title, msg, onYes) {
+        els.confirmTitle.textContent = title;
+        els.confirmMsg.textContent = msg;
+        confirmCallback = onYes;
+        els.confirmModal.classList.add("open");
+      }
+
+      /* =====================================================================
+         localStorage Persistence
+         ===================================================================== */
+      function savePlayState() {
+        try {
+          localStorage.setItem(STORAGE_STATE, JSON.stringify({
+            theme: state.theme,
+            muted: Sound.muted,
+            sym16Mode: state.sym16Mode,
+            size: state.size,
+            diff: state.diff,
+            puzzle: state.puzzle,
+            solution: state.solution,
+            grid: state.grid,
+            notes: state.notes,
+            seconds: state.seconds,
+            mistakes: state.mistakes,
+            hintsUsed: state.hintsUsed,
+            completed: state.completed
+          }));
+        } catch (_) {}
+      }
+
+      function saveStats() {
+        try {
+          localStorage.setItem(STORAGE_STATS, JSON.stringify(state.stats));
+        } catch (_) {}
+      }
+
+      function loadAll() {
+        try {
+          const stRaw = localStorage.getItem(STORAGE_STATS);
+          if (stRaw) state.stats = JSON.parse(stRaw) || {};
+          const raw = localStorage.getItem(STORAGE_STATE);
+          if (!raw) return false;
+          const d = JSON.parse(raw);
+          if (d.theme === "dark" || d.theme === "light") state.theme = d.theme;
+          if (typeof d.muted === "boolean") Sound.muted = d.muted;
+          if (d.sym16Mode === "hex" || d.sym16Mode === "num") state.sym16Mode = d.sym16Mode;
+          if ([4, 6, 9, 16].includes(d.size) && Array.isArray(d.puzzle) && d.puzzle.length === d.size * d.size) {
+            state.size = d.size;
+            state.diff = d.diff || "easy";
+            state.puzzle = d.puzzle;
+            state.solution = d.solution;
+            state.grid = d.grid;
+            state.notes = Array.isArray(d.notes) ? d.notes : d.grid.map(() => []);
+            state.seconds = Number(d.seconds) || 0;
+            state.mistakes = Number(d.mistakes) || 0;
+            state.hintsUsed = Number(d.hintsUsed) || 0;
+            state.completed = Boolean(d.completed);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function recordCompletionStats() {
+        const key = `${state.size}x${state.size}_${state.diff}`;
+        const cur = state.stats[key] || { completed: 0, bestTime: null, mistakes: 0, hints: 0 };
+        cur.completed += 1;
+        cur.mistakes += state.mistakes;
+        cur.hints += state.hintsUsed;
+        if (cur.bestTime === null || state.seconds < cur.bestTime) {
+          cur.bestTime = state.seconds;
+        }
+        state.stats[key] = cur;
+        saveStats();
+      }
+
+      /* =====================================================================
+         Timer Control
+         ===================================================================== */
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(() => {
+          if (!state.paused && !state.completed && state.activeTab === "play") {
+            state.seconds++;
+            els.statTimer.textContent = `⏱ ${formatTime(state.seconds)}`;
+            if (state.seconds % 5 === 0) savePlayState();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      }
+
+      /* =====================================================================
+         Puzzle Generation Trigger (Web Worker + Fallback)
+         ===================================================================== */
+      function generateNewPuzzle(n = Number(els.playSize.value), diff = els.playDiff.value) {
+        activeJobId = ++workerJobCounter;
+        const myJob = activeJobId;
+        els.genStatusText.textContent = `Generating unique ${n}×${n} (${diff}) puzzle...`;
+        els.genOverlay.classList.add("visible");
+        els.hintBox.classList.remove("visible");
+        state.activeHint = null;
+
+        if (worker) worker.terminate();
+        worker = createWorker();
+        if (worker) {
+          const onMsg = (e) => {
+            if (e.data.jobId !== myJob || myJob !== activeJobId) return;
+            worker.removeEventListener("message", onMsg);
+            els.genOverlay.classList.remove("visible");
+            applyGeneratedPuzzle(e.data.n, e.data.diff, e.data.puzzle, e.data.solution);
+          };
+          worker.addEventListener("message", onMsg);
+          worker.postMessage({ n, diff, jobId: myJob, timeoutMs: n === 16 ? 4500 : 5000 });
+        } else {
+          // Graceful fallback if Blob Worker is blocked
+          setTimeout(() => {
+            if (myJob !== activeJobId) return;
+            const { br, bc } = BOX_DIMS[n];
+            const pattern = (r, c) => (bc * (r % br) + Math.floor(r / br) + c) % n;
+            const sol = Array.from({ length: n * n }, (_, i) => pattern(Math.floor(i / n), i % n) + 1);
+            const puz = sol.slice();
+            const keep = Math.round(n * n * (diff === "beginner" ? 0.58 : diff === "easy" ? 0.48 : 0.38));
+            let clues = n * n;
+            const idxs = Array.from({ length: n * n }, (_, i) => i).sort(() => Math.random() - 0.5);
+            for (const i of idxs) {
+              if (clues <= keep) break;
+              const backup = puz[i];
+              puz[i] = 0;
+              const checked = solveAndCountLocal(puz, n, 2, 45);
+              if (checked.count === 1 && !checked.timedOut) clues--;
+              else puz[i] = backup;
+            }
+            els.genOverlay.classList.remove("visible");
+            applyGeneratedPuzzle(n, diff, puz, sol);
+          }, 40);
+        }
+      }
+
+      function applyGeneratedPuzzle(n, diff, puzzle, solution) {
+        state.size = n;
+        state.diff = diff;
+        state.puzzle = puzzle.slice();
+        state.solution = solution.slice();
+        state.grid = puzzle.slice();
+        state.notes = Array.from({ length: n * n }, () => []);
+        state.selected = -1;
+        state.undoStack = [];
+        state.redoStack = [];
+        state.seconds = 0;
+        state.mistakes = 0;
+        state.hintsUsed = 0;
+        state.paused = false;
+        state.completed = false;
+        state.activeHint = null;
+        els.pauseOverlay.classList.remove("visible");
+        els.hintBox.classList.remove("visible");
+        els.symModeField.style.display = n === 16 ? "flex" : "none";
+        els.puzzleMetaLabel.textContent = `${n}×${n} • ${diff[0].toUpperCase() + diff.slice(1)} • Unique`;
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+        startTimer();
+      }
+
+      /* =====================================================================
+         Play Mode Rendering
+         ===================================================================== */
+      function renderPlayBoard() {
+        const n = state.size;
+        const { br, bc } = BOX_DIMS[n];
+        const gridEl = els.playGrid;
+        gridEl.className = `sudoku-grid size-${n}`;
+        gridEl.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+        gridEl.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+        gridEl.style.transform = `scale(${state.zoom})`;
+
+        const sel = state.selected;
+        const selR = sel >= 0 ? Math.floor(sel / n) : -1;
+        const selC = sel >= 0 ? sel % n : -1;
+        const selBox = sel >= 0 ? Math.floor(selR / br) * (n / bc) + Math.floor(selC / bc) : -1;
+        const selVal = sel >= 0 ? state.grid[sel] : 0;
+        const conflicts = state.highlightMistakes ? getConflictsSet(state.grid, n) : new Set();
+
+        const hintFocus = new Set(state.activeHint ? state.activeHint.focusCells || [] : []);
+        const hintElim = new Set(state.activeHint ? state.activeHint.elimCells || [] : []);
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < n * n; i++) {
+          const r = Math.floor(i / n), c = i % n;
+          const box = Math.floor(r / br) * (n / bc) + Math.floor(c / bc);
+          const v = state.grid[i];
+          const isGiven = state.puzzle[i] !== 0;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell";
+          if (isGiven) btn.classList.add("given");
+          if ((c + 1) % bc === 0 && c < n - 1) btn.classList.add("b-right");
+          if ((r + 1) % br === 0 && r < n - 1) btn.classList.add("b-bottom");
+
+          if (sel >= 0 && (r === selR || c === selC || box === selBox)) btn.classList.add("related");
+          if (selVal !== 0 && v === selVal) btn.classList.add("match");
+          if (hintFocus.has(i)) btn.classList.add("hint-focus");
+          if (hintElim.has(i)) btn.classList.add("hint-elim");
+          if (conflicts.has(i) || (state.highlightMistakes && !isGiven && v !== 0 && state.solution[i] && v !== state.solution[i])) {
+            btn.classList.add("error");
+          }
+          if (i === sel) btn.classList.add("selected");
+
+          if (v !== 0) {
+            const sp = document.createElement("span");
+            sp.className = "cell-val";
+            sp.textContent = formatSymbol(v, n);
+            btn.appendChild(sp);
+          } else if (state.notes[i] && state.notes[i].length > 0) {
+            const ng = document.createElement("div");
+            ng.className = "cell-notes";
+            ng.style.gridTemplateColumns = `repeat(${bc}, 1fr)`;
+            ng.style.gridTemplateRows = `repeat(${br}, 1fr)`;
+            for (let k = 1; k <= n; k++) {
+              const ns = document.createElement("span");
+              ns.textContent = state.notes[i].includes(k) ? formatSymbol(k, n) : "";
+              ng.appendChild(ns);
+            }
+            btn.appendChild(ng);
+          }
+
+          btn.addEventListener("click", () => {
+            if (state.paused) return;
+            state.selected = i;
+            Sound.tap();
+            renderPlayBoard();
+          });
+          frag.appendChild(btn);
+        }
+        gridEl.innerHTML = "";
+        gridEl.appendChild(frag);
+      }
+
+      function renderPlayNumpad() {
+        const n = state.size;
+        els.playNumpad.className = `numpad pad-${n}`;
+        const counts = Array(n + 1).fill(0);
+        state.grid.forEach(v => { if (v > 0) counts[v]++; });
+
+        const frag = document.createDocumentFragment();
+        for (let v = 1; v <= n; v++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num-btn" + (counts[v] >= n ? " completed" : "");
+          btn.innerHTML = `${formatSymbol(v, n)}<small>${n - counts[v]} left</small>`;
+          btn.addEventListener("click", () => inputValue(v));
+          frag.appendChild(btn);
+        }
+        els.playNumpad.innerHTML = "";
+        els.playNumpad.appendChild(frag);
+      }
+
+      function updatePlayMetrics() {
+        els.statTimer.textContent = `⏱ ${formatTime(state.seconds)}`;
+        els.statMistakes.textContent = state.mistakeLimitOn ? `Mistakes: ${state.mistakes}/3` : `Mistakes: ${state.mistakes}`;
+        els.statHints.textContent = `Hints: ${state.hintsUsed}`;
+        const filled = state.grid.filter(v => v !== 0).length;
+        const pct = Math.round((filled / (state.size * state.size)) * 100);
+        els.statPct.textContent = `${pct}%`;
+        els.btnUndo.disabled = state.undoStack.length === 0;
+        els.btnRedo.disabled = state.redoStack.length === 0;
+        els.btnNotes.textContent = state.notesMode ? "✏️ Notes: ON" : "✏️ Notes: OFF";
+        els.btnNotes.classList.toggle("active-toggle", state.notesMode);
+        els.btnPause.textContent = state.paused ? "▶ Resume" : "⏸ Pause";
+      }
+
+      function pushUndo() {
+        state.undoStack.push({
+          grid: state.grid.slice(),
+          notes: state.notes.map(a => a.slice())
+        });
+        state.redoStack = [];
+      }
+
+      function eliminateNotesFromPeers(idx, val) {
+        const n = state.size;
+        const { br, bc } = BOX_DIMS[n];
+        const r = Math.floor(idx / n), c = idx % n;
+        const r0 = Math.floor(r / br) * br, c0 = Math.floor(c / bc) * bc;
+        for (let i = 0; i < n; i++) {
+          const ri = r * n + i, ci = i * n + c;
+          state.notes[ri] = state.notes[ri].filter(x => x !== val);
+          state.notes[ci] = state.notes[ci].filter(x => x !== val);
+        }
+        for (let dr = 0; dr < br; dr++) {
+          for (let dc = 0; dc < bc; dc++) {
+            const bi = (r0 + dr) * n + (c0 + dc);
+            state.notes[bi] = state.notes[bi].filter(x => x !== val);
+          }
+        }
+      }
+
+      function inputValue(val) {
+        if (state.paused || state.completed || state.selected < 0) return;
+        const idx = state.selected;
+        if (state.puzzle[idx] !== 0) return;
+
+        pushUndo();
+
+        if (state.notesMode) {
+          const arr = state.notes[idx];
+          const pos = arr.indexOf(val);
+          if (pos >= 0) arr.splice(pos, 1);
+          else arr.push(val);
+          arr.sort((a, b) => a - b);
+          Sound.tap();
+        } else {
+          state.grid[idx] = val;
+          state.notes[idx] = [];
+          if (state.autoElim) eliminateNotesFromPeers(idx, val);
+
+          const isWrong = state.solution[idx] && val !== state.solution[idx];
+          if (isWrong) {
+            state.mistakes++;
+            Sound.error();
+            if (state.mistakeLimitOn && state.mistakes >= 3) {
+              showToast("Mistake limit reached (3/3)! Restart or try again.");
+            }
+          } else {
+            Sound.place();
+          }
+
+          // Check puzzle completion
+          if (state.grid.every((v, i) => v !== 0 && (!state.solution[i] || v === state.solution[i]))) {
+            state.completed = true;
+            Sound.win();
+            Confetti.launch();
+            recordCompletionStats();
+            showToast(`🎉 Puzzle Solved in ${formatTime(state.seconds)}!`);
+          }
+        }
+
+        state.activeHint = null;
+        els.hintBox.classList.remove("visible");
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+      }
+
+      /* =====================================================================
+         Solver Mode
+         ===================================================================== */
+      function initSolverGrid(n) {
+        state.solverSize = n;
+        state.solverGrid = Array(n * n).fill(0);
+        state.solverSelected = -1;
+        renderSolverBoard();
+        renderSolverNumpad();
+        els.solverStatus.innerHTML = `Ready for a <strong>${n}×${n}</strong> puzzle.`;
+      }
+
+      function renderSolverBoard() {
+        const n = state.solverSize;
+        const { br, bc } = BOX_DIMS[n];
+        const conflicts = getConflictsSet(state.solverGrid, n);
+        els.solverGrid.className = `sudoku-grid size-${n}`;
+        els.solverGrid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+        els.solverGrid.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < n * n; i++) {
+          const r = Math.floor(i / n), c = i % n;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell";
+          if ((c + 1) % bc === 0 && c < n - 1) btn.classList.add("b-right");
+          if ((r + 1) % br === 0 && r < n - 1) btn.classList.add("b-bottom");
+          if (conflicts.has(i)) btn.classList.add("error");
+          if (i === state.solverSelected) btn.classList.add("selected");
+          if (state.solverGrid[i] !== 0) {
+            const sp = document.createElement("span");
+            sp.className = "cell-val";
+            sp.textContent = formatSymbol(state.solverGrid[i], n);
+            btn.appendChild(sp);
+          }
+          btn.addEventListener("click", () => {
+            state.solverSelected = i;
+            renderSolverBoard();
+          });
+          frag.appendChild(btn);
+        }
+        els.solverGrid.innerHTML = "";
+        els.solverGrid.appendChild(frag);
+      }
+
+      function renderSolverNumpad() {
+        const n = state.solverSize;
+        els.solverNumpad.className = `numpad pad-${n}`;
+        const frag = document.createDocumentFragment();
+        for (let v = 1; v <= n; v++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num-btn";
+          btn.textContent = formatSymbol(v, n);
+          btn.addEventListener("click", () => {
+            if (state.solverSelected < 0) return;
+            state.solverGrid[state.solverSelected] = v;
+            Sound.tap();
+            renderSolverBoard();
+          });
+          frag.appendChild(btn);
+        }
+        els.solverNumpad.innerHTML = "";
+        els.solverNumpad.appendChild(frag);
+      }
+
+      /* =====================================================================
+         Genuine Minimal PDF 1.4 Binary Builder (A4 Printable Worksheets)
+         ===================================================================== */
+      function escapePdfText(str) {
+        return String(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+      }
+
+      function buildSudokuPdfBytes(pagesContent) {
+        // Minimal valid PDF 1.4 using Type1 Helvetica font, A4 (595 x 842 pt)
+        const objects = [];
+        const addObj = body => { objects.push(body); return objects.length; };
+
+        const catalogId = addObj(""); // placeholder 1
+        const pagesId   = addObj(""); // placeholder 2
+        const fontId    = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+        const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+
+        const pageIds = [];
+        for (const streamStr of pagesContent) {
+          const contentId = addObj(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream`);
+          const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+          pageIds.push(pageId);
+        }
+
+        objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+        objects[pagesId - 1]   = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (let i = 0; i < objects.length; i++) {
+          offsets.push(pdf.length);
+          pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+        }
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i <= objects.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        const bytes = new Uint8Array(pdf.length);
+        for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xff;
+        return bytes;
+      }
+
+      function generateWorksheetPuzzles(n, diff, count) {
+        const { br, bc } = BOX_DIMS[n];
+        const list = [];
+        for (let k = 0; k < count; k++) {
+          const pattern = (r, c) => (bc * (r % br) + Math.floor(r / br) + c) % n;
+          const nums = Array.from({ length: n }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+          const sol = Array.from({ length: n * n }, (_, i) => nums[pattern(Math.floor(i / n), i % n)]);
+          const puz = sol.slice();
+          const keepRatio = diff === "beginner" ? 0.6 : diff === "easy" ? 0.5 : diff === "medium" ? 0.42 : diff === "hard" ? 0.36 : 0.31;
+          const keep = Math.max(n, Math.round(n * n * keepRatio));
+          let clues = n * n;
+          const idxs = Array.from({ length: n * n }, (_, i) => i).sort(() => Math.random() - 0.5);
+          for (const i of idxs) {
+            if (clues <= keep) break;
+            puz[i] = 0; clues--;
+          }
+          list.push({ puzzle: puz, solution: sol });
+        }
+        return list;
+      }
+
+      function renderPdfPageStream(items, n, diff, isAnswer) {
+        const { br, bc } = BOX_DIMS[n];
+        let s = "";
+        // Header branding
+        s += `BT /F2 16 Tf 36 806 Td (GyanGem.com - Sudoku Master Worksheet${isAnswer ? " (ANSWER KEY)" : ""}) Tj ET\n`;
+        s += `BT /F1 10 Tf 36 788 Td (${escapePdfText(`${n}x${n} Board | Difficulty: ${diff.toUpperCase()} | Student: __________________  Class: _______  Date: ____________`)}) Tj ET\n`;
+        s += `0.78 0.61 0.24 RG 1.5 w 36 778 m 559 778 l S\n`;
+
+        const count = items.length;
+        const cols = count === 1 ? 1 : 2;
+        const rows = Math.ceil(count / cols);
+        const areaW = 523, areaH = 720;
+        const boxW = areaW / cols, boxH = areaH / rows;
+        const gridSize = Math.min(boxW - 26, boxH - 34, count === 1 ? 420 : 240);
+        const cell = gridSize / n;
+
+        items.forEach((item, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const x0 = 36 + col * boxW + (boxW - gridSize) / 2;
+          const yTop = 762 - row * boxH - 18;
+          const y0 = yTop - gridSize;
+
+          s += `BT /F2 10 Tf ${x0.toFixed(1)} ${(yTop + 6).toFixed(1)} Td (Puzzle #${idx + 1}${isAnswer ? " - Solution" : ""}) Tj ET\n`;
+
+          // Draw thin and thick grid lines
+          for (let i = 0; i <= n; i++) {
+            const lw = (i % br === 0) ? 1.8 : 0.4;
+            const y = y0 + i * cell;
+            s += `0.29 0.2 0.13 RG ${lw} w ${x0.toFixed(1)} ${y.toFixed(1)} m ${(x0 + gridSize).toFixed(1)} ${y.toFixed(1)} l S\n`;
+            const lw2 = (i % bc === 0) ? 1.8 : 0.4;
+            const x = x0 + i * cell;
+            s += `0.29 0.2 0.13 RG ${lw2} w ${x.toFixed(1)} ${y0.toFixed(1)} m ${x.toFixed(1)} ${yTop.toFixed(1)} l S\n`;
+          }
+
+          // Numbers
+          const data = isAnswer ? item.solution : item.puzzle;
+          const fontSize = Math.max(6, Math.min(18, cell * 0.58));
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              const v = data[r * n + c];
+              if (!v) continue;
+              const txt = n === 16 ? HEX_SYMBOLS[v] : String(v);
+              const tx = x0 + c * cell + cell * 0.34;
+              const ty = yTop - (r + 0.72) * cell;
+              s += `BT /F2 ${fontSize.toFixed(1)} Tf ${tx.toFixed(1)} ${ty.toFixed(1)} Td (${escapePdfText(txt)}) Tj ET\n`;
+            }
+          }
+        });
+
+        s += `BT /F1 8 Tf 36 22 Td (Generated locally by GyanGem Sudoku Master - Offline Educational Worksheet) Tj ET\n`;
+        return s;
+      }
+
+      /* =====================================================================
+         Event Wiring
+         ===================================================================== */
+      els.tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          state.activeTab = tab;
+          els.tabBtns.forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+          Object.keys(els.views).forEach(k => els.views[k].classList.toggle("active", k === tab));
+          Sound.tap();
+        });
+      });
+
+      els.btnTheme.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        els.btnTheme.textContent = state.theme === "dark" ? "☀️" : "🌙";
+        savePlayState();
+      });
+
+      els.btnMute.addEventListener("click", () => {
+        Sound.muted = !Sound.muted;
+        els.btnMute.textContent = Sound.muted ? "🔇" : "🔊";
+        savePlayState();
+      });
+
+      els.btnNewPuzzle.addEventListener("click", () => generateNewPuzzle());
+      els.btnCancelGen.addEventListener("click", () => {
+        activeJobId = ++workerJobCounter;
+        if (worker) { worker.terminate(); worker = null; }
+        els.genOverlay.classList.remove("visible");
+        showToast("Puzzle generation cancelled.");
+      });
+
+      els.sym16Mode.addEventListener("change", () => {
+        state.sym16Mode = els.sym16Mode.value;
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+      });
+
+      els.btnPause.addEventListener("click", () => {
+        state.paused = !state.paused;
+        els.pauseOverlay.classList.toggle("visible", state.paused);
+        updatePlayMetrics();
+      });
+      els.btnResumeOverlay.addEventListener("click", () => {
+        state.paused = false;
+        els.pauseOverlay.classList.remove("visible");
+        updatePlayMetrics();
+      });
+
+      els.btnZoomIn.addEventListener("click", () => { state.zoom = Math.min(1.8, +(state.zoom + 0.15).toFixed(2)); els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`; renderPlayBoard(); });
+      els.btnZoomOut.addEventListener("click", () => { state.zoom = Math.max(0.7, +(state.zoom - 0.15).toFixed(2)); els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`; renderPlayBoard(); });
+      els.btnZoomReset.addEventListener("click", () => { state.zoom = 1; els.zoomLabel.textContent = "100%"; renderPlayBoard(); });
+
+      els.btnNotes.addEventListener("click", () => { state.notesMode = !state.notesMode; Sound.tap(); updatePlayMetrics(); });
+
+      els.btnErase.addEventListener("click", () => {
+        if (state.paused || state.selected < 0 || state.puzzle[state.selected] !== 0) return;
+        pushUndo();
+        state.grid[state.selected] = 0;
+        state.notes[state.selected] = [];
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+      });
+
+      els.btnUndo.addEventListener("click", () => {
+        if (state.undoStack.length === 0) return;
+        state.redoStack.push({ grid: state.grid.slice(), notes: state.notes.map(a => a.slice()) });
+        const snap = state.undoStack.pop();
+        state.grid = snap.grid; state.notes = snap.notes;
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+      });
+
+      els.btnRedo.addEventListener("click", () => {
+        if (state.redoStack.length === 0) return;
+        state.undoStack.push({ grid: state.grid.slice(), notes: state.notes.map(a => a.slice()) });
+        const snap = state.redoStack.pop();
+        state.grid = snap.grid; state.notes = snap.notes;
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+      });
+
+      els.btnAutoNotes.addEventListener("click", () => {
+        pushUndo();
+        for (let i = 0; i < state.size * state.size; i++) {
+          state.notes[i] = state.grid[i] === 0 ? getCandidates(state.grid, state.size, i) : [];
+        }
+        savePlayState();
+        renderPlayBoard();
+        showToast("Candidate pencil notes filled!");
+      });
+
+      els.btnHint.addEventListener("click", () => {
+        const hint = findLogicalHint(state.grid, state.notes, state.size);
+        state.hintsUsed++;
+        if (hint) {
+          state.activeHint = hint;
+          els.hintTitle.textContent = `💡 ${hint.technique}`;
+          els.hintDesc.innerHTML = hint.explanation;
+          els.btnApplyHint.style.display = "inline-flex";
+        } else {
+          // Safe fallback: reveal one empty cell from verified solution
+          const empty = state.grid.findIndex(v => v === 0);
+          if (empty === -1) return;
+          const v = state.solution[empty];
+          state.activeHint = {
+            technique: "Guided Cell Reveal",
+            action: "place",
+            index: empty,
+            value: v,
+            focusCells: [empty],
+            elimCells: [],
+            explanation: `No basic single/pair/locked-candidate step applies right now. Try placing <strong>${formatSymbol(v)}</strong> in Row ${Math.floor(empty / state.size) + 1}, Col ${(empty % state.size) + 1}.`
+          };
+          els.hintTitle.textContent = "💡 Guided Hint";
+          els.hintDesc.innerHTML = state.activeHint.explanation;
+          els.btnApplyHint.style.display = "inline-flex";
+        }
+        els.hintBox.classList.add("visible");
+        Sound.hint();
+        renderPlayBoard();
+        updatePlayMetrics();
+      });
+
+      els.btnApplyHint.addEventListener("click", () => {
+        const h = state.activeHint;
+        if (!h) return;
+        pushUndo();
+        if (h.action === "place") {
+          state.grid[h.index] = h.value;
+          state.notes[h.index] = [];
+          if (state.autoElim) eliminateNotesFromPeers(h.index, h.value);
+        } else if (h.action === "elim") {
+          if (h.keepOnly) {
+            h.elimCells.forEach(i => { state.notes[i] = state.notes[i].filter(x => h.keepOnly.includes(x)); });
+          } else if (h.elimValues) {
+            h.elimCells.forEach(i => { state.notes[i] = state.notes[i].filter(x => !h.elimValues.includes(x)); });
+          }
+        }
+        state.activeHint = null;
+        els.hintBox.classList.remove("visible");
+        savePlayState();
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+      });
+
+      els.btnDismissHint.addEventListener("click", () => {
+        state.activeHint = null;
+        els.hintBox.classList.remove("visible");
+        renderPlayBoard();
+      });
+
+      els.btnCheck.addEventListener("click", () => {
+        let wrong = 0;
+        for (let i = 0; i < state.grid.length; i++) {
+          if (state.grid[i] !== 0 && state.solution[i] && state.grid[i] !== state.solution[i]) wrong++;
+        }
+        showToast(wrong === 0 ? "✅ Everything entered so far is correct!" : `⚠️ Found ${wrong} incorrect cell(s).`);
+      });
+
+      els.btnRestart.addEventListener("click", () => {
+        askConfirm("Restart Puzzle?", "Clear your progress on this puzzle and start from the initial clues?", () => {
+          state.grid = state.puzzle.slice();
+          state.notes = Array.from({ length: state.size * state.size }, () => []);
+          state.undoStack = []; state.redoStack = [];
+          state.seconds = 0; state.mistakes = 0; state.hintsUsed = 0; state.completed = false;
+          savePlayState();
+          renderPlayBoard();
+          renderPlayNumpad();
+          updatePlayMetrics();
+        });
+      });
+
+      els.btnReveal.addEventListener("click", () => {
+        askConfirm("Reveal Complete Solution?", "This will fill the entire board and end the current puzzle.", () => {
+          state.grid = state.solution.slice();
+          state.completed = true;
+          savePlayState();
+          renderPlayBoard();
+          renderPlayNumpad();
+          updatePlayMetrics();
+          showToast("Solution revealed.");
+        });
+      });
+
+      els.chkMistakes.addEventListener("change", () => { state.highlightMistakes = els.chkMistakes.checked; renderPlayBoard(); });
+      els.chkAutoElim.addEventListener("change", () => { state.autoElim = els.chkAutoElim.checked; });
+      els.chkMistakeLimit.addEventListener("change", () => { state.mistakeLimitOn = els.chkMistakeLimit.checked; updatePlayMetrics(); });
+
+      // Solver events
+      els.solverSize.addEventListener("change", () => initSolverGrid(Number(els.solverSize.value)));
+      els.btnSolverErase.addEventListener("click", () => {
+        if (state.solverSelected < 0) return;
+        state.solverGrid[state.solverSelected] = 0;
+        renderSolverBoard();
+      });
+      els.btnSolverClear.addEventListener("click", () => initSolverGrid(state.solverSize));
+      els.btnSolverCopy.addEventListener("click", () => {
+        const text = state.solverGrid.map(v => formatSymbol(v, state.solverSize) || ".").join("");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Grid copied!")).catch(() => showToast("Copy ready."));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); document.body.removeChild(ta);
+          showToast("Grid copied!");
+        }
+      });
+
+      els.btnValidateSolver.addEventListener("click", () => {
+        const n = state.solverSize;
+        const conflicts = getConflictsSet(state.solverGrid, n);
+        if (conflicts.size > 0) {
+          els.solverStatus.innerHTML = `❌ <strong>Invalid puzzle:</strong> Found ${conflicts.size} conflicting cell(s) in rows, columns, or subgrids.`;
+          Sound.error();
+          return;
+        }
+        const res = solveAndCountLocal(state.solverGrid, n, 2, 3000);
+        if (res.count === 0) els.solverStatus.innerHTML = "❌ <strong>Unsolvable:</strong> No valid solution exists.";
+        else if (res.count === 1) els.solverStatus.innerHTML = "✅ <strong>Valid &amp; Unique:</strong> Exactly 1 solution exists!";
+        else els.solverStatus.innerHTML = "⚠️ <strong>Multiple Solutions:</strong> More than 1 valid solution exists.";
+      });
+
+      els.btnSolvePuzzle.addEventListener("click", () => {
+        const n = state.solverSize;
+        const conflicts = getConflictsSet(state.solverGrid, n);
+        if (conflicts.size > 0) {
+          els.solverStatus.innerHTML = "❌ Fix highlighted conflicts before solving.";
+          Sound.error();
+          return;
+        }
+        const res = solveAndCountLocal(state.solverGrid, n, 2, 4000);
+        if (res.count === 0) {
+          els.solverStatus.innerHTML = "❌ No valid solution found.";
+          Sound.error();
+        } else {
+          state.solverGrid = res.solution;
+          renderSolverBoard();
+          els.solverStatus.innerHTML = res.count === 1
+            ? "✅ <strong>Solved!</strong> Unique solution found locally."
+            : "⚠️ <strong>Solved!</strong> Note: This puzzle had multiple valid solutions.";
+          Sound.win();
+        }
+      });
+
+      // Worksheets PDF & Print
+      els.btnDownloadPdf.addEventListener("click", () => {
+        const n = Number(els.wsSize.value);
+        const diff = els.wsDiff.value;
+        const count = Number(els.wsCount.value);
+        const includeAns = els.wsIncludeAns.checked;
+        const items = generateWorksheetPuzzles(n, diff, count);
+        const pages = [renderPdfPageStream(items, n, diff, false)];
+        if (includeAns) pages.push(renderPdfPageStream(items, n, diff, true));
+
+        const bytes = buildSudokuPdfBytes(pages);
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `GyanGem-Sudoku-${n}x${n}-${diff}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        els.wsStatus.textContent = `✅ Downloaded A4 PDF with ${count} puzzle(s)${includeAns ? " + Answer Key page" : ""}.`;
+        Sound.win();
+      });
+
+      els.btnPrintWs.addEventListener("click", () => {
+        const n = Number(els.wsSize.value);
+        const diff = els.wsDiff.value;
+        const count = Number(els.wsCount.value);
+        const { br, bc } = BOX_DIMS[n];
+        const items = generateWorksheetPuzzles(n, diff, count);
+        const cols = count === 1 ? 1 : 2;
+
+        const buildPageHtml = (isAns) => `
+          <div class="print-page">
+            <div class="print-header">
+              <strong>GyanGem.com — Sudoku Master (${n}×${n} ${diff.toUpperCase()})${isAns ? " — ANSWER KEY" : ""}</strong>
+              <span>Name: ______________  Class: ______  Date: __________</span>
+            </div>
+            <div class="print-puzzles" style="grid-template-columns: repeat(${cols}, 1fr);">
+              ${items.map((it, idx) => {
+                const d = isAns ? it.solution : it.puzzle;
+                const sz = n === 16 ? 18 : count === 1 ? 36 : 24;
+                let rows = "";
+                for (let r = 0; r < n; r++) {
+                  rows += "<tr>";
+                  for (let c = 0; c < n; c++) {
+                    const cls = `${(c + 1) % bc === 0 && c < n - 1 ? "pb-r" : ""} ${(r + 1) % br === 0 && r < n - 1 ? "pb-b" : ""}`;
+                    const v = d[r * n + c];
+                    rows += `<td class="${cls}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * 0.52)}px;">${v ? formatSymbol(v, n) : ""}</td>`;
+                  }
+                  rows += "</tr>";
+                }
+                return `<div><div style="text-align:center;font-weight:700;margin-bottom:4px;">Puzzle #${idx + 1}</div><table class="print-grid">${rows}</table></div>`;
+              }).join("")}
+            </div>
+          </div>`;
+
+        els.printArea.innerHTML = buildPageHtml(false) + (els.wsIncludeAns.checked ? buildPageHtml(true) : "");
+        window.print();
+      });
+
+      // Stats Modal
+      els.btnStats.addEventListener("click", () => {
+        const keys = Object.keys(state.stats);
+        if (keys.length === 0) {
+          els.statsBody.innerHTML = `<p style="font-size:0.88rem;color:var(--text-muted);">No completed puzzles recorded yet. Solve a puzzle to see your records!</p>`;
+        } else {
+          els.statsBody.innerHTML = `<table class="stats-table">
+            <thead><tr><th>Board / Diff</th><th>Solved</th><th>Best Time</th><th>Mistakes</th><th>Hints</th></tr></thead>
+            <tbody>${keys.map(k => {
+              const s = state.stats[k];
+              return `<tr><td><strong>${k.replace("_", " • ")}</strong></td><td>${s.completed}</td><td>${s.bestTime !== null ? formatTime(s.bestTime) : "—"}</td><td>${s.mistakes}</td><td>${s.hints}</td></tr>`;
+            }).join("")}</tbody></table>`;
+        }
+        els.statsModal.classList.add("open");
+      });
+      els.btnCloseStats.addEventListener("click", () => els.statsModal.classList.remove("open"));
+      els.btnStatsDone.addEventListener("click", () => els.statsModal.classList.remove("open"));
+      els.btnClearStats.addEventListener("click", () => {
+        askConfirm("Clear Saved Progress?", "This will erase all best times and completion counts.", () => {
+          state.stats = {};
+          saveStats();
+          els.statsModal.classList.remove("open");
+          showToast("Saved progress cleared.");
+        });
+      });
+
+      els.btnConfirmYes.addEventListener("click", () => {
+        els.confirmModal.classList.remove("open");
+        if (confirmCallback) { const cb = confirmCallback; confirmCallback = null; cb(); }
+      });
+      els.btnConfirmNo.addEventListener("click", () => {
+        els.confirmModal.classList.remove("open");
+        confirmCallback = null;
+      });
+
+      // Keyboard Support
+      window.addEventListener("keydown", e => {
+        if (state.activeTab !== "play" || state.paused || state.selected < 0) return;
+        const n = state.size;
+        if (e.key === "ArrowUp")    { e.preventDefault(); state.selected = (state.selected - n + n * n) % (n * n); renderPlayBoard(); return; }
+        if (e.key === "ArrowDown")  { e.preventDefault(); state.selected = (state.selected + n) % (n * n); renderPlayBoard(); return; }
+        if (e.key === "ArrowLeft")  { e.preventDefault(); state.selected = (state.selected - 1 + n * n) % (n * n); renderPlayBoard(); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); state.selected = (state.selected + 1) % (n * n); renderPlayBoard(); return; }
+        if (e.key === "Backspace" || e.key === "Delete") { els.btnErase.click(); return; }
+        if (e.key.toLowerCase() === "n") { els.btnNotes.click(); return; }
+
+        const upper = e.key.toUpperCase();
+        if (n <= 9 && /^[1-9]$/.test(e.key)) {
+          const val = Number(e.key);
+          if (val <= n) inputValue(val);
+        } else if (n === 16) {
+          const idx = HEX_SYMBOLS.indexOf(upper);
+          if (idx >= 1 && idx <= 16) inputValue(idx);
+        }
+      });
+
+      /* =====================================================================
+         Boot
+         ===================================================================== */
+      const loaded = loadAll();
+      document.documentElement.setAttribute("data-theme", state.theme);
+      els.btnTheme.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      els.btnMute.textContent = Sound.muted ? "🔇" : "🔊";
+      els.playSize.value = String(state.size);
+      els.playDiff.value = state.diff;
+      els.sym16Mode.value = state.sym16Mode;
+      els.symModeField.style.display = state.size === 16 ? "flex" : "none";
+
+      initSolverGrid(9);
+
+      if (loaded) {
+        els.puzzleMetaLabel.textContent = `${state.size}×${state.size} • ${state.diff[0].toUpperCase() + state.diff.slice(1)} • Unique`;
+        renderPlayBoard();
+        renderPlayNumpad();
+        updatePlayMetrics();
+        startTimer();
+      } else {
+        generateNewPuzzle(9, "easy");
+      }
+    })();
+  </script>
+</body>
+</html>

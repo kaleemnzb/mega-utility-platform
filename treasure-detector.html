@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-env="jungle">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GyanGem Treasure Detector</title>
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --bg-card: #fffdf9;
+    --bg-muted: #f4e6d2;
+    --text: #3b2818;
+    --text-muted: #6e523a;
+    --primary: #8b5a2b;
+    --primary-dark: #633e1c;
+    --gold: #d4a017;
+    --gold-light: #f9e8b8;
+    --border: #dec6a4;
+    --shadow: 0 6px 20px rgba(59, 40, 24, 0.08);
+    --radius: 14px;
+    --tile-hidden: #c89f6c;
+    --tile-hidden-top: #e2c195;
+    --tile-hidden-bot: #9d7242;
+    --tile-open: #fffaf0;
+    --tile-border: #d5ba95;
+    --accent: #2e7d32;
+    --danger: #c62828;
+  }
+
+  [data-env="desert"] {
+    --bg: #fbf2e1;
+    --tile-hidden: #d9a760;
+    --tile-hidden-top: #f0cb8b;
+    --tile-hidden-bot: #a67638;
+    --accent: #b86b15;
+  }
+
+  [data-env="ocean"] {
+    --bg: #eef7fa;
+    --tile-hidden: #4f9cb8;
+    --tile-hidden-top: #7bc0d8;
+    --tile-hidden-bot: #2f7088;
+    --accent: #0277bd;
+  }
+
+  [data-env="ruins"] {
+    --bg: #f1eee9;
+    --tile-hidden: #9e9589;
+    --tile-hidden-top: #bfb7ab;
+    --tile-hidden-bot: #6e675d;
+    --accent: #6d4c41;
+  }
+
+  [data-theme="dark"] {
+    --bg: #18120d;
+    --bg-card: #241b14;
+    --bg-muted: #33261d;
+    --text: #f7ead7;
+    --text-muted: #c8b096;
+    --primary: #d4a017;
+    --primary-dark: #b3840e;
+    --gold: #f0c040;
+    --gold-light: #4a3a18;
+    --border: #4d3b2c;
+    --tile-open: #2d231b;
+    --tile-border: #463729;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding: 12px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #5c3a1e 0%, #8b5a2b 60%, #b8860b 100%);
+    color: #fffdf9;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-gem {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 30%, #ffe680, #d4a017 65%, #8b5a2b);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .brand h1 { font-size: clamp(1.15rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.2; }
+  .brand p { font-size: 0.82rem; opacity: 0.92; }
+
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  select, input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--tile-open);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .custom-row {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .custom-row.show { display: grid; }
+
+  .toggles-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .check-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .check-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: inherit;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fffdf9; }
+  .btn-gold { background: var(--gold); color: #2b1a0b; }
+  .btn-secondary { background: var(--bg-muted); color: var(--text); border: 1px solid var(--border); }
+  .btn-active-flag { background: #c62828; color: #fff; border-color: #8e0000; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 8px;
+  }
+
+  .stat-box {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px;
+    text-align: center;
+  }
+  .stat-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+  .stat-value { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+  .alert {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert-info { background: var(--gold-light); border: 1px solid var(--gold); color: var(--text); }
+  .alert-err { background: #ffebee; border: 1px solid #ef9a9a; color: #b71c1c; }
+  .alert-ok { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
+
+  /* Board */
+  .board-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .board-scroll {
+    width: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    padding: 6px 2px;
+    position: relative;
+  }
+
+  .grid {
+    display: grid;
+    gap: 3px;
+    padding: 8px;
+    background: var(--bg-muted);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    user-select: none;
+    touch-action: manipulation;
+    position: relative;
+  }
+
+  .grid.paused .cell {
+    filter: blur(7px);
+    opacity: 0.25;
+  }
+
+  .cell {
+    width: var(--cell-size, 36px);
+    height: var(--cell-size, 36px);
+    border-radius: 6px;
+    border: 1px solid var(--tile-border);
+    background: linear-gradient(145deg, var(--tile-hidden-top), var(--tile-hidden) 60%, var(--tile-hidden-bot));
+    color: var(--text);
+    font-weight: 900;
+    font-size: calc(var(--cell-size, 36px) * 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+    outline: none;
+    line-height: 1;
+  }
+
+  .cell:focus {
+    box-shadow: 0 0 0 2.5px var(--gold);
+    z-index: 2;
+  }
+
+  .cell.neighbor-hl {
+    box-shadow: inset 0 0 0 2.5px var(--gold);
+  }
+
+  .cell.revealed {
+    background: var(--tile-open);
+    animation: revealPop 0.16s ease;
+  }
+
+  .cell.flagged {
+    background: linear-gradient(145deg, #ffe082, #d4a017);
+  }
+
+  .cell.trap-hit {
+    background: #c62828 !important;
+    color: #fff !important;
+  }
+
+  .cell.trap-shown {
+    background: #ffebee;
+    color: #b71c1c;
+  }
+
+  .cell.hint-hl {
+    box-shadow: 0 0 0 3px #ff9800, inset 0 0 10px rgba(255,152,0,0.45);
+    z-index: 3;
+  }
+
+  @keyframes revealPop {
+    0% { transform: scale(0.88); }
+    100% { transform: scale(1); }
+  }
+
+  .n1 { color: #1976d2; }
+  .n2 { color: #2e7d32; }
+  .n3 { color: #c62828; }
+  .n4 { color: #6a1b9a; }
+  .n5 { color: #bf360c; }
+  .n6 { color: #00838f; }
+  .n7 { color: #4e342e; }
+  .n8 { color: #424242; }
+
+  .pause-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 18, 10, 0.72);
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fffdf9;
+    font-size: 1.35rem;
+    font-weight: 800;
+    z-index: 10;
+  }
+  .pause-overlay.show { display: flex; }
+
+  .progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 6, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: var(--bg-card);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+  }
+  .modal h2 { color: var(--primary); margin-bottom: 6px; font-size: 1.45rem; }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 120;
+  }
+</style>
+<meta name="description" content="Minesweeper-style logic puzzle: uncover safe squares, mark traps and find treasure.">
+<link rel="canonical" href="https://www.gyangem.com/treasure-detector.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-gem" aria-hidden="true">💎</div>
+      <div>
+        <h1>GyanGem Treasure Detector</h1>
+        <p>Logical Treasure Hunting • Safe First Click • Offline Edition</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggle" type="button">🔊 Sound On</button>
+      <button class="icon-btn" id="themeToggle" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="controls-grid">
+      <div class="field">
+        <label for="diffSelect">Difficulty</label>
+        <select id="diffSelect">
+          <option value="beginner">Beginner (6 × 6, 5 traps)</option>
+          <option value="easy" selected>Easy (9 × 9, 10 traps)</option>
+          <option value="medium">Medium (12 × 12, 25 traps)</option>
+          <option value="hard">Hard (16 × 16, 40 traps)</option>
+          <option value="expert">Expert (16 × 30, 99 traps)</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="modeSelect">Game Mode</label>
+        <select id="modeSelect">
+          <option value="standard" selected>Standard Mode</option>
+          <option value="learning">Learning Mode (3 Lives + Explanations)</option>
+          <option value="timed">Timed Challenge</option>
+          <option value="noguess">No-Guess Mode (Logic Verified)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="envSelect">Environment</label>
+        <select id="envSelect">
+          <option value="jungle">🌴 Jungle</option>
+          <option value="desert">🏜️ Desert</option>
+          <option value="ocean">🌊 Ocean</option>
+          <option value="ruins">🏛️ Ancient Ruins</option>
+        </select>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" id="newGameBtn" type="button">🎲 New Game</button>
+      </div>
+    </div>
+
+    <div class="custom-row" id="customRow">
+      <div class="field"><label for="custRows">Rows (4–24)</label><input type="number" id="custRows" min="4" max="24" value="10"></div>
+      <div class="field"><label for="custCols">Cols (4–30)</label><input type="number" id="custCols" min="4" max="30" value="10"></div>
+      <div class="field"><label for="custTraps">Traps</label><input type="number" id="custTraps" min="1" max="400" value="15"></div>
+      <div class="field"><button class="btn btn-gold" id="applyCustomBtn" type="button">Apply Custom</button></div>
+    </div>
+
+    <div class="toggles-row">
+      <label class="check-label"><input type="checkbox" id="chordCheck" checked> Auto-reveal neighbors when flags match</label>
+      <label class="check-label"><input type="checkbox" id="neighborCheck" checked> Highlight neighboring squares</label>
+      <div style="margin-left:auto; display:flex; align-items:center; gap:6px;">
+        <span>Zoom:</span>
+        <button class="btn btn-secondary" id="zoomOutBtn" type="button" style="padding:4px 10px;">−</button>
+        <button class="btn btn-secondary" id="zoomInBtn" type="button" style="padding:4px 10px;">+</button>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert" role="alert" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="card toolbar">
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" id="actionModeBtn" type="button">⛏️ Mode: Reveal</button>
+      <button class="btn btn-gold" id="hintBtn" type="button">💡 Hint (<span id="hintLeft">3</span>)</button>
+      <button class="btn btn-secondary" id="pauseBtn" type="button">⏸️ Pause</button>
+      <button class="btn btn-secondary" id="restartBtn" type="button">🔄 Restart</button>
+    </div>
+    <div class="toolbar-group" style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+      <span id="livesDisplay"></span>
+      <span id="timedDisplay"></span>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="stat-box"><div class="stat-label">Timer</div><div class="stat-value" id="statTimer">00:00</div></div>
+    <div class="stat-box"><div class="stat-label">Traps Left</div><div class="stat-value" id="statTraps">10</div></div>
+    <div class="stat-box"><div class="stat-label">Safe Found</div><div class="stat-value" id="statSafe">0 / 71</div></div>
+    <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value" id="statScore">0</div></div>
+    <div class="stat-box"><div class="stat-label">Best Time</div><div class="stat-value" id="statBest">--:--</div></div>
+  </section>
+
+  <main class="card board-card">
+    <div class="board-scroll" id="boardScroll">
+      <div class="grid" id="grid" role="grid" aria-label="Treasure detector board"></div>
+      <div class="pause-overlay" id="pauseOverlay">
+        <div>⏸️ Paused</div>
+        <button class="btn btn-gold" id="resumeBtn" type="button">▶️ Resume</button>
+      </div>
+    </div>
+    <div style="font-size:0.82rem; color:var(--text-muted); text-align:center;">
+      <strong>Controls:</strong> Click/Tap to reveal • Right-click or Long-press to flag • Toggle <strong>Reveal/Flag</strong> for mobile • Arrow keys + Enter/Space.
+    </div>
+  </main>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem; color:var(--primary); margin-bottom:8px;">📊 Expedition Progress</h2>
+    <div class="progress-grid">
+      <div class="stat-box"><div class="stat-label">Games Played</div><div class="stat-value" id="pPlayed">0</div></div>
+      <div class="stat-box"><div class="stat-label">Games Won</div><div class="stat-value" id="pWon">0</div></div>
+      <div class="stat-box"><div class="stat-label">Win Rate</div><div class="stat-value" id="pRate">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Best Streak</div><div class="stat-value" id="pStreak">0</div></div>
+      <div class="stat-box"><div class="stat-label">Current Streak</div><div class="stat-value" id="pCurStreak">0</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="endModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div id="modalEmoji" style="font-size:3.2rem; margin-bottom:4px;">🏆</div>
+    <h2 id="modalTitle">Treasure Found!</h2>
+    <p id="modalMsg" style="color:var(--text-muted); margin-bottom:14px;"></p>
+    <div class="progress-grid" style="margin-bottom:14px;">
+      <div class="stat-box"><div class="stat-label">Time</div><div class="stat-value" id="mTime">00:00</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value" id="mScore">0</div></div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="mNewBtn" type="button">🎲 New Game</button>
+      <button class="btn btn-gold" id="mCloseBtn" type="button">View Board</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "gyangem_treasure_detector_v1";
+
+  const PRESETS = {
+    beginner: { rows: 6,  cols: 6,  traps: 5,  limit: 90 },
+    easy:     { rows: 9,  cols: 9,  traps: 10, limit: 150 },
+    medium:   { rows: 12, cols: 12, traps: 25, limit: 240 },
+    hard:     { rows: 16, cols: 16, traps: 40, limit: 360 },
+    expert:   { rows: 16, cols: 30, traps: 99, limit: 600 }
+  };
+
+  let state = {
+    diff: "easy",
+    mode: "standard",
+    env: "jungle",
+    rows: 9,
+    cols: 9,
+    traps: 10,
+    board: [], // { r, c, trap, num, revealed, flagged, hit }
+    firstClick: true,
+    gameOver: false,
+    won: false,
+    paused: false,
+    elapsed: 0,
+    timeLimit: 150,
+    lives: 3,
+    hintsLeft: 3,
+    score: 0,
+    flagMode: false,
+    cellSize: 36,
+    focusR: 0,
+    focusC: 0
+  };
+
+  let store = {
+    theme: "light",
+    env: "jungle",
+    sound: true,
+    played: 0,
+    won: 0,
+    curStreak: 0,
+    bestStreak: 0,
+    bestTimes: {}
+  };
+
+  let timerId = null;
+  let audioCtx = null;
+  let longPressTimer = null;
+  let longPressFired = false;
+
+  const $ = id => document.getElementById(id);
+  const gridEl = $("grid");
+  const alertBox = $("alertBox");
+
+  function showAlert(msg, type = "info") {
+    alertBox.textContent = msg;
+    alertBox.className = `alert show alert-${type}`;
+  }
+  function clearAlert() {
+    alertBox.className = "alert";
+    alertBox.textContent = "";
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function playTone(freq, dur = 0.1, type = "sine", vol = 0.08) {
+    if (!store.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) store = Object.assign(store, JSON.parse(raw));
+    } catch (_) {}
+    document.documentElement.setAttribute("data-theme", store.theme || "light");
+    document.documentElement.setAttribute("data-env", store.env || "jungle");
+    $("envSelect").value = store.env || "jungle";
+    $("themeToggle").textContent = store.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    $("soundToggle").textContent = store.sound !== false ? "🔊 Sound On" : "🔇 Muted";
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function saveCurrentGame() {
+    try {
+      if (!state.gameOver && !state.won && !state.firstClick) {
+        localStorage.setItem(STORAGE_KEY + "_save", JSON.stringify(state));
+      } else {
+        localStorage.removeItem(STORAGE_KEY + "_save");
+      }
+    } catch (_) {}
+  }
+
+  function neighbors(r, c) {
+    const out = [];
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (dr === 0 && dc === 0) continue;
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
+          out.push(state.board[nr][nc]);
+        }
+      }
+    }
+    return out;
+  }
+
+  function buildEmptyBoard(rows, cols) {
+    return Array.from({ length: rows }, (_, r) =>
+      Array.from({ length: cols }, (_, c) => ({
+        r, c, trap: false, num: 0, revealed: false, flagged: false, hit: false
+      }))
+    );
+  }
+
+  function placeTraps(safeR, safeC) {
+    const forbidden = new Set();
+    forbidden.add(`${safeR},${safeC}`);
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const nr = safeR + dr, nc = safeC + dc;
+        if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols && state.rows * state.cols - state.traps > 9) {
+          forbidden.add(`${nr},${nc}`);
+        }
+      }
+    }
+
+    const placeOnce = () => {
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          state.board[r][c].trap = false;
+          state.board[r][c].num = 0;
+        }
+      }
+      const candidates = [];
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          if (!forbidden.has(`${r},${c}`)) candidates.push([r, c]);
+        }
+      }
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      for (let i = 0; i < state.traps; i++) {
+        const [r, c] = candidates[i];
+        state.board[r][c].trap = true;
+      }
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          if (!state.board[r][c].trap) {
+            state.board[r][c].num = neighbors(r, c).filter(n => n.trap).length;
+          }
+        }
+      }
+    };
+
+    if (state.mode !== "noguess") {
+      placeOnce();
+      return true;
+    }
+
+    // No-Guess verification loop with logical solver
+    for (let attempt = 0; attempt < 35; attempt++) {
+      placeOnce();
+      if (isLogicallySolvable(safeR, safeC)) {
+        return true;
+      }
+    }
+    showAlert("No-Guess verification hit the attempt limit on this layout; generated board may require a logical estimate.", "info");
+    return false;
+  }
+
+  function isLogicallySolvable(startR, startC) {
+    const rev = Array.from({ length: state.rows }, () => Array(state.cols).fill(false));
+    const flg = Array.from({ length: state.rows }, () => Array(state.cols).fill(false));
+    const q = [[startR, startC]];
+    rev[startR][startC] = true;
+
+    const expandZeros = () => {
+      while (q.length) {
+        const [r, c] = q.shift();
+        if (state.board[r][c].num === 0) {
+          for (const n of neighbors(r, c)) {
+            if (!rev[n.r][n.c] && !n.trap) {
+              rev[n.r][n.c] = true;
+              if (n.num === 0) q.push([n.r, n.c]);
+            }
+          }
+        }
+      }
+    };
+
+    expandZeros();
+    let progress = true;
+    while (progress) {
+      progress = false;
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          if (!rev[r][c] || state.board[r][c].num === 0) continue;
+          const nbs = neighbors(r, c);
+          const unrev = nbs.filter(n => !rev[n.r][n.c] && !flg[n.r][n.c]);
+          const flgCount = nbs.filter(n => flg[n.r][n.c]).length;
+          if (!unrev.length) continue;
+
+          if (flgCount === state.board[r][c].num) {
+            unrev.forEach(n => {
+              rev[n.r][n.c] = true;
+              if (n.num === 0) q.push([n.r, n.c]);
+            });
+            expandZeros();
+            progress = true;
+          } else if (flgCount + unrev.length === state.board[r][c].num) {
+            unrev.forEach(n => { flg[n.r][n.c] = true; });
+            progress = true;
+          }
+        }
+      }
+    }
+
+    let safeRevealed = 0;
+    for (let r = 0; r < state.rows; r++) {
+      for (let c = 0; c < state.cols; c++) {
+        if (!state.board[r][c].trap && rev[r][c]) safeRevealed++;
+      }
+    }
+    return safeRevealed === state.rows * state.cols - state.traps;
+  }
+
+  function startNewGame(keepSameDimensions = false) {
+    clearInterval(timerId);
+    timerId = null;
+    clearAlert();
+
+    const diff = $("diffSelect").value;
+    state.diff = diff;
+    state.mode = $("modeSelect").value;
+
+    if (!keepSameDimensions) {
+      if (diff === "custom") {
+        const r = Math.max(4, Math.min(24, parseInt($("custRows").value, 10) || 10));
+        const c = Math.max(4, Math.min(30, parseInt($("custCols").value, 10) || 10));
+        const maxT = r * c - 2;
+        const t = Math.max(1, Math.min(maxT, parseInt($("custTraps").value, 10) || 15));
+        $("custRows").value = r;
+        $("custCols").value = c;
+        $("custTraps").value = t;
+        state.rows = r;
+        state.cols = c;
+        state.traps = t;
+        state.timeLimit = Math.max(60, Math.round(r * c * 1.8));
+      } else {
+        const p = PRESETS[diff];
+        state.rows = p.rows;
+        state.cols = p.cols;
+        state.traps = p.traps;
+        state.timeLimit = p.limit;
+      }
+    }
+
+    state.board = buildEmptyBoard(state.rows, state.cols);
+    state.firstClick = true;
+    state.gameOver = false;
+    state.won = false;
+    state.paused = false;
+    state.elapsed = 0;
+    state.lives = state.mode === "learning" ? 3 : 1;
+    state.hintsLeft = state.mode === "learning" ? 5 : 3;
+    state.score = 0;
+    state.focusR = 0;
+    state.focusC = 0;
+
+    $("pauseBtn").textContent = "⏸️ Pause";
+    $("pauseOverlay").classList.remove("show");
+    $("endModal").classList.remove("show");
+
+    // Auto-fit cell size cleanly
+    const availW = Math.min(window.innerWidth - 60, 1040);
+    state.cellSize = Math.max(24, Math.min(44, Math.floor((availW - state.cols * 3) / state.cols)));
+    renderBoard();
+    updateHUD();
+    saveCurrentGame();
+  }
+
+  function startTimer() {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      if (state.paused || state.gameOver || state.won || state.firstClick) return;
+      state.elapsed++;
+      if (state.mode === "timed" && state.elapsed >= state.timeLimit) {
+        handleLose("Time's up! The expedition ran out of time.");
+      }
+      updateHUD();
+    }, 1000);
+  }
+
+  function revealIterative(startR, startC) {
+    const stack = [[startR, startC]];
+    let newlyRevealed = 0;
+    while (stack.length) {
+      const [r, c] = stack.pop();
+      const cell = state.board[r][c];
+      if (cell.revealed || cell.flagged) continue;
+      cell.revealed = true;
+      newlyRevealed++;
+      if (cell.num === 0 && !cell.trap) {
+        for (const n of neighbors(r, c)) {
+          if (!n.revealed && !n.flagged && !n.trap) stack.push([n.r, n.c]);
+        }
+      }
+    }
+    return newlyRevealed;
+  }
+
+  function handleReveal(r, c) {
+    if (state.paused || state.gameOver || state.won) return;
+    const cell = state.board[r][c];
+    if (cell.flagged) return;
+
+    if (state.firstClick) {
+      state.firstClick = false;
+      placeTraps(r, c);
+      startTimer();
+    }
+
+    if (cell.revealed) {
+      // Optional chord auto-reveal
+      if ($("chordCheck").checked && cell.num > 0) {
+        const nbs = neighbors(r, c);
+        const flagCount = nbs.filter(n => n.flagged).length;
+        if (flagCount === cell.num) {
+          for (const n of nbs) {
+            if (!n.revealed && !n.flagged) handleReveal(n.r, n.c);
+          }
+        }
+      }
+      return;
+    }
+
+    if (cell.trap) {
+      if (state.mode === "learning" && state.lives > 1) {
+        state.lives--;
+        cell.flagged = true;
+        playTone(210, 0.22, "sawtooth", 0.08);
+        showAlert(`Oops! That was a trap. Auto-flagged for you! Lives remaining: ${state.lives}`, "err");
+        renderBoard();
+        updateHUD();
+        saveCurrentGame();
+        return;
+      }
+      cell.hit = true;
+      handleLose("You triggered a buried trap!");
+      return;
+    }
+
+    const gained = revealIterative(r, c);
+    state.score += gained * 10;
+    playTone(540 + Math.min(gained * 25, 300), 0.08, "triangle", 0.06);
+
+    if (state.mode === "learning" && cell.num > 0) {
+      showAlert(`Clue Explanation: This square has ${cell.num} trap${cell.num > 1 ? "s" : ""} hidden among its 8 neighboring squares.`, "info");
+    }
+
+    renderBoard();
+    checkWin();
+    updateHUD();
+    saveCurrentGame();
+  }
+
+  function handleFlag(r, c) {
+    if (state.paused || state.gameOver || state.won) return;
+    const cell = state.board[r][c];
+    if (cell.revealed) return;
+    cell.flagged = !cell.flagged;
+    playTone(cell.flagged ? 420 : 320, 0.06, "sine", 0.06);
+    renderBoard();
+    updateHUD();
+    saveCurrentGame();
+  }
+
+  function checkWin() {
+    let safeRevealed = 0;
+    for (let r = 0; r < state.rows; r++) {
+      for (let c = 0; c < state.cols; c++) {
+        if (!state.board[r][c].trap && state.board[r][c].revealed) safeRevealed++;
+      }
+    }
+    if (safeRevealed === state.rows * state.cols - state.traps) {
+      state.won = true;
+      clearInterval(timerId);
+      timerId = null;
+      state.score += Math.max(50, state.traps * 20);
+      store.played++;
+      store.won++;
+      store.curStreak++;
+      store.bestStreak = Math.max(store.bestStreak, store.curStreak);
+      const bk = `${state.diff}_${state.mode}`;
+      if (store.bestTimes[bk] === undefined || state.elapsed < store.bestTimes[bk]) {
+        store.bestTimes[bk] = state.elapsed;
+      }
+      saveStore();
+      saveCurrentGame();
+      renderBoard();
+      updateHUD();
+      launchConfetti();
+      playTone(523, 0.14);
+      setTimeout(() => playTone(659, 0.14), 100);
+      setTimeout(() => playTone(784, 0.22), 200);
+      showEndModal(true, "You uncovered every safe treasure square!");
+    }
+  }
+
+  function handleLose(msg) {
+    state.gameOver = true;
+    clearInterval(timerId);
+    timerId = null;
+    store.played++;
+    store.curStreak = 0;
+    saveStore();
+    saveCurrentGame();
+    renderBoard();
+    updateHUD();
+    playTone(170, 0.35, "sawtooth", 0.09);
+    showEndModal(false, msg);
+  }
+
+  function showEndModal(win, msg) {
+    $("modalEmoji").textContent = win ? "🏆" : "💥";
+    $("modalTitle").textContent = win ? "Treasure Found!" : "Expedition Failed";
+    $("modalMsg").textContent = msg;
+    $("mTime").textContent = fmtTime(state.elapsed);
+    $("mScore").textContent = state.score;
+    $("endModal").classList.add("show");
+  }
+
+  function launchConfetti() {
+    const canvas = $("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const cols = ["#ffd54f","#81c784","#64b5f6","#f06292","#ffb74d","#ba68c8"];
+    const parts = Array.from({ length: 100 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -Math.random() * 200,
+      w: 8 + Math.random() * 5,
+      h: 5 + Math.random() * 5,
+      c: cols[Math.floor(Math.random() * cols.length)],
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 4
+    }));
+    let f = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      parts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+      });
+      if (++f < 140) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderBoard() {
+    gridEl.innerHTML = "";
+    gridEl.style.setProperty("--cell-size", `${state.cellSize}px`);
+    gridEl.style.gridTemplateColumns = `repeat(${state.cols}, ${state.cellSize}px)`;
+    gridEl.classList.toggle("paused", state.paused);
+
+    for (let r = 0; r < state.rows; r++) {
+      for (let c = 0; c < state.cols; c++) {
+        const cell = state.board[r][c];
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "cell";
+        el.dataset.r = r;
+        el.dataset.c = c;
+        el.setAttribute("aria-label", `Row ${r + 1} Col ${c + 1}`);
+
+        if (cell.revealed) {
+          el.classList.add("revealed");
+          if (cell.num > 0) {
+            el.textContent = cell.num;
+            el.classList.add(`n${cell.num}`);
+          } else {
+            el.textContent = "·";
+            el.style.color = "transparent";
+          }
+        } else if (cell.hit) {
+          el.classList.add("trap-hit");
+          el.textContent = "💣";
+        } else if (state.gameOver && cell.trap) {
+          el.classList.add("trap-shown");
+          el.textContent = "💣";
+        } else if (state.won && cell.trap) {
+          el.classList.add("flagged");
+          el.textContent = "💎";
+        } else if (cell.flagged) {
+          el.classList.add("flagged");
+          el.textContent = "🚩";
+        }
+
+        el.addEventListener("contextmenu", e => {
+          e.preventDefault();
+          handleFlag(r, c);
+        });
+
+        el.addEventListener("pointerdown", e => {
+          if (e.button === 2) return;
+          longPressFired = false;
+          longPressTimer = setTimeout(() => {
+            longPressFired = true;
+            handleFlag(r, c);
+          }, 420);
+        });
+
+        el.addEventListener("pointerup", e => {
+          clearTimeout(longPressTimer);
+          if (e.button === 2 || longPressFired) return;
+          if (state.flagMode) handleFlag(r, c);
+          else handleReveal(r, c);
+        });
+
+        el.addEventListener("pointerleave", () => clearTimeout(longPressTimer));
+        el.addEventListener("pointercancel", () => clearTimeout(longPressTimer));
+
+        el.addEventListener("mouseenter", () => {
+          if (!$("neighborCheck").checked) return;
+          gridEl.querySelectorAll(".neighbor-hl").forEach(x => x.classList.remove("neighbor-hl"));
+          if (cell.revealed && cell.num > 0) {
+            neighbors(r, c).forEach(n => {
+              if (!n.revealed) {
+                const nel = gridEl.querySelector(`.cell[data-r="${n.r}"][data-c="${n.c}"]`);
+                if (nel) nel.classList.add("neighbor-hl");
+              }
+            });
+          }
+        });
+
+        el.addEventListener("keydown", e => {
+          let nr = r, nc = c;
+          if (e.key === "ArrowUp") nr = Math.max(0, r - 1);
+          else if (e.key === "ArrowDown") nr = Math.min(state.rows - 1, r + 1);
+          else if (e.key === "ArrowLeft") nc = Math.max(0, c - 1);
+          else if (e.key === "ArrowRight") nc = Math.min(state.cols - 1, c + 1);
+          else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (state.flagMode) handleFlag(r, c);
+            else handleReveal(r, c);
+            return;
+          } else if (e.key.toLowerCase() === "f") {
+            handleFlag(r, c);
+            return;
+          } else return;
+          e.preventDefault();
+          const next = gridEl.querySelector(`.cell[data-r="${nr}"][data-c="${nc}"]`);
+          if (next) next.focus();
+        });
+
+        gridEl.appendChild(el);
+      }
+    }
+  }
+
+  function updateHUD() {
+    let flags = 0, safeRev = 0;
+    for (let r = 0; r < state.rows; r++) {
+      for (let c = 0; c < state.cols; c++) {
+        if (state.board[r][c].flagged) flags++;
+        if (!state.board[r][c].trap && state.board[r][c].revealed) safeRev++;
+      }
+    }
+    $("statTimer").textContent = state.mode === "timed"
+      ? fmtTime(Math.max(0, state.timeLimit - state.elapsed))
+      : fmtTime(state.elapsed);
+    $("statTraps").textContent = state.traps - flags;
+    $("statSafe").textContent = `${safeRev} / ${state.rows * state.cols - state.traps}`;
+    $("statScore").textContent = state.score;
+    const bk = `${state.diff}_${state.mode}`;
+    $("statBest").textContent = store.bestTimes[bk] !== undefined ? fmtTime(store.bestTimes[bk]) : "--:--";
+    $("hintLeft").textContent = state.hintsLeft;
+    $("livesDisplay").textContent = state.mode === "learning" ? `❤️ Lives: ${state.lives}` : "";
+    $("timedDisplay").textContent = state.mode === "timed" ? `⏱️ Limit: ${fmtTime(state.timeLimit)}` : "";
+
+    $("pPlayed").textContent = store.played;
+    $("pWon").textContent = store.won;
+    $("pRate").textContent = store.played ? `${Math.round((store.won / store.played) * 100)}%` : "0%";
+    $("pStreak").textContent = store.bestStreak;
+    $("pCurStreak").textContent = store.curStreak;
+  }
+
+  // Controls
+  $("diffSelect").addEventListener("change", () => {
+    $("customRow").classList.toggle("show", $("diffSelect").value === "custom");
+    if ($("diffSelect").value !== "custom") startNewGame();
+  });
+  $("modeSelect").addEventListener("change", () => startNewGame());
+  $("applyCustomBtn").addEventListener("click", () => startNewGame());
+  $("newGameBtn").addEventListener("click", () => startNewGame());
+  $("restartBtn").addEventListener("click", () => startNewGame(true));
+  $("mNewBtn").addEventListener("click", () => startNewGame());
+  $("mCloseBtn").addEventListener("click", () => $("endModal").classList.remove("show"));
+
+  $("envSelect").addEventListener("change", () => {
+    store.env = $("envSelect").value;
+    document.documentElement.setAttribute("data-env", store.env);
+    saveStore();
+  });
+
+  $("actionModeBtn").addEventListener("click", () => {
+    state.flagMode = !state.flagMode;
+    $("actionModeBtn").textContent = state.flagMode ? "🚩 Mode: Flag" : "⛏️ Mode: Reveal";
+    $("actionModeBtn").classList.toggle("btn-active-flag", state.flagMode);
+  });
+
+  $("hintBtn").addEventListener("click", () => {
+    if (state.paused || state.gameOver || state.won || state.hintsLeft <= 0) return;
+    if (state.firstClick) {
+      showAlert("Click any square first—your very first click is always safe!", "info");
+      return;
+    }
+    const candidates = [];
+    for (let r = 0; r < state.rows; r++) {
+      for (let c = 0; c < state.cols; c++) {
+        const cell = state.board[r][c];
+        if (!cell.revealed && !cell.flagged && !cell.trap) candidates.push(cell);
+      }
+    }
+    if (!candidates.length) return;
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    state.hintsLeft--;
+    const el = gridEl.querySelector(`.cell[data-r="${pick.r}"][data-c="${pick.c}"]`);
+    if (el) {
+      el.classList.add("hint-hl");
+      setTimeout(() => el.classList.remove("hint-hl"), 2500);
+    }
+    playTone(680, 0.12, "sine");
+    showAlert(`Hint: Square (Row ${pick.r + 1}, Col ${pick.c + 1}) is safe!`, "ok");
+    updateHUD();
+  });
+
+  function togglePause() {
+    if (state.gameOver || state.won || state.firstClick) return;
+    state.paused = !state.paused;
+    $("pauseBtn").textContent = state.paused ? "▶️ Resume" : "⏸️ Pause";
+    $("pauseOverlay").classList.toggle("show", state.paused);
+    gridEl.classList.toggle("paused", state.paused);
+  }
+  $("pauseBtn").addEventListener("click", togglePause);
+  $("resumeBtn").addEventListener("click", togglePause);
+
+  $("zoomInBtn").addEventListener("click", () => {
+    state.cellSize = Math.min(60, state.cellSize + 4);
+    gridEl.style.setProperty("--cell-size", `${state.cellSize}px`);
+    gridEl.style.gridTemplateColumns = `repeat(${state.cols}, ${state.cellSize}px)`;
+  });
+  $("zoomOutBtn").addEventListener("click", () => {
+    state.cellSize = Math.max(20, state.cellSize - 4);
+    gridEl.style.setProperty("--cell-size", `${state.cellSize}px`);
+    gridEl.style.gridTemplateColumns = `repeat(${state.cols}, ${state.cellSize}px)`;
+  });
+
+  $("soundToggle").addEventListener("click", () => {
+    store.sound = !store.sound;
+    $("soundToggle").textContent = store.sound ? "🔊 Sound On" : "🔇 Muted";
+    saveStore();
+  });
+
+  $("themeToggle").addEventListener("click", () => {
+    store.theme = store.theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", store.theme);
+    $("themeToggle").textContent = store.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    saveStore();
+  });
+
+  loadStore();
+  startNewGame();
+})();
+</script>
+</body>
+</html>

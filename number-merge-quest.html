@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GyanGem Number Merge Quest</title>
+  <style>
+    /* =========================================
+       GyanGem Theme Tokens & Reset
+       ========================================= */
+    :root {
+      --cream-bg: #FDF6E3;
+      --cream-surface: #F7ECD5;
+      --cream-card: #FFFBF0;
+      --brown-dark: #3E2723;
+      --brown-main: #4E342E;
+      --brown-soft: #6D4C41;
+      --brown-muted: #8D6E63;
+      --gold-main: #D4AF37;
+      --gold-bright: #F5C542;
+      --gold-dark: #A67C00;
+      --board-bg: #5D4037;
+      --cell-empty: #462F28;
+      --shadow-soft: 0 8px 24px rgba(62, 39, 35, 0.14);
+      --shadow-btn: 0 4px 0 rgba(62, 39, 35, 0.25);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Trebuchet MS", "Segoe UI", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 197, 66, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 90%, rgba(212, 175, 55, 0.18), transparent 40%),
+        linear-gradient(160deg, var(--cream-bg) 0%, var(--cream-surface) 100%);
+      color: var(--brown-dark);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =========================================
+       Header & Branding
+       ========================================= */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--cream-card);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 4px rgba(166, 124, 0, 0.35));
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1rem, 3.8vw, 1.28rem);
+      line-height: 1.15;
+      color: var(--brown-dark);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--cream-surface);
+      border: 2px solid rgba(109, 76, 65, 0.22);
+      color: var(--brown-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #F0DFBB;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* =========================================
+       Stats Panel & Next Gem
+       ========================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .stat-card {
+      background: var(--cream-card);
+      border: 2px solid rgba(109, 76, 65, 0.16);
+      border-radius: var(--radius-md);
+      padding: 7px 6px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--brown-muted);
+    }
+
+    .stat-value {
+      font-size: clamp(0.95rem, 3.4vw, 1.22rem);
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
+    .next-card {
+      background: linear-gradient(145deg, #FFF7DF, #F3E0B0);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      box-shadow: 0 3px 10px rgba(166, 124, 0, 0.15);
+    }
+
+    .next-preview {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), 0 2px 5px rgba(0,0,0,0.22);
+    }
+
+    /* =========================================
+       Target Progress & Difficulty Bar
+       ========================================= */
+    .meta-bar {
+      background: var(--cream-card);
+      border: 2px solid rgba(109, 76, 65, 0.15);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.06);
+    }
+
+    .target-wrap {
+      flex: 1 1 190px;
+      min-width: 170px;
+    }
+
+    .target-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brown-main);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E8D7BA;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(109, 76, 65, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-main), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .difficulty-group {
+      display: inline-flex;
+      background: #EFE1C4;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .diff-btn {
+      background: transparent;
+      color: var(--brown-soft);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .diff-btn.active {
+      background: var(--brown-main);
+      color: var(--cream-bg);
+      box-shadow: 0 2px 6px rgba(62, 39, 35, 0.25);
+    }
+
+    /* =========================================
+       Board Container & 5x5 Grid
+       ========================================= */
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(155deg, #6D4C41, #4E342E);
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--gold-main);
+      box-shadow:
+        0 12px 28px rgba(62, 39, 35, 0.28),
+        inset 0 2px 8px rgba(255, 245, 214, 0.2);
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      touch-action: manipulation;
+    }
+
+    .cell-slot {
+      position: relative;
+      background: var(--cell-empty);
+      border-radius: var(--radius-sm);
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .cell-slot.kb-focus::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 12px;
+      border: 3px dashed var(--gold-bright);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .tile {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: clamp(1rem, 4.8vw, 1.65rem);
+      color: #fff;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.32);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow:
+        inset 0 3px 4px rgba(255, 255, 255, 0.38),
+        inset 0 -4px 6px rgba(0, 0, 0, 0.24),
+        0 4px 8px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Gemstone facet shine overlay */
+    .tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.05) 100%);
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+      pointer-events: none;
+    }
+
+    .tile:active {
+      transform: scale(0.95);
+    }
+
+    /* Distinct gemstone colors by value */
+    .gem-2    { background: linear-gradient(145deg, #F6E2B3, #D7B472); color: #4E342E; text-shadow: none; }
+    .gem-4    { background: linear-gradient(145deg, #F4B97A, #CE803C); }
+    .gem-8    { background: linear-gradient(145deg, #F18B68, #C94D2B); }
+    .gem-16   { background: linear-gradient(145deg, #E76B8B, #B52F58); }
+    .gem-32   { background: linear-gradient(145deg, #B57CEB, #7B3FB8); }
+    .gem-64   { background: linear-gradient(145deg, #6EA7F2, #3264B5); }
+    .gem-128  { background: linear-gradient(145deg, #4DC6C6, #1E858C); }
+    .gem-256  { background: linear-gradient(145deg, #56C987, #248C53); }
+    .gem-512  { background: linear-gradient(145deg, #A4D14D, #66941E); }
+    .gem-1024 { background: linear-gradient(145deg, #F8D14A, #C9910E); color: #3E2723; text-shadow: none; }
+    .gem-2048 { background: linear-gradient(145deg, #FFE082, #D4AF37, #A67C00); color: #3E2723; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .gem-high { background: linear-gradient(145deg, #3E2723, #6D4C41, #D4AF37); color: #FFF8E1; }
+
+    /* States & Animations */
+    .tile.selected {
+      transform: scale(1.06);
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 0 0 4px rgba(245, 197, 66, 0.85),
+        0 8px 16px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      animation: selectPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    .tile.hint-glow {
+      border-color: #FFF59D;
+      box-shadow:
+        0 0 0 4px rgba(255, 235, 59, 0.95),
+        0 0 18px rgba(255, 215, 64, 0.9);
+      z-index: 3;
+      animation: hintPulse 0.65s ease-in-out infinite alternate;
+    }
+
+    .tile.anim-spawn {
+      animation: gemSpawn 0.24s cubic-bezier(0.2, 1.35, 0.4, 1);
+    }
+
+    .tile.anim-merge {
+      animation: gemMerge 0.28s cubic-bezier(0.18, 1.4, 0.4, 1);
+    }
+
+    .tile.anim-invalid {
+      animation: gemShake 0.28s ease-in-out;
+    }
+
+    .tile.small-text { font-size: clamp(0.84rem, 3.8vw, 1.32rem); }
+    .tile.xs-text    { font-size: clamp(0.72rem, 3.1vw, 1.1rem); }
+
+    @keyframes selectPulse {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.09); }
+    }
+
+    @keyframes hintPulse {
+      from { transform: scale(0.98); filter: brightness(1); }
+      to   { transform: scale(1.06); filter: brightness(1.22); }
+    }
+
+    @keyframes gemSpawn {
+      from { transform: scale(0.25); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes gemMerge {
+      0%   { transform: scale(0.85); }
+      55%  { transform: scale(1.18); filter: brightness(1.28); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    @keyframes gemShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Pause Overlay */
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.88);
+      backdrop-filter: blur(4px);
+      border-radius: calc(var(--radius-lg) - 2px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--cream-bg);
+      z-index: 10;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .pause-overlay.visible {
+      display: flex;
+    }
+
+    .pause-overlay h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--gold-bright);
+    }
+
+    /* =========================================
+       Action Buttons Toolbar
+       ========================================= */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: var(--cream-card);
+      color: var(--brown-dark);
+      border: 2px solid rgba(109, 76, 65, 0.24);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+      min-height: 44px;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: #F4E6C8;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(62, 39, 35, 0.25);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-main));
+      color: var(--brown-dark);
+      border-color: var(--gold-dark);
+    }
+
+    .action-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .action-btn.secondary {
+      background: var(--brown-main);
+      color: var(--cream-bg);
+      border-color: var(--brown-dark);
+    }
+
+    .badge-count {
+      background: var(--brown-main);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--brown-muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .footer-note strong {
+      color: var(--brown-main);
+    }
+
+    /* =========================================
+       Toast Notification
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--brown-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       Modals
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.7);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--cream-card);
+      border: 3px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      color: var(--brown-dark);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: var(--brown-dark);
+      text-align: center;
+    }
+
+    .modal-subtitle {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--brown-soft);
+      text-align: center;
+    }
+
+    .how-list {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--brown-main);
+    }
+
+    .how-list li {
+      margin-bottom: 6px;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .modal-stat {
+      background: var(--cream-surface);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .modal-stat .lbl {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brown-muted);
+    }
+
+    .modal-stat .val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .action-btn {
+      flex: 1 1 130px;
+    }
+
+    @media (max-width: 440px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .next-card {
+        grid-column: span 2;
+        flex-direction: row;
+        gap: 10px;
+        padding: 6px 12px;
+      }
+      .next-preview {
+        margin-top: 0;
+      }
+      .controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-board {
+        gap: 6px;
+      }
+    }
+  </style>
+<meta name="description" content="Merge matching adjacent number gems, plan combos and reach new levels. A 2048-style number challenge.">
+<link rel="canonical" href="https://www.gyangem.com/number-merge-quest.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+  <div class="app-shell">
+    <!-- Branded Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gemTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE082"/>
+              <stop offset="55%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8D6E63"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,22 46,58 18,58 8,22" fill="url(#gemTop)" stroke="#4E342E" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="32,4 44,22 32,54 20,22" fill="rgba(255,255,255,0.28)"/>
+          <polygon points="8,22 56,22 32,30" fill="rgba(255,255,255,0.22)"/>
+        </svg>
+        <div class="brand-text">
+          <span>GyanGem.com</span>
+          <h1>Number Merge Quest</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnHowTo" class="icon-btn" title="How to Play" aria-label="How to Play">?</button>
+        <button id="btnMute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Stats & Upcoming Tile -->
+    <section class="stats-grid" aria-label="Game statistics">
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="statScore">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="statBest">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="statLevel">1</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Moves</span>
+        <span class="stat-value" id="statMoves">0</span>
+      </div>
+      <div class="next-card" aria-label="Upcoming tile preview">
+        <span class="stat-label">Next Gem</span>
+        <div class="next-preview gem-2" id="nextGemPreview">2</div>
+      </div>
+    </section>
+
+    <!-- Target Progress & Difficulty -->
+    <section class="meta-bar">
+      <div class="target-wrap">
+        <div class="target-header">
+          <span id="targetLabel">Target Gem: 64</span>
+          <span id="highestLabel">Best Gem: 2</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="difficulty-group" role="group" aria-label="Difficulty">
+        <button class="diff-btn active" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="medium">Medium</button>
+        <button class="diff-btn" data-diff="hard">Hard</button>
+      </div>
+    </section>
+
+    <!-- 5x5 Game Board -->
+    <main class="board-wrapper">
+      <div class="grid-board" id="gridBoard" role="grid" aria-label="5 by 5 Number Merge Grid"></div>
+      <div class="pause-overlay" id="pauseOverlay">
+        <h2>Game Paused</h2>
+        <p style="margin:0; font-size:0.9rem; opacity:0.9;">Take a breath! Your gems are safe.</p>
+        <button class="action-btn primary" id="btnResumeOverlay" style="padding:10px 26px;">Resume Game</button>
+      </div>
+    </main>
+
+    <!-- Controls Toolbar -->
+    <section class="controls-grid" aria-label="Game controls">
+      <button class="action-btn" id="btnUndo" title="Undo (U)">↩ Undo <span class="badge-count" id="undoBadge">5</span></button>
+      <button class="action-btn" id="btnHint" title="Show Hint (H)">💡 Hint</button>
+      <button class="action-btn" id="btnShuffle" title="Shuffle Grid (S)">🔀 Shuffle <span class="badge-count" id="shuffleBadge">4</span></button>
+      <button class="action-btn" id="btnPause" title="Pause or Resume (P)">⏸ Pause</button>
+      <button class="action-btn" id="btnRestart" title="Restart Current Level">🔄 Restart</button>
+      <button class="action-btn primary" id="btnNewGame" title="Start New Game">✨ New Game</button>
+    </section>
+
+    <p class="footer-note">
+      <strong>Keyboard:</strong> Arrow keys to move &bull; Enter/Space to select &amp; merge &bull; U Undo &bull; H Hint &bull; P Pause
+    </p>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- How to Play Modal -->
+  <div class="modal-backdrop" id="modalHowTo" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+    <div class="modal-card">
+      <h2 id="howToTitle">💎 How to Play</h2>
+      <p class="modal-subtitle">Merge matching gems to reach each level's target number!</p>
+      <ul class="how-list">
+        <li><strong>Select &amp; Merge:</strong> Tap a gemstone, then tap an <strong>adjacent</strong> (up, down, left, or right) gem with the <strong>same number</strong> to merge them into double the value.</li>
+        <li><strong>Next Gem:</strong> After each merge, the gem shown in <em>Next Gem</em> spawns into an empty spot. Plan ahead!</li>
+        <li><strong>Levels &amp; Bonuses:</strong> Reach the Target Gem to complete the level and earn bonus points plus an extra Undo &amp; Shuffle.</li>
+        <li><strong>Difficulty Modes:</strong> <em>Easy</em> (5 undos, 4 shuffles), <em>Medium</em> (3 undos, 3 shuffles), <em>Hard</em> (2 undos, 2 shuffles).</li>
+        <li><strong>No Moves Left?</strong> Use <em>Shuffle</em> to rearrange gems, or <em>Undo</em> to try a different move.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="action-btn primary" id="btnCloseHowTo">Got It! Let's Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div class="modal-backdrop" id="modalLevelUp" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle">
+    <div class="modal-card">
+      <h2 id="levelUpTitle">🎉 Level Complete!</h2>
+      <p class="modal-subtitle" id="levelUpSubtitle">You forged the target gemstone!</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="lbl">Bonus</div>
+          <div class="val" id="lvlBonusVal">+100</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Score</div>
+          <div class="val" id="lvlScoreVal">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Next Target</div>
+          <div class="val" id="lvlNextTargetVal">128</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="action-btn primary" id="btnNextLevel">Continue to Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-backdrop" id="modalGameOver" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card">
+      <h2 id="gameOverTitle">Game Over</h2>
+      <p class="modal-subtitle">No matching adjacent gems remain on the board.</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="lbl">Score</div>
+          <div class="val" id="goScoreVal">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Best</div>
+          <div class="val" id="goBestVal">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Level</div>
+          <div class="val" id="goLevelVal">1</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="action-btn secondary" id="btnGameOverRestart">Try Again</button>
+        <button class="action-btn primary" id="btnGameOverNew">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================
+         Constants & Difficulty Config
+         ========================================= */
+      const GRID_SIZE = 5;
+      const STORAGE_KEY_STATE = "gyangem_merge_quest_state_v1";
+      const STORAGE_KEY_META = "gyangem_merge_quest_meta_v1";
+
+      const DIFFICULTIES = {
+        easy: {
+          label: "Easy",
+          startTarget: 64,
+          maxUndos: 5,
+          maxShuffles: 4,
+          initialPool: [2, 2, 2, 4, 4, 8],
+          spawnPool: [2, 2, 2, 4]
+        },
+        medium: {
+          label: "Medium",
+          startTarget: 128,
+          maxUndos: 3,
+          maxShuffles: 3,
+          initialPool: [2, 2, 4, 4, 8],
+          spawnPool: [2, 2, 4, 4, 8]
+        },
+        hard: {
+          label: "Hard",
+          startTarget: 256,
+          maxUndos: 2,
+          maxShuffles: 2,
+          initialPool: [2, 4, 4, 8, 8, 16],
+          spawnPool: [2, 4, 4, 8, 16]
+        }
+      };
+
+      /* =========================================
+         Web Audio Sound Synthesizer
+         ========================================= */
+      const SoundFX = {
+        ctx: null,
+        muted: false,
+
+        ensureContext() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        playTone(freq, duration, type = "sine", volume = 0.14, slideTo = null) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            if (slideTo !== null) {
+              osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+            }
+            gain.gain.setValueAtTime(volume, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+          } catch (_) {
+            // Audio error ignored safely
+          }
+        },
+
+        select() {
+          this.playTone(520, 0.07, "triangle", 0.1, 620);
+        },
+
+        merge(levelMultiplier = 1) {
+          const base = Math.min(880, 330 + levelMultiplier * 28);
+          this.playTone(base, 0.13, "sine", 0.16, base * 1.45);
+          setTimeout(() => this.playTone(base * 1.5, 0.12, "triangle", 0.11, base * 1.7), 45);
+        },
+
+        invalid() {
+          this.playTone(190, 0.14, "sawtooth", 0.08, 130);
+        },
+
+        undo() {
+          this.playTone(460, 0.11, "triangle", 0.1, 280);
+        },
+
+        shuffle() {
+          [320, 420, 520, 660].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 0.07, "sine", 0.09), i * 40);
+          });
+        },
+
+        levelUp() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 0.22, "triangle", 0.15), i * 85);
+          });
+        },
+
+        gameOver() {
+          [392, 349.23, 311.13, 261.63].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 0.25, "sine", 0.12), i * 110);
+          });
+        }
+      };
+
+      /* =========================================
+         Game State
+         ========================================= */
+      const state = {
+        grid: createEmptyGrid(),
+        score: 0,
+        highScore: 0,
+        level: 1,
+        target: 64,
+        moves: 0,
+        upcomingTile: 2,
+        difficulty: "easy",
+        undosLeft: 5,
+        shufflesLeft: 4,
+        highestTile: 2,
+        combo: 0,
+        isPaused: false,
+        isGameOver: false,
+        levelWon: false,
+        selected: null,       // { r, c }
+        hintPair: null,       // [{ r, c }, { r, c }]
+        kbFocus: { r: 2, c: 2 },
+        kbActive: false,
+        animLock: false,
+        history: [],
+        lastAnim: null        // { merged: {r,c}, spawned: {r,c}, invalid: {r,c} }
+      };
+
+      /* =========================================
+         DOM References
+         ========================================= */
+      const els = {
+        gridBoard: document.getElementById("gridBoard"),
+        statScore: document.getElementById("statScore"),
+        statBest: document.getElementById("statBest"),
+        statLevel: document.getElementById("statLevel"),
+        statMoves: document.getElementById("statMoves"),
+        nextGemPreview: document.getElementById("nextGemPreview"),
+        targetLabel: document.getElementById("targetLabel"),
+        highestLabel: document.getElementById("highestLabel"),
+        progressTrack: document.getElementById("progressTrack"),
+        progressFill: document.getElementById("progressFill"),
+        undoBadge: document.getElementById("undoBadge"),
+        shuffleBadge: document.getElementById("shuffleBadge"),
+        btnUndo: document.getElementById("btnUndo"),
+        btnHint: document.getElementById("btnHint"),
+        btnShuffle: document.getElementById("btnShuffle"),
+        btnPause: document.getElementById("btnPause"),
+        btnResumeOverlay: document.getElementById("btnResumeOverlay"),
+        btnRestart: document.getElementById("btnRestart"),
+        btnNewGame: document.getElementById("btnNewGame"),
+        btnMute: document.getElementById("btnMute"),
+        btnHowTo: document.getElementById("btnHowTo"),
+        pauseOverlay: document.getElementById("pauseOverlay"),
+        toast: document.getElementById("toast"),
+        diffBtns: Array.from(document.querySelectorAll(".diff-btn")),
+        modalHowTo: document.getElementById("modalHowTo"),
+        btnCloseHowTo: document.getElementById("btnCloseHowTo"),
+        modalLevelUp: document.getElementById("modalLevelUp"),
+        levelUpSubtitle: document.getElementById("levelUpSubtitle"),
+        lvlBonusVal: document.getElementById("lvlBonusVal"),
+        lvlScoreVal: document.getElementById("lvlScoreVal"),
+        lvlNextTargetVal: document.getElementById("lvlNextTargetVal"),
+        btnNextLevel: document.getElementById("btnNextLevel"),
+        modalGameOver: document.getElementById("modalGameOver"),
+        goScoreVal: document.getElementById("goScoreVal"),
+        goBestVal: document.getElementById("goBestVal"),
+        goLevelVal: document.getElementById("goLevelVal"),
+        btnGameOverRestart: document.getElementById("btnGameOverRestart"),
+        btnGameOverNew: document.getElementById("btnGameOverNew")
+      };
+
+      /* =========================================
+         Utility Helpers
+         ========================================= */
+      function createEmptyGrid() {
+        return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
+      }
+
+      function cloneGrid(grid) {
+        return grid.map(row => row.slice());
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function getGemClass(val) {
+        if (val <= 0) return "";
+        if (val > 2048) return "gem-high";
+        return `gem-${val}`;
+      }
+
+      function getTextSizeClass(val) {
+        if (val >= 10000) return "xs-text";
+        if (val >= 1024) return "small-text";
+        return "";
+      }
+
+      function getMaxTile(grid) {
+        let max = 0;
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            if (grid[r][c] > max) max = grid[r][c];
+          }
+        }
+        return max;
+      }
+
+      function getEmptyCells(grid) {
+        const empty = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            if (grid[r][c] === 0) empty.push({ r, c });
+          }
+        }
+        return empty;
+      }
+
+      function areAdjacent(a, b) {
+        const dr = Math.abs(a.r - b.r);
+        const dc = Math.abs(a.c - b.c);
+        return (dr === 1 && dc === 0) || (dr === 0 && dc === 1);
+      }
+
+      function findValidMovePair(grid) {
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            const v = grid[r][c];
+            if (v === 0) continue;
+            if (c + 1 < GRID_SIZE && grid[r][c + 1] === v) {
+              return [{ r, c }, { r, c: c + 1 }];
+            }
+            if (r + 1 < GRID_SIZE && grid[r + 1][c] === v) {
+              return [{ r, c }, { r: r + 1, c }];
+            }
+          }
+        }
+        return null;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 1900);
+      }
+
+      /* =========================================
+         LocalStorage Persistence
+         ========================================= */
+      function saveMeta() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY_META,
+            JSON.stringify({
+              highScore: state.highScore,
+              difficulty: state.difficulty,
+              muted: SoundFX.muted
+            })
+          );
+        } catch (_) {}
+      }
+
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_META);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.highScore === "number") state.highScore = parsed.highScore;
+          if (parsed.difficulty && DIFFICULTIES[parsed.difficulty]) {
+            state.difficulty = parsed.difficulty;
+          }
+          if (typeof parsed.muted === "boolean") {
+            SoundFX.muted = parsed.muted;
+          }
+        } catch (_) {}
+      }
+
+      function saveGameState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY_STATE,
+            JSON.stringify({
+              grid: state.grid,
+              score: state.score,
+              level: state.level,
+              target: state.target,
+              moves: state.moves,
+              upcomingTile: state.upcomingTile,
+              difficulty: state.difficulty,
+              undosLeft: state.undosLeft,
+              shufflesLeft: state.shufflesLeft,
+              highestTile: state.highestTile,
+              combo: state.combo,
+              isPaused: state.isPaused,
+              isGameOver: state.isGameOver,
+              levelWon: state.levelWon
+            })
+          );
+        } catch (_) {}
+      }
+
+      function loadGameState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STATE);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!Array.isArray(data.grid) || data.grid.length !== GRID_SIZE || !data.grid.every(row => Array.isArray(row) && row.length === GRID_SIZE && row.every(v => Number.isSafeInteger(v) && v >= 0))) return false;
+          if (data.difficulty && DIFFICULTIES[data.difficulty]) {
+            state.difficulty = data.difficulty;
+          }
+          state.grid = data.grid;
+          state.score = Number(data.score) || 0;
+          state.level = Math.max(1, Number(data.level) || 1);
+          state.target = Math.max(16, Number(data.target) || DIFFICULTIES[state.difficulty].startTarget);
+          state.moves = Math.max(0, Number(data.moves) || 0);
+          state.upcomingTile = Number(data.upcomingTile) || 2;
+          state.undosLeft = Math.max(0, Number(data.undosLeft) || 0);
+          state.shufflesLeft = Math.max(0, Number(data.shufflesLeft) || 0);
+          state.highestTile = Math.max(getMaxTile(state.grid), Number(data.highestTile) || 2);
+          state.combo = Math.max(0, Number(data.combo) || 0);
+          state.isPaused = Boolean(data.isPaused);
+          state.isGameOver = Boolean(data.isGameOver);
+          state.levelWon = Boolean(data.levelWon);
+          state.selected = null;
+          state.hintPair = null;
+          state.history = [];
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /* =========================================
+         Board Initialization & Core Mechanics
+         ========================================= */
+      function generateInitialGrid(diffKey) {
+        const cfg = DIFFICULTIES[diffKey];
+        const grid = createEmptyGrid();
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            grid[r][c] = pickRandom(cfg.initialPool);
+          }
+        }
+        // Guarantee at least one matching adjacent pair at the start
+        if (!findValidMovePair(grid)) {
+          const val = pickRandom([2, 4]);
+          grid[2][2] = val;
+          grid[2][3] = val;
+        }
+        return grid;
+      }
+
+      function nextSpawnValue() {
+        const cfg = DIFFICULTIES[state.difficulty];
+        return pickRandom(cfg.spawnPool);
+      }
+
+      function startNewGame(diffKey = state.difficulty, keepLevel = false) {
+        const cfg = DIFFICULTIES[diffKey];
+        state.difficulty = diffKey;
+        state.grid = generateInitialGrid(diffKey);
+        if (!keepLevel) {
+          state.score = 0;
+          state.level = 1;
+          state.target = cfg.startTarget;
+        }
+        state.moves = 0;
+        state.upcomingTile = nextSpawnValue();
+        state.undosLeft = cfg.maxUndos;
+        state.shufflesLeft = cfg.maxShuffles;
+        state.highestTile = getMaxTile(state.grid);
+        state.combo = 0;
+        state.isPaused = false;
+        state.isGameOver = false;
+        state.levelWon = false;
+        state.selected = null;
+        state.hintPair = null;
+        state.history = [];
+        state.lastAnim = null;
+
+        closeAllModals();
+        saveMeta();
+        saveGameState();
+        render();
+      }
+
+      function restartCurrentLevel() {
+        const cfg = DIFFICULTIES[state.difficulty];
+        state.grid = generateInitialGrid(state.difficulty);
+        state.moves = 0;
+        state.upcomingTile = nextSpawnValue();
+        state.undosLeft = cfg.maxUndos;
+        state.shufflesLeft = cfg.maxShuffles;
+        state.highestTile = getMaxTile(state.grid);
+        state.combo = 0;
+        state.isPaused = false;
+        state.isGameOver = false;
+        state.levelWon = false;
+        state.selected = null;
+        state.hintPair = null;
+        state.history = [];
+        state.lastAnim = null;
+
+        closeAllModals();
+        saveGameState();
+        render();
+        showToast(`Level ${state.level} restarted!`);
+      }
+
+      function pushUndoSnapshot() {
+        state.history.push({
+          grid: cloneGrid(state.grid),
+          score: state.score,
+          moves: state.moves,
+          level: state.level,
+          target: state.target,
+          upcomingTile: state.upcomingTile,
+          highestTile: state.highestTile,
+          combo: state.combo
+        });
+        if (state.history.length > 20) {
+          state.history.shift();
+        }
+      }
+
+      function handleTileInteraction(r, c) {
+        if (state.animLock || state.isPaused || state.isGameOver || state.levelWon) return;
+
+        const value = state.grid[r][c];
+        if (value === 0) return;
+
+        state.hintPair = null;
+
+        // First selection
+        if (!state.selected) {
+          state.selected = { r, c };
+          SoundFX.select();
+          render();
+          return;
+        }
+
+        // Deselect if tapping the same tile
+        if (state.selected.r === r && state.selected.c === c) {
+          state.selected = null;
+          render();
+          return;
+        }
+
+        const first = state.selected;
+        const firstVal = state.grid[first.r][first.c];
+
+        // Check adjacency & matching number
+        if (areAdjacent(first, { r, c }) && firstVal === value) {
+          performMerge(first, { r, c });
+        } else {
+          // If adjacent but not equal, shake briefly; otherwise switch selection
+          if (areAdjacent(first, { r, c })) {
+            SoundFX.invalid();
+            state.lastAnim = { invalid: { r, c } };
+            render();
+            setTimeout(() => {
+              state.lastAnim = null;
+            }, 300);
+          } else {
+            state.selected = { r, c };
+            SoundFX.select();
+            render();
+          }
+        }
+      }
+
+      function performMerge(from, to) {
+        state.animLock = true;
+        pushUndoSnapshot();
+
+        const mergedVal = state.grid[to.r][to.c] * 2;
+        state.grid[to.r][to.c] = mergedVal;
+        state.grid[from.r][from.c] = 0;
+
+        // Calculate score with combo & level bonus
+        state.combo += 1;
+        const levelBonus = (state.level - 1) * 2;
+        const comboBonus = Math.min(20, (state.combo - 1) * 2);
+        const gained = mergedVal + levelBonus + comboBonus;
+        state.score += gained;
+        if (state.score > state.highScore) {
+          state.highScore = state.score;
+          saveMeta();
+        }
+
+        state.moves += 1;
+        state.selected = null;
+
+        if (mergedVal > state.highestTile) {
+          state.highestTile = mergedVal;
+        }
+
+        // Spawn the upcoming tile into a random empty slot
+        const emptyCells = getEmptyCells(state.grid);
+        let spawnedCell = null;
+        if (emptyCells.length > 0) {
+          spawnedCell = pickRandom(emptyCells);
+          state.grid[spawnedCell.r][spawnedCell.c] = state.upcomingTile;
+        }
+        state.upcomingTile = nextSpawnValue();
+
+        state.lastAnim = { merged: to, spawned: spawnedCell };
+        SoundFX.merge(Math.log2(mergedVal));
+
+        saveGameState();
+        render();
+
+        setTimeout(() => {
+          state.lastAnim = null;
+          state.animLock = false;
+
+          // Check level completion target
+          if (state.highestTile >= state.target && !state.levelWon) {
+            triggerLevelComplete();
+            return;
+          }
+
+          // Check game-over condition
+          if (!findValidMovePair(state.grid)) {
+            triggerGameOver();
+          }
+        }, 240);
+      }
+
+      function triggerLevelComplete() {
+        state.levelWon = true;
+        const bonus = 100 * state.level;
+        state.score += bonus;
+        if (state.score > state.highScore) {
+          state.highScore = state.score;
+          saveMeta();
+        }
+        state.undosLeft += 1;
+        state.shufflesLeft += 1;
+
+        const nextTarget = state.target * 2;
+        els.levelUpSubtitle.textContent = `You forged the ${state.target} gemstone on Level ${state.level}! (+1 Undo, +1 Shuffle)`;
+        els.lvlBonusVal.textContent = `+${bonus}`;
+        els.lvlScoreVal.textContent = state.score;
+        els.lvlNextTargetVal.textContent = nextTarget;
+
+        SoundFX.levelUp();
+        saveGameState();
+        render();
+        openModal(els.modalLevelUp);
+      }
+
+      function advanceToNextLevel() {
+        state.level += 1;
+        state.target *= 2;
+        state.levelWon = false;
+        state.selected = null;
+        state.hintPair = null;
+        closeAllModals();
+        saveGameState();
+        render();
+        showToast(`Level ${state.level} — Target: ${state.target}!`);
+      }
+
+      function triggerGameOver() {
+        state.isGameOver = true;
+        els.goScoreVal.textContent = state.score;
+        els.goBestVal.textContent = state.highScore;
+        els.goLevelVal.textContent = state.level;
+        SoundFX.gameOver();
+        saveGameState();
+        render();
+        openModal(els.modalGameOver);
+      }
+
+      /* =========================================
+         Undo, Shuffle, Hint & Pause
+         ========================================= */
+      function performUndo() {
+        if (state.animLock || state.isPaused || state.levelWon) return;
+        if (state.undosLeft <= 0) {
+          showToast("No undos left!");
+          return;
+        }
+        if (state.history.length === 0) {
+          showToast("Nothing to undo yet.");
+          return;
+        }
+        const snap = state.history.pop();
+        state.grid = snap.grid;
+        state.score = snap.score;
+        state.moves = snap.moves;
+        state.level = snap.level;
+        state.target = snap.target;
+        state.upcomingTile = snap.upcomingTile;
+        state.highestTile = snap.highestTile;
+        state.combo = snap.combo;
+        state.undosLeft -= 1;
+        state.isGameOver = false;
+        state.selected = null;
+        state.hintPair = null;
+        state.lastAnim = null;
+
+        closeAllModals();
+        SoundFX.undo();
+        saveGameState();
+        render();
+        showToast("Move undone!");
+      }
+
+      function performShuffle() {
+        if (state.animLock || state.isPaused || state.isGameOver || state.levelWon) return;
+        if (state.shufflesLeft <= 0) {
+          showToast("No shuffles left!");
+          return;
+        }
+
+        const values = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            if (state.grid[r][c] > 0) values.push(state.grid[r][c]);
+          }
+        }
+
+        // Try random shuffles until a valid adjacent pair exists
+        let candidate = null;
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const copy = values.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          const g = createEmptyGrid();
+          let idx = 0;
+          for (let r = 0; r < GRID_SIZE; r++) {
+            for (let c = 0; c < GRID_SIZE; c++) {
+              g[r][c] = idx < copy.length ? copy[idx++] : 0;
+            }
+          }
+          if (findValidMovePair(g)) {
+            candidate = g;
+            break;
+          }
+        }
+
+        if (!candidate) {
+          showToast("No matching pairs exist to shuffle.");
+          return;
+        }
+
+        state.grid = candidate;
+        state.shufflesLeft -= 1;
+        state.selected = null;
+        state.hintPair = null;
+        SoundFX.shuffle();
+        saveGameState();
+        render();
+        showToast("Board shuffled!");
+      }
+
+      function showHint() {
+        if (state.animLock || state.isPaused || state.isGameOver || state.levelWon) return;
+        const pair = findValidMovePair(state.grid);
+        if (!pair) {
+          showToast("No valid moves found!");
+          return;
+        }
+        state.hintPair = pair;
+        SoundFX.select();
+        render();
+      }
+
+      function togglePause() {
+        if (state.isGameOver || state.levelWon) return;
+        state.isPaused = !state.isPaused;
+        saveGameState();
+        render();
+      }
+
+      function toggleMute() {
+        SoundFX.muted = !SoundFX.muted;
+        saveMeta();
+        render();
+        showToast(SoundFX.muted ? "Sound muted" : "Sound enabled");
+      }
+
+      /* =========================================
+         Modals
+         ========================================= */
+      function openModal(el) {
+        el.classList.add("open");
+      }
+
+      function closeAllModals() {
+        [els.modalHowTo, els.modalLevelUp, els.modalGameOver].forEach(m => m.classList.remove("open"));
+      }
+
+      /* =========================================
+         Rendering
+         ========================================= */
+      function render() {
+        // Stats
+        els.statScore.textContent = state.score;
+        els.statBest.textContent = state.highScore;
+        els.statLevel.textContent = state.level;
+        els.statMoves.textContent = state.moves;
+
+        // Upcoming Tile
+        els.nextGemPreview.textContent = state.upcomingTile;
+        els.nextGemPreview.className = `next-preview ${getGemClass(state.upcomingTile)}`;
+
+        // Target & Progress
+        els.targetLabel.textContent = `Target Gem: ${state.target}`;
+        els.highestLabel.textContent = `Best Gem: ${state.highestTile}`;
+        const pct = Math.min(100, Math.round((Math.log2(Math.max(2, state.highestTile)) / Math.log2(state.target)) * 100));
+        els.progressFill.style.width = `${pct}%`;
+        els.progressTrack.setAttribute("aria-valuenow", String(pct));
+
+        // Difficulty active state
+        els.diffBtns.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.diff === state.difficulty);
+        });
+
+        // Buttons & badges
+        els.undoBadge.textContent = state.undosLeft;
+        els.shuffleBadge.textContent = state.shufflesLeft;
+        els.btnUndo.disabled = state.undosLeft <= 0 || state.history.length === 0 || state.isPaused;
+        els.btnShuffle.disabled = state.shufflesLeft <= 0 || state.isPaused || state.isGameOver;
+        els.btnPause.textContent = state.isPaused ? "▶ Resume" : "⏸ Pause";
+        els.pauseOverlay.classList.toggle("visible", state.isPaused);
+        els.btnMute.textContent = SoundFX.muted ? "🔇" : "🔊";
+
+        // 5x5 Grid
+        const frag = document.createDocumentFragment();
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            const val = state.grid[r][c];
+            const slot = document.createElement("div");
+            slot.className = "cell-slot";
+            slot.setAttribute("role", "gridcell");
+            if (state.kbActive && state.kbFocus.r === r && state.kbFocus.c === c) {
+              slot.classList.add("kb-focus");
+            }
+
+            if (val > 0) {
+              const tile = document.createElement("div");
+              tile.className = `tile ${getGemClass(val)} ${getTextSizeClass(val)}`.trim();
+              tile.textContent = val;
+              tile.setAttribute("aria-label", `Gem ${val} at row ${r + 1}, column ${c + 1}`);
+
+              if (state.selected && state.selected.r === r && state.selected.c === c) {
+                tile.classList.add("selected");
+              }
+
+              if (
+                state.hintPair &&
+                ((state.hintPair[0].r === r && state.hintPair[0].c === c) ||
+                  (state.hintPair[1].r === r && state.hintPair[1].c === c))
+              ) {
+                tile.classList.add("hint-glow");
+              }
+
+              if (state.lastAnim) {
+                if (state.lastAnim.merged && state.lastAnim.merged.r === r && state.lastAnim.merged.c === c) {
+                  tile.classList.add("anim-merge");
+                }
+                if (state.lastAnim.spawned && state.lastAnim.spawned.r === r && state.lastAnim.spawned.c === c) {
+                  tile.classList.add("anim-spawn");
+                }
+                if (state.lastAnim.invalid && state.lastAnim.invalid.r === r && state.lastAnim.invalid.c === c) {
+                  tile.classList.add("anim-invalid");
+                }
+              }
+
+              tile.addEventListener("click", () => {
+                state.kbActive = false;
+                state.kbFocus = { r, c };
+                handleTileInteraction(r, c);
+              });
+
+              slot.appendChild(tile);
+            }
+
+            frag.appendChild(slot);
+          }
+        }
+        els.gridBoard.innerHTML = "";
+        els.gridBoard.appendChild(frag);
+      }
+
+      /* =========================================
+         Event Listeners
+         ========================================= */
+      els.btnUndo.addEventListener("click", performUndo);
+      els.btnHint.addEventListener("click", showHint);
+      els.btnShuffle.addEventListener("click", performShuffle);
+      els.btnPause.addEventListener("click", togglePause);
+      els.btnResumeOverlay.addEventListener("click", togglePause);
+      els.btnRestart.addEventListener("click", restartCurrentLevel);
+      els.btnNewGame.addEventListener("click", () => startNewGame(state.difficulty, false));
+      els.btnMute.addEventListener("click", toggleMute);
+
+      els.btnHowTo.addEventListener("click", () => openModal(els.modalHowTo));
+      els.btnCloseHowTo.addEventListener("click", closeAllModals);
+      els.modalHowTo.addEventListener("click", e => {
+        if (e.target === els.modalHowTo) closeAllModals();
+      });
+
+      els.btnNextLevel.addEventListener("click", advanceToNextLevel);
+      els.btnGameOverRestart.addEventListener("click", restartCurrentLevel);
+      els.btnGameOverNew.addEventListener("click", () => startNewGame(state.difficulty, false));
+
+      els.diffBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const diff = btn.dataset.diff;
+          if (!DIFFICULTIES[diff] || diff === state.difficulty) return;
+          startNewGame(diff, false);
+          showToast(`${DIFFICULTIES[diff].label} mode started!`);
+        });
+      });
+
+      // Keyboard navigation & shortcuts
+      window.addEventListener("keydown", e => {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+          e.preventDefault();
+        }
+        if (e.key === "Escape") {
+          closeAllModals();
+          return;
+        }
+        if (els.modalHowTo.classList.contains("open") || els.modalLevelUp.classList.contains("open") || els.modalGameOver.classList.contains("open")) {
+          return;
+        }
+
+        const key = e.key.toLowerCase();
+        if (key === "p") { togglePause(); return; }
+        if (key === "u") { performUndo(); return; }
+        if (key === "h") { showHint(); return; }
+        if (key === "s") { performShuffle(); return; }
+
+        if (state.isPaused || state.isGameOver || state.levelWon) return;
+
+        if (e.key === "ArrowUp") {
+          state.kbActive = true;
+          state.kbFocus.r = (state.kbFocus.r - 1 + GRID_SIZE) % GRID_SIZE;
+          render();
+        } else if (e.key === "ArrowDown") {
+          state.kbActive = true;
+          state.kbFocus.r = (state.kbFocus.r + 1) % GRID_SIZE;
+          render();
+        } else if (e.key === "ArrowLeft") {
+          state.kbActive = true;
+          state.kbFocus.c = (state.kbFocus.c - 1 + GRID_SIZE) % GRID_SIZE;
+          render();
+        } else if (e.key === "ArrowRight") {
+          state.kbActive = true;
+          state.kbFocus.c = (state.kbFocus.c + 1) % GRID_SIZE;
+          render();
+        } else if (e.key === "Enter" || e.key === " ") {
+          state.kbActive = true;
+          handleTileInteraction(state.kbFocus.r, state.kbFocus.c);
+        }
+      });
+
+      /* =========================================
+         Boot
+         ========================================= */
+      loadMeta();
+      const restored = loadGameState();
+      if (!restored) {
+        startNewGame(state.difficulty, false);
+      } else {
+        render();
+        if (state.isGameOver) {
+          els.goScoreVal.textContent = state.score;
+          els.goBestVal.textContent = state.highScore;
+          els.goLevelVal.textContent = state.level;
+          openModal(els.modalGameOver);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GyanGem Word Search Adventure</title>
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --bg-card: #fffdf9;
+    --bg-muted: #f4e6d2;
+    --text: #3b2818;
+    --text-muted: #6e523a;
+    --primary: #8b5a2b;
+    --primary-dark: #633e1c;
+    --gold: #d4a017;
+    --gold-light: #f9e8b8;
+    --border: #dec6a4;
+    --cell-bg: #ffffff;
+    --cell-hover: #fff3d1;
+    --success: #2e7d32;
+    --danger: #c62828;
+    --shadow: 0 6px 20px rgba(59, 40, 24, 0.08);
+    --radius: 14px;
+    --found-0: #ffd54f;
+    --found-1: #81c784;
+    --found-2: #64b5f6;
+    --found-3: #f06292;
+    --found-4: #ffb74d;
+    --found-5: #ba68c8;
+    --found-6: #4dd0e1;
+    --found-7: #aed581;
+  }
+
+  [data-theme="dark"] {
+    --bg: #1c1510;
+    --bg-card: #281f18;
+    --bg-muted: #362920;
+    --text: #f7ead7;
+    --text-muted: #c8b096;
+    --primary: #d4a017;
+    --primary-dark: #b3840e;
+    --gold: #f0c040;
+    --gold-light: #4a3a18;
+    --border: #4d3b2c;
+    --cell-bg: #31261d;
+    --cell-hover: #473626;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Nastaliq Urdu", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 12px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #5c3a1e 0%, #8b5a2b 60%, #b8860b 100%);
+    color: #fffdf9;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-gem {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 30%, #ffe680, #d4a017 65%, #8b5a2b);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Controls */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-muted);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fffdf9;
+    border-color: var(--primary);
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--cell-bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  select:focus, input[type="text"]:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+
+  textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .custom-panel {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .custom-panel.active {
+    display: flex;
+  }
+
+  .standard-panel {
+    display: none;
+  }
+
+  .standard-panel.active {
+    display: block;
+  }
+
+  .file-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fffdf9;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #2c1b0c;
+  }
+  .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+
+  .btn-secondary {
+    background: var(--bg-muted);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--gold-light); }
+
+  .btn-danger {
+    background: #c62828;
+    color: #fff;
+  }
+
+  .alert {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert-error { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
+  .alert-success { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+  .alert-info { background: var(--gold-light); color: var(--text); border: 1px solid var(--gold); }
+
+  /* Stats Bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 2px;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Main Game Layout */
+  .game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .game-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .board-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .puzzle-heading {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .grid-container {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    background: var(--bg-muted);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    user-select: none;
+    touch-action: none;
+    position: relative;
+  }
+
+  .grid-container.paused .cell {
+    filter: blur(8px);
+    opacity: 0.25;
+  }
+
+  .pause-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(59, 40, 24, 0.68);
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fffdf9;
+    z-index: 10;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .pause-overlay.show {
+    display: flex;
+  }
+
+  .cell {
+    background: var(--cell-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.18s, box-shadow 0.18s;
+    color: var(--text);
+    line-height: 1;
+    overflow: hidden;
+  }
+
+  .cell:hover {
+    background: var(--cell-hover);
+  }
+
+  .cell.selecting {
+    background: var(--gold) !important;
+    color: #2c1b0c !important;
+    transform: scale(1.06);
+    box-shadow: 0 2px 8px rgba(212, 160, 23, 0.45);
+    z-index: 2;
+  }
+
+  .cell.found {
+    color: #1b140d !important;
+    font-weight: 800;
+    border-color: rgba(0, 0, 0, 0.12);
+    animation: popFound 0.35s ease;
+  }
+
+  .cell.hint-pulse {
+    background: #ffecb3 !important;
+    border: 2px solid #f57c00 !important;
+    color: #2c1b0c !important;
+    animation: hintPulse 0.8s ease infinite alternate;
+  }
+
+  .cell.solution-cell {
+    outline: 2px dashed #c62828;
+    outline-offset: -2px;
+  }
+
+  @keyframes popFound {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes hintPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  .rtl-text {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  }
+
+  /* Word List */
+  .wordlist-panel h2 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .word-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    list-style: none;
+  }
+
+  .word-item {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.96rem;
+    transition: all 0.2s;
+    word-break: break-word;
+  }
+
+  .word-item.found {
+    text-decoration: line-through;
+    opacity: 0.72;
+    color: #1b140d;
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+
+  .instructions {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .instructions h3 {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .instructions ul {
+    padding-left: 18px;
+  }
+
+  /* Victory Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 18, 10, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal h2 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .trophy {
+    font-size: 3.4rem;
+    margin-bottom: 8px;
+  }
+
+  .modal-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 110;
+  }
+
+  /* Print Area (A4) */
+  #printArea {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+    }
+
+    .app, .modal-backdrop, #confettiCanvas {
+      display: none !important;
+    }
+
+    #printArea {
+      display: block !important;
+      width: 100%;
+      color: #000 !important;
+      background: #fff !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Nastaliq Urdu", Arial, sans-serif;
+    }
+
+    .print-header {
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .print-brand {
+      font-size: 13pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .print-title {
+      font-size: 17pt;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .print-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 10.5pt;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #666;
+    }
+
+    .print-grid {
+      display: grid;
+      margin: 0 auto 18px auto;
+      border: 2px solid #000;
+      width: 162mm;
+      height: 162mm;
+      max-width: 100%;
+    }
+
+    .print-cell {
+      border: 0.6pt solid #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #000;
+      line-height: 1;
+    }
+
+    .print-cell.answer-hl {
+      background: #d9d9d9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-weight: 900;
+      border: 1.2pt solid #000;
+    }
+
+    .print-words-title {
+      font-size: 12pt;
+      font-weight: 800;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+    }
+
+    .print-words {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 14px;
+      font-size: 11pt;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .print-footer {
+      margin-top: 22px;
+      font-size: 9pt;
+      text-align: center;
+      color: #444;
+      border-top: 1px solid #ccc;
+      padding-top: 6px;
+    }
+  }
+</style>
+<meta name="description" content="Find themed words across languages or create and print custom word puzzles.">
+<link rel="canonical" href="https://www.gyangem.com/word-search-adventure.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-gem" aria-hidden="true">💎</div>
+      <div>
+        <h1>GyanGem Word Search Adventure</h1>
+        <p>Multilingual Educational Puzzle &amp; Worksheet Studio</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound">🔊 Sound On</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light or dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabStandard" type="button" role="tab" aria-selected="true">📚 Built-in Categories</button>
+      <button class="tab-btn" id="tabCustom" type="button" role="tab" aria-selected="false">✏️ Custom Puzzle Generator</button>
+    </div>
+
+    <div class="standard-panel active" id="standardPanel">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="langSelect">Language</label>
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="ur">Urdu (اردو)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="fruits">Fruits</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="animals">Animals</option>
+            <option value="birds">Birds</option>
+            <option value="science">Science</option>
+            <option value="math">Mathematics</option>
+            <option value="cs">Computer Science</option>
+            <option value="geo">Indian Geography</option>
+            <option value="telangana">Telangana</option>
+            <option value="gk">General Knowledge</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="difficultySelect">Difficulty (Grid Size)</label>
+          <select id="difficultySelect">
+            <option value="6">Beginner (6 × 6)</option>
+            <option value="8" selected>Easy (8 × 8)</option>
+            <option value="10">Medium (10 × 10)</option>
+            <option value="12">Hard (12 × 12)</option>
+            <option value="15">Expert (15 × 15)</option>
+          </select>
+        </div>
+        <div class="field">
+          <button class="btn btn-primary" id="generateStandardBtn" type="button">✨ Generate Puzzle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-panel" id="customPanel">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="customTitle">Worksheet Title</label>
+          <input type="text" id="customTitle" placeholder="e.g., Chapter 4 Vocabulary">
+        </div>
+        <div class="field">
+          <label for="customLang">Language</label>
+          <select id="customLang">
+            <option value="en">English</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="ur">Urdu (اردو)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="customSize">Grid Size</label>
+          <select id="customSize">
+            <option value="6">6 × 6</option>
+            <option value="8">8 × 8</option>
+            <option value="10" selected>10 × 10</option>
+            <option value="12">12 × 12</option>
+            <option value="15">15 × 15</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="customWordsInput">Enter Words (comma or new line separated)</label>
+        <textarea id="customWordsInput" placeholder="APPLE, MANGO, BANANA&#10;OR paste Hindi, Telugu, or Urdu words"></textarea>
+      </div>
+      <div class="file-row">
+        <input type="file" id="txtUpload" accept=".txt,text/plain" style="display:none">
+        <button class="btn btn-secondary" id="importTxtBtn" type="button">📂 Import TXT File</button>
+        <button class="btn btn-primary" id="generateCustomBtn" type="button">🧩 Generate Custom Puzzle</button>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert" role="alert" style="margin-top:12px;"></div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat-box">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="statScore">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Timer</div>
+      <div class="stat-value" id="statTimer">00:00</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Found</div>
+      <div class="stat-value" id="statFound">0 / 0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Remaining</div>
+      <div class="stat-value" id="statRemaining">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Best Time</div>
+      <div class="stat-value" id="statBest">--:--</div>
+    </div>
+  </section>
+
+  <section class="card toolbar">
+    <div class="toolbar-group">
+      <button class="btn btn-gold" id="hintBtn" type="button">💡 Hint</button>
+      <button class="btn btn-secondary" id="solutionBtn" type="button">👁️ Show Solution</button>
+      <button class="btn btn-secondary" id="pauseBtn" type="button">⏸️ Pause</button>
+      <button class="btn btn-secondary" id="restartBtn" type="button">🔄 Restart</button>
+      <button class="btn btn-primary" id="newPuzzleBtn" type="button">🎲 New Puzzle</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" id="printPuzzleBtn" type="button">🖨️ Print Puzzle</button>
+      <button class="btn btn-secondary" id="printAnswerBtn" type="button">✅ Print Answer Sheet</button>
+    </div>
+  </section>
+
+  <main class="game-layout">
+    <section class="card board-wrapper">
+      <div class="puzzle-heading" id="puzzleTitleDisplay">GyanGem Word Search</div>
+      <div style="position:relative; width:100%; display:flex; justify-content:center;">
+        <div class="grid-container" id="gridContainer" aria-label="Word search grid"></div>
+        <div class="pause-overlay" id="pauseOverlay">
+          <div>⏸️ Game Paused</div>
+          <button class="btn btn-gold" id="resumeOverlayBtn" type="button">▶️ Resume Game</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card wordlist-panel">
+      <h2>
+        <span>Find These Words</span>
+        <span id="wordCountBadge" style="font-size:0.85rem; color:var(--text-muted);"></span>
+      </h2>
+      <ul class="word-list" id="wordList"></ul>
+
+      <div class="instructions">
+        <h3>How to Play</h3>
+        <ul>
+          <li>Drag with your mouse or swipe with your finger across letters in a straight line (horizontal, vertical, or diagonal).</li>
+          <li>In Medium, Hard, and Expert levels, words may also appear reversed.</li>
+          <li>Use <strong>Hint</strong> to pulse the first letter of an unfound word.</li>
+          <li>Switch to <strong>Custom Puzzle Generator</strong> to build &amp; print A4 worksheets for students.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Victory Modal -->
+<div class="modal-backdrop" id="victoryModal" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+  <div class="modal">
+    <div class="trophy">🏆</div>
+    <h2 id="victoryTitle">Congratulations!</h2>
+    <p>You found every word in the puzzle!</p>
+    <div class="modal-stats">
+      <div class="stat-box">
+        <div class="stat-label">Time</div>
+        <div class="stat-value" id="winTime">00:00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="winScore">0</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="winPrintBtn" type="button">🖨️ Print</button>
+      <button class="btn btn-primary" id="winNewBtn" type="button">🎲 New Puzzle</button>
+      <button class="btn btn-gold" id="winCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- A4 Print Container -->
+<div id="printArea"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "gyangem_word_search_v1";
+  const COLORS = [
+    "#ffd54f", "#81c784", "#64b5f6", "#f06292",
+    "#ffb74d", "#ba68c8", "#4dd0e1", "#aed581"
+  ];
+
+  // Built-in Multilingual Vocabulary
+  const WORD_BANK = {
+    en: {
+      fruits: ["APPLE","MANGO","BANANA","ORANGE","GRAPE","PAPAYA","GUAVA","CHERRY","LEMON","MELON","PEACH","PLUM","KIWI","BERRY","FIG","PEAR","LYCHEE","COCONUT"],
+      vegetables: ["POTATO","TOMATO","ONION","CARROT","PEAS","CABBAGE","SPINACH","RADISH","BEET","GINGER","GARLIC","CORN","BEANS","CHILI","PUMPKIN","BRINJAL","OKRA","CELERY"],
+      animals: ["TIGER","LION","ELEPHANT","ZEBRA","GIRAFFE","MONKEY","RABBIT","DEER","BEAR","WOLF","FOX","HORSE","CAMEL","PANDA","KOALA","DONKEY","GOAT","SHEEP"],
+      birds: ["PEACOCK","PARROT","EAGLE","PIGEON","SPARROW","CROW","OWL","SWAN","DUCK","CRANE","ROBIN","HAWK","STORK","KIWI","FLAMINGO","MYNA","KOEL","FALCON"],
+      science: ["ATOM","CELL","ENERGY","FORCE","GRAVITY","LIGHT","SOUND","HEAT","MASS","MATTER","OXYGEN","CARBON","MAGNET","PLANT","WATER","SOLID","LIQUID","ORBIT"],
+      math: ["ANGLE","CIRCLE","SQUARE","RATIO","FACTOR","PRIME","SUM","MEAN","GRAPH","RADIUS","AREA","VOLUME","CHORD","AXIS","ZERO","DIGIT","LOGIC","VECTOR"],
+      cs: ["CODE","ARRAY","STACK","QUEUE","LOOP","BYTE","DATA","NODE","INPUT","HTML","CLOUD","CACHE","BUG","PIXEL","LOGIC","FILE","PORT","CYBER"],
+      geo: ["GANGA","HIMALAYA","DECCAN","KERALA","ASSAM","GOA","PUNJAB","BIHAR","ODISHA","THAR","DELHI","MUMBAI","CHENNAI","NARMADA","KAVERI","INDUS","SIKKIM","GUJARAT"],
+      telangana: ["WARANGAL","KHAMMAM","MEDAK","NIZAMABAD","ADILABAD","NIRMAL","KARIMNAGAR","GODAVARI","KRISHNA","BHONDIR","CHARMINAR","GOLCONDA","NALGONDA","SANGAREDDY","KAMAREDDY","RAMAPPA","KAKATIYA","HYDERABAD"],
+      gk: ["PLANET","OCEAN","DESERT","ISLAND","FOREST","RIVER","TEMPLE","BRIDGE","SCHOOL","LIBRARY","MUSEUM","FLAG","ANTHEM","SYMBOL","CITIZEN","UNITY","PEACE","SOLAR"]
+    },
+    hi: {
+      fruits: ["आम","सेब","केला","संतरा","अंगूर","पपीता","अमरूद","अनार","लीची","जामुन","तरबूज","खरबूजा","चीकू","बेर","नींबू","अंजीर","नाशपाती","नारियल"],
+      vegetables: ["आलू","टमाटर","प्याज","गाजर","मटर","गोभी","पालक","मूली","शलगम","अदरक","लहसुन","मक्का","सेम","मिर्च","कद्दू","बैंगन","भिंडी","लौकी"],
+      animals: ["बाघ","शेर","हाथी","जेब्रा","जिराफ","बंदर","खरगोश","हिरण","भालू","भेड़िया","लोमड़ी","घोड़ा","ऊंट","पांडा","गधा","बकरी","भेड़","गाय"],
+      birds: ["मोर","तोता","गरुड़","कबूतर","गौरैया","कौवा","उल्लू","हंस","बतख","सारस","बाज","कोयल","मैना","बगुला","तीतर","बटेर","चकोर","पपीहा"],
+      science: ["परमाणु","कोशिका","ऊर्जा","बल","प्रकाश","ध्वनि","ऊष्मा","पदार्थ","अम्ल","क्षार","चुंबक","पौधा","जल","वायु","ठोस","द्रव","गैस","तारा"],
+      math: ["कोण","वृत्त","वर्ग","आयत","अंक","शून्य","योग","गुणन","भाग","व्यास","त्रिज्या","भुजा","ग्राफ","संख्या","भिन्न","औसत","क्रम","नियम"],
+      cs: ["डेटा","कोड","फाइल","मेमोरी","इनपुट","आउटपुट","स्क्रीन","कीबोर्ड","माउस","सर्वर","बिट","बाइट","नेटवर्क","फोल्डर","लिंक","ऐप","चिप","बग"],
+      geo: ["गंगा","यमुना","गोदावरी","कृष्णा","नर्मदा","कावेरी","हिमालय","विंध्य","थार","केरल","असम","गोवा","पंजाब","बिहार","गुजरात","दिल्ली","मुंबई","चेन्नई"],
+      telangana: ["वारंगल","खम्मम","मेडक","निजामाबाद","निर्मल","आदिलाबाद","करीमनगर","नलगोंडा","गोदावरी","कृष्णा","चारमीनार","गोलकुंडा","रामप्पा","काकतीय","हैदराबाद","भद्राचलम","बासर","सूर्यापेट"],
+      gk: ["ग्रह","सागर","जंगल","नदी","पर्वत","मरुस्थल","द्वीप","विद्यालय","पुस्तकालय","तिरंगा","संविधान","संसद","एकता","शांति","विज्ञान","इतिहास","भूगोल","भारत"]
+    },
+    te: {
+      fruits: ["మామిడి","ఆపిల్","అరటి","నారింజ","ద్రాక్ష","బొప్పాయి","జామ","దానిమ్మ","పుచ్చ","ఖర్జూర","నిమ్మ","నేరేడు","సపోట","సీతాఫల","కొబ్బరి","అనాస","పనస","రేగు"],
+      vegetables: ["ఆలుగడ్డ","టమాటా","ఉల్లి","క్యారెట్","బఠాణి","గోబీ","పాలకూర","ముల్లంగి","అల్లం","వెల్లుల్లి","మొక్కజొన్న","చిక్కుడు","మిర్చి","గుమ్మడి","వంకాయ","బెండ","సొరకాయ","బీర"],
+      animals: ["పులి","సింహం","ఏనుగు","జీబ్రా","జిరాఫీ","కోతి","కుందేలు","జింక","ఎలుగుబంటి","తోడేలు","నక్క","గుర్రం","ఒంటె","గాడిద","మేక","గొర్రె","ఆవు","గేదె"],
+      birds: ["నెమలి","చిలుక","గద్ద","పావురం","పిచ్చుక","కాకి","గుడ్లగూబ","హంస","బాతు","కొంగ","కోకిల","గోరింక","డేగ","పిట్ట","మైణా","పక్షి","కుక్కుట","బకి"],
+      science: ["పరమాణువు","కణం","శక్తి","బలం","కాంతి","ధ్వని","ఉష్ణం","పదార్థం","ఆమ్లం","క్షారం","అయస్కాంతం","మొక్క","నీరు","గాలి","ఘనం","ద్రవం","వాయువు","గ్రహం"],
+      math: ["కోణం","వృత్తం","చతురస్రం","అంకె","సున్నా","సంకలనం","వ్యవకలనం","గుణకారం","భాగహారం","వ్యాసం","వ్యాసార్థం","భుజం","సంఖ్య","భిన్నం","సగటు","గణితం","రేఖ","బిందువు"],
+      cs: ["డేటా","కోడ్","ఫైల్","మెమొరీ","ఇన్పుట్","కీబోర్డు","మౌస్","సర్వర్","బిట్","బైట్","నెట్వర్క్","ఫోల్డర్","లింక్","యాప్","చిప్","బగ్","స్క్రీన్","ప్రోగ్రాం"],
+      geo: ["గంగ","యమున","గోదావరి","కృష్ణ","నర్మద","కావేరి","హిమాలయ","కేరళ","అసోం","గోవా","పంజాబ్","బీహార్","గుజరాత్","ఢిల్లీ","ముంబై","చెన్నై","దక్కన్","భారత్"],
+      telangana: ["వరంగల్","ఖమ్మం","మెదక్","నిజామాబాద్","నిర్మల్","ఆదిలాబాద్","కరీంనగర్","నల్గొండ","గోదావరి","కృష్ణ","చార్మినార్","గోల్కొండ","రామప్ప","కాకతీయ","హైదరాబాద్","భద్రాచలం","బాసర","సూర్యాపేట"],
+      gk: ["గ్రహం","సముద్రం","అడవి","నది","పర్వతం","ఎడారి","ద్వీపం","పాఠశాల","గ్రంథాలయం","జెండా","రాజ్యాంగం","పార్లమెంట్","ఐక్యత","శాంతి","విజ్ఞానం","చరిత్ర","భూగోళం","దేశం"]
+    },
+    ur: {
+      fruits: ["آم","سیب","کیلا","سنترہ","انگور","پپیتا","امرود","انار","لیچی","جامن","تربوز","خربوزہ","چیکو","بیر","لیموں","انجیر","ناشپاتی","ناریل"],
+      vegetables: ["آلو","ٹماٹر","پیاز","گاجر","مٹر","گوبھی","پالک","مولی","شلجم","ادرک","لہسن","مکئی","سیم","مرچ","کدو","بینگن","بھنڈی","لوکی"],
+      animals: ["شیر","چیتا","ہاتھی","زیبرا","زرافہ","بندر","خرگوش","ہرن","ریچھ","بھیڑیا","لومڑی","گھوڑا","اونٹ","پانڈا","گدھا","بکری","بھیڑ","گائے"],
+      birds: ["مور","طوطا","عقاب","کبوتر","چڑیا","کوا","الو","ہنس","بطخ","سارس","باز","کوئل","مینا","بگلا","تیتر","بٹیر","فاختہ","بلبل"],
+      science: ["ایٹم","خلیہ","توانائی","قوت","روشنی","آواز","حرارت","مادہ","تیزاب","مقناطیس","پودا","پانی","ہوا","ٹھوس","مائع","گیس","ستارہ","سیارہ"],
+      math: ["زاویہ","دائرہ","مربع","مستطیل","ہندسہ","صفر","جمع","ضرب","تقسیم","قطر","ضلع","گراف","عدد","کسر","اوسط","ترتیب","قانون","حساب"],
+      cs: ["ڈیٹا","کوڈ","فائل","میموری","انپٹ","آؤٹپٹ","اسکرین","کیبورڈ","ماؤس","سرور","بٹ","بائٹ","نیٹورک","فولڈر","لنک","ایپ","چپ","بگ"],
+      geo: ["گنگا","جمنا","گوداوری","کرشنا","نرمدا","کاویری","ہمالیہ","کیرالہ","آسام","گوا","پنجاب","بہار","گجرات","دہلی","ممبئی","چنائی","دکن","بھارت"],
+      telangana: ["ورنگل","کھمم","میدک","نظام آباد","نرمل","عادل آباد","کریم نگر","نلگنڈہ","گوداوری","کرشنا","چارمینار","گولکنڈہ","رامپا","کاکاتیہ","حیدرآباد","بھدراچلم","باسر","سوریاپیٹ"],
+      gk: ["سیارہ","سمندر","جنگل","دریا","پہاڑ","صحرا","جزیرہ","اسکول","کتب خانہ","پرچم","آئین","پارلیمنٹ","اتحاد","امن","سائنس","تاریخ","جغرافیہ","وطن"]
+    }
+  };
+
+  const FILLER_CHARS = {
+    en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+    hi: ["क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","स","ह","का","की","ता","ना","पा","मा","रा","ला","सा"],
+    te: ["క","ఖ","గ","ఘ","చ","ఛ","జ","ట","ఠ","డ","త","థ","ద","ధ","న","ప","ఫ","బ","భ","మ","య","ర","ల","వ","శ","స","హ","కా","కి","తా","నా","పా","మా","రా","లా","సా"],
+    ur: ["ا","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ر","ز","س","ش","ص","ض","ط","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ی"]
+  };
+
+  // Grapheme segmentation for Hindi, Telugu, Urdu, English
+  function splitGraphemes(text) {
+    const clean = text.trim();
+    if (!clean) return [];
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      const seg = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+      return Array.from(seg.segment(clean), s => s.segment).filter(ch => !/\s/.test(ch));
+    }
+    return Array.from(clean.matchAll(/\P{M}\p{M}*/gu), m => m[0]).filter(ch => !/\s/.test(ch));
+  }
+
+  function normalizeWord(raw, lang) {
+    const trimmed = raw.trim();
+    return lang === "en" ? trimmed.toUpperCase() : trimmed;
+  }
+
+  // Audio Engine (Web Audio API)
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function playTone(freq, duration = 0.12, type = "sine", vol = 0.08) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  function playFoundSound() {
+    playTone(523.25, 0.12, "triangle", 0.1);
+    setTimeout(() => playTone(659.25, 0.14, "triangle", 0.1), 80);
+    setTimeout(() => playTone(783.99, 0.18, "triangle", 0.1), 160);
+  }
+
+  function playVictorySound() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      setTimeout(() => playTone(f, 0.25, "sine", 0.11), i * 110);
+    });
+  }
+
+  function playWrongSound() {
+    playTone(220, 0.14, "sawtooth", 0.04);
+  }
+
+  // Game State
+  let state = {
+    mode: "standard",
+    lang: "en",
+    category: "fruits",
+    size: 8,
+    title: "Fruits",
+    grid: [],
+    placedWords: [], // { word, graphemes, cells: [{r,c}], color, found }
+    score: 0,
+    elapsed: 0,
+    paused: false,
+    showSolution: false,
+    bestTimes: {},
+    hintsUsed: 0
+  };
+
+  let timerInterval = null;
+  let isDragging = false;
+  let dragStart = null;
+  let dragCells = [];
+  let hintTimer = null;
+
+  // DOM References
+  const $ = id => document.getElementById(id);
+  const gridEl = $("gridContainer");
+  const wordListEl = $("wordList");
+  const alertBox = $("alertBox");
+
+  function showAlert(msg, type = "info") {
+    alertBox.textContent = msg;
+    alertBox.className = `alert show alert-${type}`;
+  }
+
+  function clearAlert() {
+    alertBox.className = "alert";
+    alertBox.textContent = "";
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function bestKey() {
+    return `${state.mode}_${state.lang}_${state.category}_${state.size}`;
+  }
+
+  function saveState() {
+    try {
+      const payload = {
+        theme: document.documentElement.getAttribute("data-theme"),
+        soundEnabled,
+        bestTimes: state.bestTimes,
+        current: state.grid.length ? state : null
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Directions based on difficulty
+  function getDirections(size) {
+    const base = [
+      { dr: 0, dc: 1 },   // horizontal
+      { dr: 1, dc: 0 },   // vertical
+      { dr: 1, dc: 1 },   // diagonal down-right
+      { dr: 1, dc: -1 }   // diagonal down-left
+    ];
+    if (size >= 10) {
+      base.push(
+        { dr: 0, dc: -1 },  // reversed horizontal
+        { dr: -1, dc: 0 },  // reversed vertical
+        { dr: -1, dc: -1 }, // reversed diagonal
+        { dr: -1, dc: 1 }   // reversed diagonal
+      );
+    }
+    return base;
+  }
+
+  function tryGeneratePuzzle(words, size, lang) {
+    const directions = getDirections(size);
+    const prepared = words.map(w => ({
+      word: w,
+      graphemes: splitGraphemes(w)
+    })).filter(x => x.graphemes.length > 0);
+
+    // Check if any word exceeds grid size
+    const tooLong = prepared.filter(x => x.graphemes.length > size);
+    if (tooLong.length > 0) {
+      return {
+        ok: false,
+        reason: `These words are too long for a ${size} × ${size} grid: ${tooLong.map(x => x.word).join(", ")}. Please choose a larger grid size.`
+      };
+    }
+
+    // Sort longest first for higher placement success
+    prepared.sort((a, b) => b.graphemes.length - a.graphemes.length);
+
+    const maxRestarts = 40;
+    for (let restart = 0; restart < maxRestarts; restart++) {
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      const placed = [];
+      let allPlaced = true;
+
+      for (const item of prepared) {
+        const g = item.graphemes;
+        const candidates = [];
+
+        for (const dir of directions) {
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              const endR = r + dir.dr * (g.length - 1);
+              const endC = c + dir.dc * (g.length - 1);
+              if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+
+              let fits = true;
+              let overlap = 0;
+              for (let i = 0; i < g.length; i++) {
+                const nr = r + dir.dr * i;
+                const nc = c + dir.dc * i;
+                if (grid[nr][nc] !== null && grid[nr][nc] !== g[i]) {
+                  fits = false;
+                  break;
+                }
+                if (grid[nr][nc] === g[i]) overlap++;
+              }
+              if (fits) {
+                candidates.push({ r, c, dir, overlap });
+              }
+            }
+          }
+        }
+
+        if (candidates.length === 0) {
+          allPlaced = false;
+          break;
+        }
+
+        // Prefer slight randomness with overlap bias
+        const shuffled = shuffle(candidates);
+        shuffled.sort((a, b) => b.overlap - a.overlap);
+        const pickPool = shuffled.slice(0, Math.min(8, shuffled.length));
+        const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+        const cells = [];
+
+        for (let i = 0; i < g.length; i++) {
+          const nr = chosen.r + chosen.dir.dr * i;
+          const nc = chosen.c + chosen.dir.dc * i;
+          grid[nr][nc] = g[i];
+          cells.push({ r: nr, c: nc });
+        }
+
+        placed.push({
+          word: item.word,
+          graphemes: g,
+          cells,
+          color: COLORS[placed.length % COLORS.length],
+          found: false
+        });
+      }
+
+      if (allPlaced) {
+        const filler = FILLER_CHARS[lang] || FILLER_CHARS.en;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === null) {
+              grid[r][c] = filler[Math.floor(Math.random() * filler.length)];
+            }
+          }
+        }
+        return { ok: true, grid, placed };
+      }
+    }
+
+    return {
+      ok: false,
+      reason: `Could not fit all ${words.length} words into a ${size} × ${size} grid. Please increase the grid size or reduce the number of words.`
+    };
+  }
+
+  function startStandardPuzzle() {
+    clearAlert();
+    const lang = $("langSelect").value;
+    const cat = $("categorySelect").value;
+    const size = parseInt($("difficultySelect").value, 10);
+    const targetCountMap = { 6: 5, 8: 7, 10: 10, 12: 12, 15: 15 };
+    const targetCount = targetCountMap[size] || 8;
+
+    const pool = WORD_BANK[lang][cat]
+      .map(w => normalizeWord(w, lang))
+      .filter(w => splitGraphemes(w).length <= size);
+
+    const uniquePool = [...new Set(pool)];
+    const chosen = shuffle(uniquePool).slice(0, Math.min(targetCount, uniquePool.length));
+
+    const result = tryGeneratePuzzle(chosen, size, lang);
+    if (!result.ok) {
+      showAlert(result.reason, "error");
+      return;
+    }
+
+    const catLabel = $("categorySelect").options[$("categorySelect").selectedIndex].text;
+    initGame({
+      mode: "standard",
+      lang,
+      category: cat,
+      size,
+      title: `${catLabel} (${size} × ${size})`,
+      grid: result.grid,
+      placedWords: result.placed
+    });
+    showAlert(`New ${catLabel} puzzle generated with ${result.placed.length} words!`, "success");
+  }
+
+  function startCustomPuzzle() {
+    clearAlert();
+    const lang = $("customLang").value;
+    const size = parseInt($("customSize").value, 10);
+    const title = $("customTitle").value.trim() || "Custom Word Search";
+    const rawText = $("customWordsInput").value;
+
+    const rawWords = rawText
+      .split(/[\n,]+/)
+      .map(w => normalizeWord(w, lang))
+      .filter(w => w.length > 0);
+
+    const uniqueWords = [...new Set(rawWords)];
+
+    if (uniqueWords.length === 0) {
+      showAlert("Please enter at least one valid word to generate a puzzle.", "error");
+      return;
+    }
+
+    const result = tryGeneratePuzzle(uniqueWords, size, lang);
+    if (!result.ok) {
+      showAlert(result.reason, "error");
+      return;
+    }
+
+    initGame({
+      mode: "custom",
+      lang,
+      category: "custom",
+      size,
+      title,
+      grid: result.grid,
+      placedWords: result.placed
+    });
+    showAlert(`Custom puzzle "${title}" generated with all ${result.placed.length} words!`, "success");
+  }
+
+  function initGame(config) {
+    stopTimer();
+    state.mode = config.mode;
+    state.lang = config.lang;
+    state.category = config.category;
+    state.size = config.size;
+    state.title = config.title;
+    state.grid = config.grid;
+    state.placedWords = config.placedWords;
+    state.score = 0;
+    state.elapsed = 0;
+    state.paused = false;
+    state.showSolution = false;
+    state.hintsUsed = 0;
+
+    $("pauseBtn").textContent = "⏸️ Pause";
+    $("pauseOverlay").classList.remove("show");
+    $("solutionBtn").textContent = "👁️ Show Solution";
+    $("puzzleTitleDisplay").textContent = state.title;
+    $("victoryModal").classList.remove("show");
+
+    renderBoard();
+    renderWordList();
+    updateStats();
+    startTimer();
+    saveState();
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerInterval = setInterval(() => {
+      if (!state.paused && !isPuzzleComplete()) {
+        state.elapsed++;
+        $("statTimer").textContent = formatTime(state.elapsed);
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function isPuzzleComplete() {
+    return state.placedWords.length > 0 && state.placedWords.every(w => w.found);
+  }
+
+  function renderBoard() {
+    const size = state.size;
+    gridEl.innerHTML = "";
+    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+    gridEl.classList.toggle("paused", state.paused);
+    gridEl.classList.toggle("rtl-text", state.lang === "ur");
+
+    // Precompute found colors and solution cells
+    const foundColorMap = new Map();
+    const solutionSet = new Set();
+
+    state.placedWords.forEach(item => {
+      item.cells.forEach(({ r, c }) => {
+        const key = `${r},${c}`;
+        if (item.found) foundColorMap.set(key, item.color);
+        if (state.showSolution) solutionSet.add(key);
+      });
+    });
+
+    const fontScale = size <= 6 ? "clamp(1rem, 4.4vw, 1.85rem)"
+      : size <= 8 ? "clamp(0.9rem, 3.5vw, 1.5rem)"
+      : size <= 10 ? "clamp(0.8rem, 2.7vw, 1.25rem)"
+      : size <= 12 ? "clamp(0.7rem, 2.2vw, 1.05rem)"
+      : "clamp(0.58rem, 1.7vw, 0.9rem)";
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.dataset.r = r;
+        cell.dataset.c = c;
+        cell.textContent = state.grid[r][c];
+        cell.style.fontSize = fontScale;
+
+        const key = `${r},${c}`;
+        if (foundColorMap.has(key)) {
+          cell.classList.add("found");
+          cell.style.backgroundColor = foundColorMap.get(key);
+        }
+        if (solutionSet.has(key)) {
+          cell.classList.add("solution-cell");
+        }
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function renderWordList() {
+    wordListEl.innerHTML = "";
+    wordListEl.classList.toggle("rtl-text", state.lang === "ur");
+    state.placedWords.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "word-item" + (item.found ? " found" : "");
+      li.textContent = item.word;
+      if (item.found) {
+        li.style.backgroundColor = item.color;
+      }
+      wordListEl.appendChild(li);
+    });
+    $("wordCountBadge").textContent = `${state.placedWords.length} words`;
+  }
+
+  function updateStats() {
+    const total = state.placedWords.length;
+    const found = state.placedWords.filter(w => w.found).length;
+    $("statScore").textContent = state.score;
+    $("statTimer").textContent = formatTime(state.elapsed);
+    $("statFound").textContent = `${found} / ${total}`;
+    $("statRemaining").textContent = total - found;
+
+    const best = state.bestTimes[bestKey()];
+    $("statBest").textContent = best !== undefined ? formatTime(best) : "--:--";
+  }
+
+  // Pointer / Touch Drag Selection
+  function getCellFromPoint(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el || !el.classList.contains("cell")) return null;
+    return { r: parseInt(el.dataset.r, 10), c: parseInt(el.dataset.c, 10) };
+  }
+
+  function computeLine(start, end) {
+    const dr = end.r - start.r;
+    const dc = end.c - start.c;
+    const absR = Math.abs(dr);
+    const absC = Math.abs(dc);
+
+    if (absR === 0 && absC === 0) return [start];
+    // Horizontal, Vertical, or exact 45-degree Diagonal
+    if (absR === 0 || absC === 0 || absR === absC) {
+      const steps = Math.max(absR, absC);
+      const stepR = dr / steps;
+      const stepC = dc / steps;
+      const line = [];
+      for (let i = 0; i <= steps; i++) {
+        line.push({ r: start.r + stepR * i, c: start.c + stepC * i });
+      }
+      return line;
+    }
+    return [start];
+  }
+
+  function updateSelectionHighlight(cells) {
+    gridEl.querySelectorAll(".cell.selecting").forEach(el => el.classList.remove("selecting"));
+    cells.forEach(({ r, c }) => {
+      const el = gridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+      if (el) el.classList.add("selecting");
+    });
+  }
+
+  function checkSelectedCells(cells) {
+    if (cells.length < 1) return;
+    const picked = cells.map(({ r, c }) => state.grid[r][c]).join("");
+    const reversed = cells.slice().reverse().map(({ r, c }) => state.grid[r][c]).join("");
+
+    const match = state.placedWords.find(item => {
+      if (item.found) return false;
+      const target = item.graphemes.join("");
+      return picked === target || reversed === target;
+    });
+
+    if (match) {
+      match.found = true;
+      state.score += Math.max(10, match.graphemes.length * 10);
+      playFoundSound();
+      renderBoard();
+      renderWordList();
+      updateStats();
+      saveState();
+
+      if (isPuzzleComplete()) {
+        handleVictory();
+      }
+    } else if (cells.length > 1) {
+      playWrongSound();
+    }
+  }
+
+  gridEl.addEventListener("pointerdown", e => {
+    if (state.paused || isPuzzleComplete()) return;
+    const cell = getCellFromPoint(e.clientX, e.clientY);
+    if (!cell) return;
+    e.preventDefault();
+    isDragging = true;
+    dragStart = cell;
+    dragCells = [cell];
+    updateSelectionHighlight(dragCells);
+    gridEl.setPointerCapture?.(e.pointerId);
+  });
+
+  gridEl.addEventListener("pointermove", e => {
+    if (!isDragging || state.paused) return;
+    const cell = getCellFromPoint(e.clientX, e.clientY);
+    if (!cell) return;
+    e.preventDefault();
+    dragCells = computeLine(dragStart, cell);
+    updateSelectionHighlight(dragCells);
+  });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    checkSelectedCells(dragCells);
+    updateSelectionHighlight([]);
+    dragStart = null;
+    dragCells = [];
+  }
+
+  gridEl.addEventListener("pointerup", endDrag);
+  gridEl.addEventListener("pointercancel", () => { updateSelectionHighlight([]); dragStart = null; dragCells = []; });
+  window.addEventListener("pointerup", endDrag);
+
+  function handleVictory() {
+    stopTimer();
+    const key = bestKey();
+    if (state.bestTimes[key] === undefined || state.elapsed < state.bestTimes[key]) {
+      state.bestTimes[key] = state.elapsed;
+    }
+    updateStats();
+    saveState();
+    playVictorySound();
+    launchConfetti();
+
+    $("winTime").textContent = formatTime(state.elapsed);
+    $("winScore").textContent = state.score;
+    $("victoryModal").classList.add("show");
+  }
+
+  // Confetti animation
+  function launchConfetti() {
+    const canvas = $("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({ length: 110 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height * 0.5,
+      w: 8 + Math.random() * 6,
+      h: 5 + Math.random() * 6,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 4,
+      rot: Math.random() * 360
+    }));
+
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 5;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 160) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Buttons & Actions
+  $("tabStandard").addEventListener("click", () => {
+    $("tabStandard").classList.add("active");
+    $("tabCustom").classList.remove("active");
+    $("standardPanel").classList.add("active");
+    $("customPanel").classList.remove("active");
+    clearAlert();
+  });
+
+  $("tabCustom").addEventListener("click", () => {
+    $("tabCustom").classList.add("active");
+    $("tabStandard").classList.remove("active");
+    $("customPanel").classList.add("active");
+    $("standardPanel").classList.remove("active");
+    clearAlert();
+  });
+
+  $("generateStandardBtn").addEventListener("click", startStandardPuzzle);
+  $("generateCustomBtn").addEventListener("click", startCustomPuzzle);
+
+  $("newPuzzleBtn").addEventListener("click", () => {
+    if ($("customPanel").classList.contains("active")) startCustomPuzzle();
+    else startStandardPuzzle();
+  });
+
+  $("restartBtn").addEventListener("click", () => {
+    state.placedWords.forEach(w => (w.found = false));
+    state.score = 0;
+    state.elapsed = 0;
+    state.paused = false;
+    state.showSolution = false;
+    $("pauseBtn").textContent = "⏸️ Pause";
+    $("pauseOverlay").classList.remove("show");
+    $("solutionBtn").textContent = "👁️ Show Solution";
+    renderBoard();
+    renderWordList();
+    updateStats();
+    startTimer();
+    saveState();
+  });
+
+  function togglePause() {
+    if (isPuzzleComplete()) return;
+    state.paused = !state.paused;
+    $("pauseBtn").textContent = state.paused ? "▶️ Resume" : "⏸️ Pause";
+    $("pauseOverlay").classList.toggle("show", state.paused);
+    gridEl.classList.toggle("paused", state.paused);
+    saveState();
+  }
+
+  $("pauseBtn").addEventListener("click", togglePause);
+  $("resumeOverlayBtn").addEventListener("click", togglePause);
+
+  $("hintBtn").addEventListener("click", () => {
+    if (state.paused || isPuzzleComplete()) return;
+    const unfound = state.placedWords.filter(w => !w.found);
+    if (unfound.length === 0) return;
+    const pick = unfound[Math.floor(Math.random() * unfound.length)];
+    const first = pick.cells[0];
+    state.hintsUsed++;
+    gridEl.querySelectorAll(".cell.hint-pulse").forEach(el => el.classList.remove("hint-pulse"));
+    const cellEl = gridEl.querySelector(`.cell[data-r="${first.r}"][data-c="${first.c}"]`);
+    if (cellEl) {
+      cellEl.classList.add("hint-pulse");
+      playTone(620, 0.14, "sine", 0.08);
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => cellEl.classList.remove("hint-pulse"), 3500);
+    }
+    showAlert(`Hint: Look for the highlighted starting letter of "${pick.word}".`, "info");
+  });
+
+  $("solutionBtn").addEventListener("click", () => {
+    state.showSolution = !state.showSolution;
+    $("solutionBtn").textContent = state.showSolution ? "🙈 Hide Solution" : "👁️ Show Solution";
+    renderBoard();
+  });
+
+  // TXT Import
+  $("importTxtBtn").addEventListener("click", () => $("txtUpload").click());
+  $("txtUpload").addEventListener("change", e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      $("customWordsInput").value = String(ev.target.result || "");
+      showAlert(`Imported words from "${file.name}". Click "Generate Custom Puzzle".`, "success");
+    };
+    reader.readAsText(file, "UTF-8");
+    e.target.value = "";
+  });
+
+  // Sound & Theme
+  $("soundToggle").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    $("soundToggle").textContent = soundEnabled ? "🔊 Sound On" : "🔇 Muted";
+    saveState();
+  });
+
+  $("themeToggle").addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    $("themeToggle").textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    saveState();
+  });
+
+  // Victory Modal buttons
+  $("winCloseBtn").addEventListener("click", () => $("victoryModal").classList.remove("show"));
+  $("winNewBtn").addEventListener("click", () => {
+    $("victoryModal").classList.remove("show");
+    if (state.mode === "custom") startCustomPuzzle();
+    else startStandardPuzzle();
+  });
+  $("winPrintBtn").addEventListener("click", () => printWorksheet(false));
+
+  // Printable A4 Worksheets
+  const escapePrint = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+  function printWorksheet(showAnswers) {
+    const area = $("printArea");
+    const answerSet = new Set();
+    if (showAnswers) {
+      state.placedWords.forEach(item => {
+        item.cells.forEach(({ r, c }) => answerSet.add(`${r},${c}`));
+      });
+    }
+
+    const size = state.size;
+    const fontPt = size <= 6 ? "18pt" : size <= 8 ? "15pt" : size <= 10 ? "13pt" : size <= 12 ? "11pt" : "9.5pt";
+    const rtlClass = state.lang === "ur" ? "rtl-text" : "";
+
+    let gridHTML = "";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cls = answerSet.has(`${r},${c}`) ? "print-cell answer-hl" : "print-cell";
+        gridHTML += `<div class="${cls}" style="font-size:${fontPt};">${escapePrint(state.grid[r][c])}</div>`;
+      }
+    }
+
+    const wordsHTML = state.placedWords.map(w => `<li>☐ ${escapePrint(w.word)}</li>`).join("");
+
+    area.innerHTML = `
+      <div class="print-header">
+        <div>
+          <div class="print-brand">💎 GyanGem.com — Word Search Adventure</div>
+          <div class="print-title">${escapePrint(state.title)} ${showAnswers ? "(Answer Key)" : ""}</div>
+        </div>
+        <div style="font-size:10pt; font-weight:700;">Grid: ${size} × ${size}</div>
+      </div>
+      <div class="print-meta">
+        <div><strong>Student Name:</strong> ___________________________</div>
+        <div><strong>Date:</strong> _______________</div>
+      </div>
+      <div class="print-grid ${rtlClass}" style="grid-template-columns:repeat(${size},1fr); grid-template-rows:repeat(${size},1fr);">
+        ${gridHTML}
+      </div>
+      <div class="print-words-title">Word List (${state.placedWords.length} words)</div>
+      <ul class="print-words ${rtlClass}">${wordsHTML}</ul>
+      <div class="print-footer">Generated locally with GyanGem Word Search Adventure • Offline Educational Worksheet</div>
+    `;
+
+    setTimeout(() => window.print(), 80);
+  }
+
+  $("printPuzzleBtn").addEventListener("click", () => printWorksheet(false));
+  $("printAnswerBtn").addEventListener("click", () => printWorksheet(true));
+
+  // Initialize from localStorage or start fresh
+  const saved = loadStorage();
+  if (saved) {
+    if (saved.theme) {
+      document.documentElement.setAttribute("data-theme", saved.theme);
+      $("themeToggle").textContent = saved.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    if (typeof saved.soundEnabled === "boolean") {
+      soundEnabled = saved.soundEnabled;
+      $("soundToggle").textContent = soundEnabled ? "🔊 Sound On" : "🔇 Muted";
+    }
+    if (saved.bestTimes) state.bestTimes = saved.bestTimes;
+
+    if (saved.current && Array.isArray(saved.current.grid) && saved.current.grid.length > 0) {
+      state = Object.assign(state, saved.current);
+      $("puzzleTitleDisplay").textContent = state.title;
+      $("pauseBtn").textContent = state.paused ? "▶️ Resume" : "⏸️ Pause";
+      $("pauseOverlay").classList.toggle("show", state.paused);
+      renderBoard();
+      renderWordList();
+      updateStats();
+      startTimer();
+      return;
+    }
+  }
+
+  startStandardPuzzle();
+})();
+</script>
+</body>
+</html>

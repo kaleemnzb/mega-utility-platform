@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GyanGem Reaction Time Challenge</title>
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --bg-card: #fffdf9;
+    --bg-muted: #f4e6d2;
+    --text: #3b2818;
+    --text-muted: #6e523a;
+    --primary: #8b5a2b;
+    --primary-dark: #633e1c;
+    --gold: #d4a017;
+    --gold-light: #f9e8b8;
+    --border: #dec6a4;
+    --arena-bg: #fffaf0;
+    --success: #2e7d32;
+    --success-bg: #e8f5e9;
+    --danger: #c62828;
+    --danger-bg: #ffebee;
+    --warn: #ef6c00;
+    --warn-bg: #fff3e0;
+    --shadow: 0 6px 20px rgba(59, 40, 24, 0.08);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #18120d;
+    --bg-card: #241b14;
+    --bg-muted: #33261d;
+    --text: #f7ead7;
+    --text-muted: #c8b096;
+    --primary: #d4a017;
+    --primary-dark: #b3840e;
+    --gold: #f0c040;
+    --gold-light: #4a3a18;
+    --border: #4d3b2c;
+    --arena-bg: #1f1711;
+    --success: #66bb6a;
+    --success-bg: #1b331d;
+    --danger: #ef5350;
+    --danger-bg: #3b1919;
+    --warn: #ffa726;
+    --warn-bg: #3b2814;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 12px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #5c3a1e 0%, #8b5a2b 60%, #b8860b 100%);
+    color: #fffdf9;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-gem {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 30%, #ffe680, #d4a017 65%, #8b5a2b);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Mode Selector Pills */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mode-btn {
+    background: var(--bg-muted);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 10px 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mode-btn .mode-icon { font-size: 1.25rem; }
+  .mode-btn:hover { background: var(--gold-light); border-color: var(--gold); }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fffdf9;
+    border-color: var(--primary);
+  }
+
+  /* Controls Grid */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  select, input[type="range"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--arena-bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  input[type="range"] {
+    padding: 0;
+    accent-color: var(--primary);
+  }
+
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .check-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fffdf9; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-gold { background: var(--gold); color: #2b1a0b; }
+  .btn-secondary { background: var(--bg-muted); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--gold-light); }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Status Strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 2px;
+  }
+
+  /* Arena */
+  .arena-card {
+    padding: 14px;
+  }
+
+  .arena-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .arena-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .arena-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--gold-light);
+    color: var(--text);
+    border: 1px solid var(--gold);
+  }
+
+  .arena {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    background: var(--arena-bg);
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    user-select: none;
+    touch-action: manipulation;
+    overflow: hidden;
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+
+  .arena.state-waiting {
+    background: #6d4c3d;
+    border-color: #4e342e;
+    color: #fff8e7;
+    cursor: pointer;
+  }
+
+  .arena.state-go {
+    background: #2e7d32;
+    border-color: #1b5e20;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .arena.state-stop {
+    background: #c62828;
+    border-color: #8e0000;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .arena.state-error {
+    background: #ef6c00;
+    border-color: #b53d00;
+    color: #ffffff;
+  }
+
+  .arena.state-audio-wait {
+    background: #4a3b2c;
+    border-color: #d4a017;
+    color: #fff8e7;
+    cursor: pointer;
+  }
+
+  .arena-big {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .arena-sub {
+    font-size: clamp(0.95rem, 2.4vw, 1.18rem);
+    opacity: 0.94;
+    max-width: 560px;
+  }
+
+  .rt-flash {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+
+  /* Colour Options */
+  .colour-target {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 18px;
+    padding: 8px 20px;
+    border-radius: 12px;
+    background: var(--bg-muted);
+    border: 2px solid var(--border);
+  }
+
+  .colour-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .colour-btn {
+    height: 76px;
+    border-radius: 14px;
+    border: 3px solid rgba(0,0,0,0.18);
+    cursor: pointer;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    transition: transform 0.1s;
+    display: grid;
+    place-items: center;
+  }
+
+  .colour-btn:active { transform: scale(0.94); }
+
+  /* Target Clicking */
+  .click-target {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, #ffe082, #d4a017 60%, #8b5a2b);
+    border: 3px solid #fffdf9;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #2b1a0b;
+    transition: transform 0.08s;
+  }
+
+  .click-target:active { transform: scale(0.9); }
+
+  /* Number Sequence */
+  .seq-node {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fffdf9;
+    border: 2px solid var(--gold);
+    font-size: 1.25rem;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    transition: transform 0.1s, opacity 0.15s;
+  }
+
+  .seq-node.done {
+    background: var(--success);
+    border-color: #1b5e20;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* Direction Controls */
+  .arrow-display {
+    font-size: clamp(4.5rem, 12vw, 7rem);
+    line-height: 1;
+    margin-bottom: 18px;
+    color: var(--primary);
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 68px);
+    grid-template-rows: repeat(2, 62px);
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dpad-btn {
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg-muted);
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.1s, transform 0.1s;
+  }
+
+  .dpad-btn:active { background: var(--gold); transform: scale(0.94); }
+
+  /* Pause Overlay */
+  .pause-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 18, 10, 0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fffdf9;
+    z-index: 20;
+    font-size: 1.45rem;
+    font-weight: 800;
+  }
+  .pause-overlay.show { display: flex; }
+
+  /* Analytics */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .chart-box {
+    background: var(--arena-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .chart-box h3 {
+    font-size: 0.9rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  canvas.chart-canvas {
+    width: 100%;
+    height: 190px;
+    display: block;
+  }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .badge-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--gold-light);
+    color: var(--text);
+    border: 1px solid var(--gold);
+  }
+
+  .notice {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--bg-muted);
+    border-left: 4px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 16, 10, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: var(--bg-card);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+  }
+
+  .modal h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 6px; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 14mm; }
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    header, .controls-card, .toolbar, .arena-card, .modal-backdrop, .no-print { display: none !important; }
+    .card { box-shadow: none !important; border: 1px solid #888 !important; }
+    .notice { background: #f5f5f5 !important; border-left: 3px solid #000 !important; color: #000 !important; }
+  }
+</style>
+<meta name="description" content="Measure reaction time with visual, audio, colour and coordination challenges.">
+<link rel="canonical" href="https://www.gyangem.com/reaction-time-challenge.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-gem" aria-hidden="true">⚡</div>
+      <div>
+        <h1>GyanGem Reaction Time Challenge</h1>
+        <p>Focus, Speed &amp; Coordination Training • Offline Edition</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggleBtn" type="button">🔊 Sound On</button>
+      <button class="icon-btn" id="themeToggleBtn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <section class="card controls-card">
+    <div class="mode-grid" id="modeGrid" role="tablist" aria-label="Challenge modes">
+      <button class="mode-btn active" data-mode="visual" type="button"><span class="mode-icon">🟢</span>Visual Reaction</button>
+      <button class="mode-btn" data-mode="audio" type="button"><span class="mode-icon">🎧</span>Audio Reaction</button>
+      <button class="mode-btn" data-mode="colour" type="button"><span class="mode-icon">🎨</span>Colour Match</button>
+      <button class="mode-btn" data-mode="target" type="button"><span class="mode-icon">🎯</span>Target Click</button>
+      <button class="mode-btn" data-mode="sequence" type="button"><span class="mode-icon">🔢</span>Number Sequence</button>
+      <button class="mode-btn" data-mode="gonogo" type="button"><span class="mode-icon">🚦</span>Go / No-Go</button>
+      <button class="mode-btn" data-mode="direction" type="button"><span class="mode-icon">🧭</span>Direction</button>
+    </div>
+
+    <div class="controls-grid">
+      <div class="field">
+        <label for="difficultySelect">Difficulty</label>
+        <select id="difficultySelect">
+          <option value="beginner">Beginner</option>
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="trialsSelect">Trials / Rounds</label>
+        <select id="trialsSelect">
+          <option value="5">5 Trials</option>
+          <option value="10" selected>10 Trials</option>
+          <option value="20">20 Trials</option>
+          <option value="30">30 Trials</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="volumeSlider">Audio Volume (<span id="volLabel">70%</span>)</label>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+      </div>
+      <div class="field">
+        <button class="btn btn-secondary" id="testSoundBtn" type="button">🔔 Test Sound</button>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <label class="check-label"><input type="checkbox" id="practiceCheck"> Practice Round (not saved to records)</label>
+      <label class="check-label"><input type="checkbox" id="symbolModeCheck"> Colour-Blind Symbol Mode</label>
+      <label class="check-label"><input type="checkbox" id="reverseSeqCheck"> Descending Number Sequence</label>
+    </div>
+  </section>
+
+  <section class="card toolbar">
+    <div class="toolbar-group">
+      <button class="btn btn-primary" id="startBtn" type="button">▶️ Start Challenge</button>
+      <button class="btn btn-secondary" id="pauseBtn" type="button" disabled>⏸️ Pause</button>
+      <button class="btn btn-secondary" id="restartBtn" type="button">🔄 Restart</button>
+      <button class="btn btn-gold" id="newChallengeBtn" type="button">🎲 New Challenge</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" id="exportCsvBtn" type="button">📥 Export CSV</button>
+      <button class="btn btn-secondary" id="printSummaryBtn" type="button">🖨️ Print Summary</button>
+      <button class="btn btn-danger" id="clearHistoryBtn" type="button">🗑️ Clear History</button>
+    </div>
+  </section>
+
+  <section class="status-strip">
+    <div class="stat-box"><div class="stat-label">Trial</div><div class="stat-value" id="hudTrial">0 / 10</div></div>
+    <div class="stat-box"><div class="stat-label">Last Reaction</div><div class="stat-value" id="hudLast">-- ms</div></div>
+    <div class="stat-box"><div class="stat-label">Correct</div><div class="stat-value" id="hudCorrect">0</div></div>
+    <div class="stat-box"><div class="stat-label">Errors / False</div><div class="stat-value" id="hudErrors">0</div></div>
+    <div class="stat-box"><div class="stat-label">Personal Best</div><div class="stat-value" id="hudBest">-- ms</div></div>
+  </section>
+
+  <section class="card arena-card">
+    <div class="arena-header">
+      <div class="arena-title" id="arenaTitle">Visual Reaction Test</div>
+      <div class="arena-badge" id="arenaBadge">Ready • Press Start</div>
+    </div>
+    <div class="arena" id="arena" tabindex="0" aria-live="polite">
+      <div class="arena-big">⚡ Ready?</div>
+      <div class="arena-sub">Click <strong>Start Challenge</strong> above (or press <strong>Space</strong>) to begin your session. All timing is measured locally with <code>performance.now()</code>.</div>
+    </div>
+    <div class="pause-overlay" id="pauseOverlay">
+      <div>⏸️ Session Paused</div>
+      <button class="btn btn-gold" id="resumeBtn" type="button">▶️ Resume</button>
+    </div>
+  </section>
+
+  <section class="card" id="analyticsSection">
+    <h2 style="font-size:1.15rem; color:var(--primary); margin-bottom:10px;">📊 Performance Analytics &amp; Records</h2>
+    <div class="analytics-grid">
+      <div class="stat-box"><div class="stat-label">Fastest</div><div class="stat-value" id="statFast">--</div></div>
+      <div class="stat-box"><div class="stat-label">Slowest</div><div class="stat-value" id="statSlow">--</div></div>
+      <div class="stat-box"><div class="stat-label">Average</div><div class="stat-value" id="statAvg">--</div></div>
+      <div class="stat-box"><div class="stat-label">Median</div><div class="stat-value" id="statMed">--</div></div>
+      <div class="stat-box"><div class="stat-label">Consistency (SD)</div><div class="stat-value" id="statSD">--</div></div>
+      <div class="stat-box"><div class="stat-label">Correct</div><div class="stat-value" id="statCorrect">0</div></div>
+      <div class="stat-box"><div class="stat-label">Incorrect</div><div class="stat-value" id="statIncorrect">0</div></div>
+      <div class="stat-box"><div class="stat-label">False Starts</div><div class="stat-value" id="statFalse">0</div></div>
+      <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-value" id="statAcc">--%</div></div>
+      <div class="stat-box"><div class="stat-label">Personal Best</div><div class="stat-value" id="statPB">--</div></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-box">
+        <h3>Trial-by-Trial Reaction Time (ms)</h3>
+        <canvas class="chart-canvas" id="trialChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Historical Average Trend (This Mode &amp; Difficulty)</h3>
+        <canvas class="chart-canvas" id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="badges-row" id="badgesRow"></div>
+
+    <div class="notice">
+      <strong>Timing Note:</strong> Browser-based reaction measurements are affected by display refresh rate, touchscreen/mouse polling latency, audio output buffering, background system load, and device hardware. This game is designed for enjoyable cognitive practice, focus, and hand-eye coordination—not for laboratory-grade or medical diagnostic measurement.
+    </div>
+  </section>
+</div>
+
+<!-- Completion Modal -->
+<div class="modal-backdrop" id="completeModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="font-size:3rem; margin-bottom:4px;">🏆</div>
+    <h2 id="modalTitle">Challenge Complete!</h2>
+    <p id="modalSub" style="color:var(--text-muted); margin-bottom:14px;">Great focus! Here is your session summary.</p>
+    <div class="analytics-grid" style="margin-bottom:14px;">
+      <div class="stat-box"><div class="stat-label">Average</div><div class="stat-value" id="mAvg">--</div></div>
+      <div class="stat-box"><div class="stat-label">Fastest</div><div class="stat-value" id="mFast">--</div></div>
+      <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-value" id="mAcc">--</div></div>
+      <div class="stat-box"><div class="stat-label">Consistency</div><div class="stat-value" id="mSD">--</div></div>
+    </div>
+    <div class="badges-row" id="mBadges" style="justify-content:center; margin-bottom:14px;"></div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="mAgainBtn" type="button">🔄 Play Again</button>
+      <button class="btn btn-secondary" id="mCsvBtn" type="button">📥 CSV</button>
+      <button class="btn btn-gold" id="mCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "gyangem_reaction_challenge_v1";
+
+  const MODES = {
+    visual:    { name: "Visual Reaction Test", desc: "Wait for green GO, then tap/press Space immediately." },
+    audio:     { name: "Audio Reaction Test", desc: "Listen for the beep tone, then tap/press Space immediately." },
+    colour:    { name: "Colour Recognition Test", desc: "Tap the option matching the target colour name." },
+    target:    { name: "Target Clicking Challenge", desc: "Tap each golden target before it disappears." },
+    sequence:  { name: "Number Sequence Challenge", desc: "Select numbers in ascending or descending order." },
+    gonogo:    { name: "Go / No-Go Challenge", desc: "Tap on GREEN GO. Do NOT tap on RED STOP." },
+    direction: { name: "Direction Reaction Challenge", desc: "Press the matching arrow key or tap the arrow button." }
+  };
+
+  const DIFF = {
+    beginner: { delayMin: 1200, delayMax: 2800, window: 3000, targetSize: 78, seqCount: 6,  colourOpts: 3 },
+    easy:     { delayMin: 1100, delayMax: 2600, window: 2300, targetSize: 66, seqCount: 8,  colourOpts: 4 },
+    medium:   { delayMin: 900,  delayMax: 2400, window: 1700, targetSize: 56, seqCount: 9,  colourOpts: 4 },
+    hard:     { delayMin: 700,  delayMax: 2100, window: 1250, targetSize: 48, seqCount: 12, colourOpts: 6 },
+    expert:   { delayMin: 550,  delayMax: 1850, window: 900,  targetSize: 40, seqCount: 15, colourOpts: 6 }
+  };
+
+  const COLOURS = [
+    { name: "RED",    hex: "#d32f2f", symbol: "▲" },
+    { name: "BLUE",   hex: "#1976d2", symbol: "●" },
+    { name: "GREEN",  hex: "#2e7d32", symbol: "■" },
+    { name: "YELLOW", hex: "#fbc02d", symbol: "★", darkText: true },
+    { name: "PURPLE", hex: "#7b1fa2", symbol: "◆" },
+    { name: "ORANGE", hex: "#ef6c00", symbol: "✚" }
+  ];
+
+  const DIRS = [
+    { key: "ArrowUp",    label: "UP",    symbol: "⬆️" },
+    { key: "ArrowDown",  label: "DOWN",  symbol: "⬇️" },
+    { key: "ArrowLeft",  label: "LEFT",  symbol: "⬅️" },
+    { key: "ArrowRight", label: "RIGHT", symbol: "➡️" }
+  ];
+
+  // State
+  let mode = "visual";
+  let difficulty = "medium";
+  let totalTrials = 10;
+  let currentTrial = 0;
+  let running = false;
+  let paused = false;
+  let phase = "idle"; // idle | countdown | waiting | active | feedback
+  let stimulusTime = 0;
+  let responseHandled = false;
+  let currentTargetData = null;
+
+  let trialResults = []; // { trial, rt, status: 'correct'|'incorrect'|'false'|'missed'|'invalid', timestamp }
+  let correctCount = 0;
+  let incorrectCount = 0;
+  let falseStartCount = 0;
+
+  let activeTimers = [];
+  let activeRaf = null;
+
+  // Audio
+  let audioCtx = null;
+  let soundEnabled = true;
+  let volume = 0.7;
+
+  // Persistent store
+  let store = {
+    theme: "light",
+    soundEnabled: true,
+    volume: 0.7,
+    records: {}, // key: mode_difficulty -> { bestAvg, bestSingle, history: [{date, avg, fast, acc}] }
+    badges: []
+  };
+
+  const $ = id => document.getElementById(id);
+  const arena = $("arena");
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        store = Object.assign(store, parsed);
+        if (!store.records) store.records = {};
+        if (!Array.isArray(store.badges)) store.badges = [];
+      }
+    } catch (_) {}
+    document.documentElement.setAttribute("data-theme", store.theme || "light");
+    $("themeToggleBtn").textContent = store.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    soundEnabled = store.soundEnabled !== false;
+    $("soundToggleBtn").textContent = soundEnabled ? "🔊 Sound On" : "🔇 Muted";
+    volume = typeof store.volume === "number" ? store.volume : 0.7;
+    $("volumeSlider").value = volume;
+    $("volLabel").textContent = Math.round(volume * 100) + "%";
+  }
+
+  function saveStore() {
+    try {
+      store.theme = document.documentElement.getAttribute("data-theme");
+      store.soundEnabled = soundEnabled;
+      store.volume = volume;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function recordKey() {
+    return `${mode}_${difficulty}`;
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function playTone(freq = 660, duration = 0.14, type = "sine", volScale = 1) {
+    if (!soundEnabled && mode !== "audio") return;
+    try {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      const v = Math.max(0.001, volume * 0.25 * volScale);
+      gain.gain.setValueAtTime(v, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  function clearAllTimers() {
+    activeTimers.forEach(t => clearTimeout(t));
+    activeTimers = [];
+    if (activeRaf !== null) {
+      cancelAnimationFrame(activeRaf);
+      activeRaf = null;
+    }
+  }
+
+  function scheduleTimeout(fn, ms) {
+    const id = setTimeout(() => {
+      activeTimers = activeTimers.filter(t => t !== id);
+      if (!paused) fn();
+    }, ms);
+    activeTimers.push(id);
+    return id;
+  }
+
+  function randBetween(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function resetArenaClass() {
+    arena.className = "arena";
+  }
+
+  function setBadgeText(txt) {
+    $("arenaBadge").textContent = txt;
+  }
+
+  // Stats Calculations
+  function calcStats(results) {
+    const validRT = results.filter(r => r.status === "correct" && typeof r.rt === "number").map(r => r.rt);
+    const n = validRT.length;
+    const sorted = validRT.slice().sort((a, b) => a - b);
+    const fastest = n ? sorted[0] : null;
+    const slowest = n ? sorted[n - 1] : null;
+    const avg = n ? validRT.reduce((a, b) => a + b, 0) / n : null;
+    const median = n
+      ? (n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2)
+      : null;
+    const sd = n > 1
+      ? Math.sqrt(validRT.reduce((acc, x) => acc + Math.pow(x - avg, 2), 0) / n)
+      : (n === 1 ? 0 : null);
+    const totalAttempts = correctCount + incorrectCount + falseStartCount + results.filter(r => r.status === "missed").length;
+    const accuracy = totalAttempts > 0 ? (correctCount / totalAttempts) * 100 : null;
+    return { fastest, slowest, avg, median, sd, accuracy };
+  }
+
+  function fmtMs(v) {
+    return v === null || v === undefined ? "--" : `${Math.round(v)} ms`;
+  }
+
+  function updateHUDAndAnalytics() {
+    $("hudTrial").textContent = `${Math.min(currentTrial, totalTrials)} / ${totalTrials}`;
+    $("hudCorrect").textContent = correctCount;
+    $("hudErrors").textContent = incorrectCount + falseStartCount;
+
+    const lastValid = trialResults.length ? trialResults[trialResults.length - 1] : null;
+    $("hudLast").textContent = lastValid && typeof lastValid.rt === "number" ? `${Math.round(lastValid.rt)} ms` : "-- ms";
+
+    const rec = store.records[recordKey()];
+    $("hudBest").textContent = rec && rec.bestSingle != null ? `${Math.round(rec.bestSingle)} ms` : "-- ms";
+
+    const s = calcStats(trialResults);
+    $("statFast").textContent = fmtMs(s.fastest);
+    $("statSlow").textContent = fmtMs(s.slowest);
+    $("statAvg").textContent = fmtMs(s.avg);
+    $("statMed").textContent = fmtMs(s.median);
+    $("statSD").textContent = s.sd !== null ? `±${Math.round(s.sd)} ms` : "--";
+    $("statCorrect").textContent = correctCount;
+    $("statIncorrect").textContent = incorrectCount;
+    $("statFalse").textContent = falseStartCount;
+    $("statAcc").textContent = s.accuracy !== null ? `${s.accuracy.toFixed(1)}%` : "--%";
+    $("statPB").textContent = rec && rec.bestAvg != null ? `${Math.round(rec.bestAvg)} ms avg` : "--";
+
+    drawTrialChart();
+    drawTrendChart();
+    renderBadges();
+  }
+
+  // Canvas Charts (Zero external libraries)
+  function drawTrialChart() {
+    const canvas = $("trialChart");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(260, rect.width) * dpr;
+    canvas.height = 190 * dpr;
+    ctx.scale(dpr, dpr);
+    const w = Math.max(260, rect.width);
+    const h = 190;
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const textCol = isDark ? "#f7ead7" : "#3b2818";
+    const gridCol = isDark ? "#4d3b2c" : "#e5d3ba";
+
+    const data = trialResults.filter(r => typeof r.rt === "number");
+    if (!data.length) {
+      ctx.fillStyle = textCol;
+      ctx.font = "13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Complete a trial to see reaction times.", w / 2, h / 2);
+      return;
+    }
+
+    const pad = { l: 44, r: 14, t: 16, b: 28 };
+    const maxVal = Math.max(400, ...data.map(d => d.rt)) * 1.15;
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    ctx.strokeStyle = gridCol;
+    ctx.lineWidth = 1;
+    ctx.fillStyle = textCol;
+    ctx.font = "11px sans-serif";
+    ctx.textAlign = "right";
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + plotH - (plotH * i) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(Math.round((maxVal * i) / 4), pad.l - 6, y + 4);
+    }
+
+    const barW = Math.max(8, Math.min(28, (plotW / data.length) * 0.65));
+    const step = plotW / data.length;
+    ctx.textAlign = "center";
+    data.forEach((d, idx) => {
+      const x = pad.l + idx * step + (step - barW) / 2;
+      const barH = Math.max(3, (d.rt / maxVal) * plotH);
+      const y = pad.t + plotH - barH;
+      ctx.fillStyle = d.status === "correct" ? "#d4a017" : "#c62828";
+      ctx.fillRect(x, y, barW, barH);
+      ctx.fillStyle = textCol;
+      ctx.fillText(String(d.trial), x + barW / 2, h - 8);
+    });
+  }
+
+  function drawTrendChart() {
+    const canvas = $("trendChart");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(260, rect.width) * dpr;
+    canvas.height = 190 * dpr;
+    ctx.scale(dpr, dpr);
+    const w = Math.max(260, rect.width);
+    const h = 190;
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const textCol = isDark ? "#f7ead7" : "#3b2818";
+    const gridCol = isDark ? "#4d3b2c" : "#e5d3ba";
+    const rec = store.records[recordKey()];
+    const hist = rec && Array.isArray(rec.history) ? rec.history.slice(-12) : [];
+
+    if (!hist.length) {
+      ctx.fillStyle = textCol;
+      ctx.font = "13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Finish a session to build your trend chart.", w / 2, h / 2);
+      return;
+    }
+
+    const pad = { l: 44, r: 16, t: 18, b: 28 };
+    const maxVal = Math.max(350, ...hist.map(d => d.avg)) * 1.15;
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    ctx.strokeStyle = gridCol;
+    ctx.fillStyle = textCol;
+    ctx.font = "11px sans-serif";
+    ctx.textAlign = "right";
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + plotH - (plotH * i) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(Math.round((maxVal * i) / 4), pad.l - 6, y + 4);
+    }
+
+    ctx.strokeStyle = "#8b5a2b";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    hist.forEach((pt, idx) => {
+      const x = hist.length === 1 ? pad.l + plotW / 2 : pad.l + (plotW * idx) / (hist.length - 1);
+      const y = pad.t + plotH - (pt.avg / maxVal) * plotH;
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    hist.forEach((pt, idx) => {
+      const x = hist.length === 1 ? pad.l + plotW / 2 : pad.l + (plotW * idx) / (hist.length - 1);
+      const y = pad.t + plotH - (pt.avg / maxVal) * plotH;
+      ctx.fillStyle = "#d4a017";
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = textCol;
+      ctx.textAlign = "center";
+      ctx.fillText(`#${idx + 1}`, x, h - 8);
+    });
+  }
+
+  function renderBadges(targetEl = $("badgesRow"), list = store.badges) {
+    targetEl.innerHTML = "";
+    list.forEach(b => {
+      const span = document.createElement("span");
+      span.className = "badge-pill";
+      span.textContent = b;
+      targetEl.appendChild(span);
+    });
+  }
+
+  // Session Flow
+  function startSession() {
+    clearAllTimers();
+    mode = document.querySelector(".mode-btn.active").dataset.mode;
+    difficulty = $("difficultySelect").value;
+    totalTrials = parseInt($("trialsSelect").value, 10);
+    currentTrial = 0;
+    correctCount = 0;
+    incorrectCount = 0;
+    falseStartCount = 0;
+    trialResults = [];
+    running = true;
+    paused = false;
+    $("pauseBtn").disabled = false;
+    $("pauseBtn").textContent = "⏸️ Pause";
+    $("pauseOverlay").classList.remove("show");
+    $("arenaTitle").textContent = MODES[mode].name;
+    updateHUDAndAnalytics();
+
+    runCountdown(3, () => nextTrial());
+  }
+
+  function runCountdown(n, done) {
+    phase = "countdown";
+    resetArenaClass();
+    setBadgeText("Starting soon...");
+    if (n <= 0) {
+      done();
+      return;
+    }
+    arena.innerHTML = `<div class="arena-big">${n}</div><div class="arena-sub">${MODES[mode].desc}</div>`;
+    playTone(440 + (3 - n) * 80, 0.1, "sine", 0.7);
+    scheduleTimeout(() => runCountdown(n - 1, done), 650);
+  }
+
+  function nextTrial() {
+    clearAllTimers();
+    if (currentTrial >= totalTrials) {
+      finishSession();
+      return;
+    }
+    currentTrial++;
+    responseHandled = false;
+    updateHUDAndAnalytics();
+
+    const cfg = DIFF[difficulty];
+    if (mode === "visual") runVisualTrial(cfg);
+    else if (mode === "audio") runAudioTrial(cfg);
+    else if (mode === "colour") runColourTrial(cfg);
+    else if (mode === "target") runTargetTrial(cfg);
+    else if (mode === "sequence") runSequenceTrial(cfg);
+    else if (mode === "gonogo") runGoNoGoTrial(cfg);
+    else if (mode === "direction") runDirectionTrial(cfg);
+  }
+
+  function showFeedback(title, detail, isGood, nextDelay = 850) {
+    phase = "feedback";
+    resetArenaClass();
+    if (!isGood) arena.classList.add("state-error");
+    arena.innerHTML = `<div class="arena-big" style="font-size:clamp(1.6rem,4.5vw,2.6rem);">${title}</div><div class="arena-sub">${detail}</div>`;
+    scheduleTimeout(() => nextTrial(), nextDelay);
+  }
+
+  // A. Visual Reaction
+  function runVisualTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    arena.classList.add("state-waiting");
+    setBadgeText("Wait for GREEN...");
+    arena.innerHTML = `<div class="arena-big">WAIT...</div><div class="arena-sub">Do not click yet. Get ready for the green GO signal.</div>`;
+
+    const delay = randBetween(cfg.delayMin, cfg.delayMax);
+    scheduleTimeout(() => {
+      phase = "active";
+      resetArenaClass();
+      arena.classList.add("state-go");
+      setBadgeText("GO! TAP NOW!");
+      arena.innerHTML = `<div class="arena-big">GO!</div><div class="arena-sub">Tap or press Space!</div>`;
+      activeRaf = requestAnimationFrame(() => {
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+    }, delay);
+  }
+
+  // B. Audio Reaction
+  function runAudioTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    arena.classList.add("state-audio-wait");
+    setBadgeText("Listen carefully...");
+    arena.innerHTML = `<div class="arena-big">🎧 LISTEN...</div><div class="arena-sub">Tap or press Space the instant you hear the beep.</div>`;
+
+    const delay = randBetween(cfg.delayMin, cfg.delayMax);
+    scheduleTimeout(() => {
+      phase = "active";
+      setBadgeText("BEEP! TAP NOW!");
+      arena.innerHTML = `<div class="arena-big">🔔 NOW!</div><div class="arena-sub">Tap or press Space!</div>`;
+      activeRaf = requestAnimationFrame(() => {
+        playTone(880, 0.22, "triangle", 1.2);
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+    }, delay);
+  }
+
+  // C. Colour Recognition
+  function runColourTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    setBadgeText("Match the colour...");
+    arena.innerHTML = `<div class="arena-sub">Get ready...</div>`;
+
+    scheduleTimeout(() => {
+      const symbolMode = $("symbolModeCheck").checked;
+      const pool = COLOURS.slice().sort(() => Math.random() - 0.5).slice(0, cfg.colourOpts);
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      currentTargetData = target;
+      phase = "active";
+
+      const optsHTML = pool.map(c =>
+        `<button class="colour-btn" data-name="${c.name}" style="background:${c.hex}; color:${c.darkText ? '#222' : '#fff'};" type="button">${symbolMode ? c.symbol : ""}</button>`
+      ).join("");
+
+      const targetLabel = symbolMode ? `${target.name} (${target.symbol})` : target.name;
+      arena.innerHTML = `<div class="colour-target">${targetLabel}</div><div class="colour-options">${optsHTML}</div>`;
+
+      arena.querySelectorAll(".colour-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", e => {
+          e.stopPropagation();
+          if (phase !== "active" || responseHandled) return;
+          responseHandled = true;
+          const rt = performance.now() - stimulusTime;
+          if (btn.dataset.name === target.name) {
+            correctCount++;
+            trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+            playTone(700, 0.1, "triangle");
+            showFeedback(`✅ ${Math.round(rt)} ms`, `Correct! ${target.name}`, true, 700);
+          } else {
+            incorrectCount++;
+            trialResults.push({ trial: currentTrial, rt, status: "incorrect", timestamp: Date.now() });
+            playTone(220, 0.16, "sawtooth", 0.5);
+            showFeedback(`❌ Wrong`, `Expected ${target.name}`, false, 800);
+          }
+          updateHUDAndAnalytics();
+        });
+      });
+
+      activeRaf = requestAnimationFrame(() => {
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+    }, 350);
+  }
+
+  // D. Target Clicking
+  function runTargetTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    setBadgeText("Watch the arena...");
+    arena.innerHTML = ``;
+
+    const delay = randBetween(350, 950);
+    scheduleTimeout(() => {
+      phase = "active";
+      const size = cfg.targetSize;
+      const rect = arena.getBoundingClientRect();
+      const maxX = Math.max(10, rect.width - size - 16);
+      const maxY = Math.max(10, rect.height - size - 16);
+      const left = 8 + Math.random() * maxX;
+      const top = 8 + Math.random() * maxY;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "click-target";
+      btn.style.width = `${size}px`;
+      btn.style.height = `${size}px`;
+      btn.style.left = `${left}px`;
+      btn.style.top = `${top}px`;
+      btn.textContent = "💎";
+      arena.appendChild(btn);
+
+      btn.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        if (phase !== "active" || responseHandled) return;
+        responseHandled = true;
+        const rt = performance.now() - stimulusTime;
+        correctCount++;
+        trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+        playTone(760, 0.09, "triangle");
+        updateHUDAndAnalytics();
+        showFeedback(`🎯 ${Math.round(rt)} ms`, "Nice hit!", true, 500);
+      });
+
+      activeRaf = requestAnimationFrame(() => {
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+
+      scheduleTimeout(() => {
+        if (!responseHandled && phase === "active") {
+          responseHandled = true;
+          incorrectCount++;
+          trialResults.push({ trial: currentTrial, rt: null, status: "missed", timestamp: Date.now() });
+          playTone(200, 0.14, "sawtooth", 0.45);
+          updateHUDAndAnalytics();
+          showFeedback("⌛ Missed", "Target disappeared!", false, 600);
+        }
+      }, cfg.window);
+    }, delay);
+  }
+
+  // E. Number Sequence
+  function runSequenceTrial(cfg) {
+    phase = "active";
+    resetArenaClass();
+    const desc = $("reverseSeqCheck").checked;
+    const count = cfg.seqCount;
+    let nextNum = desc ? count : 1;
+    let roundErrors = 0;
+    setBadgeText(desc ? `Select ${count} → 1` : `Select 1 → ${count}`);
+    arena.innerHTML = "";
+
+    const rect = arena.getBoundingClientRect();
+    const w = Math.max(280, rect.width);
+    const h = Math.max(320, rect.height);
+    const nodeSize = 52;
+    const placed = [];
+
+    for (let i = 1; i <= count; i++) {
+      let x = 20, y = 20, tries = 0;
+      while (tries < 60) {
+        x = 12 + Math.random() * (w - nodeSize - 24);
+        y = 12 + Math.random() * (h - nodeSize - 24);
+        const collide = placed.some(p => Math.hypot(p.x - x, p.y - y) < nodeSize + 10);
+        if (!collide) break;
+        tries++;
+      }
+      placed.push({ x, y, val: i });
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = "seq-node";
+      node.textContent = i;
+      node.style.left = `${x}px`;
+      node.style.top = `${y}px`;
+      node.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        if (phase !== "active" || responseHandled) return;
+        if (i === nextNum) {
+          node.classList.add("done");
+          playTone(500 + i * 35, 0.08, "sine", 0.7);
+          nextNum += desc ? -1 : 1;
+          if ((desc && nextNum < 1) || (!desc && nextNum > count)) {
+            responseHandled = true;
+            const rt = performance.now() - stimulusTime;
+            correctCount++;
+            trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+            updateHUDAndAnalytics();
+            showFeedback(`✅ ${Math.round(rt)} ms`, `Sequence complete (${roundErrors} errors)`, true, 900);
+          }
+        } else {
+          roundErrors++;
+          incorrectCount++;
+          playTone(210, 0.12, "sawtooth", 0.45);
+          updateHUDAndAnalytics();
+        }
+      });
+      arena.appendChild(node);
+    }
+
+    activeRaf = requestAnimationFrame(() => {
+      stimulusTime = performance.now();
+      activeRaf = null;
+    });
+  }
+
+  // F. Go / No-Go
+  function runGoNoGoTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    arena.classList.add("state-waiting");
+    setBadgeText("Wait...");
+    arena.innerHTML = `<div class="arena-big">READY</div><div class="arena-sub">Tap on GREEN GO. Hold back on RED STOP.</div>`;
+
+    const delay = randBetween(cfg.delayMin * 0.8, cfg.delayMax * 0.8);
+    scheduleTimeout(() => {
+      const isGo = Math.random() > 0.35;
+      currentTargetData = { isGo };
+      phase = "active";
+      resetArenaClass();
+      if (isGo) {
+        arena.classList.add("state-go");
+        setBadgeText("GO!");
+        arena.innerHTML = `<div class="arena-big">GO!</div><div class="arena-sub">Tap now!</div>`;
+      } else {
+        arena.classList.add("state-stop");
+        setBadgeText("STOP!");
+        arena.innerHTML = `<div class="arena-big">STOP</div><div class="arena-sub">Do NOT tap!</div>`;
+      }
+      activeRaf = requestAnimationFrame(() => {
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+
+      scheduleTimeout(() => {
+        if (!responseHandled && phase === "active") {
+          responseHandled = true;
+          if (!isGo) {
+            correctCount++;
+            trialResults.push({ trial: currentTrial, rt: null, status: "correct", timestamp: Date.now() });
+            playTone(620, 0.1, "sine");
+            updateHUDAndAnalytics();
+            showFeedback("✅ Nice Restraint!", "Correctly ignored STOP", true, 650);
+          } else {
+            incorrectCount++;
+            trialResults.push({ trial: currentTrial, rt: null, status: "missed", timestamp: Date.now() });
+            playTone(220, 0.14, "sawtooth", 0.45);
+            updateHUDAndAnalytics();
+            showFeedback("⌛ Missed GO", "Respond faster next time", false, 650);
+          }
+        }
+      }, cfg.window);
+    }, delay);
+  }
+
+  // G. Direction Reaction
+  function runDirectionTrial(cfg) {
+    phase = "waiting";
+    resetArenaClass();
+    setBadgeText("Get ready...");
+    arena.innerHTML = `<div class="arena-sub">Press matching Arrow Key or tap below.</div>`;
+
+    scheduleTimeout(() => {
+      const dir = DIRS[Math.floor(Math.random() * DIRS.length)];
+      currentTargetData = dir;
+      phase = "active";
+      setBadgeText(`Press ${dir.label}`);
+
+      arena.innerHTML = `
+        <div class="arrow-display">${dir.symbol}</div>
+        <div class="dpad">
+          <div></div>
+          <button class="dpad-btn" data-key="ArrowUp" type="button">⬆️</button>
+          <div></div>
+          <button class="dpad-btn" data-key="ArrowLeft" type="button">⬅️</button>
+          <button class="dpad-btn" data-key="ArrowDown" type="button">⬇️</button>
+          <button class="dpad-btn" data-key="ArrowRight" type="button">➡️</button>
+        </div>
+      `;
+
+      arena.querySelectorAll(".dpad-btn").forEach(btn => {
+        btn.addEventListener("pointerdown", e => {
+          e.stopPropagation();
+          handleDirectionInput(btn.dataset.key);
+        });
+      });
+
+      activeRaf = requestAnimationFrame(() => {
+        stimulusTime = performance.now();
+        activeRaf = null;
+      });
+    }, randBetween(300, 750));
+  }
+
+  function handleDirectionInput(key) {
+    if (mode !== "direction" || phase !== "active" || responseHandled) return;
+    responseHandled = true;
+    const rt = performance.now() - stimulusTime;
+    if (key === currentTargetData.key) {
+      correctCount++;
+      trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+      playTone(720, 0.09, "triangle");
+      updateHUDAndAnalytics();
+      showFeedback(`✅ ${Math.round(rt)} ms`, `Correct (${currentTargetData.label})`, true, 600);
+    } else {
+      incorrectCount++;
+      trialResults.push({ trial: currentTrial, rt, status: "incorrect", timestamp: Date.now() });
+      playTone(210, 0.14, "sawtooth", 0.5);
+      updateHUDAndAnalytics();
+      showFeedback("❌ Wrong Arrow", `Expected ${currentTargetData.label}`, false, 700);
+    }
+  }
+
+  // Generic arena pointer / Spacebar response
+  function handleArenaResponse() {
+    if (!running || paused || responseHandled) return;
+
+    if (mode === "visual" || mode === "audio") {
+      if (phase === "waiting") {
+        clearAllTimers();
+        responseHandled = true;
+        falseStartCount++;
+        trialResults.push({ trial: currentTrial, rt: null, status: "false", timestamp: Date.now() });
+        playTone(190, 0.2, "sawtooth", 0.6);
+        updateHUDAndAnalytics();
+        showFeedback("⚠️ False Start!", "Too early! Wait for the signal.", false, 950);
+      } else if (phase === "active") {
+        responseHandled = true;
+        const rt = performance.now() - stimulusTime;
+        correctCount++;
+        trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+        playTone(740, 0.11, "triangle");
+        updateHUDAndAnalytics();
+        showFeedback(`⚡ ${Math.round(rt)} ms`, "Great reaction!", true, 800);
+      }
+    } else if (mode === "gonogo" && phase === "active") {
+      clearAllTimers();
+      responseHandled = true;
+      const rt = performance.now() - stimulusTime;
+      if (currentTargetData && currentTargetData.isGo) {
+        correctCount++;
+        trialResults.push({ trial: currentTrial, rt, status: "correct", timestamp: Date.now() });
+        playTone(740, 0.1, "triangle");
+        updateHUDAndAnalytics();
+        showFeedback(`✅ ${Math.round(rt)} ms`, "Correct GO response!", true, 650);
+      } else {
+        incorrectCount++;
+        trialResults.push({ trial: currentTrial, rt, status: "incorrect", timestamp: Date.now() });
+        playTone(200, 0.18, "sawtooth", 0.6);
+        updateHUDAndAnalytics();
+        showFeedback("❌ STOP Penalty!", "You tapped on a RED STOP signal.", false, 800);
+      }
+    }
+  }
+
+  arena.addEventListener("pointerdown", () => {
+    if (mode === "visual" || mode === "audio" || mode === "gonogo") {
+      handleArenaResponse();
+    }
+  });
+
+  window.addEventListener("keydown", e => {
+    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+      if (running || e.code === "Space") e.preventDefault();
+    }
+    if (e.code === "Space") {
+      if (!running && !paused) startSession();
+      else handleArenaResponse();
+    } else if (mode === "direction" && DIRS.some(d => d.key === e.code)) {
+      handleDirectionInput(e.code);
+    }
+  });
+
+  // Invalidate interrupted trial if tab becomes hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && running && !paused && (phase === "waiting" || phase === "active")) {
+      clearAllTimers();
+      paused = true;
+      $("pauseBtn").textContent = "▶️ Resume";
+      $("pauseOverlay").classList.add("show");
+      trialResults.push({ trial: currentTrial, rt: null, status: "invalid", timestamp: Date.now() });
+      setBadgeText("Paused (Tab Inactive)");
+    }
+  });
+
+  function finishSession() {
+    clearAllTimers();
+    running = false;
+    phase = "idle";
+    $("pauseBtn").disabled = true;
+    resetArenaClass();
+    setBadgeText("Session Complete");
+
+    const s = calcStats(trialResults);
+    const isPractice = $("practiceCheck").checked;
+
+    const newBadges = [];
+    if (!isPractice && s.avg !== null) {
+      const key = recordKey();
+      if (!store.records[key]) store.records[key] = { bestAvg: null, bestSingle: null, history: [] };
+      const rec = store.records[key];
+      if (rec.bestAvg === null || s.avg < rec.bestAvg) rec.bestAvg = s.avg;
+      if (s.fastest !== null && (rec.bestSingle === null || s.fastest < rec.bestSingle)) rec.bestSingle = s.fastest;
+      rec.history.push({ date: new Date().toISOString(), avg: Math.round(s.avg), fast: Math.round(s.fastest || 0), acc: Math.round(s.accuracy || 0) });
+
+      if (s.fastest !== null && s.fastest < 260) newBadges.push("⚡ Lightning Reflex");
+      if (s.accuracy !== null && s.accuracy >= 95) newBadges.push("🎯 Sharp Precision");
+      if (s.sd !== null && s.sd < 45 && trialResults.length >= 5) newBadges.push("⚖️ Steady Hand");
+      if (falseStartCount === 0 && mode === "visual") newBadges.push("🧘 Calm Focus");
+
+      newBadges.forEach(b => {
+        if (!store.badges.includes(b)) store.badges.push(b);
+      });
+      saveStore();
+    }
+
+    updateHUDAndAnalytics();
+    arena.innerHTML = `<div class="arena-big">🏁 Done!</div><div class="arena-sub">Average: <strong>${fmtMs(s.avg)}</strong> • Accuracy: <strong>${s.accuracy !== null ? s.accuracy.toFixed(1) + "%" : "--"}</strong></div>`;
+
+    $("mAvg").textContent = fmtMs(s.avg);
+    $("mFast").textContent = fmtMs(s.fastest);
+    $("mAcc").textContent = s.accuracy !== null ? `${s.accuracy.toFixed(1)}%` : "--";
+    $("mSD").textContent = s.sd !== null ? `±${Math.round(s.sd)} ms` : "--";
+    renderBadges($("mBadges"), newBadges.length ? newBadges : ["✅ Session Finished"]);
+    $("completeModal").classList.add("show");
+    playTone(523, 0.14);
+    setTimeout(() => playTone(659, 0.14), 110);
+    setTimeout(() => playTone(784, 0.22), 220);
+  }
+
+  // Controls
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      clearAllTimers();
+      running = false;
+      paused = false;
+      $("pauseBtn").disabled = true;
+      $("pauseOverlay").classList.remove("show");
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      mode = btn.dataset.mode;
+      $("arenaTitle").textContent = MODES[mode].name;
+      resetArenaClass();
+      setBadgeText("Ready • Press Start");
+      arena.innerHTML = `<div class="arena-big">${btn.querySelector(".mode-icon").textContent} ${MODES[mode].name}</div><div class="arena-sub">${MODES[mode].desc}</div>`;
+      updateHUDAndAnalytics();
+    });
+  });
+
+  $("difficultySelect").addEventListener("change", () => {
+    difficulty = $("difficultySelect").value;
+    updateHUDAndAnalytics();
+  });
+
+  $("volumeSlider").addEventListener("input", () => {
+    volume = parseFloat($("volumeSlider").value);
+    $("volLabel").textContent = Math.round(volume * 100) + "%";
+    saveStore();
+  });
+
+  $("testSoundBtn").addEventListener("click", () => playTone(880, 0.2, "triangle", 1.1));
+  $("startBtn").addEventListener("click", startSession);
+  $("restartBtn").addEventListener("click", startSession);
+  $("newChallengeBtn").addEventListener("click", startSession);
+
+  function togglePause() {
+    if (!running) return;
+    paused = !paused;
+    if (paused) {
+      clearAllTimers();
+      // Resume an interrupted trial without silently dropping it.
+      if (currentTrial > 0 && !trialResults.some(t => t.trial === currentTrial)) currentTrial--;
+      $("pauseBtn").textContent = "▶️ Resume";
+      $("pauseOverlay").classList.add("show");
+    } else {
+      $("pauseBtn").textContent = "⏸️ Pause";
+      $("pauseOverlay").classList.remove("show");
+      nextTrial();
+    }
+  }
+  $("pauseBtn").addEventListener("click", togglePause);
+  $("resumeBtn").addEventListener("click", togglePause);
+
+  $("soundToggleBtn").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    $("soundToggleBtn").textContent = soundEnabled ? "🔊 Sound On" : "🔇 Muted";
+    saveStore();
+  });
+
+  $("themeToggleBtn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    $("themeToggleBtn").textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    saveStore();
+    drawTrialChart();
+    drawTrendChart();
+  });
+
+  function exportCSV() {
+    if (!trialResults.length) {
+      alert("Complete at least one trial before exporting CSV.");
+      return;
+    }
+    const rows = [["Mode", "Difficulty", "Trial", "ReactionTime_ms", "Status", "Timestamp"]];
+    trialResults.forEach(r => {
+      rows.push([mode, difficulty, r.trial, r.rt !== null ? Math.round(r.rt) : "", r.status, new Date(r.timestamp).toISOString()]);
+    });
+    const csv = rows.map(r => r.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `gyangem-reaction-${mode}-${difficulty}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  $("exportCsvBtn").addEventListener("click", exportCSV);
+  $("mCsvBtn").addEventListener("click", exportCSV);
+  $("printSummaryBtn").addEventListener("click", () => window.print());
+
+  $("clearHistoryBtn").addEventListener("click", () => {
+    if (confirm("Clear all saved personal bests, trends, and achievement badges?")) {
+      store.records = {};
+      store.badges = [];
+      saveStore();
+      updateHUDAndAnalytics();
+    }
+  });
+
+  $("mAgainBtn").addEventListener("click", () => {
+    $("completeModal").classList.remove("show");
+    startSession();
+  });
+  $("mCloseBtn").addEventListener("click", () => $("completeModal").classList.remove("show"));
+
+  window.addEventListener("resize", () => {
+    drawTrialChart();
+    drawTrendChart();
+  });
+
+  loadStore();
+  updateHUDAndAnalytics();
+})();
+</script>
+</body>
+</html>
