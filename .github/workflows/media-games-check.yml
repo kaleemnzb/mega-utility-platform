@@ -10,6 +10,7 @@ on:
       - utility-tools.html
       - sitemap.xml
       - 'libs/lame*'
+      - 'libs/large-audio.js'
       - 'tests/media-games*'
       - '.github/workflows/media-games-check.yml'
   workflow_dispatch:

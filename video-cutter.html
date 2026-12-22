@@ -829,7 +829,7 @@
             </svg>
           </div>
           <h2>Drag &amp; drop your video here</h2>
-          <p>Choose a browser-playable MP4, WebM, MOV or other video. Codec support varies by device.</p>
+          <p>Choose a browser-playable MP4, WebM, MOV or other video up to 100 MB. Codec support varies by device.</p>
           <span class="gg-vc-btn gg-vc-btn--primary">Choose Video File</span>
           <input id="ggVcFileInput" class="gg-vc-file-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.avi" />
         </div>
@@ -1414,7 +1414,7 @@
             return;
           }
 
-          if(file.size>250*1024*1024){this.showError("Choose a video below 250 MB to protect browser memory.");return;}
+          if(file.size>100*1024*1024){this.showError("Maximum video file size is 100 MB. Please choose a file at or below 100 MB.");return;}
           const ext = (file.name.split(".").pop() || "").toLowerCase();
           const validExts = ["mp4", "webm", "mov", "mkv", "avi", "m4v", "ogv", "ogg"];
           if (!file.type.startsWith("video/") && !validExts.includes(ext)) {
