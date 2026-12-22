@@ -1,0 +1,29 @@
+GyanGem Telangana district atlas — geometry attribution and processing
+=====================================================================
+2014 ten-district geometry:
+https://github.com/gggodhwani/telangana_boundaries/blob/master/districts.json
+Source repository file blob SHA: ee9a34b9ce82f78bcfa5716b52ac1dc295d2c062
+Extracted from the Telangana Government Tank Information System according to the repository. MIT license; see LICENSE-2014.txt. This is a pre-reorganisation representation, not a precisely dated 2 June 2014 survey.
+
+2019 33-district geometry:
+https://github.com/datta07/INDIAN-SHAPEFILES/blob/master/STATES/TELANGANA/TELANGANA_DISTRICTS.geojson
+Source repository file blob SHA: 9db124b53595c355de5e0f538833166a405b29f3
+The repository describes primarily 2019 data and uses an MIT license; see LICENSE-2019.txt. Its feature attributes record 2016_c and 2019. Independent official survey geometry and complete upstream provenance were not available. The underlying maps are educational, not cadastral.
+
+Historical verification:
+Government Socio Economic Outlook 2019, Chapter 1: 10 districts (2 June 2014), 31 (11 October 2016), 33 (17 February 2019).
+https://www.ecostat.telangana.gov.in/PDF/PUBLICATIONS/Socio_Economic_2019.pdf
+Narayanpet final notification:
+https://cdn.s3waas.gov.in/s343feaeeecd7b2fe2ae2e26d917b6477d/uploads/2019/04/2019040159.pdf
+Mulugu final notification:
+https://cdnbbsr.s3waas.gov.in/s3ec04735143e9ff8c47def504f1ba0442/uploads/2023/11/2023111518.pdf
+
+Processing:
+- Source coordinates rounded to 6 decimal degrees (roughly 0.1 m).
+- OGR/GEOS MakeValid repaired source self-intersections and retained polygonal components. GeometryCollections were reduced to polygonal components; no intentional district-area removal.
+- The historical 31-district layer uses the 2019 geometries with two true polygon unions replacing Jayashankar Bhupalapally and Mahabubnagar, respectively; Mulugu and Narayanpet are NOT simply hidden.
+- The reconstructed 2016 statewide union has zero measured symmetric-difference area versus the 2019 union before serialization. This confirms geographic coverage, not the historical correctness of every boundary/mandal transfer.
+- District labels normalized for educational display; period names retained.
+- Later-district overlap with any 2014 district covering at least 2% of its geographic polygon is listed; dominant overlap drives fill. This is not a historical mandal genealogy. Minor spatial discrepancies between the two source vintages remain.
+- All 45 source/replacement features parse as valid polygonal geometry after serialization. Original source geometries are not certified survey measurements.
+- Gzip compression is lossless. Data is hosted locally; no third-party requests in the live map.

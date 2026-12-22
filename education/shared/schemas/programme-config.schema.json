@@ -101,6 +101,10 @@
       "const": "syllabus/",
       "description": "Optional day-wise syllabus page, relative to the programme dashboard."
     },
+    "mapsPath": {
+      "const": "maps/",
+      "description": "Optional interactive maps catalogue; displayed only when a published map page exists."
+    },
     "enhancedNavigation": {
       "type": "boolean",
       "description": "Enable titles, collapsible day navigation and a return-to-top control. Defaults on for new day-wise programmes."

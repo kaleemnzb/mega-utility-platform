@@ -136,6 +136,28 @@ def reading_controls(controls):
                             'readingBody.replaceChildren();')
 
 
+def has_published_maps(config, root):
+    """Only advertise a configured, real map catalogue with a published map."""
+    if config.get("mapsPath") != "maps/":
+        return False
+    route = urlsplit(config["baseUrl"]).path.strip("/")
+    if not re.fullmatch(r"education/[a-z0-9-]+", route):
+        return False
+    maps = root / route / "maps"
+    if not (maps / "index.html").is_file():
+        return False
+    try:
+        catalog = json.loads((maps / "catalog.json").read_text(encoding="utf-8"))
+        entries = catalog.get("maps", [])
+        return any(isinstance(entry, dict) and entry.get("published") is True
+                   and isinstance(entry.get("path"), str)
+                   and re.fullmatch(r"[a-z0-9-]+/", entry["path"])
+                   and (maps / entry["path"] / "index.html").is_file()
+                   for entry in entries)
+    except (OSError, ValueError, AttributeError, TypeError):
+        return False
+
+
 def render_dashboard(config, root):
     base, published = approved_days(config, root)
     nav = config["navigation"]
@@ -191,6 +213,9 @@ def render_dashboard(config, root):
     if config.get("syllabusPath") == "syllabus/":
         before = before.replace(' </section><div class="gg-ad-slot"',
                                 ' <p><a class="syllabus-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
+    if has_published_maps(config, root):
+        before = before.replace(' </section><div class="gg-ad-slot"',
+                                ' <p><a class="syllabus-link" href="maps/">Interactive Maps</a></p>\n </section><div class="gg-ad-slot"', 1)
     if enhanced_navigation(config):
         before = before.replace('<section class="dashboard" aria-label=',
                                 SIDEBAR_TOGGLE + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
