@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Cutter | GyanGem</title>
+  <style>
+    /* ==========================================================================
+       GyanGem Video Cutter — Scoped Stylesheet (.gg-vc-*)
+       Theme: Warm Cream (#FAF5EC), Card (#FFFDF9), Chocolate (#4E342E),
+              Muted Gold (#B8924A), Dark Text (#2C221E), Soft Border (#E6DAC6)
+       ========================================================================== */
+    :root {
+      --gg-vc-bg: #FAF5EC;
+      --gg-vc-surface: #FFFDF9;
+      --gg-vc-surface-alt: #F4EDE0;
+      --gg-vc-primary: #4E342E;
+      --gg-vc-primary-hover: #3B2622;
+      --gg-vc-gold: #B8924A;
+      --gg-vc-gold-soft: rgba(184, 146, 74, 0.16);
+      --gg-vc-text: #2C221E;
+      --gg-vc-text-muted: #6B5B53;
+      --gg-vc-border: #E6DAC6;
+      --gg-vc-danger: #9B2C2C;
+      --gg-vc-danger-bg: #FDF2F2;
+      --gg-vc-success: #276749;
+      --gg-vc-success-bg: #F0FFF4;
+      --gg-vc-info-bg: #FBF6EC;
+      --gg-vc-radius: 14px;
+      --gg-vc-radius-sm: 10px;
+      --gg-vc-shadow: 0 6px 24px rgba(78, 52, 46, 0.07);
+    }
+
+    .gg-vc-root,
+    .gg-vc-root *,
+    .gg-vc-root *::before,
+    .gg-vc-root *::after {
+      box-sizing: border-box;
+    }
+
+    body.gg-vc-body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--gg-vc-bg);
+      color: var(--gg-vc-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gg-vc-root {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .gg-vc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--gg-vc-border);
+    }
+
+    .gg-vc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gg-vc-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gg-vc-primary), #6D4C41);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(78, 52, 46, 0.22);
+      flex-shrink: 0;
+    }
+
+    .gg-vc-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--gg-vc-primary);
+    }
+
+    .gg-vc-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--gg-vc-text-muted);
+    }
+
+    .gg-vc-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gg-vc-surface);
+      border: 1px solid var(--gg-vc-gold);
+      color: var(--gg-vc-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(184, 146, 74, 0.12);
+    }
+
+    /* Cards */
+    .gg-vc-card {
+      background: var(--gg-vc-surface);
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--gg-vc-shadow);
+    }
+
+    .gg-vc-card-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gg-vc-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Alerts / Banners */
+    .gg-vc-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--gg-vc-radius-sm);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .gg-vc-banner.is-visible {
+      display: flex;
+    }
+
+    .gg-vc-banner--error {
+      background: var(--gg-vc-danger-bg);
+      border-color: #F2C6C6;
+      color: var(--gg-vc-danger);
+    }
+
+    .gg-vc-banner--info {
+      background: var(--gg-vc-info-bg);
+      border-color: var(--gg-vc-border);
+      color: var(--gg-vc-text);
+    }
+
+    .gg-vc-banner--success {
+      background: var(--gg-vc-success-bg);
+      border-color: #B7E4C7;
+      color: var(--gg-vc-success);
+    }
+
+    /* Upload Dropzone */
+    .gg-vc-dropzone {
+      border: 2px dashed var(--gg-vc-gold);
+      border-radius: var(--gg-vc-radius);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F9F2E5 100%);
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .gg-vc-dropzone:hover,
+    .gg-vc-dropzone.is-dragover {
+      border-color: var(--gg-vc-primary);
+      background: #F5EBDA;
+    }
+
+    .gg-vc-dropzone-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--gg-vc-gold-soft);
+      color: var(--gg-vc-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gg-vc-dropzone h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--gg-vc-primary);
+    }
+
+    .gg-vc-dropzone p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--gg-vc-text-muted);
+    }
+
+    .gg-vc-file-input {
+      display: none;
+    }
+
+    /* Buttons */
+    .gg-vc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--gg-vc-radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease, opacity 0.18s ease;
+      font-family: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .gg-vc-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .gg-vc-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .gg-vc-btn--primary {
+      background: var(--gg-vc-primary);
+      color: #FFFDF9;
+    }
+
+    .gg-vc-btn--primary:hover:not(:disabled) {
+      background: var(--gg-vc-primary-hover);
+    }
+
+    .gg-vc-btn--secondary {
+      background: var(--gg-vc-surface);
+      color: var(--gg-vc-primary);
+      border-color: var(--gg-vc-border);
+    }
+
+    .gg-vc-btn--secondary:hover:not(:disabled) {
+      background: var(--gg-vc-surface-alt);
+      border-color: var(--gg-vc-gold);
+    }
+
+    .gg-vc-btn--gold {
+      background: var(--gg-vc-gold);
+      color: #FFFDF9;
+    }
+
+    .gg-vc-btn--gold:hover:not(:disabled) {
+      background: #A07D3B;
+    }
+
+    .gg-vc-btn--danger {
+      background: var(--gg-vc-danger-bg);
+      color: var(--gg-vc-danger);
+      border-color: #F2C6C6;
+    }
+
+    .gg-vc-btn--danger:hover:not(:disabled) {
+      background: #FCE3E3;
+    }
+
+    .gg-vc-btn--sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Hidden utility */
+    .gg-vc-hidden {
+      display: none !important;
+    }
+
+    /* Metadata Grid */
+    .gg-vc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gg-vc-meta-item {
+      background: var(--gg-vc-bg);
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+      padding: 10px 12px;
+    }
+
+    .gg-vc-meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gg-vc-text-muted);
+      margin-bottom: 3px;
+    }
+
+    .gg-vc-meta-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gg-vc-text);
+      word-break: break-word;
+    }
+
+    /* Video Player */
+    .gg-vc-player-wrap {
+      position: relative;
+      background: #1B1512;
+      border-radius: var(--gg-vc-radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 460px;
+    }
+
+    .gg-vc-video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      background: #1B1512;
+    }
+
+    .gg-vc-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--gg-vc-bg);
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+    }
+
+    .gg-vc-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gg-vc-time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gg-vc-primary);
+      background: var(--gg-vc-surface);
+      border: 1px solid var(--gg-vc-border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .gg-vc-volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gg-vc-slider {
+      accent-color: var(--gg-vc-primary);
+      cursor: pointer;
+    }
+
+    .gg-vc-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gg-vc-text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gg-vc-checkbox-label input {
+      accent-color: var(--gg-vc-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Interactive Timeline */
+    .gg-vc-timeline-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .gg-vc-zoom-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--gg-vc-text-muted);
+    }
+
+    .gg-vc-timeline-scroll {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+      background: #231B17;
+      padding: 16px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gg-vc-timeline-track {
+      position: relative;
+      height: 76px;
+      min-width: 100%;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .gg-vc-thumbnails {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gg-vc-thumb {
+      flex: 1 0 0;
+      height: 100%;
+      object-fit: cover;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.92;
+    }
+
+    .gg-vc-mask-left,
+    .gg-vc-mask-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(25, 18, 15, 0.68);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gg-vc-mask-left { left: 0; }
+    .gg-vc-mask-right { right: 0; }
+
+    .gg-vc-selection-window {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-top: 3px solid var(--gg-vc-gold);
+      border-bottom: 3px solid var(--gg-vc-gold);
+      background: rgba(184, 146, 74, 0.14);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gg-vc-handle {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 18px;
+      margin-left: -9px;
+      background: var(--gg-vc-gold);
+      border: 2px solid #FFFDF9;
+      border-radius: 6px;
+      cursor: ew-resize;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+    }
+
+    .gg-vc-handle::after {
+      content: "";
+      width: 2px;
+      height: 24px;
+      background: #FFFDF9;
+      border-radius: 2px;
+      box-shadow: 3px 0 0 #FFFDF9, -3px 0 0 #FFFDF9;
+    }
+
+    .gg-vc-handle:focus {
+      outline: 2px solid var(--gg-vc-primary);
+      outline-offset: 2px;
+    }
+
+    .gg-vc-playhead {
+      position: absolute;
+      top: -10px;
+      bottom: -10px;
+      width: 2px;
+      margin-left: -1px;
+      background: #FFFDF9;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .gg-vc-playhead::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5px;
+      width: 12px;
+      height: 12px;
+      background: #FFFDF9;
+      border: 2px solid var(--gg-vc-primary);
+      border-radius: 50%;
+    }
+
+    /* Trim Timestamp Inputs */
+    .gg-vc-trim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      align-items: end;
+    }
+
+    .gg-vc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gg-vc-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gg-vc-primary);
+    }
+
+    .gg-vc-input,
+    .gg-vc-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+      background: var(--gg-vc-surface);
+      color: var(--gg-vc-text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .gg-vc-input--mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gg-vc-input:focus,
+    .gg-vc-select:focus {
+      outline: none;
+      border-color: var(--gg-vc-gold);
+      box-shadow: 0 0 0 3px var(--gg-vc-gold-soft);
+    }
+
+    .gg-vc-duration-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gg-vc-badge {
+      display: inline-flex;
+      flex-direction: column;
+      background: var(--gg-vc-bg);
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+      padding: 6px 12px;
+      min-width: 120px;
+    }
+
+    .gg-vc-badge-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--gg-vc-text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .gg-vc-badge-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gg-vc-primary);
+    }
+
+    /* Export Settings Grid */
+    .gg-vc-export-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .gg-vc-helper {
+      font-size: 0.78rem;
+      color: var(--gg-vc-text-muted);
+      margin-top: 2px;
+    }
+
+    .gg-vc-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Progress Bar */
+    .gg-vc-progress-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--gg-vc-radius-sm);
+      background: var(--gg-vc-bg);
+      border: 1px solid var(--gg-vc-border);
+    }
+
+    .gg-vc-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gg-vc-primary);
+    }
+
+    .gg-vc-progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--gg-vc-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .gg-vc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gg-vc-primary), var(--gg-vc-gold));
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    /* Result Card */
+    .gg-vc-result-card {
+      background: var(--gg-vc-success-bg);
+      border: 1px solid #B7E4C7;
+      border-radius: var(--gg-vc-radius);
+      padding: 18px 20px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .gg-vc-result-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      color: var(--gg-vc-success);
+    }
+
+    .gg-vc-result-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--gg-vc-text);
+    }
+
+    /* Architecture Info Callout */
+    .gg-vc-info-box {
+      background: var(--gg-vc-info-bg);
+      border: 1px solid var(--gg-vc-border);
+      border-left: 4px solid var(--gg-vc-gold);
+      border-radius: var(--gg-vc-radius-sm);
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--gg-vc-text);
+    }
+
+    .gg-vc-info-box strong {
+      color: var(--gg-vc-primary);
+    }
+
+    /* Instructions */
+    .gg-vc-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .gg-vc-step {
+      background: var(--gg-vc-bg);
+      border: 1px solid var(--gg-vc-border);
+      border-radius: var(--gg-vc-radius-sm);
+      padding: 14px;
+    }
+
+    .gg-vc-step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gg-vc-primary);
+      color: #FFFDF9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .gg-vc-step h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--gg-vc-primary);
+    }
+
+    .gg-vc-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--gg-vc-text-muted);
+    }
+
+    .gg-vc-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--gg-vc-text-muted);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gg-vc-border);
+    }
+
+    @media (max-width: 640px) {
+      .gg-vc-root {
+        padding: 12px 10px 36px;
+      }
+      .gg-vc-card {
+        padding: 14px;
+      }
+      .gg-vc-title {
+        font-size: 1.25rem;
+      }
+      .gg-vc-handle {
+        width: 24px;
+        margin-left: -12px;
+      }
+    }
+  </style>
+<meta name="description" content="Trim and re-encode browser-playable video locally with preview, resolution, quality and optional mute.">
+<link rel="canonical" href="https://www.gyangem.com/video-cutter.html">
+<style>
+.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
+.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
+</style>
+</head>
+<body class="gg-vc-body">
+<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="utility-tools.html">← Utility Tools</a></nav>
+  <div class="gg-vc-root" id="ggVcApp">
+    <!-- Header -->
+    <header class="gg-vc-header">
+      <div class="gg-vc-brand">
+        <div class="gg-vc-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="gg-vc-title">GyanGem Video Cutter</h1>
+          <p class="gg-vc-subtitle">Local video trimming and re-encoding — no uploads</p>
+        </div>
+      </div>
+      <div class="gg-vc-privacy-pill" role="status">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>100% Local Processing — Your videos never leave your device.</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Status / Error Banner -->
+      <div id="ggVcErrorBanner" class="gg-vc-banner gg-vc-banner--error" role="alert" aria-live="assertive"></div>
+      <div id="ggVcInfoBanner" class="gg-vc-banner gg-vc-banner--info" role="status" aria-live="polite"></div>
+
+      <!-- Section 1: Upload -->
+      <section class="gg-vc-card" aria-labelledby="ggVcUploadHeading">
+        <div class="gg-vc-card-title">
+          <span id="ggVcUploadHeading">1. Select or Drop Your Video</span>
+          <button type="button" id="ggVcNewVideoBtn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm gg-vc-hidden">
+            Load Different Video
+          </button>
+        </div>
+
+        <div id="ggVcDropzone" class="gg-vc-dropzone" role="button" tabindex="0" aria-label="Upload a video file by clicking or dragging and dropping">
+          <div class="gg-vc-dropzone-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <h2>Drag &amp; drop your video here</h2>
+          <p>Choose a browser-playable MP4, WebM, MOV or other video. Codec support varies by device.</p>
+          <span class="gg-vc-btn gg-vc-btn--primary">Choose Video File</span>
+          <input id="ggVcFileInput" class="gg-vc-file-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.avi" />
+        </div>
+
+        <div id="ggVcMetadata" class="gg-vc-meta-grid gg-vc-hidden" aria-label="Video file details">
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">Filename</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaName">—</div>
+          </div>
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">File Size</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaSize">—</div>
+          </div>
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">Duration</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaDuration">—</div>
+          </div>
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">Resolution</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaResolution">—</div>
+          </div>
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">Aspect Ratio</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaAspect">—</div>
+          </div>
+          <div class="gg-vc-meta-item">
+            <div class="gg-vc-meta-label">Format / MIME</div>
+            <div class="gg-vc-meta-value" id="ggVcMetaFormat">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace (Visible after video load) -->
+      <div id="ggVcWorkspace" class="gg-vc-hidden">
+        <!-- Section 2: Video Preview -->
+        <section class="gg-vc-card" aria-labelledby="ggVcPreviewHeading">
+          <h2 class="gg-vc-card-title" id="ggVcPreviewHeading">2. Video Preview</h2>
+
+          <div class="gg-vc-player-wrap" id="ggVcPlayerWrap">
+            <video id="ggVcVideo" class="gg-vc-video" playsinline preload="metadata"></video>
+          </div>
+
+          <div class="gg-vc-controls-bar">
+            <div class="gg-vc-controls-group">
+              <button type="button" id="ggVcPlayBtn" class="gg-vc-btn gg-vc-btn--primary gg-vc-btn--sm">Play</button>
+              <button type="button" id="ggVcPauseBtn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">Pause</button>
+              <button type="button" id="ggVcStopBtn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">Stop</button>
+              <button type="button" id="ggVcBack5Btn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">-5s</button>
+              <button type="button" id="ggVcFwd5Btn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">+5s</button>
+              <span class="gg-vc-time-readout" id="ggVcCurrentTime" aria-live="off">00:00:00.000</span>
+            </div>
+
+            <div class="gg-vc-controls-group">
+              <button type="button" id="ggVcPreviewSegBtn" class="gg-vc-btn gg-vc-btn--gold gg-vc-btn--sm">Preview Selection</button>
+              <label class="gg-vc-checkbox-label">
+                <input type="checkbox" id="ggVcLoopToggle" />
+                Loop Selection
+              </label>
+              <div class="gg-vc-volume-wrap">
+                <button type="button" id="ggVcMuteBtn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">Mute</button>
+                <input type="range" id="ggVcVolumeSlider" class="gg-vc-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+              </div>
+              <button type="button" id="ggVcFullscreenBtn" class="gg-vc-btn gg-vc-btn--secondary gg-vc-btn--sm">Fullscreen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Interactive Timeline & Precise Trimming -->
+        <section class="gg-vc-card" aria-labelledby="ggVcTimelineHeading">
+          <div class="gg-vc-timeline-toolbar">
+            <h2 class="gg-vc-card-title" id="ggVcTimelineHeading" style="margin:0;">3. Interactive Timeline &amp; Trim Selection</h2>
+            <div class="gg-vc-zoom-control">
+              <label for="ggVcZoomSlider">Zoom:</label>
+              <input type="range" id="ggVcZoomSlider" class="gg-vc-slider" min="1" max="5" step="0.25" value="1" />
+              <span id="ggVcZoomValue">1.00×</span>
+            </div>
+          </div>
+
+          <div class="gg-vc-timeline-scroll" id="ggVcTimelineScroll">
+            <div class="gg-vc-timeline-track" id="ggVcTimelineTrack" aria-label="Video timeline">
+              <div class="gg-vc-thumbnails" id="ggVcThumbnails"></div>
+              <div class="gg-vc-mask-left" id="ggVcMaskLeft"></div>
+              <div class="gg-vc-selection-window" id="ggVcSelectionWindow"></div>
+              <div class="gg-vc-mask-right" id="ggVcMaskRight"></div>
+              <div class="gg-vc-playhead" id="ggVcPlayhead"></div>
+              <div class="gg-vc-handle" id="ggVcHandleStart" role="slider" tabindex="0" aria-label="Trim start handle"></div>
+              <div class="gg-vc-handle" id="ggVcHandleEnd" role="slider" tabindex="0" aria-label="Trim end handle"></div>
+            </div>
+          </div>
+
+          <div class="gg-vc-trim-grid">
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcStartInput">Start Time (HH:MM:SS.mmm)</label>
+              <input type="text" id="ggVcStartInput" class="gg-vc-input gg-vc-input--mono" value="00:00:00.000" />
+            </div>
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcEndInput">End Time (HH:MM:SS.mmm)</label>
+              <input type="text" id="ggVcEndInput" class="gg-vc-input gg-vc-input--mono" value="00:00:00.000" />
+            </div>
+            <div class="gg-vc-duration-badges">
+              <div class="gg-vc-badge">
+                <span class="gg-vc-badge-label">Original</span>
+                <span class="gg-vc-badge-value" id="ggVcOriginalDur">00:00:00.000</span>
+              </div>
+              <div class="gg-vc-badge">
+                <span class="gg-vc-badge-label">Selected</span>
+                <span class="gg-vc-badge-value" id="ggVcSelectedDur">00:00:00.000</span>
+              </div>
+            </div>
+            <div class="gg-vc-field">
+              <button type="button" id="ggVcResetTrimBtn" class="gg-vc-btn gg-vc-btn--secondary">Reset Selection</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Audio & Export Settings -->
+        <section class="gg-vc-card" aria-labelledby="ggVcExportHeading">
+          <h2 class="gg-vc-card-title" id="ggVcExportHeading">4. Audio &amp; Export Settings</h2>
+
+          <div class="gg-vc-export-grid">
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcFormatSelect">Output Format</label>
+              <select id="ggVcFormatSelect" class="gg-vc-select"></select>
+              <span class="gg-vc-helper" id="ggVcFormatHelp">Detected from your browser's MediaRecorder support.</span>
+            </div>
+
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcModeSelect">Trimming Mode</label>
+              <select id="ggVcModeSelect" class="gg-vc-select">
+                <option value="accurate">Native browser re-encode (real time)</option>
+              </select>
+              <span class="gg-vc-helper">Real-time recording; cuts are approximate, not frame-exact. Keep this tab visible while exporting.</span>
+            </div>
+
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcResSelect">Output Resolution</label>
+              <select id="ggVcResSelect" class="gg-vc-select">
+                <option value="original">Original dimensions (codec may round odd pixels)</option>
+                <option value="1080">1080p (Max 1920×1080)</option>
+                <option value="720">720p (Max 1280×720)</option>
+                <option value="480">480p (Max 854×480)</option>
+              </select>
+              <span class="gg-vc-helper">Prevents upscaling beyond the source video's resolution.</span>
+            </div>
+
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcQualitySelect">Quality / Video Bitrate</label>
+              <select id="ggVcQualitySelect" class="gg-vc-select">
+                <option value="8000000">High (8 Mbps)</option>
+                <option value="4000000">Medium (4 Mbps)</option>
+                <option value="2000000">Low / Smaller File (2 Mbps)</option>
+              </select>
+            </div>
+
+            <div class="gg-vc-field">
+              <label class="gg-vc-label" for="ggVcFilenameInput">Output Filename</label>
+              <input type="text" id="ggVcFilenameInput" class="gg-vc-input" placeholder="my-trimmed-video" />
+            </div>
+
+            <div class="gg-vc-field" style="justify-content:center;">
+              <label class="gg-vc-checkbox-label" style="margin-top:18px;">
+                <input type="checkbox" id="ggVcMuteExportToggle" />
+                Mute Audio in Export
+              </label>
+              <span class="gg-vc-helper">Original audio is preserved and synchronized by default.</span>
+            </div>
+          </div>
+
+          <div class="gg-vc-actions-row">
+            <button type="button" id="ggVcExportBtn" class="gg-vc-btn gg-vc-btn--primary">
+              Export Trimmed Video
+            </button>
+            <button type="button" id="ggVcCancelBtn" class="gg-vc-btn gg-vc-btn--danger gg-vc-hidden">
+              Cancel Processing
+            </button>
+          </div>
+
+          <!-- Progress -->
+          <div id="ggVcProgressBox" class="gg-vc-progress-box gg-vc-hidden" role="status" aria-live="polite">
+            <div class="gg-vc-progress-header">
+              <span id="ggVcProgressText">Preparing video export…</span>
+              <span id="ggVcProgressPct">0%</span>
+            </div>
+            <div class="gg-vc-progress-track">
+              <div class="gg-vc-progress-fill" id="ggVcProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div id="ggVcResultCard" class="gg-vc-result-card gg-vc-hidden" role="status" aria-live="polite">
+            <div class="gg-vc-result-info">
+              <h3>Your trimmed video is ready!</h3>
+              <p id="ggVcResultMeta">—</p>
+            </div>
+            <a id="ggVcDownloadLink" class="gg-vc-btn gg-vc-btn--primary" download>Download Video</a>
+          </div>
+
+          <!-- Architecture Note -->
+          <div class="gg-vc-info-box">
+            <strong>Browser-based trimming:</strong> This tool records the selected video locally at up to 30 fps. Output is re-encoded, so exact frame boundaries and original quality are not guaranteed. Available formats depend on your browser; fast lossless stream-copy and FFmpeg are not included. Video is never uploaded. Keep the tab visible until export finishes.
+          </div>
+        </section>
+      </div>
+
+      <!-- Usage Instructions -->
+      <section class="gg-vc-card" aria-labelledby="ggVcGuideHeading">
+        <h2 class="gg-vc-card-title" id="ggVcGuideHeading">How to Use GyanGem Video Cutter</h2>
+        <div class="gg-vc-steps">
+          <div class="gg-vc-step">
+            <div class="gg-vc-step-num">1</div>
+            <h3>Upload a Video</h3>
+            <p>Drop a file or click to browse. Your video stays completely on your device and works offline.</p>
+          </div>
+          <div class="gg-vc-step">
+            <div class="gg-vc-step-num">2</div>
+            <h3>Set Start &amp; End</h3>
+            <p>Drag the gold timeline handles or enter exact HH:MM:SS.mmm timestamps. Use zoom for precision.</p>
+          </div>
+          <div class="gg-vc-step">
+            <div class="gg-vc-step-num">3</div>
+            <h3>Preview &amp; Configure</h3>
+            <p>Click “Preview Selection” to verify the cut, then choose format, resolution, bitrate, and audio.</p>
+          </div>
+          <div class="gg-vc-step">
+            <div class="gg-vc-step-num">4</div>
+            <h3>Export &amp; Download</h3>
+            <p>Click “Export Trimmed Video” and download your clip directly to your device when complete.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gg-vc-footer">
+      <strong>GyanGem Video Cutter</strong> &bull; Zero tracking, zero uploads, zero external dependencies.
+    </footer>
+  </div>
+
+  <script>
+    (function (window, document) {
+      "use strict";
+
+      const GyanGemVideoCutter = {
+        state: {
+          file: null,
+          videoUrl: null,
+          outputUrl: null,
+          duration: 0,
+          width: 0,
+          height: 0,
+          startTime: 0,
+          endTime: 0,
+          isDragging: null,
+          isPreviewingSelection: false,
+          isProcessing: false,
+          cancelRequested: false,
+          mediaRecorder: null,
+          activeStream: null,
+          audioCtx: null,
+          rafId: null,
+          supportedFormats: [], exportJob: null, loadToken: 0, thumbVideo: null
+        },
+
+        el: {},
+
+        init: function () {
+          this.cacheElements();
+          this.detectSupportedFormats();
+          this.bindEvents();
+        },
+
+        cacheElements: function () {
+          const id = (s) => document.getElementById(s);
+          this.el = {
+            errorBanner: id("ggVcErrorBanner"),
+            infoBanner: id("ggVcInfoBanner"),
+            dropzone: id("ggVcDropzone"),
+            fileInput: id("ggVcFileInput"),
+            newVideoBtn: id("ggVcNewVideoBtn"),
+            metadata: id("ggVcMetadata"),
+            metaName: id("ggVcMetaName"),
+            metaSize: id("ggVcMetaSize"),
+            metaDuration: id("ggVcMetaDuration"),
+            metaResolution: id("ggVcMetaResolution"),
+            metaAspect: id("ggVcMetaAspect"),
+            metaFormat: id("ggVcMetaFormat"),
+            workspace: id("ggVcWorkspace"),
+            playerWrap: id("ggVcPlayerWrap"),
+            video: id("ggVcVideo"),
+            playBtn: id("ggVcPlayBtn"),
+            pauseBtn: id("ggVcPauseBtn"),
+            stopBtn: id("ggVcStopBtn"),
+            back5Btn: id("ggVcBack5Btn"),
+            fwd5Btn: id("ggVcFwd5Btn"),
+            currentTime: id("ggVcCurrentTime"),
+            previewSegBtn: id("ggVcPreviewSegBtn"),
+            loopToggle: id("ggVcLoopToggle"),
+            muteBtn: id("ggVcMuteBtn"),
+            volumeSlider: id("ggVcVolumeSlider"),
+            fullscreenBtn: id("ggVcFullscreenBtn"),
+            zoomSlider: id("ggVcZoomSlider"),
+            zoomValue: id("ggVcZoomValue"),
+            timelineScroll: id("ggVcTimelineScroll"),
+            timelineTrack: id("ggVcTimelineTrack"),
+            thumbnails: id("ggVcThumbnails"),
+            maskLeft: id("ggVcMaskLeft"),
+            maskRight: id("ggVcMaskRight"),
+            selectionWindow: id("ggVcSelectionWindow"),
+            playhead: id("ggVcPlayhead"),
+            handleStart: id("ggVcHandleStart"),
+            handleEnd: id("ggVcHandleEnd"),
+            startInput: id("ggVcStartInput"),
+            endInput: id("ggVcEndInput"),
+            originalDur: id("ggVcOriginalDur"),
+            selectedDur: id("ggVcSelectedDur"),
+            resetTrimBtn: id("ggVcResetTrimBtn"),
+            formatSelect: id("ggVcFormatSelect"),
+            formatHelp: id("ggVcFormatHelp"),
+            resSelect: id("ggVcResSelect"),
+            qualitySelect: id("ggVcQualitySelect"),
+            filenameInput: id("ggVcFilenameInput"),
+            muteExportToggle: id("ggVcMuteExportToggle"),
+            exportBtn: id("ggVcExportBtn"),
+            cancelBtn: id("ggVcCancelBtn"),
+            progressBox: id("ggVcProgressBox"),
+            progressText: id("ggVcProgressText"),
+            progressPct: id("ggVcProgressPct"),
+            progressFill: id("ggVcProgressFill"),
+            resultCard: id("ggVcResultCard"),
+            resultMeta: id("ggVcResultMeta"),
+            downloadLink: id("ggVcDownloadLink")
+          };
+        },
+
+        detectSupportedFormats: function () {
+          const candidates = [
+            { label: "WebM (VP9 + Opus)", mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+            { label: "WebM (VP8 + Opus)", mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+            { label: "WebM (Default)", mime: "video/webm", ext: "webm" },
+            { label: "MP4 (H.264 + AAC)", mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+            { label: "MP4 (Default)", mime: "video/mp4", ext: "mp4" }
+          ];
+
+          const supported = [];
+          if (typeof window.MediaRecorder !== "undefined" && typeof window.MediaRecorder.isTypeSupported === "function" && typeof HTMLCanvasElement.prototype.captureStream === "function") {
+            candidates.forEach((c) => {
+              if (window.MediaRecorder.isTypeSupported(c.mime)) {
+                supported.push(c);
+              }
+            });
+          }
+
+          this.state.supportedFormats = supported;
+          this.el.formatSelect.innerHTML = "";
+
+          if (supported.length === 0) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "MediaRecorder not supported in this browser";
+            this.el.formatSelect.appendChild(opt);
+            this.el.exportBtn.disabled = true;
+            this.el.formatHelp.textContent = "Please use a modern version of Chrome, Edge, Firefox, or Safari.";
+          } else {
+            supported.forEach((f, idx) => {
+              const opt = document.createElement("option");
+              opt.value = f.mime;
+              opt.dataset.ext = f.ext;
+              opt.textContent = f.label;
+              if (idx === 0) opt.selected = true;
+              this.el.formatSelect.appendChild(opt);
+            });
+            const hasMp4 = supported.some((f) => f.ext === "mp4");
+            this.el.formatHelp.textContent = hasMp4
+              ? "WebM and MP4 recording are available in this browser."
+              : "WebM recording is available; this browser does not report MP4 recording support.";
+          }
+        },
+
+        bindEvents: function () {
+          const e = this.el;
+
+          // Upload interactions
+          e.dropzone.addEventListener("click", () => e.fileInput.click());
+          e.dropzone.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              e.fileInput.click();
+            }
+          });
+          e.fileInput.addEventListener("change", (ev) => {
+            if (ev.target.files && ev.target.files[0]) {
+              this.loadFile(ev.target.files[0]);
+            }
+          });
+          ["dragenter", "dragover"].forEach((evtName) => {
+            e.dropzone.addEventListener(evtName, (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              e.dropzone.classList.add("is-dragover");
+            });
+          });
+          ["dragleave", "drop"].forEach((evtName) => {
+            e.dropzone.addEventListener(evtName, (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              e.dropzone.classList.remove("is-dragover");
+            });
+          });
+          e.dropzone.addEventListener("drop", (ev) => {
+            const files = ev.dataTransfer && ev.dataTransfer.files;
+            if (files && files[0]) {
+              this.loadFile(files[0]);
+            }
+          });
+          e.newVideoBtn.addEventListener("click", () => this.resetAll());
+
+          // Player controls
+          e.playBtn.addEventListener("click", () => {
+            this.state.isPreviewingSelection = false;
+            e.video.play().catch(err => this.showError("Cannot play this video: "+err.message));
+          });
+          e.pauseBtn.addEventListener("click", () => {
+            this.state.isPreviewingSelection = false;
+            e.video.pause();
+          });
+          e.stopBtn.addEventListener("click", () => {
+            this.state.isPreviewingSelection = false;
+            e.video.pause();
+            e.video.currentTime = this.state.startTime;
+          });
+          e.back5Btn.addEventListener("click", () => {
+            e.video.currentTime = Math.max(0, e.video.currentTime - 5);
+          });
+          e.fwd5Btn.addEventListener("click", () => {
+            e.video.currentTime = Math.min(this.state.duration, e.video.currentTime + 5);
+          });
+          e.previewSegBtn.addEventListener("click", () => {
+            this.state.isPreviewingSelection = true;
+            e.video.currentTime = this.state.startTime;
+            e.video.play().catch(err => this.showError("Cannot play this video: "+err.message));
+          });
+          e.volumeSlider.addEventListener("input", () => {
+            e.video.volume = parseFloat(e.volumeSlider.value);
+            e.video.muted = e.video.volume === 0;
+            this.updateMuteBtn();
+          });
+          e.muteBtn.addEventListener("click", () => {
+            e.video.muted = !e.video.muted;
+            this.updateMuteBtn();
+          });
+          e.muteExportToggle.addEventListener("change", () => {
+            e.video.muted = e.muteExportToggle.checked;
+            this.updateMuteBtn();
+          });
+          e.fullscreenBtn.addEventListener("click", () => {
+            if (!document.fullscreenElement) {
+              try { const result=e.playerWrap.requestFullscreen?e.playerWrap.requestFullscreen():e.video.requestFullscreen?e.video.requestFullscreen():e.video.webkitEnterFullscreen?.();Promise.resolve(result).catch(err=>this.showError(err.message)); }catch(err){this.showError(err.message);}
+            } else {
+              document.exitFullscreen().catch(() => {});
+            }
+          });
+
+          e.video.addEventListener("timeupdate", () => this.onVideoTimeUpdate());
+          e.video.addEventListener("ended", () => {
+            if (this.state.isPreviewingSelection && e.loopToggle.checked) {
+              e.video.currentTime = this.state.startTime;
+              e.video.play().catch(err => this.showError("Cannot play this video: "+err.message));
+            }
+          });
+
+          // Timeline zoom & scrubbing
+          e.zoomSlider.addEventListener("input", () => {
+            const z = parseFloat(e.zoomSlider.value);
+            e.zoomValue.textContent = z.toFixed(2) + "×";
+            e.timelineTrack.style.width = (z * 100) + "%";
+          });
+
+          e.timelineTrack.addEventListener("pointerdown", (ev) => {
+            if (ev.target === e.handleStart || ev.target === e.handleEnd) return;
+            const time = this.clientXToTime(ev.clientX);
+            e.video.currentTime = time;
+            this.updatePlayheadUI(time);
+          });
+
+          // Draggable handles (mouse + touch via pointer events)
+          const startDrag = (which, ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.state.isDragging = which;
+            ev.target.setPointerCapture(ev.pointerId);
+          };
+          e.handleStart.addEventListener("pointerdown", (ev) => startDrag("start", ev));
+          e.handleEnd.addEventListener("pointerdown", (ev) => startDrag("end", ev));
+
+          window.addEventListener("pointermove", (ev) => {
+            if (!this.state.isDragging) return;
+            const t = this.clientXToTime(ev.clientX);
+            const minGap = 0.1;
+            if (this.state.isDragging === "start") {
+              this.state.startTime = Math.max(0, Math.min(t, this.state.endTime - minGap));
+              e.video.currentTime = this.state.startTime;
+            } else {
+              this.state.endTime = Math.min(this.state.duration, Math.max(t, this.state.startTime + minGap));
+              e.video.currentTime = this.state.endTime;
+            }
+            this.syncTrimUI();
+          });
+          ["pointerup","pointercancel"].forEach(name=>window.addEventListener(name,()=>{this.state.isDragging=null;}));
+
+          // Manual timestamp inputs
+          e.startInput.addEventListener("change", () => this.applyManualTimestamp("start"));
+          e.endInput.addEventListener("change", () => this.applyManualTimestamp("end"));
+          e.resetTrimBtn.addEventListener("click", () => {
+            this.state.startTime = 0;
+            this.state.endTime = this.state.duration;
+            this.syncTrimUI();
+            this.clearMessages();
+          });
+
+          // Export & cancel
+          e.exportBtn.addEventListener("click", () => this.startExport());
+          e.cancelBtn.addEventListener("click", () => this.cancelExport("Export cancelled."));
+          document.addEventListener("visibilitychange",()=>{if(document.hidden&&this.state.exportJob)this.cancelExport("Export stopped because the tab was hidden. Keep the tab visible and try again.");});
+        },
+
+        showError: function (msg) {
+          this.el.errorBanner.textContent = msg;
+          this.el.errorBanner.classList.add("is-visible");
+        },
+
+        showInfo: function (msg) {
+          this.el.infoBanner.textContent = msg;
+          this.el.infoBanner.classList.add("is-visible");
+        },
+
+        clearMessages: function () {
+          this.el.errorBanner.classList.remove("is-visible");
+          this.el.infoBanner.classList.remove("is-visible");
+          this.el.errorBanner.textContent = "";
+          this.el.infoBanner.textContent = "";
+        },
+
+        formatTime: function (sec) {
+          const total = Math.round(Math.max(0, Number.isFinite(sec) ? sec : 0) * 1000);
+          const pad = (n,l) => String(n).padStart(l,"0");
+          return `${pad(Math.floor(total/3600000),2)}:${pad(Math.floor(total/60000)%60,2)}:${pad(Math.floor(total/1000)%60,2)}.${pad(total%1000,3)}`;
+        },
+        parseTime: function (str) {
+          const m = /^(\d{1,5}):([0-5]\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(String(str || "").trim());
+          return m ? Number(m[1])*3600 + Number(m[2])*60 + Number(m[3]) + Number((m[4]||"").padEnd(3,"0"))/1000 : NaN;
+        },
+
+        formatBytes: function (bytes) {
+          if (bytes === 0) return "0 B";
+          const k = 1024;
+          const sizes = ["B", "KB", "MB", "GB"];
+          const i = Math.floor(Math.log(bytes) / Math.log(k));
+          return (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 2) + " " + sizes[i];
+        },
+
+        gcd: function (a, b) {
+          return b === 0 ? a : this.gcd(b, a % b);
+        },
+
+        clientXToTime: function (clientX) {
+          const rect = this.el.timelineTrack.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          return ratio * this.state.duration;
+        },
+
+        updateMuteBtn: function () {
+          this.el.muteBtn.textContent = this.el.video.muted ? "Unmute" : "Mute";
+        },
+
+        loadFile: function (file) {
+          const token=++this.state.loadToken;
+          this.cancelExport();this.clearMessages();
+          this.cleanupUrls();
+          this.el.resultCard.classList.add("gg-vc-hidden");
+
+          if (!file || file.size === 0) {
+            this.showError("The selected file is empty (0 bytes). Please choose a valid video file.");
+            return;
+          }
+
+          if(file.size>250*1024*1024){this.showError("Choose a video below 250 MB to protect browser memory.");return;}
+          const ext = (file.name.split(".").pop() || "").toLowerCase();
+          const validExts = ["mp4", "webm", "mov", "mkv", "avi", "m4v", "ogv", "ogg"];
+          if (!file.type.startsWith("video/") && !validExts.includes(ext)) {
+            this.showError("Unsupported file type. Please select a video file (MP4, WebM, MOV, MKV, or AVI).");
+            return;
+          }
+
+          this.state.file = file;
+          const url = URL.createObjectURL(file);
+          this.state.videoUrl = url;
+
+          const video = this.el.video;
+          video.pause();
+
+          const onLoaded = () => {
+            video.removeEventListener("loadedmetadata", onLoaded);
+            video.removeEventListener("error", onError);
+            if(token!==this.state.loadToken)return;
+
+            if (!isFinite(video.duration) || video.duration <= 0) {
+              this.showError("Could not read video duration. The file may be corrupted or use an unsupported codec.");
+              return;
+            }
+
+            this.state.duration = video.duration;
+            this.state.width = video.videoWidth || 1280;
+            this.state.height = video.videoHeight || 720;
+            this.state.startTime = 0;
+            this.state.endTime = video.duration;
+
+            // Populate metadata
+            const divisor = this.gcd(this.state.width, this.state.height) || 1;
+            this.el.metaName.textContent = file.name;
+            this.el.metaSize.textContent = this.formatBytes(file.size);
+            this.el.metaDuration.textContent = this.formatTime(video.duration);
+            this.el.metaResolution.textContent = `${this.state.width} × ${this.state.height}`;
+            this.el.metaAspect.textContent = `${this.state.width / divisor}:${this.state.height / divisor}`;
+            this.el.metaFormat.textContent = file.type || ext.toUpperCase();
+
+            // Default output filename
+            const baseName = file.name.replace(/\.[^/.]+$/, "");
+            this.el.filenameInput.value = `${baseName}-trimmed`;
+
+            // Show UI
+            this.el.dropzone.classList.add("gg-vc-hidden");
+            this.el.newVideoBtn.classList.remove("gg-vc-hidden");
+            this.el.metadata.classList.remove("gg-vc-hidden");
+            this.el.workspace.classList.remove("gg-vc-hidden");
+            this.el.resultCard.classList.add("gg-vc-hidden");
+
+            this.syncTrimUI();
+            this.updatePlayheadUI(0);
+            this.generateThumbnails(url, video.duration);
+
+            if (ext === "mkv" || ext === "avi") {
+              this.showInfo("Note: MKV/AVI containers depend on your browser's built-in codec support. If playback fails, please convert to MP4/WebM or use an FFmpeg WebAssembly build.");
+            }
+          };
+
+          const onError = () => {
+            video.removeEventListener("loadedmetadata", onLoaded);
+            video.removeEventListener("error", onError);
+            if(token!==this.state.loadToken)return;
+            this.showError("Unable to decode this video in your browser. It may be corrupted or encoded with an unsupported codec (e.g. HEVC/MKV/AVI without browser support).");
+          };
+
+          video.addEventListener("loadedmetadata", onLoaded);
+          video.addEventListener("error", onError);
+          video.src=url;video.load();
+        },
+
+        generateThumbnails: function (url, duration) {
+          const container = this.el.thumbnails;
+          container.innerHTML = "";
+          const count = 10;
+
+          if(this.state.thumbVideo){this.state.thumbVideo.removeAttribute("src");this.state.thumbVideo.load();}
+          const offVideo = document.createElement("video");this.state.thumbVideo=offVideo;
+          offVideo.muted = true;
+          offVideo.playsInline = true;
+          offVideo.src = url;
+
+          const canvas = document.createElement("canvas");
+          canvas.width = 160;
+          canvas.height = 90;
+          const ctx = canvas.getContext("2d");
+
+          let idx = 0;
+          const captureNext = () => {
+            if (idx >= count || this.state.videoUrl!==url) {
+              offVideo.removeAttribute("src");offVideo.load();if(this.state.thumbVideo===offVideo)this.state.thumbVideo=null;
+              return;
+            }
+            const t = (duration * (idx + 0.5)) / count;
+            offVideo.currentTime = t;
+          };
+
+          offVideo.addEventListener("seeked", () => {
+            if(this.state.videoUrl!==url){offVideo.removeAttribute("src");offVideo.load();return;}
+            try {
+              ctx.drawImage(offVideo, 0, 0, canvas.width, canvas.height);
+              const img = document.createElement("img");
+              img.className = "gg-vc-thumb";
+              img.alt = "";
+              img.src = canvas.toDataURL("image/jpeg", 0.55);
+              container.appendChild(img);
+            } catch (_) {}
+            idx++;
+            captureNext();
+          });
+
+          offVideo.addEventListener("loadedmetadata", () => captureNext(),{once:true});
+          offVideo.addEventListener("error",()=>{if(this.state.thumbVideo===offVideo)this.state.thumbVideo=null;offVideo.removeAttribute("src");},{once:true});
+          offVideo.load();
+        },
+
+        syncTrimUI: function () {
+          const dur = this.state.duration || 1;
+          const startPct = (this.state.startTime / dur) * 100;
+          const endPct = (this.state.endTime / dur) * 100;
+
+          this.el.handleStart.style.left = startPct + "%";
+          this.el.handleEnd.style.left = endPct + "%";
+          this.el.maskLeft.style.width = startPct + "%";
+          this.el.maskRight.style.width = (100 - endPct) + "%";
+          this.el.selectionWindow.style.left = startPct + "%";
+          this.el.selectionWindow.style.width = Math.max(0, endPct - startPct) + "%";
+
+          this.el.startInput.value = this.formatTime(this.state.startTime);
+          this.el.endInput.value = this.formatTime(this.state.endTime);
+          this.el.originalDur.textContent = this.formatTime(this.state.duration);
+          this.el.selectedDur.textContent = this.formatTime(this.state.endTime - this.state.startTime);
+        },
+
+        applyManualTimestamp: function (which) {
+          this.clearMessages();
+          const raw = which === "start" ? this.el.startInput.value : this.el.endInput.value;
+          const parsed = this.parseTime(raw);
+
+          if (isNaN(parsed)) {
+            this.showError("Invalid timestamp format. Please use HH:MM:SS.mmm (for example, 00:01:15.500).");
+            this.syncTrimUI();
+            return;
+          }
+
+          if (which === "start") {
+            if (parsed >= this.state.endTime || parsed < 0) {
+              this.showError("Start time must be 0 or greater and strictly earlier than End time.");
+              this.syncTrimUI();
+              return;
+            }
+            this.state.startTime = parsed;
+            this.el.video.currentTime = parsed;
+          } else {
+            if (parsed <= this.state.startTime || parsed > this.state.duration+0.0005) {
+              this.showError("End time must be strictly after Start time and cannot exceed the video duration.");
+              this.syncTrimUI();
+              return;
+            }
+            this.state.endTime = Math.min(this.state.duration,parsed);
+            this.el.video.currentTime = parsed;
+          }
+          this.syncTrimUI();
+        },
+
+        onVideoTimeUpdate: function () {
+          const t = this.el.video.currentTime;
+          this.updatePlayheadUI(t);
+          if (this.state.isPreviewingSelection && t >= this.state.endTime) {
+            if (this.el.loopToggle.checked) {
+              this.el.video.currentTime = this.state.startTime;
+              this.el.video.play().catch(() => {});
+            } else {
+              this.el.video.pause();
+              this.state.isPreviewingSelection = false;
+            }
+          }
+        },
+
+        updatePlayheadUI: function (time) {
+          this.el.currentTime.textContent = this.formatTime(time);
+          const pct = this.state.duration ? (time / this.state.duration) * 100 : 0;
+          this.el.playhead.style.left = Math.max(0, Math.min(100, pct)) + "%";
+        },
+
+        computeTargetDimensions: function () {
+          const srcW=this.state.width,srcH=this.state.height,choice=this.el.resSelect.value;
+          let scale=1;
+          if(choice!=="original"){
+            const h=parseInt(choice,10),w={1080:1920,720:1280,480:854}[h];
+            if(w)scale=Math.min(1,srcW>=srcH?w/srcW:h/srcW,srcW>=srcH?h/srcH:w/srcH);
+          }
+          // Even dimensions are compatible with common encoders.
+          return {w:Math.max(2,Math.floor(srcW*scale/2)*2),h:Math.max(2,Math.floor(srcH*scale/2)*2)};
+        },
+
+        cancelExport: function (message="") {
+          const job=this.state.exportJob;
+          if(!job)return;
+          job.cancelMessage=message;
+          job.controller.abort();
+        },
+
+        waitForMedia: function (video, event, predicate, signal, timeout=15000, action) {
+          return new Promise((resolve,reject)=>{
+            let timer;
+            const finish=err=>{clearTimeout(timer);video.removeEventListener(event,check);video.removeEventListener("error",failure);signal.removeEventListener("abort",aborted);err?reject(err):resolve();};
+            const check=()=>{if(predicate())finish();};
+            const failure=()=>finish(new Error("The video could not be decoded."));
+            const aborted=()=>finish(new DOMException("Cancelled","AbortError"));
+            if(signal.aborted)return aborted();
+            video.addEventListener(event,check);
+            video.addEventListener("error",failure);
+            signal.addEventListener("abort",aborted,{once:true});
+            timer=setTimeout(()=>finish(new Error("Video processing timed out. Try another file.")),timeout);
+            try{if(action)action();check();}catch(err){finish(err);}
+          });
+        },
+
+        startExport: async function () {
+          if(this.state.exportJob||!this.state.videoUrl)return;
+          this.clearMessages();
+          const mime=this.el.formatSelect.value,ext=this.el.formatSelect.selectedOptions[0]?.dataset.ext;
+          const start=this.state.startTime,end=this.state.endTime,duration=end-start;
+          const dims=this.computeTargetDimensions(),mute=this.el.muteExportToggle.checked;
+          if(!mime||!ext){this.showError("No supported video recording format is available.");return;}
+          if(!Number.isFinite(duration)||duration<0.15||duration>300){this.showError("Choose a segment between 0.15 seconds and 5 minutes.");return;}
+          if(dims.w*dims.h>3840*2160){this.showError("Choose a smaller output resolution (4K or lower).");return;}
+          if(document.hidden){this.showError("Keep this tab visible while exporting.");return;}
+          const job={controller:new AbortController(),cancelMessage:"",video:null,recorder:null,ctx:null,tracks:[],frame:null,frameType:null,checkVideo:null,checkUrl:null};
+          const signal=job.controller.signal,assertActive=()=>{if(signal.aborted)throw new DOMException("Cancelled","AbortError");};
+          const controls=[...this.el.workspace.querySelectorAll("button,input,select")].filter(e=>e!==this.el.cancelBtn);
+          const oldDisabled=controls.map(e=>[e,e.disabled]);
+          const filename=(this.el.filenameInput.value.trim()||"gyangem-trimmed-video").replace(/[^a-zA-Z0-9_\-. ]/g,"_").replace(/\.(webm|mp4)$/i,"")+"."+ext;
+          const bitrate=parseInt(this.el.qualitySelect.value,10)||4000000;
+          this.state.exportJob=job;this.state.isProcessing=true;
+          this.el.video.pause();this.state.isPreviewingSelection=false;
+          controls.forEach(e=>e.disabled=true);
+          this.el.cancelBtn.classList.remove("gg-vc-hidden");
+          this.el.progressBox.classList.remove("gg-vc-hidden");this.el.resultCard.classList.add("gg-vc-hidden");
+          this.updateProgress(0,"Preparing local video processing…");
+          try{
+            // Resume audio from the export button's user gesture before asynchronous media loading.
+            if(!mute){
+              const AudioCtx=window.AudioContext||window.webkitAudioContext;
+              if(!AudioCtx)throw new Error("Audio capture is unavailable. Enable mute export to continue.");
+              job.ctx=new AudioCtx();
+              const resume=job.ctx.resume();
+              await Promise.race([resume,new Promise((_,reject)=>{signal.addEventListener("abort",()=>reject(new DOMException("Cancelled","AbortError")),{once:true});setTimeout(()=>reject(new Error("Audio could not start. Try again or enable mute export.")),5000);})]);
+            }
+            assertActive();
+            const v=job.video=document.createElement("video");v.playsInline=true;v.preload="auto";v.muted=mute;v.volume=1;
+            v.style.cssText="position:fixed;width:1px;height:1px;left:0;top:0;opacity:.001;pointer-events:none";
+            document.body.appendChild(v);
+            let dest;
+            if(job.ctx){const source=job.ctx.createMediaElementSource(v);dest=job.ctx.createMediaStreamDestination();source.connect(dest);job.tracks.push(...dest.stream.getAudioTracks());}
+            await this.waitForMedia(v,"loadeddata",()=>v.readyState>=2,signal,20000,()=>{v.src=this.state.videoUrl;v.load()});
+            assertActive();
+            if(Math.abs(v.currentTime-start)>.001){
+              await this.waitForMedia(v,"seeked",()=>!v.seeking&&Math.abs(v.currentTime-start)<.1&&v.readyState>=2,signal,15000,()=>{v.currentTime=start});
+            }
+            const canvas=document.createElement("canvas");canvas.width=dims.w;canvas.height=dims.h;
+            const context=canvas.getContext("2d",{alpha:false});
+            if(!context)throw new Error("Canvas processing is unavailable.");
+            context.drawImage(v,0,0,dims.w,dims.h);
+            const stream=canvas.captureStream(30);
+            job.tracks.push(...stream.getVideoTracks());
+            if(!stream.getVideoTracks().length)throw new Error("Video capture is unavailable.");
+            const recorder=job.recorder=new MediaRecorder(new MediaStream(job.tracks),{mimeType:mime,videoBitsPerSecond:bitrate});
+            const chunks=[];let totalBytes=0;
+            const recording=new Promise((resolve,reject)=>{
+              let watchdog;
+              const finish=(error)=>{clearTimeout(watchdog);signal.removeEventListener("abort",abort);error?reject(error):resolve();};
+              const abort=()=>finish(new DOMException("Cancelled","AbortError"));
+              signal.addEventListener("abort",abort,{once:true});
+              recorder.ondataavailable=ev=>{if(ev.data.size){chunks.push(ev.data);totalBytes+=ev.data.size;if(totalBytes>250*1024*1024)this.cancelExport("Output exceeded the 250 MB memory limit.");}};
+              recorder.onerror=()=>finish(new Error("The browser failed to record the selected format."));
+              recorder.onstop=()=>finish();
+              watchdog=setTimeout(()=>finish(new Error("Recording timed out. Try a shorter segment.")),(duration+20)*1000);
+            });
+            // Handle rejection immediately while playback begins to avoid unhandled promises.
+            recording.catch(()=>{});
+            recorder.start(200);
+            await Promise.race([v.play(),recording.then(()=>{throw new Error("Recording ended before playback.");})]);
+            let reachedEnd=false;
+            const stop=()=>{if(reachedEnd)return;reachedEnd=true;v.pause();if(recorder.state!=="inactive")recorder.stop();};
+            const draw=()=>{
+              if(signal.aborted||reachedEnd)return;
+              try{
+                if(v.currentTime>=end||v.ended){stop();return;}
+                context.drawImage(v,0,0,dims.w,dims.h);
+                this.updateProgress(Math.min(99,Math.round((v.currentTime-start)/duration*100)),`Recording… ${this.formatTime(Math.max(0,v.currentTime-start))} / ${this.formatTime(duration)}`);
+                if(v.requestVideoFrameCallback){job.frameType="video";job.frame=v.requestVideoFrameCallback(draw);}
+                else{job.frameType="raf";job.frame=requestAnimationFrame(draw);}
+              }catch(err){job.cancelMessage=err.message;job.controller.abort();}
+            };
+            const onEnded=()=>stop();
+            v.addEventListener("ended",onEnded,{once:true});
+            draw();
+            await recording;
+            assertActive();
+            if(!reachedEnd||!chunks.length||!totalBytes)throw new Error("No complete video was recorded.");
+            const blob=new Blob(chunks,{type:recorder.mimeType||mime});
+            // Ensure the exported container decodes as a video; some WebM recorders omit duration metadata.
+            const check=job.checkVideo=document.createElement("video");check.preload="auto";check.muted=true;
+            job.checkUrl=URL.createObjectURL(blob);
+            await this.waitForMedia(check,"loadeddata",()=>check.readyState>=2&&check.videoWidth>0,signal,15000,()=>{check.src=job.checkUrl;check.load()});
+            assertActive();
+            const actual=Number.isFinite(check.duration)&&check.duration>0?check.duration:null;
+            if(actual!==null&&Math.abs(actual-duration)>Math.max(.5,duration*.08))throw new Error("Recorded duration differs substantially from the selection. Try again.");
+            if(this.state.outputUrl)URL.revokeObjectURL(this.state.outputUrl);
+            this.state.outputUrl=URL.createObjectURL(blob);
+            this.el.downloadLink.href=this.state.outputUrl;this.el.downloadLink.download=filename;
+            const durationLabel=actual!==null?`Recorded ${this.formatTime(actual)}`:`Requested ${this.formatTime(duration)} (container duration unavailable)`;
+            this.el.resultMeta.textContent=`${filename} • ${this.formatBytes(blob.size)} • ${dims.w}×${dims.h} • ${durationLabel}`;
+            this.updateProgress(100,"Export complete.");
+            this.el.resultCard.classList.remove("gg-vc-hidden");
+          }catch(err){
+            this.el.progressBox.classList.add("gg-vc-hidden");
+            if(signal.aborted){if(job.cancelMessage)this.showInfo(job.cancelMessage);}
+            else this.showError(err.message||"Video export failed.");
+          }finally{
+            if(job.frame!==null){if(job.frameType==="video")job.video?.cancelVideoFrameCallback?.(job.frame);else cancelAnimationFrame(job.frame);}
+            if(job.recorder){job.recorder.ondataavailable=null;job.recorder.onstop=null;job.recorder.onerror=null;if(job.recorder.state!=="inactive")try{job.recorder.stop()}catch(_){}}
+            for(const track of job.tracks)track.stop();
+            for(const media of [job.video,job.checkVideo])if(media){media.pause();media.removeAttribute("src");media.load();media.remove();}
+            if(job.checkUrl)URL.revokeObjectURL(job.checkUrl);
+            if(job.ctx)job.ctx.close().catch(()=>{});
+            this.state.exportJob=null;this.state.isProcessing=false;
+            this.el.cancelBtn.classList.add("gg-vc-hidden");
+            oldDisabled.forEach(([e,disabled])=>e.disabled=disabled);
+          }
+        },
+
+        updateProgress: function (pct, text) {
+          this.el.progressPct.textContent = pct + "%";
+          this.el.progressFill.style.width = pct + "%";
+          this.el.progressText.textContent = text;
+        },
+
+        cleanupUrls: function () {
+          if (this.state.videoUrl) {
+            URL.revokeObjectURL(this.state.videoUrl);
+            this.state.videoUrl = null;
+          }
+          if (this.state.outputUrl) {
+            URL.revokeObjectURL(this.state.outputUrl);
+            this.state.outputUrl = null;
+          }
+        },
+
+        resetAll: function () {
+          this.state.loadToken++;this.cancelExport();
+          if(this.state.thumbVideo){this.state.thumbVideo.removeAttribute("src");this.state.thumbVideo.load();this.state.thumbVideo=null;}
+          this.el.video.pause();
+          this.el.video.src = "";
+          this.el.fileInput.value = "";
+          this.el.thumbnails.innerHTML = "";
+          this.cleanupUrls();
+          this.clearMessages();
+          this.el.metadata.classList.add("gg-vc-hidden");
+          this.el.workspace.classList.add("gg-vc-hidden");
+          this.el.newVideoBtn.classList.add("gg-vc-hidden");
+          this.el.dropzone.classList.remove("gg-vc-hidden");
+          this.el.progressBox.classList.add("gg-vc-hidden");
+          this.el.resultCard.classList.add("gg-vc-hidden");
+        }
+      };
+
+      window.GyanGemVideoCutter = GyanGemVideoCutter;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => GyanGemVideoCutter.init());
+      } else {
+        GyanGemVideoCutter.init();
+      }
+    })(window, document);
+  </script>
+</body>
+</html>

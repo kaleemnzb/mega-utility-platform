@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bring Chick Home | GyanGem</title>
+<style>
+:root{--bg:#d4ecc9;--ink:#2f4a35;--wood:#d4ad7d;--wd:#a98258;--or:#eaa65f;--s:min(94vw,520px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0 24px}
+h1{margin:0;font-size:1.6rem}
+.top{width:var(--s);display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;font-weight:700;font-size:1.05rem}
+canvas{width:var(--s);height:var(--s);border-radius:14px;border:4px solid #8fbf8c;touch-action:none;display:block;cursor:crosshair}
+#msg{min-height:1.5em;text-align:center;padding:0 12px;font-weight:500}
+.tray{display:flex;gap:8px;width:var(--s)}
+.sh{flex:1;background:#eef8e8;border:3px solid #9fc79b;border-radius:14px;padding:8px 4px;font:700 .9rem 'Fredoka',system-ui,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sh.sel{border-color:var(--wd);background:#fff7e8}
+.sh:disabled{opacity:.4;cursor:default}
+.mini{display:grid;gap:2px;min-height:36px;align-content:center}
+.mini i{width:11px;height:11px;border-radius:3px;background:var(--wood);border:1.5px solid var(--wd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.trw{display:flex;gap:8px;width:var(--s)}.trw .tray{width:auto;flex:1}.trw #rot{padding:0 14px;font-size:1.05rem}label{font-weight:700;display:flex;align-items:center;gap:8px}
+button.b,#ov button{font:700 1rem 'Fredoka',system-ui,sans-serif;background:var(--or);color:#3b2a1a;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#ov{position:fixed;inset:0;background:#2f4a3588;display:none;align-items:center;justify-content:center;z-index:9}
+#ov.show{display:flex}
+#card{background:#f4fbef;border-radius:20px;padding:24px 30px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+#card h2{margin:0;font-size:1.7rem}
+#stars{font-size:2.2rem;color:#e8a93a;letter-spacing:4px}
+@media(max-width:380px){.trw{flex-wrap:wrap}.trw .tray{flex-basis:100%}.trw #rot{padding:8px 14px;width:100%}.sh{min-width:0}}
+</style><meta name="description" content="Guide a chick home with rotating blocks and logical strategy across three timed levels.">
+<link rel="canonical" href="https://www.gyangem.com/bring-chick-home.html">
+<style>
+.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
+.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
+</style>
+</head>
+<body>
+<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="utility-tools.html">← Utility Tools</a></nav>
+<h1>Bring Chick Home</h1>
+<div class="top"><span id="lv"></span><span id="clock" aria-label="Time remaining"></span><span id="bl"></span></div>
+<canvas id="cv" tabindex="0" aria-label="Garden. Use arrow keys to move the block cursor; Enter to place."></canvas>
+<div id="msg" aria-live="polite"></div>
+<div class="trw"><div class="tray" id="tray"></div><button class="b" id="rot">Rotate (R)</button></div>
+<div class="row"><button class="b" id="und">Undo (Z)</button><button class="b" id="rst">Restart</button><button class="b" id="pause">Start game</button></div>
+<div class="row"><button class="b" id="mu">Music: on</button><label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label></div>
+<div id="ov"><div id="card"><h2 id="ot"></h2><div id="stars"></div><div id="os"></div><button id="ob"></button></div></div>
+<script>
+const $=id=>document.getElementById(id),N=10,cv=$('cv'),cx=cv.getContext('2d');
+const SH={bar:[[0,0],[1,0],[2,0]],L:[[0,0],[0,1],[0,2],[1,2]],sq:[[0,0],[1,0],[0,1],[1,1]]};
+const NM={bar:'Bar',L:'L-shape',sq:'Square'},D=[[1,0],[-1,0],[0,1],[0,-1]];
+const LV=[
+{m:[8,1],c:[1,8],t:60,sp:2.4,o:[[4,4],[5,4],[4,5],[7,6],[2,2],[3,2]]},
+{m:[1,1],c:[8,8],t:55,sp:2.9,o:[[3,3],[4,3],[5,3],[6,6],[6,7],[1,5],[2,5],[8,3]]},
+{m:[8,8],c:[1,1],t:50,sp:3.3,o:[[3,1],[3,2],[3,3],[6,5],[6,6],[6,7],[5,8],[2,6],[1,6],[8,4],[7,4]]}];
+let lv=0,M,occ,blocks,left,sel,rot,hover,ch,time,wait,state,last=0,endT=0,round=0,resumeState="play",cursor=[0,0];
+const free=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&!occ[y][x]&&!(x===M[0]&&y===M[1]);
+let ac,master,mg,mus=true,musT=null,nextT=0,beat=0;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const cp=ac.createDynamicsCompressor();master=ac.createGain();master.gain.value=.8;mg=ac.createGain();mg.gain.value=mus?1:0;mg.connect(master);master.connect(cp);cp.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,ty='triangle',g=.2,to,dest){const o=ac.createOscillator(),n=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);n.gain.setValueAtTime(g,t);n.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(n);n.connect(dest||master);o.start(t);o.stop(t+d+.02)}
+function beep(f,d=.12,ty='triangle',dl=0){try{A();tone(f,ac.currentTime+dl,d,ty,.25)}catch(e){}}
+function cluck(t,dest){try{tone(900,t,.07,'square',.22,380,dest);tone(750,t+.09,.08,'square',.2,300,dest)}catch(e){}}
+function peep(t,dest){try{tone(1500,t,.09,'sine',.25,2100,dest)}catch(e){}}
+const MEL=[523,0,659,0,784,659,0,523,587,0,698,0,880,698,0,587],ROOT=[131,175,131,196];
+function sched(){if(!ac||!mus)return;while(nextT<ac.currentTime+.3){const s=beat%16,bar=(beat>>4)%4,t=nextT;
+if(MEL[s])tone(MEL[s]*(bar===3?1.125:1),t,.16,'square',.1,0,mg);
+if(s%4===0){tone(ROOT[bar],t,.3,'triangle',.4,0,mg);tone(130,t,.12,'sine',.5,45,mg)}
+if(s===6||s===14)cluck(t,mg);if(s===10&&bar%2)peep(t,mg);
+nextT+=.19;beat++}}
+function startMusic(){A();if(!musT){nextT=ac.currentTime+.05;musT=setInterval(sched,80)}}
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,startMusic,{once:true}));
+$('mu').onclick=()=>{A();mus=!mus;mg.gain.value=mus?1:0;if(mus)nextT=ac.currentTime+.05;$('mu').textContent='Music: '+(mus?'on':'off');startMusic()};
+$('vol').oninput=e=>{A();master.gain.value=e.target.value/100};
+function load(l){lv=l;const V=LV[l];M=V.m;occ=Array.from({length:N},()=>Array(N).fill(0));V.o.forEach(([x,y])=>occ[y][x]=2);
+blocks=[];left={bar:4,L:4,sq:4};sel=null;rot=0;hover=null;ch={x:V.c[0],y:V.c[1],tx:V.c[0],ty:V.c[1],px:-1,py:-1,p:1,f:1};wait=2.5;time=V.t;round++;last=0;state='ready';resumeState='play';$('pause').textContent='Start game';$('clock').textContent=Math.ceil(time)+'s';
+$('ov').classList.remove('show');refresh();msg('Arrange blocks before starting, then guide the chick toward Mama. Press Start game when ready.')}
+function msg(t){$('msg').textContent=t}
+function refresh(){$('lv').textContent='Level '+(lv+1)+'/'+LV.length;$('bl').textContent='Blocks left: '+(left.bar+left.L+left.sq);
+$('tray').innerHTML=Object.keys(SH).map(k=>{const c=SH[k],w=Math.max(...c.map(a=>a[0]))+1,h=Math.max(...c.map(a=>a[1]))+1;let g='';for(let y=0;y<h;y++)for(let x=0;x<w;x++)g+=c.some(a=>a[0]===x&&a[1]===y)?'<i></i>':'<span></span>';
+return`<button class="sh${sel===k?' sel':''}" data-k="${k}"${left[k]?'':' disabled'}><div class="mini" style="grid-template-columns:repeat(${w},11px)">${g}</div>${NM[k]} x${left[k]}</button>`}).join('')}
+$('tray').onclick=e=>{const b=e.target.closest('.sh');if(b){sel=sel===b.dataset.k?null:b.dataset.k;refresh()}};
+function rotate(){rot=(rot+1)%4}
+function undo(){if(!['ready','play','paused'].includes(state)||!blocks.length)return;const b=blocks.pop();b.cells.forEach(([x,y])=>occ[y][x]=0);left[b.t]++;sel=b.t;refresh()}
+$('rot').onclick=rotate;$('und').onclick=undo;$('rst').onclick=()=>load(lv);
+$('pause').onclick=()=>{if(state==='ready'||state==='paused'){state='play';last=0;$('pause').textContent='Pause';msg('Guide the chick toward Mama!')}else if(state==='play'){state='paused';$('pause').textContent='Resume';msg('Paused. You can arrange blocks before resuming.')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'){$('pause').click()}});
+
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='r')rotate();else if(k==='z')undo();else if(k==='1'||k==='2'||k==='3'){const s=Object.keys(SH)[+k-1];if(left[s]){sel=sel===s?null:s;refresh()}}});
+function cur(){let c=SH[sel];for(let i=0;i<rot;i++)c=c.map(([x,y])=>[-y,x]);const mx=Math.min(...c.map(a=>a[0])),my=Math.min(...c.map(a=>a[1]));c=c.map(([x,y])=>[x-mx,y-my]);const w=Math.max(...c.map(a=>a[0]))+1,h=Math.max(...c.map(a=>a[1]))+1;return c.map(([x,y])=>[hover[0]+x-(w>>1),hover[1]+y-(h>>1)])}
+function pathOk(cells){cells.forEach(([x,y])=>occ[y][x]=1);const q=[[ch.x,ch.y]],seen=new Set([ch.x+','+ch.y]);let f=false;
+while(q.length){const[x,y]=q.shift();if(Math.abs(x-M[0])+Math.abs(y-M[1])<=1){f=true;break}for(const[a,b]of D){const nx=x+a,ny=y+b,k=nx+','+ny;if(free(nx,ny)&&!seen.has(k)){seen.add(k);q.push([nx,ny])}}}
+cells.forEach(([x,y])=>occ[y][x]=0);return f}
+function why(cells){for(const[x,y]of cells){if(x<0||y<0||x>=N||y>=N||occ[y][x]||(x===M[0]&&y===M[1])||(x===ch.x&&y===ch.y)||(x===ch.tx&&y===ch.ty))return'bad'}return pathOk(cells)?'':'path'}
+function place(){if(!['ready','play','paused'].includes(state)||!hover||!sel||left[sel]<=0)return;const c=cur(),w=why(c);
+if(w==='path'){msg('Keep a path open to Mama!');beep(180,.15,'sawtooth');return}if(w)return;
+c.forEach(([x,y])=>occ[y][x]=1);blocks.push({t:sel,cells:c});left[sel]--;cluck(A().currentTime);if(!left[sel])sel=null;refresh();if(!(left.bar+left.L+left.sq))msg('No blocks left. Undo a block or restart to try another layout.')}
+function pos(e){const r=cv.getBoundingClientRect(),C=cv.clientWidth/N;return[Math.floor((e.clientX-r.left-cv.clientLeft)/C),Math.floor((e.clientY-r.top-cv.clientTop)/C)]}
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();cursor=[Math.max(0,Math.min(N-1,cursor[0]+d[0])),Math.max(0,Math.min(N-1,cursor[1]+d[1]))];hover=cursor}else if(e.key==='Enter'||e.key===' '){e.preventDefault();hover=cursor;place()}});
+cv.onpointermove=e=>{hover=pos(e)};cv.onpointerleave=()=>{hover=null};cv.oncontextmenu=e=>{e.preventDefault();rotate()};cv.onwheel=e=>{e.preventDefault();rotate()};cv.onpointerdown=e=>{hover=pos(e);place()};
+function pick(){const c=ch,o=D.map(([a,b])=>[c.x+a,c.y+b]).filter(([x,y])=>free(x,y));let f=o.filter(([x,y])=>!(x===c.px&&y===c.py));if(!f.length)f=o;
+if(!f.length){c.tx=c.x;c.ty=c.y;return}let best=f[0],bs=-1e9;f.forEach(([x,y])=>{const s=Math.hypot(x-M[0],y-M[1])+Math.random()*1.2;if(s>bs){bs=s;best=[x,y]}});
+c.tx=best[0];c.ty=best[1];if(c.tx!==c.x)c.f=c.tx>c.x?1:-1}
+function end(win){state=win?'win':'lose';const thisRound=round;$('pause').textContent='Start game';endT=performance.now();const used=12-(left.bar+left.L+left.sq),st=used<=4?3:used<=8?2:1;
+if(win)[523,659,784,1047].forEach((f,i)=>beep(f,.2,'triangle',i*.12));else beep(200,.4,'sawtooth');
+setTimeout(()=>{if(thisRound!==round)return;$('ot').textContent=win?'Mama got her chick!':'Time\'s up!';$('stars').textContent=win?'★'.repeat(st)+'☆'.repeat(3-st):'';
+$('os').textContent=win?'Used '+used+' of 12 blocks. Fewer blocks means more stars.':'The chick got away this time.';
+const last=lv===LV.length-1;$('ob').textContent=win?(last?'Play again':'Next level'):'Try again';$('ob').onclick=()=>load(win?(last?0:lv+1):lv);$('ov').classList.add('show')},win?1400:300)}
+function step(dt){if(state!=='play')return;time=Math.max(0,time-dt);$('clock').textContent=Math.ceil(time)+'s';if(time<=1e-8){end(false);return}if(wait>0){wait-=dt;if(wait<=0)msg('Go! Pick a block, rotate it, then tap the garden.');return}
+const c=ch;c.p+=LV[lv].sp*dt;while(c.p>=1){c.p-=1;c.px=c.x;c.py=c.y;c.x=c.tx;c.y=c.ty;if(Math.abs(c.x-M[0])+Math.abs(c.y-M[1])<=1){end(true);return}pick()}}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r)}
+function hen(x,y,r,f,col,comb){cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y+r*.15,r*1.05,r*.9,0,0,7);cx.fill();cx.beginPath();cx.arc(x+f*r*.7,y-r*.65,r*.55,0,7);cx.fill();
+cx.fillStyle=comb;[-.3,0,.3].forEach(d=>{cx.beginPath();cx.arc(x+f*r*.7+d*r,y-r*1.2,r*.2,0,7);cx.fill()});
+cx.fillStyle='#f0b050';cx.beginPath();cx.moveTo(x+f*r*1.2,y-r*.7);cx.lineTo(x+f*r*1.6,y-r*.55);cx.lineTo(x+f*r*1.2,y-r*.4);cx.fill();
+cx.fillStyle='#3b2a1a';cx.beginPath();cx.arc(x+f*r*.85,y-r*.75,r*.1,0,7);cx.fill();cx.fillStyle='rgba(0,0,0,.08)';cx.beginPath();cx.ellipse(x-f*r*.2,y+r*.2,r*.55,r*.35,0,0,7);cx.fill()}
+function draw(t){const W=cv.clientWidth,C=W/N,d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)){cv.width=cv.height=Math.round(W*d)}cx.setTransform(d,0,0,d,0,0);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){cx.fillStyle=(x+y)%2?'#e0f2d7':'#d6edcb';cx.fillRect(x*C,y*C,C+.5,C+.5);
+if(occ[y][x]===2){cx.fillStyle='#7fb582';cx.beginPath();cx.arc((x+.5)*C,(y+.55)*C,C*.42,0,7);cx.fill();cx.fillStyle='#95c996';cx.beginPath();cx.arc((x+.4)*C,(y+.4)*C,C*.25,0,7);cx.fill();cx.fillStyle='#f0aab0';[[.65,.5],[.5,.7],[.3,.6]].forEach(([a,b])=>{cx.beginPath();cx.arc((x+a)*C,(y+b)*C,C*.06,0,7);cx.fill()})}}
+cx.lineWidth=2;blocks.forEach(b=>b.cells.forEach(([x,y])=>{rr(x*C+2,y*C+2,C-4,C-4,6);cx.fillStyle='#d4ad7d';cx.fill();cx.strokeStyle='#a98258';cx.stroke();cx.beginPath();cx.moveTo(x*C+8,(y+.5)*C);cx.lineTo((x+1)*C-8,(y+.5)*C);cx.strokeStyle='#bd9567';cx.stroke()}));
+if(hover&&['ready','play','paused'].includes(state)&&sel&&left[sel]>0){const c=cur(),ok=!why(c);cx.globalAlpha=.6;c.forEach(([x,y])=>{if(x<0||y<0||x>=N||y>=N)return;rr(x*C+2,y*C+2,C-4,C-4,6);cx.fillStyle=ok?'#8fd08f':'#e8a0a0';cx.fill()});cx.globalAlpha=1}
+const mx=(M[0]+.5)*C,my=(M[1]+.55)*C,pul=1+Math.sin(t/300)*.03,fm=ch.x<M[0]?-1:1;hen(mx,my,C*.38*pul,fm,'#dca468','#e5776b');
+const c=ch,k=state==='play'&&wait<=0?1:0,px=(c.x+(c.tx-c.x)*c.p+.5)*C,py=(c.y+(c.ty-c.y)*c.p+.55)*C-k*Math.abs(Math.sin(t/70))*C*.07;
+cx.fillStyle='rgba(0,0,0,.1)';cx.beginPath();cx.ellipse(px,py+C*.22,C*.2,C*.07,0,0,7);cx.fill();hen(px,py,C*.24,c.f,'#ffe58a','#f0a070');
+if(state==='win'){const e=(performance.now()-endT)/1000;cx.font=C*.5+'px serif';cx.textAlign='center';for(let i=0;i<5;i++){cx.globalAlpha=Math.max(0,1-e/1.6);cx.fillText('💛',mx+(i-2)*C*.5,my-C*.8-e*C*(.8+i*.15))}cx.globalAlpha=1}}
+function loop(t){const dt=last?Math.min(.25,Math.max(0,(t-last)/1000)):0;last=t;step(dt);draw(t);requestAnimationFrame(loop)}
+load(0);requestAnimationFrame(loop);
+</script>
+</body></html>

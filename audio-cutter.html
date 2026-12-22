@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Cutter | GyanGem</title>
+  <style>
+    /* ==========================================================================
+       GyanGem Audio Cutter — Scoped Stylesheet (.gg-ac-*)
+       Theme: Warm Cream (#FBF7F0 / #F4EDE2), Cards (#FFFFFF / #FFFDF9),
+              Chocolate (#4E342E), Muted Gold (#B8860B / #C9972C),
+              Espresso Text (#2B211E / #5C4D47), Border (#E2D6C3)
+       ========================================================================== */
+    :root {
+      --gg-ac-bg: #FBF7F0;
+      --gg-ac-bg-alt: #F4EDE2;
+      --gg-ac-surface: #FFFFFF;
+      --gg-ac-surface-ivory: #FFFDF9;
+      --gg-ac-border: #E2D6C3;
+      --gg-ac-primary: #4E342E;
+      --gg-ac-primary-hover: #3B2621;
+      --gg-ac-gold: #B8860B;
+      --gg-ac-gold-light: #C9972C;
+      --gg-ac-gold-tint: rgba(201, 151, 44, 0.2);
+      --gg-ac-text: #2B211E;
+      --gg-ac-text-muted: #5C4D47;
+      --gg-ac-danger: #9B2C2C;
+      --gg-ac-danger-bg: #FDF2F2;
+      --gg-ac-success: #22543D;
+      --gg-ac-success-bg: #F0FFF4;
+      --gg-ac-info-bg: #F9F3E8;
+      --gg-ac-radius: 14px;
+      --gg-ac-radius-sm: 10px;
+      --gg-ac-shadow: 0 6px 24px rgba(78, 52, 46, 0.06);
+    }
+
+    .gg-ac-root,
+    .gg-ac-root *,
+    .gg-ac-root *::before,
+    .gg-ac-root *::after {
+      box-sizing: border-box;
+    }
+
+    body.gg-ac-body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--gg-ac-bg);
+      color: var(--gg-ac-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gg-ac-root {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .gg-ac-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--gg-ac-border);
+    }
+
+    .gg-ac-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gg-ac-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gg-ac-primary), #6D4C41);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(78, 52, 46, 0.2);
+      flex-shrink: 0;
+    }
+
+    .gg-ac-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--gg-ac-primary);
+    }
+
+    .gg-ac-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--gg-ac-text-muted);
+    }
+
+    .gg-ac-privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--gg-ac-surface-ivory);
+      border: 1px solid var(--gg-ac-gold-light);
+      color: var(--gg-ac-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .gg-ac-card {
+      background: var(--gg-ac-surface);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--gg-ac-shadow);
+    }
+
+    .gg-ac-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gg-ac-card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gg-ac-primary);
+    }
+
+    /* Banners */
+    .gg-ac-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--gg-ac-radius-sm);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .gg-ac-banner.is-visible {
+      display: flex;
+    }
+
+    .gg-ac-banner--error {
+      background: var(--gg-ac-danger-bg);
+      border-color: #F2C6C6;
+      color: var(--gg-ac-danger);
+    }
+
+    .gg-ac-banner--info {
+      background: var(--gg-ac-info-bg);
+      border-color: var(--gg-ac-border);
+      color: var(--gg-ac-text);
+    }
+
+    /* Dropzone */
+    .gg-ac-dropzone {
+      border: 2px dashed var(--gg-ac-gold-light);
+      border-radius: var(--gg-ac-radius);
+      background: linear-gradient(180deg, var(--gg-ac-surface-ivory) 0%, var(--gg-ac-bg-alt) 100%);
+      padding: 38px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gg-ac-dropzone:hover,
+    .gg-ac-dropzone.is-dragover {
+      border-color: var(--gg-ac-primary);
+      background: #EFE4D2;
+    }
+
+    .gg-ac-dropzone-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--gg-ac-gold-tint);
+      color: var(--gg-ac-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gg-ac-dropzone h2 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      color: var(--gg-ac-primary);
+    }
+
+    .gg-ac-dropzone p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--gg-ac-text-muted);
+    }
+
+    .gg-ac-file-input {
+      display: none;
+    }
+
+    /* Buttons */
+    .gg-ac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--gg-ac-radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
+    }
+
+    .gg-ac-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .gg-ac-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .gg-ac-btn--primary {
+      background: var(--gg-ac-primary);
+      color: #FFFDF9;
+    }
+
+    .gg-ac-btn--primary:hover:not(:disabled) {
+      background: var(--gg-ac-primary-hover);
+    }
+
+    .gg-ac-btn--secondary {
+      background: var(--gg-ac-surface-ivory);
+      color: var(--gg-ac-primary);
+      border-color: var(--gg-ac-border);
+    }
+
+    .gg-ac-btn--secondary:hover:not(:disabled) {
+      background: var(--gg-ac-bg-alt);
+      border-color: var(--gg-ac-gold-light);
+    }
+
+    .gg-ac-btn--gold {
+      background: var(--gg-ac-gold);
+      color: #FFFDF9;
+    }
+
+    .gg-ac-btn--gold:hover:not(:disabled) {
+      background: #9A7009;
+    }
+
+    .gg-ac-btn--danger {
+      background: var(--gg-ac-danger-bg);
+      color: var(--gg-ac-danger);
+      border-color: #F2C6C6;
+    }
+
+    .gg-ac-btn--danger:hover:not(:disabled) {
+      background: #FCE3E3;
+    }
+
+    .gg-ac-btn--sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .gg-ac-hidden {
+      display: none !important;
+    }
+
+    /* Metadata Grid */
+    .gg-ac-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gg-ac-meta-item {
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      padding: 10px 12px;
+    }
+
+    .gg-ac-meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gg-ac-text-muted);
+      margin-bottom: 3px;
+    }
+
+    .gg-ac-meta-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gg-ac-text);
+      word-break: break-word;
+    }
+
+    /* Waveform */
+    .gg-ac-zoom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--gg-ac-text-muted);
+    }
+
+    .gg-ac-slider {
+      accent-color: var(--gg-ac-primary);
+      cursor: pointer;
+    }
+
+    .gg-ac-wave-scroll {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      background: #2B211E;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 0;
+    }
+
+    .gg-ac-wave-stage {
+      position: relative;
+      height: 180px;
+      min-width: 100%;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .gg-ac-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gg-ac-mask-left,
+    .gg-ac-mask-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(24, 18, 15, 0.62);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gg-ac-mask-left { left: 0; }
+    .gg-ac-mask-right { right: 0; }
+
+    .gg-ac-selection-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(201, 151, 44, 0.14);
+      border-top: 2px solid var(--gg-ac-gold-light);
+      border-bottom: 2px solid var(--gg-ac-gold-light);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gg-ac-handle {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 18px;
+      margin-left: -9px;
+      background: var(--gg-ac-gold-light);
+      border: 2px solid #FFFDF9;
+      border-radius: 6px;
+      cursor: ew-resize;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+    }
+
+    .gg-ac-handle::after {
+      content: "";
+      width: 2px;
+      height: 30px;
+      background: #FFFDF9;
+      border-radius: 2px;
+      box-shadow: 3px 0 0 #FFFDF9, -3px 0 0 #FFFDF9;
+    }
+
+    .gg-ac-playhead {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: 2px;
+      margin-left: -1px;
+      background: #FFFDF9;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .gg-ac-playhead::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5px;
+      width: 12px;
+      height: 12px;
+      background: #FFFDF9;
+      border: 2px solid var(--gg-ac-primary);
+      border-radius: 50%;
+    }
+
+    /* Playback Bar */
+    .gg-ac-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+    }
+
+    .gg-ac-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gg-ac-time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gg-ac-primary);
+      background: var(--gg-ac-surface);
+      border: 1px solid var(--gg-ac-border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .gg-ac-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--gg-ac-text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gg-ac-checkbox input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gg-ac-primary);
+      cursor: pointer;
+    }
+
+    /* Grids & Inputs */
+    .gg-ac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .gg-ac-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gg-ac-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gg-ac-primary);
+    }
+
+    .gg-ac-input,
+    .gg-ac-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      background: var(--gg-ac-surface-ivory);
+      color: var(--gg-ac-text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .gg-ac-input--mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gg-ac-input:focus,
+    .gg-ac-select:focus {
+      outline: none;
+      border-color: var(--gg-ac-gold-light);
+      box-shadow: 0 0 0 3px var(--gg-ac-gold-tint);
+    }
+
+    .gg-ac-helper {
+      font-size: 0.78rem;
+      color: var(--gg-ac-text-muted);
+    }
+
+    .gg-ac-duration-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gg-ac-dur-box {
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      padding: 6px 12px;
+      min-width: 120px;
+    }
+
+    .gg-ac-dur-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--gg-ac-text-muted);
+      display: block;
+    }
+
+    .gg-ac-dur-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gg-ac-primary);
+    }
+
+    /* Effects Row */
+    .gg-ac-effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .gg-ac-effect-panel {
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      padding: 14px;
+    }
+
+    .gg-ac-effect-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gg-ac-effect-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gg-ac-effect-controls input[type="range"] {
+      flex: 1;
+    }
+
+    .gg-ac-effect-controls input[type="number"] {
+      width: 78px;
+      padding: 6px 8px;
+    }
+
+    /* Progress & Result */
+    .gg-ac-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .gg-ac-progress-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+    }
+
+    .gg-ac-progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gg-ac-primary);
+      margin-bottom: 8px;
+    }
+
+    .gg-ac-progress-track {
+      height: 12px;
+      background: var(--gg-ac-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .gg-ac-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gg-ac-primary), var(--gg-ac-gold-light));
+      border-radius: 999px;
+      transition: width 0.12s ease;
+    }
+
+    .gg-ac-result-card {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--gg-ac-success-bg);
+      border: 1px solid #B7E4C7;
+      border-radius: var(--gg-ac-radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .gg-ac-result-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      color: var(--gg-ac-success);
+    }
+
+    .gg-ac-result-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--gg-ac-text);
+    }
+
+    .gg-ac-info-box {
+      margin-top: 16px;
+      padding: 12px 15px;
+      background: var(--gg-ac-info-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-left: 4px solid var(--gg-ac-gold-light);
+      border-radius: var(--gg-ac-radius-sm);
+      font-size: 0.84rem;
+      color: var(--gg-ac-text);
+    }
+
+    /* Steps */
+    .gg-ac-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .gg-ac-step {
+      background: var(--gg-ac-bg);
+      border: 1px solid var(--gg-ac-border);
+      border-radius: var(--gg-ac-radius-sm);
+      padding: 14px;
+    }
+
+    .gg-ac-step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gg-ac-primary);
+      color: #FFFDF9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .gg-ac-step h3 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: var(--gg-ac-primary);
+    }
+
+    .gg-ac-step p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--gg-ac-text-muted);
+    }
+
+    .gg-ac-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--gg-ac-text-muted);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gg-ac-border);
+    }
+
+    @media (max-width: 640px) {
+      .gg-ac-root { padding: 12px 10px 36px; }
+      .gg-ac-card { padding: 14px; }
+      .gg-ac-title { font-size: 1.25rem; }
+      .gg-ac-handle { width: 24px; margin-left: -12px; }
+      .gg-ac-wave-stage { height: 145px; }
+    }
+  </style>
+<meta name="description" content="Trim, preview, fade and export audio locally as WAV or MP3 without uploading files.">
+<link rel="canonical" href="https://www.gyangem.com/audio-cutter.html">
+<style>
+.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
+.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
+</style>
+</head>
+<body class="gg-ac-body">
+<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="utility-tools.html">← Utility Tools</a></nav>
+  <div class="gg-ac-root" id="ggAcApp">
+    <!-- Header -->
+    <header class="gg-ac-header">
+      <div class="gg-ac-brand">
+        <div class="gg-ac-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="gg-ac-title">GyanGem Audio Cutter</h1>
+          <p class="gg-ac-subtitle">Trim, fade &amp; export audio locally in your browser</p>
+        </div>
+      </div>
+      <div class="gg-ac-privacy-note" role="status">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>100% Local Processing — Files never leave your device.</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="ggAcErrorBanner" class="gg-ac-banner gg-ac-banner--error" role="alert" aria-live="assertive"></div>
+      <div id="ggAcInfoBanner" class="gg-ac-banner gg-ac-banner--info" role="status" aria-live="polite"></div>
+
+      <!-- 1. File Upload -->
+      <section class="gg-ac-card" aria-labelledby="ggAcUploadHeading">
+        <div class="gg-ac-card-header">
+          <h2 class="gg-ac-card-title" id="ggAcUploadHeading">1. Select or Drop Your Audio File</h2>
+          <button type="button" id="ggAcNewFileBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm gg-ac-hidden">
+            Load Different Audio
+          </button>
+        </div>
+
+        <div id="ggAcDropzone" class="gg-ac-dropzone" role="button" tabindex="0" aria-label="Upload an audio file by clicking or dragging and dropping">
+          <div class="gg-ac-dropzone-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <h2>Drag &amp; drop your audio file here</h2>
+          <p>Supports MP3, WAV, AAC, M4A, OGG, FLAC &amp; all browser-decodeable audio formats.</p>
+          <span class="gg-ac-btn gg-ac-btn--primary">Choose Audio File</span>
+          <input id="ggAcFileInput" class="gg-ac-file-input" type="file" accept="audio/*,.mp3,.wav,.aac,.m4a,.ogg,.flac" />
+        </div>
+
+        <div id="ggAcMetadata" class="gg-ac-meta-grid gg-ac-hidden" aria-label="Audio file details">
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">File Name</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaName">—</div>
+          </div>
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">Format / MIME</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaFormat">—</div>
+          </div>
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">File Size</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaSize">—</div>
+          </div>
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">Duration</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaDuration">—</div>
+          </div>
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">Sample Rate</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaSampleRate">—</div>
+          </div>
+          <div class="gg-ac-meta-item">
+            <div class="gg-ac-meta-label">Channels</div>
+            <div class="gg-ac-meta-value" id="ggAcMetaChannels">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace -->
+      <div id="ggAcWorkspace" class="gg-ac-hidden">
+        <!-- 2. Interactive Waveform & Playback -->
+        <section class="gg-ac-card" aria-labelledby="ggAcWaveHeading">
+          <div class="gg-ac-card-header">
+            <h2 class="gg-ac-card-title" id="ggAcWaveHeading">2. Interactive Waveform &amp; Playback</h2>
+            <div class="gg-ac-zoom-bar">
+              <button type="button" id="ggAcZoomOutBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm" aria-label="Zoom out">-</button>
+              <input type="range" id="ggAcZoomSlider" class="gg-ac-slider" min="1" max="20" step="0.5" value="1" aria-label="Waveform zoom level" />
+              <button type="button" id="ggAcZoomInBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm" aria-label="Zoom in">+</button>
+              <button type="button" id="ggAcZoomFitBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">Fit</button>
+              <span id="ggAcZoomValue">1.0×</span>
+            </div>
+          </div>
+
+          <div class="gg-ac-wave-scroll" id="ggAcWaveScroll">
+            <div class="gg-ac-wave-stage" id="ggAcWaveStage" aria-label="Interactive audio waveform">
+              <canvas id="ggAcCanvas" class="gg-ac-canvas"></canvas>
+              <div class="gg-ac-mask-left" id="ggAcMaskLeft"></div>
+              <div class="gg-ac-selection-overlay" id="ggAcSelectionOverlay"></div>
+              <div class="gg-ac-mask-right" id="ggAcMaskRight"></div>
+              <div class="gg-ac-playhead" id="ggAcPlayhead"></div>
+              <div class="gg-ac-handle" id="ggAcHandleStart" role="slider" tabindex="0" aria-label="Trim start marker"></div>
+              <div class="gg-ac-handle" id="ggAcHandleEnd" role="slider" tabindex="0" aria-label="Trim end marker"></div>
+            </div>
+          </div>
+
+          <div class="gg-ac-controls-bar">
+            <div class="gg-ac-controls-group">
+              <button type="button" id="ggAcPlayAllBtn" class="gg-ac-btn gg-ac-btn--primary gg-ac-btn--sm">Play All</button>
+              <button type="button" id="ggAcPreviewSelBtn" class="gg-ac-btn gg-ac-btn--gold gg-ac-btn--sm">Preview Selection</button>
+              <button type="button" id="ggAcPauseBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">Pause</button>
+              <button type="button" id="ggAcStopBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">Stop</button>
+              <button type="button" id="ggAcBack5Btn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">-5s</button>
+              <button type="button" id="ggAcFwd5Btn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">+5s</button>
+              <span class="gg-ac-time-readout" id="ggAcCurrentTime">00:00:00.000</span>
+            </div>
+
+            <div class="gg-ac-controls-group">
+              <label class="gg-ac-checkbox">
+                <input type="checkbox" id="ggAcLoopToggle" />
+                Loop Selection
+              </label>
+              <button type="button" id="ggAcMuteBtn" class="gg-ac-btn gg-ac-btn--secondary gg-ac-btn--sm">Mute</button>
+              <input type="range" id="ggAcVolumeSlider" class="gg-ac-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Precise Trimming -->
+        <section class="gg-ac-card" aria-labelledby="ggAcTrimHeading">
+          <h2 class="gg-ac-card-title" id="ggAcTrimHeading" style="margin-bottom:14px;">3. Precise Audio Trimming</h2>
+          <div class="gg-ac-grid">
+            <div class="gg-ac-field">
+              <label class="gg-ac-label" for="ggAcStartInput">Start Time (HH:MM:SS.mmm)</label>
+              <input type="text" id="ggAcStartInput" class="gg-ac-input gg-ac-input--mono" value="00:00:00.000" />
+            </div>
+            <div class="gg-ac-field">
+              <label class="gg-ac-label" for="ggAcEndInput">End Time (HH:MM:SS.mmm)</label>
+              <input type="text" id="ggAcEndInput" class="gg-ac-input gg-ac-input--mono" value="00:00:00.000" />
+            </div>
+            <div class="gg-ac-duration-pair">
+              <div class="gg-ac-dur-box">
+                <span class="gg-ac-dur-label">Original</span>
+                <span class="gg-ac-dur-value" id="ggAcOriginalDur">00:00:00.000</span>
+              </div>
+              <div class="gg-ac-dur-box">
+                <span class="gg-ac-dur-label">Selected</span>
+                <span class="gg-ac-dur-value" id="ggAcSelectedDur">00:00:00.000</span>
+              </div>
+            </div>
+            <div class="gg-ac-field">
+              <button type="button" id="ggAcResetTrimBtn" class="gg-ac-btn gg-ac-btn--secondary">Reset Selection</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Audio Effects -->
+        <section class="gg-ac-card" aria-labelledby="ggAcEffectsHeading">
+          <h2 class="gg-ac-card-title" id="ggAcEffectsHeading" style="margin-bottom:14px;">4. Audio Effects (Live Preview &amp; Export)</h2>
+          <div class="gg-ac-effects-grid">
+            <div class="gg-ac-effect-panel">
+              <div class="gg-ac-effect-row">
+                <label class="gg-ac-checkbox">
+                  <input type="checkbox" id="ggAcFadeInToggle" />
+                  <strong>Enable Fade-In</strong>
+                </label>
+                <span class="gg-ac-helper">Smooth start</span>
+              </div>
+              <div class="gg-ac-effect-controls">
+                <input type="range" id="ggAcFadeInSlider" class="gg-ac-slider" min="0" max="10" step="0.1" value="1.0" aria-label="Fade-in duration slider" />
+                <input type="number" id="ggAcFadeInInput" class="gg-ac-input gg-ac-input--mono" min="0" max="60" step="0.1" value="1.0" aria-label="Fade-in duration seconds" />
+                <span class="gg-ac-helper">sec</span>
+              </div>
+            </div>
+
+            <div class="gg-ac-effect-panel">
+              <div class="gg-ac-effect-row">
+                <label class="gg-ac-checkbox">
+                  <input type="checkbox" id="ggAcFadeOutToggle" />
+                  <strong>Enable Fade-Out</strong>
+                </label>
+                <span class="gg-ac-helper">Smooth ending</span>
+              </div>
+              <div class="gg-ac-effect-controls">
+                <input type="range" id="ggAcFadeOutSlider" class="gg-ac-slider" min="0" max="10" step="0.1" value="1.0" aria-label="Fade-out duration slider" />
+                <input type="number" id="ggAcFadeOutInput" class="gg-ac-input gg-ac-input--mono" min="0" max="60" step="0.1" value="1.0" aria-label="Fade-out duration seconds" />
+                <span class="gg-ac-helper">sec</span>
+              </div>
+            </div>
+          </div>
+          <p class="gg-ac-helper" style="margin:10px 0 0;">Fade durations are automatically clamped so Fade-In + Fade-Out never exceeds the selected audio duration.</p>
+        </section>
+
+        <!-- 5. Export & Download -->
+        <section class="gg-ac-card" aria-labelledby="ggAcExportHeading">
+          <h2 class="gg-ac-card-title" id="ggAcExportHeading" style="margin-bottom:14px;">5. Export &amp; Download</h2>
+          <div class="gg-ac-grid">
+            <div class="gg-ac-field">
+              <label class="gg-ac-label" for="ggAcFormatSelect">Export Format</label>
+              <select id="ggAcFormatSelect" class="gg-ac-select">
+                <option value="wav">WAV (16-bit PCM — Uncompressed)</option>
+                <option value="mp3">MP3 (Local encoder)</option>
+              </select>
+              <span class="gg-ac-helper" id="ggAcFormatHelp">Genuine 16-bit PCM WAV encoded in a background Web Worker.</span>
+            </div>
+
+            <div class="gg-ac-field" id="ggAcBitrateField">
+              <label class="gg-ac-label" for="ggAcBitrateSelect">MP3 Bitrate</label>
+              <select id="ggAcBitrateSelect" class="gg-ac-select">
+                <option value="128">128 kbps (Standard)</option>
+                <option value="192" selected>192 kbps (High Quality)</option>
+                <option value="256">256 kbps (Very High)</option>
+                <option value="320">320 kbps (Maximum)</option>
+              </select>
+              <span class="gg-ac-helper">Applies when exporting MP3 with bundled lame.min.js.</span>
+            </div>
+
+            <div class="gg-ac-field">
+              <label class="gg-ac-label" for="ggAcFilenameInput">Output Filename</label>
+              <input type="text" id="ggAcFilenameInput" class="gg-ac-input" placeholder="my-audio-trimmed" />
+            </div>
+          </div>
+
+          <div class="gg-ac-actions-row">
+            <button type="button" id="ggAcExportBtn" class="gg-ac-btn gg-ac-btn--primary">Export Audio</button>
+            <button type="button" id="ggAcCancelBtn" class="gg-ac-btn gg-ac-btn--danger gg-ac-hidden">Cancel Processing</button>
+          </div>
+
+          <div id="ggAcProgressBox" class="gg-ac-progress-box gg-ac-hidden" role="status" aria-live="polite">
+            <div class="gg-ac-progress-header">
+              <span id="ggAcProgressText">Encoding audio…</span>
+              <span id="ggAcProgressPct">0%</span>
+            </div>
+            <div class="gg-ac-progress-track">
+              <div class="gg-ac-progress-fill" id="ggAcProgressFill"></div>
+            </div>
+          </div>
+
+          <div id="ggAcResultCard" class="gg-ac-result-card gg-ac-hidden" role="status" aria-live="polite">
+            <div>
+              <h3>Your trimmed audio is ready!</h3>
+              <p id="ggAcResultMeta">—</p>
+            </div>
+            <a id="ggAcDownloadLink" class="gg-ac-btn gg-ac-btn--primary" download>Download Audio</a>
+          </div>
+
+          <div class="gg-ac-info-box">
+            <strong>Export formats:</strong> PCM WAV and MP3 are encoded in your browser. WAV is uncompressed 16-bit PCM; MP3 is lossy. MP3 uses the separately bundled <a href="libs/lamejs-NOTICE.txt">LAME / lamejs encoder</a>. No media is uploaded.
+          </div>
+        </section>
+      </div>
+
+      <!-- Usage Instructions -->
+      <section class="gg-ac-card" aria-labelledby="ggAcGuideHeading">
+        <h2 class="gg-ac-card-title" id="ggAcGuideHeading" style="margin-bottom:14px;">How to Use GyanGem Audio Cutter</h2>
+        <div class="gg-ac-steps">
+          <div class="gg-ac-step">
+            <div class="gg-ac-step-num">1</div>
+            <h3>Upload Audio</h3>
+            <p>Drop a file or browse your device. Everything is decoded locally in your browser memory.</p>
+          </div>
+          <div class="gg-ac-step">
+            <div class="gg-ac-step-num">2</div>
+            <h3>Select Range</h3>
+            <p>Drag the gold waveform markers or type exact HH:MM:SS.mmm timestamps. Zoom in up to 20×.</p>
+          </div>
+          <div class="gg-ac-step">
+            <div class="gg-ac-step-num">3</div>
+            <h3>Apply Fades</h3>
+            <p>Enable optional Fade-In and Fade-Out, then click “Preview Selection” to hear the exact result.</p>
+          </div>
+          <div class="gg-ac-step">
+            <div class="gg-ac-step-num">4</div>
+            <h3>Export &amp; Save</h3>
+            <p>Export genuine 16-bit WAV or MP3 and download directly to your device.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gg-ac-footer">
+      <strong>GyanGem Audio Cutter</strong> &bull; 100% private, offline-capable Web Audio API utility. Zero tracking or server uploads.
+    </footer>
+  </div>
+
+  <script src="libs/lame.min.js"></script>
+  <script>
+    (function (window, document) {
+      "use strict";
+
+      /* Inline Web Worker code for genuine 16-bit PCM WAV encoding with progress */
+      const WAV_WORKER_SOURCE = `
+        self.onmessage = function(e) {
+          const { channels, sampleRate, numFrames, fadeInFrames, fadeOutFrames } = e.data;
+          const numChannels = channels.length;
+          if(e.data.format==="mp3"){
+            try{
+              importScripts(e.data.encoderUrl);
+              const bitrate=[128,192,256,320].includes(e.data.bitrate)?e.data.bitrate:192;
+              const encoder=new lamejs.Mp3Encoder(numChannels,sampleRate,bitrate);
+              const chunks=[];let bytes=0;
+              const block=1152;
+              for(let from=0;from<numFrames;from+=block){
+                const len=Math.min(block,numFrames-from),pcm=Array.from({length:numChannels},()=>new Int16Array(len));
+                for(let j=0;j<len;j++){
+                  const i=from+j;let gain=1;
+                  if(fadeInFrames>0&&i<fadeInFrames)gain*=i/fadeInFrames;
+                  if(fadeOutFrames>0&&i>=numFrames-fadeOutFrames)gain*=(numFrames-1-i)/fadeOutFrames;
+                  for(let c=0;c<numChannels;c++){const sample=Math.max(-1,Math.min(1,channels[c][i]*gain));pcm[c][j]=sample<0?sample*32768:sample*32767;}
+                }
+                const result=numChannels===1?encoder.encodeBuffer(pcm[0]):encoder.encodeBuffer(pcm[0],pcm[1]);
+                if(result.length){chunks.push(new Uint8Array(result));bytes+=result.length;}
+                if(from%(block*16)===0)self.postMessage({type:"progress",progress:Math.round(100*from/numFrames)});
+              }
+              const tail=encoder.flush();chunks.push(new Uint8Array(tail));bytes+=tail.length;
+              if(!bytes)throw new Error("Empty MP3 output");
+              const out=new Uint8Array(bytes);let offset=0;for(const chunk of chunks){out.set(chunk,offset);offset+=chunk.length;}
+              self.postMessage({type:"done",buffer:out.buffer},[out.buffer]);
+            }catch(err){self.postMessage({type:"error",message:err.message})}
+            return;
+          }
+          const bytesPerSample = 2;
+          const dataSize = numFrames * numChannels * bytesPerSample;
+          const buffer = new ArrayBuffer(44 + dataSize);
+          const view = new DataView(buffer);
+
+          function writeStr(offset, str) {
+            for (let i = 0; i < str.length; i++) {
+              view.setUint8(offset + i, str.charCodeAt(i));
+            }
+          }
+
+          writeStr(0, "RIFF");
+          view.setUint32(4, 36 + dataSize, true);
+          writeStr(8, "WAVE");
+          writeStr(12, "fmt ");
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true); // PCM
+          view.setUint16(22, numChannels, true);
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+          view.setUint16(32, numChannels * bytesPerSample, true);
+          view.setUint16(34, 16, true); // bits per sample
+          writeStr(36, "data");
+          view.setUint32(40, dataSize, true);
+
+          let offset = 44;
+          const chunkSize = 16384;
+          let lastPct = -1;
+
+          for (let i = 0; i < numFrames; i++) {
+            let gain = 1.0;
+            if (fadeInFrames > 0 && i < fadeInFrames) {
+              gain *= i / fadeInFrames;
+            }
+            if (fadeOutFrames > 0 && i >= numFrames - fadeOutFrames) {
+              gain *= (numFrames - 1 - i) / fadeOutFrames;
+            }
+            for (let ch = 0; ch < numChannels; ch++) {
+              let sample = channels[ch][i] * gain;
+              if (sample > 1) sample = 1;
+              else if (sample < -1) sample = -1;
+              view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+              offset += 2;
+            }
+            if (i % chunkSize === 0 || i === numFrames - 1) {
+              const pct = Math.round(((i + 1) / numFrames) * 100);
+              if (pct !== lastPct) {
+                lastPct = pct;
+                self.postMessage({ type: "progress", progress: pct });
+              }
+            }
+          }
+
+          self.postMessage({ type: "done", buffer: buffer }, [buffer]);
+        };
+      `;
+
+      const GyanGemAudioCutter = {
+        state: {
+          audioCtx: null,
+          audioBuffer: null,
+          file: null,
+          startTime: 0,
+          endTime: 0,
+          zoom: 1,
+          isPlaying: false,
+          isPreviewSelection: false,
+          playStartCtxTime: 0,
+          playStartOffset: 0,
+          playCurrentTime: 0,
+          sourceNode: null,
+          gainNode: null,
+          volume: 1,
+          isMuted: false,
+          rafId: null,
+          draggingHandle: null,
+          worker: null,
+          outputUrl: null,
+          hasLameJs: false, workerUrl: null, loadToken: 0, fadeGain: null
+        },
+
+        el: {},
+
+        init: function () {
+          this.cacheElements();
+          this.detectMp3Encoder();
+          this.bindEvents();
+        },
+
+        cacheElements: function () {
+          const id = (s) => document.getElementById(s);
+          this.el = {
+            errorBanner: id("ggAcErrorBanner"),
+            infoBanner: id("ggAcInfoBanner"),
+            dropzone: id("ggAcDropzone"),
+            fileInput: id("ggAcFileInput"),
+            newFileBtn: id("ggAcNewFileBtn"),
+            metadata: id("ggAcMetadata"),
+            metaName: id("ggAcMetaName"),
+            metaFormat: id("ggAcMetaFormat"),
+            metaSize: id("ggAcMetaSize"),
+            metaDuration: id("ggAcMetaDuration"),
+            metaSampleRate: id("ggAcMetaSampleRate"),
+            metaChannels: id("ggAcMetaChannels"),
+            workspace: id("ggAcWorkspace"),
+            zoomOutBtn: id("ggAcZoomOutBtn"),
+            zoomSlider: id("ggAcZoomSlider"),
+            zoomInBtn: id("ggAcZoomInBtn"),
+            zoomFitBtn: id("ggAcZoomFitBtn"),
+            zoomValue: id("ggAcZoomValue"),
+            waveScroll: id("ggAcWaveScroll"),
+            waveStage: id("ggAcWaveStage"),
+            canvas: id("ggAcCanvas"),
+            maskLeft: id("ggAcMaskLeft"),
+            selectionOverlay: id("ggAcSelectionOverlay"),
+            maskRight: id("ggAcMaskRight"),
+            playhead: id("ggAcPlayhead"),
+            handleStart: id("ggAcHandleStart"),
+            handleEnd: id("ggAcHandleEnd"),
+            playAllBtn: id("ggAcPlayAllBtn"),
+            previewSelBtn: id("ggAcPreviewSelBtn"),
+            pauseBtn: id("ggAcPauseBtn"),
+            stopBtn: id("ggAcStopBtn"),
+            back5Btn: id("ggAcBack5Btn"),
+            fwd5Btn: id("ggAcFwd5Btn"),
+            currentTime: id("ggAcCurrentTime"),
+            loopToggle: id("ggAcLoopToggle"),
+            muteBtn: id("ggAcMuteBtn"),
+            volumeSlider: id("ggAcVolumeSlider"),
+            startInput: id("ggAcStartInput"),
+            endInput: id("ggAcEndInput"),
+            originalDur: id("ggAcOriginalDur"),
+            selectedDur: id("ggAcSelectedDur"),
+            resetTrimBtn: id("ggAcResetTrimBtn"),
+            fadeInToggle: id("ggAcFadeInToggle"),
+            fadeInSlider: id("ggAcFadeInSlider"),
+            fadeInInput: id("ggAcFadeInInput"),
+            fadeOutToggle: id("ggAcFadeOutToggle"),
+            fadeOutSlider: id("ggAcFadeOutSlider"),
+            fadeOutInput: id("ggAcFadeOutInput"),
+            formatSelect: id("ggAcFormatSelect"),
+            formatHelp: id("ggAcFormatHelp"),
+            bitrateField: id("ggAcBitrateField"),
+            bitrateSelect: id("ggAcBitrateSelect"),
+            filenameInput: id("ggAcFilenameInput"),
+            exportBtn: id("ggAcExportBtn"),
+            cancelBtn: id("ggAcCancelBtn"),
+            progressBox: id("ggAcProgressBox"),
+            progressText: id("ggAcProgressText"),
+            progressPct: id("ggAcProgressPct"),
+            progressFill: id("ggAcProgressFill"),
+            resultCard: id("ggAcResultCard"),
+            resultMeta: id("ggAcResultMeta"),
+            downloadLink: id("ggAcDownloadLink")
+          };
+        },
+
+        detectMp3Encoder: function () {
+          this.state.hasLameJs = typeof window.lamejs !== "undefined" && typeof window.lamejs.Mp3Encoder === "function";
+          const mp3Opt = this.el.formatSelect.querySelector('option[value="mp3"]');
+          if (mp3Opt) {
+            if (this.state.hasLameJs) {
+              mp3Opt.disabled = false;
+              mp3Opt.textContent = "MP3 (lamejs local encoder detected)";
+            } else {
+              mp3Opt.disabled = true;
+              mp3Opt.textContent = "MP3 (Unavailable — local encoder could not load)";
+            }
+          }
+          this.updateFormatUI();
+        },
+
+        updateFormatUI: function () {
+          const isMp3 = this.el.formatSelect.value === "mp3";
+          this.el.bitrateField.style.opacity = isMp3 ? "1" : "0.55";
+          this.el.bitrateSelect.disabled = !isMp3;
+        },
+
+        bindEvents: function () {
+          const e = this.el;
+
+          // Upload
+          e.dropzone.addEventListener("click", () => e.fileInput.click());
+          e.dropzone.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              e.fileInput.click();
+            }
+          });
+          e.fileInput.addEventListener("change", (ev) => {
+            if (ev.target.files && ev.target.files[0]) this.loadFile(ev.target.files[0]);
+          });
+          ["dragenter", "dragover"].forEach((name) => {
+            e.dropzone.addEventListener(name, (ev) => {
+              ev.preventDefault();
+              e.dropzone.classList.add("is-dragover");
+            });
+          });
+          ["dragleave", "drop"].forEach((name) => {
+            e.dropzone.addEventListener(name, (ev) => {
+              ev.preventDefault();
+              e.dropzone.classList.remove("is-dragover");
+            });
+          });
+          e.dropzone.addEventListener("drop", (ev) => {
+            const files = ev.dataTransfer && ev.dataTransfer.files;
+            if (files && files[0]) this.loadFile(files[0]);
+          });
+          e.newFileBtn.addEventListener("click", () => this.resetAll());
+
+          // Zoom
+          const applyZoom = (val) => {
+            const z = Math.max(1, Math.min(20, val));
+            this.state.zoom = z;
+            e.zoomSlider.value = String(z);
+            e.zoomValue.textContent = z.toFixed(1) + "×";
+            e.waveStage.style.width = (z * 100) + "%";
+            this.drawWaveform();
+          };
+          e.zoomSlider.addEventListener("input", () => applyZoom(parseFloat(e.zoomSlider.value)));
+          e.zoomInBtn.addEventListener("click", () => applyZoom(this.state.zoom + 1));
+          e.zoomOutBtn.addEventListener("click", () => applyZoom(this.state.zoom - 1));
+          e.zoomFitBtn.addEventListener("click", () => applyZoom(1));
+
+          // Waveform seek & draggable handles
+          e.waveStage.addEventListener("pointerdown", (ev) => {
+            if (ev.target === e.handleStart || ev.target === e.handleEnd) return;
+            const t = this.clientXToTime(ev.clientX);
+            this.seekTo(t);
+          });
+          const beginDrag = (which, ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.state.draggingHandle = which;
+            ev.target.setPointerCapture(ev.pointerId);
+          };
+          e.handleStart.addEventListener("pointerdown", (ev) => beginDrag("start", ev));
+          e.handleEnd.addEventListener("pointerdown", (ev) => beginDrag("end", ev));
+
+          window.addEventListener("pointermove", (ev) => {
+            if (!this.state.draggingHandle || !this.state.audioBuffer) return;
+            const t = this.clientXToTime(ev.clientX);
+            const dur = this.state.audioBuffer.duration;
+            const minGap = Math.min(dur, 0.05);
+            if (this.state.draggingHandle === "start") {
+              this.state.startTime = Math.max(0, Math.min(t, this.state.endTime - minGap));
+            } else {
+              this.state.endTime = Math.min(dur, Math.max(t, this.state.startTime + minGap));
+            }
+            this.syncTrimUI();
+          });
+          ["pointerup","pointercancel"].forEach(name=>window.addEventListener(name,()=>{this.state.draggingHandle=null;}));
+
+          // Playback controls
+          e.playAllBtn.addEventListener("click", () => this.startPlayback(false));
+          e.previewSelBtn.addEventListener("click", () => this.startPlayback(true));
+          e.pauseBtn.addEventListener("click", () => this.pausePlayback());
+          e.stopBtn.addEventListener("click", () => this.stopPlayback());
+          e.back5Btn.addEventListener("click", () => this.seekTo(Math.max(0, this.state.playCurrentTime - 5)));
+          e.fwd5Btn.addEventListener("click", () => {
+            const dur = this.state.audioBuffer ? this.state.audioBuffer.duration : 0;
+            this.seekTo(Math.min(dur, this.state.playCurrentTime + 5));
+          });
+          e.volumeSlider.addEventListener("input", () => {
+            this.state.volume = parseFloat(e.volumeSlider.value);
+            this.state.isMuted = this.state.volume === 0;
+            this.el.muteBtn.textContent = this.state.isMuted ? "Unmute" : "Mute";
+            if (this.state.gainNode && this.state.audioCtx) {
+              this.state.gainNode.gain.setValueAtTime(this.state.isMuted ? 0 : this.state.volume, this.state.audioCtx.currentTime);
+            }
+          });
+          e.muteBtn.addEventListener("click", () => {
+            this.state.isMuted = !this.state.isMuted;
+            this.el.muteBtn.textContent = this.state.isMuted ? "Unmute" : "Mute";
+            if (this.state.gainNode && this.state.audioCtx) {
+              this.state.gainNode.gain.setValueAtTime(this.state.isMuted ? 0 : this.state.volume, this.state.audioCtx.currentTime);
+            }
+          });
+
+          // Manual trim timestamps
+          e.startInput.addEventListener("change", () => this.applyManualTime("start"));
+          e.endInput.addEventListener("change", () => this.applyManualTime("end"));
+          e.resetTrimBtn.addEventListener("click", () => {
+            if (!this.state.audioBuffer) return;
+            this.state.startTime = 0;
+            this.state.endTime = this.state.audioBuffer.duration;
+            this.syncTrimUI();
+            this.clearMessages();
+          });
+
+          // Fade sync
+          const syncPair = (slider, num) => {
+            slider.addEventListener("input", () => { num.value = slider.value; });
+            num.addEventListener("change", () => {
+              const v = Math.max(0, Math.min(60, parseFloat(num.value) || 0));
+              num.value = v.toFixed(1);
+              slider.value = String(Math.min(10, v));
+            });
+          };
+          syncPair(e.fadeInSlider, e.fadeInInput);
+          syncPair(e.fadeOutSlider, e.fadeOutInput);
+
+          // Format & export
+          e.formatSelect.addEventListener("change", () => this.updateFormatUI());
+          e.exportBtn.addEventListener("click", () => this.exportAudio());
+          e.cancelBtn.addEventListener("click", () => this.cancelExport());
+
+          window.addEventListener("resize", () => {
+            if (this.state.audioBuffer) this.drawWaveform();
+          });
+        },
+
+        showError: function (msg) {
+          this.el.errorBanner.textContent = msg;
+          this.el.errorBanner.classList.add("is-visible");
+        },
+
+        showInfo: function (msg) {
+          this.el.infoBanner.textContent = msg;
+          this.el.infoBanner.classList.add("is-visible");
+        },
+
+        clearMessages: function () {
+          this.el.errorBanner.classList.remove("is-visible");
+          this.el.infoBanner.classList.remove("is-visible");
+          this.el.errorBanner.textContent = "";
+          this.el.infoBanner.textContent = "";
+        },
+
+        formatTime: function (sec) {
+          const total = Math.round(Math.max(0, Number.isFinite(sec) ? sec : 0) * 1000);
+          const pad = (n,l) => String(n).padStart(l,"0");
+          return `${pad(Math.floor(total/3600000),2)}:${pad(Math.floor(total/60000)%60,2)}:${pad(Math.floor(total/1000)%60,2)}.${pad(total%1000,3)}`;
+        },
+        parseTime: function (str) {
+          const m = /^(\d{1,5}):([0-5]\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(String(str || "").trim());
+          return m ? Number(m[1])*3600 + Number(m[2])*60 + Number(m[3]) + Number((m[4]||"").padEnd(3,"0"))/1000 : NaN;
+        },
+
+        formatBytes: function (b) {
+          if (!b) return "0 B";
+          const k = 1024, sizes = ["B", "KB", "MB", "GB"];
+          const i = Math.floor(Math.log(b) / Math.log(k));
+          return (b / Math.pow(k, i)).toFixed(i === 0 ? 0 : 2) + " " + sizes[i];
+        },
+
+        ensureAudioCtx: function () {
+          if (!this.state.audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) throw new Error("Web Audio API is not supported in this browser.");
+            this.state.audioCtx = new Ctx();
+          }
+          if (this.state.audioCtx.state === "suspended") {
+            this.state.audioCtx.resume().catch(() => {});
+          }
+          return this.state.audioCtx;
+        },
+
+        clientXToTime: function (clientX) {
+          const rect = this.el.waveStage.getBoundingClientRect();
+          const dur = this.state.audioBuffer ? this.state.audioBuffer.duration : 0;
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          return ratio * dur;
+        },
+
+        loadFile: async function (file) {
+          const token=++this.state.loadToken;
+          this.cancelExport();
+          this.clearMessages();
+          this.stopPlayback();
+          this.el.resultCard.classList.add("gg-ac-hidden");
+          if (this.state.outputUrl) {
+            URL.revokeObjectURL(this.state.outputUrl);
+            this.state.outputUrl = null;
+          }
+
+          if (!file || file.size === 0) {
+            this.showError("The selected file is empty (0 bytes). Please choose a valid audio file.");
+            return;
+          }
+
+          if (file.size > 100*1024*1024) { this.showError("Choose an audio file below 100 MB to protect browser memory."); return; }
+          const ext = (file.name.split(".").pop() || "").toLowerCase();
+          const allowed = ["mp3", "wav", "aac", "m4a", "ogg", "flac", "opus", "webm"];
+          if (!file.type.startsWith("audio/") && !allowed.includes(ext)) {
+            this.showError("Unsupported file format. Please choose MP3, WAV, AAC, M4A, OGG, or FLAC.");
+            return;
+          }
+
+          this.showInfo("Decoding audio locally in your browser…");
+          try {
+            const ctx = this.ensureAudioCtx();
+            const arrayBuffer = await file.arrayBuffer();
+            if(token!==this.state.loadToken)return;
+            // Decode PCM WAV at its source rate when the browser supports it.
+            let decoder=ctx;
+            const header=new DataView(arrayBuffer);
+            if(header.byteLength>=28&&header.getUint32(0)===0x52494646&&header.getUint32(8)===0x57415645){
+              let off=12;
+              while(off+8<=header.byteLength){
+                const len=header.getUint32(off+4,true);
+                if(header.getUint32(off)===0x666d7420&&len>=16&&off+16<=header.byteLength){
+                  const rate=header.getUint32(off+12,true);
+                  if(rate>=8000&&rate<=96000&&window.OfflineAudioContext)try{decoder=new OfflineAudioContext(1,1,rate)}catch(_){}
+                  break;
+                }
+                off+=8+len+(len%2);
+              }
+            }
+            const decoded = await decoder.decodeAudioData(arrayBuffer);
+            if(token!==this.state.loadToken)return;
+            if(decoded.length*decoded.numberOfChannels*4>256*1024*1024)throw new Error("Decoded audio is too large. Choose a shorter recording.");
+
+            this.state.file = file;
+            this.state.audioBuffer = decoded;
+            this.state.startTime = 0;
+            this.state.endTime = decoded.duration;
+            this.state.playCurrentTime = 0;
+
+            this.el.metaName.textContent = file.name;
+            this.el.metaFormat.textContent = file.type || ext.toUpperCase();
+            this.el.metaSize.textContent = this.formatBytes(file.size);
+            this.el.metaDuration.textContent = this.formatTime(decoded.duration);
+            this.el.metaSampleRate.textContent = `${decoded.sampleRate.toLocaleString()} Hz`;
+            this.el.metaChannels.textContent = decoded.numberOfChannels === 1 ? "Mono (1)" : decoded.numberOfChannels === 2 ? "Stereo (2)" : `${decoded.numberOfChannels} channels`;
+
+            const base = file.name.replace(/\.[^/.]+$/, "");
+            this.el.filenameInput.value = `${base}-trimmed`;
+
+            this.el.dropzone.classList.add("gg-ac-hidden");
+            this.el.newFileBtn.classList.remove("gg-ac-hidden");
+            this.el.metadata.classList.remove("gg-ac-hidden");
+            this.el.workspace.classList.remove("gg-ac-hidden");
+            this.el.resultCard.classList.add("gg-ac-hidden");
+            this.clearMessages();
+
+            this.syncTrimUI();
+            this.updatePlayheadUI(0);
+            this.drawWaveform();
+          } catch (err) {
+            if(token===this.state.loadToken)this.showError(err.message || "Unable to decode this audio file in your browser.");
+          }
+        },
+
+        drawWaveform: function () {
+          const buf = this.state.audioBuffer;
+          if (!buf) return;
+          const canvas = this.el.canvas;
+          const stage = this.el.waveStage;
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const width = Math.max(300, Math.floor(stage.getBoundingClientRect().width));
+          const height = Math.max(120, Math.floor(stage.getBoundingClientRect().height));
+
+          const pixels=Math.min(8192,Math.ceil(width*dpr));
+          canvas.width = pixels;
+          canvas.height = Math.ceil(height*dpr);
+          const ctx = canvas.getContext("2d");
+          ctx.scale(canvas.width/width, canvas.height/height);
+
+          ctx.fillStyle = "#2B211E";
+          ctx.fillRect(0, 0, width, height);
+
+          // Center axis line
+          ctx.strokeStyle = "rgba(226, 214, 195, 0.2)";
+          ctx.beginPath();
+          ctx.moveTo(0, height / 2);
+          ctx.lineTo(width, height / 2);
+          ctx.stroke();
+
+          const channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i));
+          const amp=height*.44,mid=height/2,columns=Math.min(width,canvas.width);
+          ctx.fillStyle="#C9972C";
+          for(let x=0;x<columns;x++){
+            const from=Math.min(buf.length-1,Math.floor(x*buf.length/columns));
+            const to=Math.min(buf.length,Math.max(from+1,Math.ceil((x+1)*buf.length/columns)));
+            let lo=1,hi=-1;
+            for(const data of channels){for(let i=from;i<to;i++){lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i])}}
+            ctx.fillRect(x*width/columns,mid-hi*amp,Math.max(1,width/columns),Math.max(1,(hi-lo)*amp));
+          }
+        },
+
+        syncTrimUI: function () {
+          if (!this.state.audioBuffer) return;
+          const dur = this.state.audioBuffer.duration || 1;
+          const startPct = (this.state.startTime / dur) * 100;
+          const endPct = (this.state.endTime / dur) * 100;
+
+          this.el.handleStart.style.left = startPct + "%";
+          this.el.handleEnd.style.left = endPct + "%";
+          this.el.maskLeft.style.width = startPct + "%";
+          this.el.maskRight.style.width = (100 - endPct) + "%";
+          this.el.selectionOverlay.style.left = startPct + "%";
+          this.el.selectionOverlay.style.width = Math.max(0, endPct - startPct) + "%";
+
+          this.el.startInput.value = this.formatTime(this.state.startTime);
+          this.el.endInput.value = this.formatTime(this.state.endTime);
+          this.el.originalDur.textContent = this.formatTime(dur);
+          this.el.selectedDur.textContent = this.formatTime(this.state.endTime - this.state.startTime);
+        },
+
+        applyManualTime: function (which) {
+          if (!this.state.audioBuffer) return;
+          this.clearMessages();
+          const raw = which === "start" ? this.el.startInput.value : this.el.endInput.value;
+          const val = this.parseTime(raw);
+          const dur = this.state.audioBuffer.duration;
+
+          if (isNaN(val)) {
+            this.showError("Invalid timestamp. Use HH:MM:SS.mmm format.");
+            this.syncTrimUI();
+            return;
+          }
+          if (which === "start") {
+            if (val < 0 || val >= this.state.endTime || this.state.endTime-val < Math.min(dur,0.05)-0.000001) {
+              this.showError("Start time must be 0 or greater and before End time.");
+              this.syncTrimUI();
+              return;
+            }
+            this.state.startTime = val;
+          } else {
+            if (val <= this.state.startTime || val > dur+0.0005 || val-this.state.startTime < Math.min(dur,0.05)-0.000001) {
+              this.showError("End time must be after Start time and within the audio duration.");
+              this.syncTrimUI();
+              return;
+            }
+            this.state.endTime = Math.min(dur,val);
+          }
+          this.syncTrimUI();
+        },
+
+        getClampedFades: function (segDur) {
+          let fadeIn = this.el.fadeInToggle.checked ? Math.max(0, parseFloat(this.el.fadeInInput.value) || 0) : 0;
+          let fadeOut = this.el.fadeOutToggle.checked ? Math.max(0, parseFloat(this.el.fadeOutInput.value) || 0) : 0;
+          const sum = fadeIn + fadeOut;
+          if (sum > segDur && sum > 0) {
+            const scale = segDur / sum;
+            fadeIn *= scale;
+            fadeOut *= scale;
+          }
+          return { fadeIn, fadeOut };
+        },
+
+        startPlayback: function (selectionOnly, seekOffset) {
+          if (!this.state.audioBuffer) return;
+          this.stopSourceOnly();
+
+          const ctx = this.ensureAudioCtx();
+          const buf = this.state.audioBuffer;
+          const offset = seekOffset ?? (selectionOnly ? this.state.startTime : this.state.playCurrentTime);
+          const playDur = (selectionOnly ? this.state.endTime : buf.duration)-offset;
+          if(playDur<=0){this.state.isPlaying=false;return;}
+
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          const gain = ctx.createGain();
+          const baseVol = 1;
+          const volumeGain=ctx.createGain();volumeGain.gain.value=this.state.isMuted?0:this.state.volume;
+          const now = ctx.currentTime;
+
+          if (selectionOnly) {
+            const { fadeIn, fadeOut } = this.getClampedFades(playDur);
+            if (fadeIn > 0) {
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.linearRampToValueAtTime(baseVol, now + fadeIn);
+            } else {
+              gain.gain.setValueAtTime(baseVol, now);
+            }
+            if (fadeOut > 0) {
+              gain.gain.setValueAtTime(baseVol, now + Math.max(0, playDur - fadeOut));
+              gain.gain.linearRampToValueAtTime(0.0001, now + playDur);
+            }
+          } else {
+            gain.gain.setValueAtTime(baseVol, now);
+          }
+
+          src.connect(gain);
+          gain.connect(volumeGain);volumeGain.connect(ctx.destination);this.state.fadeGain=gain;
+
+          this.state.sourceNode = src;
+          this.state.gainNode = volumeGain;
+          this.state.isPlaying = true;
+          this.state.isPreviewSelection = selectionOnly;
+          this.state.playStartCtxTime = now;
+          this.state.playStartOffset = offset;
+
+          src.onended = () => {
+            if (!this.state.isPlaying) return;
+            if (selectionOnly && this.el.loopToggle.checked) {
+              this.startPlayback(true);
+            } else {
+              this.state.isPlaying = false;
+              this.state.playCurrentTime = selectionOnly ? this.state.startTime : 0;
+              this.updatePlayheadUI(this.state.playCurrentTime);
+            }
+          };
+
+          src.start(0, offset, playDur);
+          this.tickPlayhead();
+        },
+
+        stopSourceOnly: function () {
+          if (this.state.rafId) {
+            cancelAnimationFrame(this.state.rafId);
+            this.state.rafId = null;
+          }
+          if (this.state.sourceNode) {
+            this.state.sourceNode.onended = null;
+            try { this.state.sourceNode.stop(); } catch (_) {}
+            this.state.sourceNode.disconnect();
+            this.state.sourceNode = null;
+          }
+          for(const key of ["gainNode","fadeGain"]){if(this.state[key]){this.state[key].disconnect();this.state[key]=null}}
+        },
+
+        pausePlayback: function () {
+          if (!this.state.isPlaying) return;
+          const elapsed = this.state.audioCtx.currentTime - this.state.playStartCtxTime;
+          this.state.playCurrentTime = this.state.playStartOffset + elapsed;
+          this.state.isPlaying = false;
+          this.stopSourceOnly();
+        },
+
+        stopPlayback: function () {
+          this.state.isPlaying = false;
+          this.stopSourceOnly();
+          this.state.playCurrentTime = this.state.startTime || 0;
+          this.updatePlayheadUI(this.state.playCurrentTime);
+        },
+
+        seekTo: function (time) {
+          const wasPlaying = this.state.isPlaying;
+          const wasSel = this.state.isPreviewSelection;
+          this.stopSourceOnly();
+          this.state.isPlaying = false;
+          this.state.playCurrentTime = time;
+          this.updatePlayheadUI(time);
+          if (wasPlaying) this.startPlayback(wasSel && time >= this.state.startTime && time < this.state.endTime, time);
+        },
+
+        tickPlayhead: function () {
+          if (!this.state.isPlaying || !this.state.audioCtx) return;
+          const elapsed = this.state.audioCtx.currentTime - this.state.playStartCtxTime;
+          const curr = this.state.playStartOffset + elapsed;
+          this.state.playCurrentTime = curr;
+          this.updatePlayheadUI(curr);
+          this.state.rafId = requestAnimationFrame(() => this.tickPlayhead());
+        },
+
+        updatePlayheadUI: function (time) {
+          this.el.currentTime.textContent = this.formatTime(time);
+          const dur = this.state.audioBuffer ? this.state.audioBuffer.duration : 1;
+          const pct = Math.max(0, Math.min(100, (time / dur) * 100));
+          this.el.playhead.style.left = pct + "%";
+        },
+
+        exportAudio: function () {
+          const buf = this.state.audioBuffer;
+          if (!buf || this.state.worker) return;
+          this.clearMessages();
+
+          const format = this.el.formatSelect.value;
+          if (format === "mp3" && !this.state.hasLameJs) {
+            this.showError("The local MP3 encoder did not load. Please export as WAV instead.");
+            return;
+          }
+
+          if(format==="mp3"&&(buf.numberOfChannels>2||![8000,11025,12000,16000,22050,24000,32000,44100,48000].includes(buf.sampleRate))){
+            this.showError("MP3 supports mono/stereo at standard sample rates up to 48 kHz. Export this recording as WAV.");return;
+          }
+          const sr = buf.sampleRate;
+          const startSample = Math.floor(this.state.startTime * sr);
+          const endSample = Math.min(buf.length, Math.floor(this.state.endTime * sr));
+          const numFrames = endSample - startSample;
+          if (numFrames <= 0) {
+            this.showError("Selected audio segment is too short to export.");
+            return;
+          }
+
+          const segDur = numFrames / sr;
+          const { fadeIn, fadeOut } = this.getClampedFades(segDur);
+          const fadeInFrames = Math.floor(fadeIn * sr);
+          const fadeOutFrames = Math.floor(fadeOut * sr);
+
+          const channels = [];
+          for (let c = 0; c < buf.numberOfChannels; c++) {
+            channels.push(buf.getChannelData(c).slice(startSample, endSample));
+          }
+
+          this.el.exportBtn.disabled = true;
+          this.el.cancelBtn.classList.remove("gg-ac-hidden");
+          this.el.progressBox.classList.remove("gg-ac-hidden");
+          this.el.resultCard.classList.add("gg-ac-hidden");
+          this.updateProgress(0, `Encoding ${format.toUpperCase()} in background worker…`);
+
+          const workerBlob = new Blob([WAV_WORKER_SOURCE], { type: "application/javascript" });
+          const workerUrl = URL.createObjectURL(workerBlob);
+          let worker;
+          try {worker=new Worker(workerUrl);} catch(err){URL.revokeObjectURL(workerUrl);this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");this.el.progressBox.classList.add("gg-ac-hidden");this.showError("This browser cannot start the audio encoder.");return;}
+          this.state.workerUrl=workerUrl;
+          this.state.worker = worker;
+
+          worker.onmessage = (ev) => {
+            if(this.state.worker!==worker)return;
+            if(ev.data.type==="error"){worker.onerror();return;}
+            if (ev.data.type === "progress") {
+              this.updateProgress(ev.data.progress, `Encoding ${format.toUpperCase()}… ${ev.data.progress}%`);
+            } else if (ev.data.type === "done") {
+              URL.revokeObjectURL(workerUrl);this.state.workerUrl=null;
+              worker.terminate();
+              this.state.worker = null;
+
+              const blob = new Blob([ev.data.buffer], { type: format==="mp3"?"audio/mpeg":"audio/wav" });
+              if (this.state.outputUrl) URL.revokeObjectURL(this.state.outputUrl);
+              this.state.outputUrl = URL.createObjectURL(blob);
+
+              const safeName = (this.el.filenameInput.value.trim() || "gyangem-audio-trimmed")
+                .replace(/[^a-zA-Z0-9_\-. ]/g, "_");
+              const filename = `${safeName.replace(/\.(wav|mp3)$/i,"")}.${format}`;
+
+              this.el.downloadLink.href = this.state.outputUrl;
+              this.el.downloadLink.download = filename;
+              this.el.resultMeta.textContent = `${filename} • ${this.formatBytes(blob.size)} • ${sr.toLocaleString()} Hz • ${buf.numberOfChannels}ch • ${this.formatTime(segDur)}`;
+              this.updateProgress(100, "Export complete!");
+              this.el.resultCard.classList.remove("gg-ac-hidden");
+              this.el.exportBtn.disabled = false;
+              this.el.cancelBtn.classList.add("gg-ac-hidden");
+            }
+          };
+
+          worker.onerror = () => {
+            if(this.state.worker!==worker)return;
+            URL.revokeObjectURL(workerUrl);this.state.workerUrl=null;
+            worker.terminate();
+            this.state.worker = null;
+            this.el.exportBtn.disabled = false;
+            this.el.cancelBtn.classList.add("gg-ac-hidden");
+            this.el.progressBox.classList.add("gg-ac-hidden");
+            this.showError("An error occurred during audio encoding.");
+          };
+
+          try {worker.postMessage({channels,sampleRate:sr,numFrames,fadeInFrames,fadeOutFrames,format,bitrate:Number(this.el.bitrateSelect.value),encoderUrl:new URL("libs/lame.min.js",document.baseURI).href},channels.map(c=>c.buffer));}catch(_){worker.onerror();}
+        },
+
+        cancelExport: function () {
+          if (this.state.worker) {
+            this.state.worker.terminate();
+            this.state.worker = null;
+          }
+          if(this.state.workerUrl){URL.revokeObjectURL(this.state.workerUrl);this.state.workerUrl=null;}
+          this.el.exportBtn.disabled = false;
+          this.el.cancelBtn.classList.add("gg-ac-hidden");
+          this.el.progressBox.classList.add("gg-ac-hidden");
+          this.showInfo("Export cancelled. Background worker terminated.");
+        },
+
+        updateProgress: function (pct, text) {
+          this.el.progressPct.textContent = pct + "%";
+          this.el.progressFill.style.width = pct + "%";
+          this.el.progressText.textContent = text;
+        },
+
+        resetAll: function () {
+          this.state.loadToken++;
+          this.stopPlayback();
+          this.cancelExport();
+          if (this.state.outputUrl) {
+            URL.revokeObjectURL(this.state.outputUrl);
+            this.state.outputUrl = null;
+          }
+          this.state.audioBuffer = null;
+          this.state.file = null;
+          this.el.fileInput.value = "";
+          this.clearMessages();
+          this.el.metadata.classList.add("gg-ac-hidden");
+          this.el.workspace.classList.add("gg-ac-hidden");
+          this.el.newFileBtn.classList.add("gg-ac-hidden");
+          this.el.dropzone.classList.remove("gg-ac-hidden");
+          this.el.progressBox.classList.add("gg-ac-hidden");
+          this.el.resultCard.classList.add("gg-ac-hidden");
+        }
+      };
+
+      window.GyanGemAudioCutter = GyanGemAudioCutter;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => GyanGemAudioCutter.init());
+      } else {
+        GyanGemAudioCutter.init();
+      }
+    })(window, document);
+  </script>
+</body>
+</html>

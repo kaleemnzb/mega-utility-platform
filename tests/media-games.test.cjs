@@ -1,0 +1,75 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),test=require('node:test');
+const root=path.join(__dirname,'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const scripts=f=>Array.from(read(f).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)).filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
+const code=f=>scripts(f).at(-1);
+function mock(){
+ const els=new Map,urls=new Map,downloads=[];let count=0;
+ const canvas=new Proxy({},{get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+ function node(){return {textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}},value:'',children:[],dataset:{},disabled:false,setAttribute(){},addEventListener(){},removeEventListener(){},appendChild(e){this.children.push(e)},insertAdjacentHTML(){},querySelectorAll(){return []},focus(){},remove(){},click(){if(this.download)downloads.push({name:this.download,blob:urls.get(this.href)})},getContext:()=>canvas}}
+ const document={readyState:'loading',getElementById:id=>{if(!els.has(id))els.set(id,node());return els.get(id)},querySelectorAll:s=>s==='.level'?[node(),node(),node()]:[],addEventListener(){},createElement:node,body:node(),baseURI:'https://example.invalid/'};
+ const c=vm.createContext({document,Math:Object.create(Math),console,TextEncoder,Blob,URL:{createObjectURL(b){const u='blob:'+ ++count;urls.set(u,b);return u},revokeObjectURL:u=>urls.delete(u)},Date,localStorage:{getItem:()=>null,setItem(){}},setTimeout:f=>{queueMicrotask(f);return 1},clearTimeout(){},setInterval:()=>1,clearInterval(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},performance:{now:()=>0},addEventListener(){},devicePixelRatio:1});c.window=c;return {c,downloads}
+}
+const pages=['audio-cutter.html','video-cutter.html','bring-chick-home.html','snakes-and-ladders.html','little-maze-adventures.html'];
+test('All pages parse, have sitemap and catalogue links, and do not load CDN scripts/fonts',()=>{
+ const sitemap=read('sitemap.xml'),catalogue=read('utility-tools.html');
+ for(const f of [...pages,'utility-tools.html'])for(const s of scripts(f))new vm.Script(s);
+ for(const f of pages){
+  assert.match(catalogue,new RegExp('href: "'+f.replace('.','\\.')+'"'));
+  assert.ok(sitemap.includes('https://www.gyangem.com/'+f));assert.ok(read(f).includes('href="utility-tools.html"'));
+  assert.doesNotMatch(read(f),/<(?:script|link)\b[^>]*(?:src|href)="https?:\/\/[^"]+"[^>]*(?:rel="stylesheet"|<\/script>)/);
+ }
+});
+test('600 generated mazes have reciprocal walls, closed exterior, and complete route',async()=>{
+ const {c,downloads}=mock();
+ vm.runInContext(code('little-maze-adventures.html').replace('newMaze();\n})();','newMaze();\nwindow.mazeTest={generate,makePDF};\n})();'),c);
+ const result=vm.runInContext(`(()=>{const ds=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];let pass=0;for(const n of [7,13,19])for(let t=0;t<200;t++){const g=mazeTest.generate(n),q=[[0,0]],seen=new Set(['0,0']);for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(const[dx,dy,w,o]of ds){const xx=x+dx,yy=y+dy,inside=xx>=0&&yy>=0&&xx<n&&yy<n;if(inside?g[y][x].w[w]!==g[yy][xx].w[o]:!g[y][x].w[w])throw Error('Invalid boundary');}for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[dx,dy,w]of ds){const xx=x+dx,yy=y+dy,k=xx+','+yy;if(!g[y][x].w[w]&&!seen.has(k)){seen.add(k);q.push([xx,yy]);}}}if(seen.size!==n*n||!seen.has((n-1)+','+(n-1)))throw Error('Unsolvable');pass++;}return pass})()`,c);
+ assert.equal(result,600);
+ vm.runInContext('mazeTest.makePDF()',c);assert.equal(downloads.length,1);
+ const pdf=Buffer.from(await downloads[0].blob.arrayBuffer()).toString('utf8');assert.ok(pdf.startsWith('%PDF-1.4'));assert.ok(pdf.includes('/Count 1'));assert.ok(pdf.includes('START'));assert.ok(pdf.endsWith('%%EOF'));
+});
+test('Chick timer counts down, pauses, expires; placement and undo work',()=>{
+ const {c}=mock();vm.runInContext(code('bring-chick-home.html'),c);
+ assert.equal(vm.runInContext('state',c),'ready');
+ vm.runInContext('A=()=>({currentTime:0});cluck=()=>{};beep=()=>{};sel="bar";hover=[4,0];place()',c);assert.equal(vm.runInContext('blocks.length',c),1);
+ vm.runInContext('undo()',c);assert.equal(vm.runInContext('blocks.length',c),0);
+ vm.runInContext('state="play";step(1);',c);assert.equal(vm.runInContext('time',c),59);
+ vm.runInContext('state="paused";step(1)',c);assert.equal(vm.runInContext('time',c),59);
+ vm.runInContext('state="play";time=.2;step(.25)',c);assert.equal(vm.runInContext('state',c),'lose');
+ vm.runInContext('load(1)',c);assert.equal(vm.runInContext('time',c),55);assert.equal(vm.runInContext('state',c),'ready');
+});
+test('Snakes and ladders: ladder, snake, win, extra turn and mode switch race',async()=>{
+ const {c}=mock();vm.runInContext(code('snakes-and-ladders.html'),c);
+ await vm.runInContext('(async()=>{mode="two";newGame();mute=true;Math.random=()=>0;await roll()})()',c);
+ assert.equal(vm.runInContext('P[0].pos',c),38);assert.equal(vm.runInContext('turn',c),1);
+ await vm.runInContext('(async()=>{P[turn].pos=15;await roll()})()',c);assert.equal(vm.runInContext('P[1].pos',c),6);
+ await vm.runInContext('(async()=>{P[turn].pos=99;await roll()})()',c);assert.equal(vm.runInContext('over',c),true);
+ await vm.runInContext('(async()=>{newGame();Math.random=()=>.999;await roll()})()',c);assert.equal(vm.runInContext('turn',c),0);assert.equal(vm.runInContext('P[0].pos',c),6);
+ await vm.runInContext('(async()=>{mode="two";newGame();const old=roll();mode="cpu";newGame();await old})()',c);
+ assert.equal(vm.runInContext('turn',c),0);assert.equal(vm.runInContext('P[0].pos+P[1].pos',c),0);assert.equal(vm.runInContext('busy',c),false);
+});
+test('Timestamps reject malformed values and video resolution obeys both bounds',()=>{
+ for(const [page,name] of [['audio-cutter.html','GyanGemAudioCutter'],['video-cutter.html','GyanGemVideoCutter']]){
+  const {c}=mock();vm.runInContext(code(page),c);
+  const run=s=>vm.runInContext(name+'.'+s,c);
+  assert.equal(run('parseTime("00:01:02.500")'),62.5);assert.ok(Number.isNaN(run('parseTime("00::01.000")')));assert.ok(Number.isNaN(run('parseTime("Infinity:00:00")')));assert.equal(run('formatTime(1.001)'),'00:00:01.001');
+  if(page==='video-cutter.html'){
+   vm.runInContext(name+'.state.width=3840;'+name+'.state.height=1080;'+name+'.el.resSelect={value:"720"}',c);
+   const d=run('computeTargetDimensions()');assert.ok(d.w<=1280&&d.h<=720);assert.equal(d.w,1280);
+   vm.runInContext(name+'.state.width=1080;'+name+'.state.height=3840',c);const portrait=run('computeTargetDimensions()');assert.ok(portrait.w<=720&&portrait.h<=1280);
+  }
+ }
+});
+test('Real WAV and LAME MP3 worker encodes media with correct signatures and fades',()=>{
+ const source=/const WAV_WORKER_SOURCE = `([\s\S]*?)`;/.exec(code('audio-cutter.html'))[1],lame=read('libs/lame.min.js');
+ for(const [format,bitrate] of [['wav',192],['mp3',128],['mp3',192],['mp3',256],['mp3',320]]){
+  let done,error;const c=vm.createContext({self:{postMessage:m=>{if(m.type==='done')done=m.buffer;else if(m.type==='error')error=m.message}},importScripts:()=>vm.runInContext(lame,c)});
+  vm.runInContext(source,c);const sampleRate=44100,numFrames=66150,channels=[new Float32Array(numFrames),new Float32Array(numFrames)];
+  for(let i=0;i<numFrames;i++)for(const ch of channels)ch[i]=.5*Math.cos(i/sampleRate*440*2*Math.PI);
+  c.self.onmessage({data:{channels,sampleRate,numFrames,format,bitrate,fadeInFrames:2205,fadeOutFrames:2205,encoderUrl:'libs/lame.min.js'}});
+  assert.ok(done,error);const b=Buffer.from(done);
+  if(format==='wav'){assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.readUInt32LE(24),sampleRate);assert.equal(b.readUInt16LE(22),2);assert.equal(b.readUInt32LE(40),numFrames*4);assert.equal(b.readInt16LE(44),0);assert.equal(b.readInt16LE(b.length-2),0);}
+  else{assert.equal(b[0],255);assert.equal(b[1]&224,224);assert.ok(b.length>10000);assert.notEqual(b.toString('ascii',0,4),'RIFF');}
+  if(process.env.GG_TEST_OUTPUT){fs.mkdirSync(process.env.GG_TEST_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.GG_TEST_OUTPUT,`encoder-${bitrate}.${format}`),b);}
+ }
+});

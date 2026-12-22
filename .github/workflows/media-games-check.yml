@@ -1,0 +1,39 @@
+name: Media and games checks
+on:
+  pull_request:
+    paths:
+      - audio-cutter.html
+      - video-cutter.html
+      - bring-chick-home.html
+      - snakes-and-ladders.html
+      - little-maze-adventures.html
+      - utility-tools.html
+      - sitemap.xml
+      - 'libs/lame*'
+      - 'tests/media-games*'
+      - '.github/workflows/media-games-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test game rules and media encoders
+        run: node --test tests/media-games.test.cjs
+      - name: Install browser test dependencies in temporary directory
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gg-browser" --no-save --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/gg-browser/node_modules/.bin/playwright" install --with-deps chromium
+          command -v ffmpeg && command -v ffprobe || sudo apt-get install -y ffmpeg
+      - name: Exercise real browser and media downloads
+        env:
+          NODE_PATH: ${{ runner.temp }}/gg-browser/node_modules
+        run: node tests/media-games.browser.cjs
