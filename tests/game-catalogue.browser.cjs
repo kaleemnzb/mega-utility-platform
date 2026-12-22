@@ -127,7 +127,7 @@ async function runGame(p, slug, preview){
       const rootGrid=p.locator('#toolsListGrid');
       async function checkLayout(grid,cards,expected){
         assert.equal(await cards.count(),expected);
-        const layout=await grid.evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.split(/\\s+/).length,rect:el.getBoundingClientRect().toJSON()}));
+        const layout=await grid.evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.trim().split(' ').filter(Boolean).length,rect:el.getBoundingClientRect().toJSON()}));
         assert.equal(layout.display,'grid','Filtered or grouped cards must keep the responsive grid');
         assert.equal(layout.columns,columns,'Correct responsive column count');
         const rects=await cards.evaluateAll(els=>els.map(el=>({card:el.getBoundingClientRect().toJSON(),image:el.querySelector('.game-preview').getBoundingClientRect().toJSON(),fit:getComputedStyle(el.querySelector('.game-preview')).objectFit})));
