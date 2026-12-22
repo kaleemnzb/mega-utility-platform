@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GyanGem Memory Match — Educational Brain Game</title>
+  <style>
+    /* =====================================================================
+       GyanGem Theme Tokens & Base Styles
+       ===================================================================== */
+    :root {
+      --cream-1: #FFF8EE;
+      --cream-2: #F7ECDC;
+      --cream-card: #FFFFFF;
+      --brown-dark: #4E342E;
+      --brown-mid: #6D4C41;
+      --brown-light: #8D6E63;
+      --gold-main: #D4AF37;
+      --gold-bright: #F5C542;
+      --gold-dark: #A67C00;
+      --accent-teal: #0E7C7B;
+      --accent-coral: #D9534F;
+      --accent-green: #2E7D4F;
+      --accent-purple: #7B4B94;
+      --border-soft: rgba(78, 52, 46, 0.16);
+      --shadow-card: 0 6px 18px rgba(78, 52, 46, 0.12);
+      --shadow-btn: 0 3px 0 rgba(78, 52, 46, 0.25);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-main: "Trebuchet MS", "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--brown-dark);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(245, 197, 66, 0.20), transparent 36%),
+        radial-gradient(circle at 90% 92%, rgba(212, 175, 55, 0.18), transparent 38%),
+        linear-gradient(160deg, var(--cream-1) 0%, var(--cream-2) 100%);
+      overflow-x: hidden;
+    }
+
+    button, select {
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, select:focus-visible, .memory-card:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--cream-card);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 3.6vw, 1.38rem);
+      line-height: 1.15;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: var(--cream-2);
+      color: var(--brown-dark);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { background: #EFE0C3; }
+    .icon-btn:active { transform: translateY(2px); }
+    .icon-btn.off { opacity: 0.5; }
+
+    /* Cards / Panels */
+    .panel {
+      background: var(--cream-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--brown-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Setup Screen */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--cream-1);
+      color: var(--brown-dark);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+    }
+    .pill-btn:hover:not(:disabled) {
+      background: #F4E6C8;
+      border-color: var(--gold-main);
+    }
+    .pill-btn.active {
+      background: var(--brown-dark);
+      color: var(--cream-1);
+      border-color: var(--gold-main);
+      box-shadow: 0 4px 10px rgba(78, 52, 46, 0.25);
+    }
+    .pill-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .cat-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--cream-1);
+      color: var(--brown-dark);
+      border-radius: var(--radius-sm);
+      padding: 8px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .cat-btn:hover:not(:disabled) {
+      background: #F6E9CE;
+      border-color: var(--gold-main);
+    }
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+      color: var(--brown-dark);
+      border-color: var(--gold-dark);
+    }
+    .cat-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brown-light);
+    }
+    .field select {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: var(--cream-1);
+      color: var(--brown-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .diff-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .diff-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: var(--cream-2);
+      color: var(--brown-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(78, 52, 46, 0.25); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn.primary {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-main));
+      border-color: var(--gold-dark);
+      color: var(--brown-dark);
+    }
+    .btn.brown {
+      background: var(--brown-dark);
+      border-color: #311F1B;
+      color: var(--cream-1);
+    }
+
+    /* Game View */
+    #gameView { display: none; flex-direction: column; gap: 10px; }
+    #gameView.active { display: flex; }
+    #setupView.hidden { display: none; }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .hud-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .hud-card {
+      background: var(--cream-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(78, 52, 46, 0.08);
+    }
+    .hud-card .lbl {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brown-light);
+    }
+    .hud-card .val {
+      display: block;
+      font-size: clamp(0.98rem, 3.4vw, 1.25rem);
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-top: 1px;
+    }
+    .hud-card.timer-warn { border-color: var(--accent-coral); background: #FFF0EE; }
+
+    /* Multiplayer Bar */
+    .mp-bar {
+      display: none;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      background: var(--cream-card);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+    .mp-bar.visible { display: grid; }
+    .mp-player {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mp-player.active {
+      background: #FFF3CD;
+      border-color: var(--gold-main);
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Fact Banner */
+    .fact-banner {
+      min-height: 44px;
+      background: linear-gradient(135deg, #FFFBF2, #F5E7C6);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.35;
+    }
+
+    /* Board & 3D Flip Cards */
+    .board-stage {
+      position: relative;
+      background: var(--cream-card);
+      border: 3px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .board-grid {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      perspective: 900px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .memory-card:disabled { cursor: default; }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .memory-card.flipped .card-inner,
+    .memory-card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      overflow: hidden;
+      user-select: none;
+      border: 2.5px solid var(--brown-mid);
+      box-shadow: 0 4px 10px rgba(78, 52, 46, 0.16);
+    }
+
+    .card-back {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(245, 197, 66, 0.35), transparent 50%),
+        linear-gradient(145deg, #6D4C41, #4E342E);
+      border-color: var(--gold-main);
+      color: var(--gold-bright);
+      font-size: clamp(1.2rem, 3.8vw, 1.9rem);
+      font-weight: 900;
+    }
+
+    .card-back::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1.5px dashed rgba(245, 197, 66, 0.5);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .card-front {
+      background: linear-gradient(160deg, #FFFFFF, #FFF5E2);
+      border-color: var(--gold-main);
+      color: var(--brown-dark);
+      transform: rotateY(180deg);
+    }
+
+    .memory-card.matched .card-front {
+      background: linear-gradient(160deg, #E8F5E9, #C8E6C9);
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(46, 125, 79, 0.35);
+    }
+
+    .memory-card.hint-pulse .card-back {
+      border-color: #FFF59D;
+      box-shadow: 0 0 0 4px rgba(245, 197, 66, 0.9), 0 0 18px rgba(245, 197, 66, 0.85);
+      animation: hintGlow 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes hintGlow {
+      from { transform: scale(0.98); }
+      to   { transform: scale(1.04); }
+    }
+
+    .card-emoji {
+      font-size: clamp(1.5rem, 5.2vw, 2.75rem);
+      line-height: 1.1;
+    }
+    .grid-6 .card-emoji { font-size: clamp(1.15rem, 3.6vw, 2rem); }
+
+    .card-text {
+      font-size: clamp(0.72rem, 2.1vw, 1.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .card-text.lg { font-size: clamp(1.35rem, 4.4vw, 2.2rem); }
+    .grid-6 .card-text { font-size: clamp(0.58rem, 1.7vw, 0.84rem); }
+    .grid-6 .card-text.lg { font-size: clamp(1.05rem, 3.2vw, 1.75rem); }
+
+    .card-sub {
+      font-size: clamp(0.56rem, 1.4vw, 0.72rem);
+      font-weight: 700;
+      color: var(--brown-light);
+      margin-top: 2px;
+    }
+
+    .color-swatch {
+      width: 62%;
+      height: 52%;
+      border-radius: 10px;
+      border: 2px solid rgba(78, 52, 46, 0.25);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+    }
+
+    .shape-svg {
+      width: 66%;
+      height: 66%;
+      display: block;
+    }
+
+    /* Overlay inside board */
+    .board-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(78, 52, 46, 0.86);
+      backdrop-filter: blur(4px);
+      border-radius: calc(var(--radius-lg) - 2px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--cream-1);
+      z-index: 10;
+      text-align: center;
+      padding: 16px;
+    }
+    .board-overlay.visible { display: flex; }
+
+    .preview-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brown-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-main);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 12;
+      display: none;
+    }
+    .preview-pill.visible { display: inline-block; }
+
+    /* Controls Bar */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .controls-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 400px) {
+      .controls-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 29, 20, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream-card);
+      border: 3px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 6px;
+      text-align: center;
+      color: var(--brown-dark);
+      font-size: 1.4rem;
+    }
+
+    .stars-display {
+      text-align: center;
+      font-size: 2.3rem;
+      margin: 4px 0 8px;
+      letter-spacing: 6px;
+    }
+
+    .stat-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      background: var(--cream-1);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-box .lbl { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; color: var(--brown-light); display: block; }
+    .stat-box .val { font-size: 1.12rem; font-weight: 900; color: var(--brown-dark); display: block; margin-top: 2px; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .badge-item {
+      background: var(--cream-1);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      opacity: 0.45;
+    }
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--gold-main);
+      background: linear-gradient(145deg, #FFF8E1, #F5E1AE);
+    }
+
+    .cat-stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+    .cat-stats-table th, .cat-stats-table td {
+      padding: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+    .cat-stats-table th { font-size: 0.68rem; text-transform: uppercase; color: var(--brown-light); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--brown-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-main);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--brown-light);
+      margin: 0;
+    }
+  </style>
+<meta name="description" content="Match educational cards, practise mathematics and train memory with multiple modes.">
+<link rel="canonical" href="https://www.gyangem.com/memory-match.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Branded Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGemLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5C542"/>
+              <stop offset="60%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8D6E63"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,22 46,58 18,58 8,22" fill="url(#gGemLogo)" stroke="#4E342E" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="20" y="20" width="11" height="14" rx="2" fill="#FFF8EE" stroke="#4E342E" stroke-width="2"/>
+          <rect x="33" y="28" width="11" height="14" rx="2" fill="#F5C542" stroke="#4E342E" stroke-width="2"/>
+        </svg>
+        <div class="brand-text">
+          <span>GyanGem.com</span>
+          <h1>Memory Match</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnStats" title="Stats & Achievements" aria-label="Stats and Achievements">🏆</button>
+        <button class="icon-btn" id="btnSfx" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+        <button class="icon-btn" id="btnMusic" title="Toggle Background Music" aria-label="Toggle Background Music">🎵</button>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         SETUP SCREEN
+         ================================================================= -->
+    <section id="setupView" class="panel" aria-label="Game Setup">
+      <div class="section-label"><span>1. Choose Game Mode</span></div>
+      <div class="mode-grid" id="modeGrid"></div>
+
+      <div class="section-label">
+        <span>2. Choose Educational Category</span>
+        <span id="catHint" style="font-size:0.7rem; color:var(--gold-dark);"></span>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="section-label"><span>3. Choose Difficulty</span></div>
+      <div class="diff-grid" id="diffGrid"></div>
+
+      <div class="options-row">
+        <div class="field">
+          <label for="optPlayers">Players</label>
+          <select id="optPlayers">
+            <option value="1">Single Player Practice</option>
+            <option value="2">Two Players (Turn-Based)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="optPreview">Initial Preview</label>
+          <select id="optPreview">
+            <option value="0">0 seconds (Classic)</option>
+            <option value="3" selected>3 seconds peek</option>
+            <option value="5">5 seconds peek</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="optTimed">Timed Challenge</label>
+          <select id="optTimed">
+            <option value="off">Off (Relaxed Timer)</option>
+            <option value="on">On (Countdown Limit)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <button class="btn primary" id="btnStartGame" style="min-width:220px; font-size:1rem; padding:12px 24px;">▶ Start Memory Match</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACTIVE GAME VIEW
+         ================================================================= -->
+    <section id="gameView" aria-label="Active Game">
+      <!-- HUD -->
+      <div class="hud-grid">
+        <div class="hud-card" id="timerCard">
+          <span class="lbl" id="timerLabel">Time</span>
+          <span class="val" id="hudTime">00:00</span>
+        </div>
+        <div class="hud-card">
+          <span class="lbl">Moves</span>
+          <span class="val" id="hudMoves">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="lbl">Matched</span>
+          <span class="val" id="hudMatched">0 / 8</span>
+        </div>
+        <div class="hud-card">
+          <span class="lbl">Remaining</span>
+          <span class="val" id="hudRemaining">8</span>
+        </div>
+      </div>
+
+      <!-- Multiplayer Turn Bar -->
+      <div class="mp-bar" id="mpBar">
+        <div class="mp-player active" id="mpP1"><span>Player 1</span><strong id="mpP1Score">0</strong></div>
+        <span style="font-size:0.78rem; font-weight:800; color:var(--brown-light);">VS</span>
+        <div class="mp-player" id="mpP2"><span>Player 2</span><strong id="mpP2Score">0</strong></div>
+      </div>
+
+      <!-- Educational Fact Banner -->
+      <div class="fact-banner" id="factBanner" role="status" aria-live="polite">
+        Find matching pairs to reveal fun educational facts!
+      </div>
+
+      <!-- Board -->
+      <div class="board-stage">
+        <div class="preview-pill" id="previewPill">Memorize! Starting in 3...</div>
+        <div class="board-grid" id="boardGrid" role="grid" aria-label="Memory cards grid"></div>
+        <div class="board-overlay" id="pauseOverlay">
+          <h2 style="margin:0; color:var(--gold-bright);">⏸ Game Paused</h2>
+          <p style="margin:0; font-size:0.9rem;">Cards are safely hidden while paused.</p>
+          <button class="btn primary" id="btnResumeOverlay">▶ Resume Game</button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-row">
+        <button class="btn" id="btnHint">💡 Hint (<span id="hintCount">2</span>)</button>
+        <button class="btn" id="btnReveal">👁 Peek (<span id="revealCount">1</span>)</button>
+        <button class="btn" id="btnPause">⏸ Pause</button>
+        <button class="btn" id="btnRestart">🔄 Restart</button>
+        <button class="btn brown" id="btnNewGame">🏠 New Game</button>
+      </div>
+
+      <p class="footer-note"><strong>Keyboard:</strong> Arrow keys to move focus &bull; Enter / Space to flip card &bull; Tab to navigate controls</p>
+    </section>
+  </div>
+
+  <!-- Victory / Game Over Modal -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="modal-card">
+      <h2 id="resTitle">🎉 Excellent Memory!</h2>
+      <div class="stars-display" id="resStars">⭐⭐⭐</div>
+      <p id="resSubtitle" style="text-align:center; font-size:0.9rem; color:var(--brown-mid); margin:0 0 8px;"></p>
+      <div class="stat-summary">
+        <div class="stat-box"><span class="lbl">Score</span><span class="val" id="resScore">0</span></div>
+        <div class="stat-box"><span class="lbl">Time</span><span class="val" id="resTime">00:00</span></div>
+        <div class="stat-box"><span class="lbl">Moves</span><span class="val" id="resMoves">0</span></div>
+        <div class="stat-box"><span class="lbl">Accuracy</span><span class="val" id="resAcc">100%</span></div>
+        <div class="stat-box"><span class="lbl">Pairs</span><span class="val" id="resPairs">8</span></div>
+        <div class="stat-box"><span class="lbl">Best Score</span><span class="val" id="resBest">0</span></div>
+      </div>
+      <div id="resNewBadges" style="margin-bottom:10px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn primary" id="btnResPlayAgain">🔄 Play Again</button>
+        <button class="btn brown" id="btnResNewSetup">🏠 Choose Another</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & Achievements Modal -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 id="statsTitle" style="margin:0;">🏆 Records &amp; Badges</h2>
+        <button class="icon-btn" id="btnCloseStats" aria-label="Close">✕</button>
+      </div>
+      <div class="stat-summary">
+        <div class="stat-box"><span class="lbl">Games Won</span><span class="val" id="stGames">0</span></div>
+        <div class="stat-box"><span class="lbl">High Score</span><span class="val" id="stHigh">0</span></div>
+        <div class="stat-box"><span class="lbl">Best Time</span><span class="val" id="stBestTime">—</span></div>
+        <div class="stat-box"><span class="lbl">Fewest Moves</span><span class="val" id="stMoves">—</span></div>
+        <div class="stat-box"><span class="lbl">Avg Accuracy</span><span class="val" id="stAcc">0%</span></div>
+        <div class="stat-box"><span class="lbl">Badges</span><span class="val" id="stBadgeCount">0/6</span></div>
+      </div>
+      <div class="section-label"><span>Achievements</span></div>
+      <div class="badges-grid" id="badgesGrid"></div>
+      <div class="section-label" style="margin-top:10px;"><span>Category Performance</span></div>
+      <div id="catStatsWrap" style="max-height:180px; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:center; margin-top:12px;">
+        <button class="btn primary" id="btnStatsDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         Verified Embedded Educational Datasets (All 16 Categories)
+         ===================================================================== */
+      const SHAPE_SVGS = {
+        circle:        '<svg class="shape-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#E67E22" stroke="#4E342E" stroke-width="5"/></svg>',
+        square:        '<svg class="shape-svg" viewBox="0 0 100 100"><rect x="16" y="16" width="68" height="68" fill="#3498DB" stroke="#4E342E" stroke-width="5"/></svg>',
+        triangle:      '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,12 88,82 12,82" fill="#2ECC71" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/></svg>',
+        rectangle:     '<svg class="shape-svg" viewBox="0 0 100 100"><rect x="10" y="26" width="80" height="48" fill="#9B59B6" stroke="#4E342E" stroke-width="5"/></svg>',
+        pentagon:      '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,10 88,38 74,84 26,84 12,38" fill="#F1C40F" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/></svg>',
+        hexagon:       '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="#1ABC9C" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/></svg>',
+        star:          '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,8 62,36 92,38 69,58 76,88 50,72 24,88 31,58 8,38 38,36" fill="#F5C542" stroke="#4E342E" stroke-width="4" stroke-linejoin="round"/></svg>',
+        diamond:       '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,10 84,50 50,90 16,50" fill="#E74C3C" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/></svg>',
+        oval:          '<svg class="shape-svg" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="26" fill="#FF7F50" stroke="#4E342E" stroke-width="5"/></svg>',
+        heart:         '<svg class="shape-svg" viewBox="0 0 100 100"><path d="M50 86 C20 64, 10 42, 24 26 C34 15, 46 20, 50 30 C54 20, 66 15, 76 26 C90 42, 80 64, 50 86 Z" fill="#EC407A" stroke="#4E342E" stroke-width="4"/></svg>',
+        crescent:      '<svg class="shape-svg" viewBox="0 0 100 100"><path d="M62 14 A36 36 0 1 0 62 86 A27 27 0 1 1 62 14 Z" fill="#5C6BC0" stroke="#4E342E" stroke-width="4"/></svg>',
+        parallelogram: '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="28,26 90,26 72,74 10,74" fill="#26A69A" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/></svg>'
+      };
+
+      const CATEGORIES = {
+        fruits: {
+          name: "Fruits", icon: "🍎", kind: "visual",
+          items: [
+            { a: "🍎", b: "Apple", fact: "Apples float in water because 25% of their volume is air!" },
+            { a: "🍌", b: "Banana", fact: "Bananas are rich in potassium and give quick energy." },
+            { a: "🥭", b: "Mango", fact: "Mango is the national fruit of India, known as the King of Fruits." },
+            { a: "🍇", b: "Grapes", fact: "Grapes grow in clusters on woody vines." },
+            { a: "🍊", b: "Orange", fact: "Oranges are packed with Vitamin C for immunity." },
+            { a: "🍓", b: "Strawberry", fact: "Strawberries are the only fruit with seeds on the outside." },
+            { a: "🍉", b: "Watermelon", fact: "Watermelons are about 92% water—great for hot days!" },
+            { a: "🍍", b: "Pineapple", fact: "A pineapple takes nearly 2 years to grow fully." },
+            { a: "🍒", b: "Cherry", fact: "Cherries are stone fruits related to peaches and plums." },
+            { a: "🍑", b: "Peach", fact: "Peaches have a soft, fuzzy skin and a sweet center." },
+            { a: "🍐", b: "Pear", fact: "Pears ripen best after being picked from the tree." },
+            { a: "🍋", b: "Lemon", fact: "Lemons are sour citrus fruits rich in Vitamin C." },
+            { a: "🥝", b: "Kiwi", fact: "Kiwi fruits contain more Vitamin C per gram than oranges." },
+            { a: "🥥", b: "Coconut", fact: "Coconuts are called the tree of life for their many uses." },
+            { a: "🥑", b: "Avocado", fact: "Avocados are berries packed with healthy fats." },
+            { a: "🫐", b: "Blueberry", fact: "Blueberries are full of brain-boosting antioxidants." },
+            { a: "🍈", b: "Melon", fact: "Melons belong to the gourd family with cucumbers." },
+            { a: "🍏", b: "Green Apple", fact: "Green apples are crisp, tart, and high in fiber." }
+          ]
+        },
+        vegetables: {
+          name: "Vegetables", icon: "🥕", kind: "visual",
+          items: [
+            { a: "🥕", b: "Carrot", fact: "Carrots are root vegetables rich in Vitamin A for good vision." },
+            { a: "🥦", b: "Broccoli", fact: "Broccoli is actually a cluster of edible green flower buds." },
+            { a: "🌽", b: "Corn", fact: "Every ear of corn usually has an even number of rows." },
+            { a: "🍅", b: "Tomato", fact: "Botanically a fruit, tomatoes are used as vegetables in cooking." },
+            { a: "🥔", b: "Potato", fact: "Potatoes grow underground as starchy tubers." },
+            { a: "🧅", b: "Onion", fact: "Cutting onions releases a gentle sulfur gas that makes eyes water." },
+            { a: "🥒", b: "Cucumber", fact: "Cucumbers are about 95% water and keep you hydrated." },
+            { a: "🍆", b: "Eggplant", fact: "Eggplant (Brinjal) is rich in fiber and antioxidants." },
+            { a: "🫑", b: "Bell Pepper", fact: "Red bell peppers are ripened green bell peppers." },
+            { a: "🍄", b: "Mushroom", fact: "Mushrooms are fungi, not plants, and grow in damp shade." },
+            { a: "🧄", b: "Garlic", fact: "Garlic is a flavorful bulb used for centuries in medicine." },
+            { a: "🎃", b: "Pumpkin", fact: "Pumpkins grow on vines and are rich in beta-carotene." },
+            { a: "🫛", b: "Peas", fact: "Green peas grow inside pods and are rich in plant protein." },
+            { a: "🌶️", b: "Chili", fact: "Capsaicin is the compound that makes chili peppers spicy." },
+            { a: "🍠", b: "Sweet Potato", fact: "Sweet potatoes are naturally sweet and full of Vitamin A." },
+            { a: "🥬", b: "Lettuce", fact: "Leafy greens like lettuce help keep bones strong." },
+            { a: "🥗", b: "Cabbage", fact: "Cabbage is closely related to broccoli and cauliflower." },
+            { a: "🌿", b: "Spinach", fact: "Spinach is packed with iron and leafy nutrients." }
+          ]
+        },
+        animals: {
+          name: "Animals", icon: "🦁", kind: "visual",
+          items: [
+            { a: "🦁", b: "Lion", fact: "Lions live in family groups called prides." },
+            { a: "🐯", b: "Tiger", fact: "Every tiger has a unique stripe pattern like fingerprints." },
+            { a: "🐘", b: "Elephant", fact: "Elephants are the largest land animals on Earth." },
+            { a: "🦒", b: "Giraffe", fact: "Giraffes are the tallest land mammals." },
+            { a: "🐒", b: "Monkey", fact: "Most monkeys have tails that help them balance in trees." },
+            { a: "🦓", b: "Zebra", fact: "Zebra stripes help confuse biting insects and predators." },
+            { a: "🐼", b: "Panda", fact: "Giant pandas spend up to 12 hours a day eating bamboo." },
+            { a: "🦘", b: "Kangaroo", fact: "Kangaroos carry their babies (joeys) in a pouch." },
+            { a: "🐨", b: "Koala", fact: "Koalas sleep up to 18 hours a day in eucalyptus trees." },
+            { a: "🐬", b: "Dolphin", fact: "Dolphins are smart marine mammals that use echolocation." },
+            { a: "🐋", b: "Whale", fact: "The blue whale is the largest animal to ever live." },
+            { a: "🐇", b: "Rabbit", fact: "Rabbits have long ears to hear predators from afar." },
+            { a: "🦊", b: "Fox", fact: "Foxes are clever mammals known for their bushy tails." },
+            { a: "🐺", b: "Wolf", fact: "Wolves communicate over long distances by howling." },
+            { a: "🐻", b: "Bear", fact: "Some bears hibernate through cold winter months." },
+            { a: "🦌", b: "Deer", fact: "Male deer grow antlers that shed and regrow yearly." },
+            { a: "🐴", b: "Horse", fact: "Horses can sleep while standing up!" },
+            { a: "🐶", b: "Dog", fact: "Dogs have a sense of smell thousands of times stronger than ours." }
+          ]
+        },
+        birds: {
+          name: "Birds", icon: "🦚", kind: "visual",
+          items: [
+            { a: "🦅", b: "Eagle", fact: "Eagles have sharp eyesight to spot prey from high above." },
+            { a: "🦉", b: "Owl", fact: "Owls are nocturnal birds that can fly almost silently." },
+            { a: "🦚", b: "Peacock", fact: "The Peacock is the national bird of India." },
+            { a: "🦜", b: "Parrot", fact: "Parrots can mimic human speech and live for decades." },
+            { a: "🐧", b: "Penguin", fact: "Penguins are flightless birds that are expert swimmers." },
+            { a: "🦩", b: "Flamingo", fact: "Flamingos get their pink color from the food they eat." },
+            { a: "🦢", b: "Swan", fact: "Swans are graceful water birds with long curved necks." },
+            { a: "🦆", b: "Duck", fact: "Ducks have waterproof feathers and webbed feet." },
+            { a: "🕊️", b: "Dove", fact: "Doves are widely recognized symbols of peace." },
+            { a: "🐦", b: "Sparrow", fact: "Sparrows are small, social songbirds found worldwide." },
+            { a: "🐦‍⬛", b: "Crow", fact: "Crows are very intelligent birds that can use tools." },
+            { a: "🦃", b: "Turkey", fact: "Turkeys are large birds native to North America." },
+            { a: "🐓", b: "Rooster", fact: "Roosters often crow loudly at sunrise." },
+            { a: "🐔", b: "Hen", fact: "Hens lay eggs and keep them warm until they hatch." },
+            { a: "🦤", b: "Dodo", fact: "The dodo was a flightless bird that is now extinct." },
+            { a: "🪿", b: "Goose", fact: "Geese fly in a V-formation to save energy." },
+            { a: "🐤", b: "Chick", fact: "A baby bird freshly hatched from an egg is a chick." },
+            { a: "🦉", b: "Barn Owl", fact: "Owls have heart-shaped faces that focus sound." }
+          ]
+        },
+        flowers: {
+          name: "Flowers", icon: "🌸", kind: "visual",
+          items: [
+            { a: "🌹", b: "Rose", fact: "Roses are prized for their fragrant petals and beauty." },
+            { a: "🌷", b: "Tulip", fact: "Tulips bloom in bright cup shapes each spring." },
+            { a: "🌻", b: "Sunflower", fact: "Young sunflowers turn to follow the sun across the sky." },
+            { a: "🌺", b: "Hibiscus", fact: "Hibiscus flowers are vibrant tropical blooms." },
+            { a: "🪷", b: "Lotus", fact: "The Lotus is the national flower of India." },
+            { a: "🌸", b: "Cherry Blossom", fact: "Cherry blossoms bloom briefly each spring in Japan." },
+            { a: "🌼", b: "Daisy", fact: "Daisies symbolize innocence and cheerful beginnings." },
+            { a: "💐", b: "Bouquet", fact: "A bouquet is a arranged bunch of fresh flowers." },
+            { a: "🪻", b: "Lavender", fact: "Lavender is famous for its calming purple scent." },
+            { a: "💮", b: "Jasmine", fact: "Jasmine flowers are loved for their sweet evening fragrance." },
+            { a: "🥀", b: "Red Rose", fact: "Water and sunlight keep cut flowers fresh longer." },
+            { a: "🏵️", b: "Marigold", fact: "Marigolds are used in festivals and gardens across India." },
+            { a: "🌾", b: "Grain Flower", fact: "Grasses also produce tiny wind-pollinated flowers." },
+            { a: "🍃", b: "Mint Bloom", fact: "Flowering herbs attract helpful bees and butterflies." }
+          ]
+        },
+        vehicles: {
+          name: "Vehicles", icon: "🚗", kind: "visual",
+          items: [
+            { a: "🚗", b: "Car", fact: "Cars are everyday four-wheeled passenger vehicles." },
+            { a: "🚌", b: "Bus", fact: "Buses carry many passengers and reduce road traffic." },
+            { a: "🚂", b: "Train", fact: "Trains travel smoothly along steel railway tracks." },
+            { a: "✈️", b: "Airplane", fact: "Airplanes generate lift with their wings to fly." },
+            { a: "🚲", b: "Bicycle", fact: "Bicycles are eco-friendly and powered by pedaling." },
+            { a: "🏍️", b: "Motorcycle", fact: "Motorcycles are fast two-wheeled motor vehicles." },
+            { a: "🚢", b: "Ship", fact: "Large ships carry cargo and travelers across oceans." },
+            { a: "🚁", b: "Helicopter", fact: "Helicopters can hover in place and take off vertically." },
+            { a: "🚀", b: "Rocket", fact: "Rockets carry satellites and astronauts into space." },
+            { a: "🚑", b: "Ambulance", fact: "Ambulances rush patients to hospitals safely." },
+            { a: "🚒", b: "Fire Truck", fact: "Fire trucks carry ladders and water to fight fires." },
+            { a: "🚓", b: "Police Car", fact: "Police cars help keep roads and neighborhoods safe." },
+            { a: "🚕", b: "Taxi", fact: "Taxis provide point-to-point rides in cities." },
+            { a: "🚜", b: "Tractor", fact: "Tractors help farmers plow fields and pull heavy loads." },
+            { a: "🛵", b: "Scooter", fact: "Scooters are handy for short city commutes." },
+            { a: "⛵", b: "Sailboat", fact: "Sailboats use wind power to glide across water." },
+            { a: "🚇", b: "Metro", fact: "Metro trains move people quickly underground." },
+            { a: "🚚", b: "Truck", fact: "Delivery trucks transport food and goods nationwide." }
+          ]
+        },
+        colours: {
+          name: "Colours", icon: "🎨", kind: "color",
+          items: [
+            { a: "#E53935", b: "Red",    fact: "Red is a warm primary color seen in apples and roses." },
+            { a: "#1E88E5", b: "Blue",   fact: "Blue is a cool primary color of the sky and oceans." },
+            { a: "#43A047", b: "Green",  fact: "Green is made by mixing blue and yellow—color of leaves!" },
+            { a: "#FDD835", b: "Yellow", fact: "Yellow is the brightest primary color, like sunshine." },
+            { a: "#FB8C00", b: "Orange", fact: "Orange is a secondary color made from red and yellow." },
+            { a: "#8E24AA", b: "Purple", fact: "Purple is created by mixing red and blue." },
+            { a: "#EC407A", b: "Pink",   fact: "Pink is a soft tint made by mixing red and white." },
+            { a: "#6D4C41", b: "Brown",  fact: "Brown is an earthy color of soil, wood, and chocolate." },
+            { a: "#212121", b: "Black",  fact: "Black absorbs all wavelengths of visible light." },
+            { a: "#FFFFFF", b: "White",  fact: "White reflects all wavelengths of visible light." },
+            { a: "#757575", b: "Gray",   fact: "Gray is a neutral shade made from black and white." },
+            { a: "#D4AF37", b: "Gold",   fact: "Gold is a precious metallic yellow-brown color." }
+          ]
+        },
+        shapes: {
+          name: "Shapes", icon: "🔷", kind: "shape",
+          items: [
+            { a: "circle",        b: "Circle",        fact: "A circle has 0 corners and is perfectly round." },
+            { a: "square",        b: "Square",        fact: "A square has 4 equal sides and 4 right angles." },
+            { a: "triangle",      b: "Triangle",      fact: "A triangle has 3 sides; angles add up to 180°." },
+            { a: "rectangle",     b: "Rectangle",     fact: "A rectangle has opposite sides equal and 4 right angles." },
+            { a: "pentagon",      b: "Pentagon",      fact: "A pentagon is a polygon with 5 straight sides." },
+            { a: "hexagon",       b: "Hexagon",       fact: "A hexagon has 6 sides—just like a honeycomb cell!" },
+            { a: "star",          b: "Star",          fact: "A classic 5-pointed star is a symbol of excellence." },
+            { a: "diamond",       b: "Diamond",       fact: "A diamond (rhombus) has 4 equal-length sides." },
+            { a: "oval",          b: "Oval",          fact: "An oval (ellipse) is shaped like an egg." },
+            { a: "heart",         b: "Heart",         fact: "The heart shape is a universal symbol of love." },
+            { a: "crescent",      b: "Crescent",      fact: "A crescent looks like a thin curved moon." },
+            { a: "parallelogram", b: "Parallelogram", fact: "Opposite sides of a parallelogram are parallel and equal." }
+          ]
+        },
+        alphabets: {
+          name: "English Alphabets", icon: "🔤", kind: "alpha",
+          items: [
+            { a: "A", b: "a", fact: "A is for Apple — vowel." }, { a: "B", b: "b", fact: "B is for Ball." },
+            { a: "C", b: "c", fact: "C is for Cat." },           { a: "D", b: "d", fact: "D is for Dog." },
+            { a: "E", b: "e", fact: "E is for Elephant — vowel." }, { a: "F", b: "f", fact: "F is for Fish." },
+            { a: "G", b: "g", fact: "G is for Grapes." },        { a: "H", b: "h", fact: "H is for Hat." },
+            { a: "I", b: "i", fact: "I is for Ice — vowel." },   { a: "J", b: "j", fact: "J is for Jug." },
+            { a: "K", b: "k", fact: "K is for Kite." },          { a: "L", b: "l", fact: "L is for Lion." },
+            { a: "M", b: "m", fact: "M is for Mango." },         { a: "N", b: "n", fact: "N is for Nest." },
+            { a: "O", b: "o", fact: "O is for Orange — vowel." }, { a: "P", b: "p", fact: "P is for Parrot." },
+            { a: "Q", b: "q", fact: "Q is for Queen." },         { a: "R", b: "r", fact: "R is for Rose." },
+            { a: "S", b: "s", fact: "S is for Sun." },           { a: "T", b: "t", fact: "T is for Tiger." },
+            { a: "U", b: "u", fact: "U is for Umbrella — vowel." }, { a: "V", b: "v", fact: "V is for Violin." },
+            { a: "W", b: "w", fact: "W is for Watch." },         { a: "X", b: "x", fact: "X is for Xylophone." },
+            { a: "Y", b: "y", fact: "Y is for Yak." },           { a: "Z", b: "z", fact: "Z is for Zebra." }
+          ]
+        },
+        hindi: {
+          name: "Hindi वर्णमाला", icon: "अ", kind: "hindi",
+          items: [
+            { a: "अ", b: "अनार", fact: "अ से अनार (Pomegranate)." }, { a: "आ", b: "आम", fact: "आ से आम (Mango)." },
+            { a: "इ", b: "इमली", fact: "इ से इमली (Tamarind)." },  { a: "ई", b: "ईख", fact: "ई से ईख (Sugarcane)." },
+            { a: "उ", b: "उल्लू", fact: "उ से उल्लू (Owl)." },       { a: "ऊ", b: "ऊन", fact: "ऊ से ऊन (Wool)." },
+            { a: "ए", b: "एड़ी", fact: "ए से एड़ी (Heel)." },        { a: "ऐ", b: "ऐनक", fact: "ऐ से ऐनक (Spectacles)." },
+            { a: "ओ", b: "ओखली", fact: "ओ से ओखली (Mortar)." },    { a: "औ", b: "औरत", fact: "औ से औरत (Woman)." },
+            { a: "क", b: "कमल", fact: "क से कमल (Lotus)." },        { a: "ख", b: "खरगोश", fact: "ख से खरगोश (Rabbit)." },
+            { a: "ग", b: "गमला", fact: "ग से गमला (Flower pot)." }, { a: "घ", b: "घर", fact: "घ से घर (House)." },
+            { a: "च", b: "चम्मच", fact: "च से चम्मच (Spoon)." },    { a: "छ", b: "छतरी", fact: "छ से छतरी (Umbrella)." },
+            { a: "ज", b: "जहाज", fact: "ज से जहाज (Ship)." },       { a: "झ", b: "झंडा", fact: "झ से झंडा (Flag)." },
+            { a: "ट", b: "टमाटर", fact: "ट से टमाटर (Tomato)." },   { a: "ठ", b: "ठेला", fact: "ठ से ठेला (Cart)." },
+            { a: "ड", b: "डमरू", fact: "ड से डमरू (Drum)." },       { a: "त", b: "तरबूज", fact: "त से तरबूज (Watermelon)." },
+            { a: "थ", b: "थर्मस", fact: "थ से थर्मस (Thermos)." },  { a: "द", b: "दवात", fact: "द से दवात (Inkpot)." },
+            { a: "ध", b: "धनुष", fact: "ध से धनुष (Bow)." },        { a: "न", b: "नल", fact: "न से नल (Tap)." },
+            { a: "प", b: "पतंग", fact: "प से पतंग (Kite)." },       { a: "फ", b: "फल", fact: "फ से फल (Fruit)." },
+            { a: "ब", b: "बकरी", fact: "ब से बकरी (Goat)." },       { a: "भ", b: "भालू", fact: "भ से भालू (Bear)." },
+            { a: "म", b: "मछली", fact: "म से मछली (Fish)." }
+          ]
+        },
+        numbers: {
+          name: "Numbers", icon: "🔢", kind: "knowledge",
+          items: [
+            { a: "1", b: "One", fact: "1 is the first natural counting number." },
+            { a: "2", b: "Two", fact: "2 is the only even prime number." },
+            { a: "3", b: "Three", fact: "A triangle has 3 sides and 3 corners." },
+            { a: "4", b: "Four", fact: "A square has 4 equal sides." },
+            { a: "5", b: "Five", fact: "Most humans have 5 fingers on each hand." },
+            { a: "6", b: "Six", fact: "Insects have 6 legs." },
+            { a: "7", b: "Seven", fact: "There are 7 days in a week and 7 colors in a rainbow." },
+            { a: "8", b: "Eight", fact: "An octopus has 8 arms." },
+            { a: "9", b: "Nine", fact: "9 is the largest single-digit number." },
+            { a: "10", b: "Ten", fact: "Our decimal number system is based on 10." },
+            { a: "11", b: "Eleven", fact: "A cricket or football team has 11 players." },
+            { a: "12", b: "Twelve", fact: "12 items make one dozen; there are 12 months in a year." },
+            { a: "13", b: "Thirteen", fact: "13 is a prime number." },
+            { a: "14", b: "Fourteen", fact: "Two weeks (a fortnight) equals 14 days." },
+            { a: "15", b: "Fifteen", fact: "15 minutes is a quarter of an hour." },
+            { a: "16", b: "Sixteen", fact: "16 is a perfect square (4 × 4)." },
+            { a: "17", b: "Seventeen", fact: "17 is a prime number." },
+            { a: "18", b: "Eighteen", fact: "18 is divisible by 1, 2, 3, 6, 9, and 18." },
+            { a: "19", b: "Nineteen", fact: "19 is a prime number." },
+            { a: "20", b: "Twenty", fact: "20 items are sometimes called a score." }
+          ]
+        },
+        mathSymbols: {
+          name: "Math Symbols", icon: "➕", kind: "knowledge",
+          items: [
+            { a: "+", b: "Addition", fact: "Plus (+) combines numbers to find their sum." },
+            { a: "−", b: "Subtraction", fact: "Minus (−) finds the difference between numbers." },
+            { a: "×", b: "Multiplication", fact: "Times (×) represents repeated addition." },
+            { a: "÷", b: "Division", fact: "Obelus (÷) splits a number into equal groups." },
+            { a: "=", b: "Equal To", fact: "Shows both sides have the exact same value." },
+            { a: "≠", b: "Not Equal", fact: "Shows two values are different." },
+            { a: "<", b: "Less Than", fact: "The small end points toward the smaller number." },
+            { a: ">", b: "Greater Than", fact: "The open end faces the larger number." },
+            { a: "π", b: "Pi (≈3.14)", fact: "Pi is the ratio of a circle's circumference to diameter." },
+            { a: "√", b: "Square Root", fact: "Finds the number that multiplies by itself." },
+            { a: "%", b: "Percentage", fact: "Percent means 'out of 100'." },
+            { a: "∞", b: "Infinity", fact: "Represents something without any limit or end." }
+          ]
+        },
+        solar: {
+          name: "Solar System", icon: "🪐", kind: "knowledge",
+          items: [
+            { a: "☀️ Sun", b: "Center Star", fact: "The Sun provides light and heat for our Solar System." },
+            { a: "Mercury", b: "Closest Planet", fact: "Mercury is the smallest and fastest orbiting planet." },
+            { a: "Venus", b: "Hottest Planet", fact: "Thick clouds trap heat on Venus, making it hottest." },
+            { a: "🌍 Earth", b: "Our Home", fact: "Earth is the only known planet with liquid water & life." },
+            { a: "Mars", b: "Red Planet", fact: "Iron oxide dust gives Mars its rusty red color." },
+            { a: "Jupiter", b: "Largest Planet", fact: "Jupiter is a gas giant with the Great Red Spot." },
+            { a: "🪐 Saturn", b: "Ringed Planet", fact: "Saturn has bright rings made of ice and rock." },
+            { a: "Uranus", b: "Tilted Ice Giant", fact: "Uranus rotates on its side!" },
+            { a: "Neptune", b: "Farthest Planet", fact: "Neptune is a deep blue planet with supersonic winds." },
+            { a: "🌙 Moon", b: "Earth's Satellite", fact: "The Moon's gravity creates ocean tides on Earth." },
+            { a: "☄️ Comet", b: "Icy Wanderer", fact: "Comets develop glowing tails near the Sun." },
+            { a: "Asteroid", b: "Space Rock", fact: "Most asteroids orbit between Mars and Jupiter." }
+          ]
+        },
+        indianStates: {
+          name: "India States & Capitals", icon: "🇮🇳", kind: "knowledge",
+          items: [
+            { a: "Telangana", b: "Hyderabad", fact: "Telangana's capital Hyderabad is famous for Charminar." },
+            { a: "Maharashtra", b: "Mumbai", fact: "Mumbai is India's financial capital." },
+            { a: "Karnataka", b: "Bengaluru", fact: "Bengaluru is known as the Silicon Valley of India." },
+            { a: "Tamil Nadu", b: "Chennai", fact: "Chennai lies on the Coromandel Coast." },
+            { a: "Kerala", b: "Thiruvananthapuram", fact: "Kerala is famous for its lush backwaters." },
+            { a: "Gujarat", b: "Gandhinagar", fact: "Gandhinagar is named after Mahatma Gandhi." },
+            { a: "Rajasthan", b: "Jaipur", fact: "Jaipur is popularly known as the Pink City." },
+            { a: "Uttar Pradesh", b: "Lucknow", fact: "Lucknow is famous for its heritage and cuisine." },
+            { a: "Madhya Pradesh", b: "Bhopal", fact: "Bhopal is called the City of Lakes." },
+            { a: "Bihar", b: "Patna", fact: "Patna is one of the world's oldest inhabited cities." },
+            { a: "West Bengal", b: "Kolkata", fact: "Kolkata is known as the City of Joy." },
+            { a: "Odisha", b: "Bhubaneswar", fact: "Bhubaneswar is known as the Temple City of India." },
+            { a: "Punjab", b: "Chandigarh", fact: "Chandigarh is a planned city designed by Le Corbusier." },
+            { a: "Andhra Pradesh", b: "Amaravati", fact: "Amaravati sits along the Krishna River." },
+            { a: "Assam", b: "Dispur", fact: "Dispur is the capital inside Guwahati." },
+            { a: "Goa", b: "Panaji", fact: "Panaji sits on the banks of the Mandovi River." },
+            { a: "Himachal Pradesh", b: "Shimla", fact: "Shimla is a famous Himalayan hill station." },
+            { a: "Jharkhand", b: "Ranchi", fact: "Ranchi is called the City of Waterfalls." },
+            { a: "Uttarakhand", b: "Dehradun", fact: "Dehradun lies in the scenic Doon Valley." },
+            { a: "Meghalaya", b: "Shillong", fact: "Shillong is known as the Scotland of the East." },
+            { a: "Sikkim", b: "Gangtok", fact: "Gangtok offers views of Mount Kanchenjunga." },
+            { a: "Chhattisgarh", b: "Raipur", fact: "Raipur is a major center in central India." }
+          ]
+        },
+        countries: {
+          name: "Countries & Capitals", icon: "🌍", kind: "knowledge",
+          items: [
+            { a: "India", b: "New Delhi", fact: "New Delhi is the capital of India." },
+            { a: "Japan", b: "Tokyo", fact: "Tokyo is the world's most populous metro area." },
+            { a: "France", b: "Paris", fact: "Paris is famous for the Eiffel Tower." },
+            { a: "United Kingdom", b: "London", fact: "London stands on the River Thames." },
+            { a: "USA", b: "Washington, D.C.", fact: "Home to the White House and U.S. Capitol." },
+            { a: "Germany", b: "Berlin", fact: "Berlin is known for art, history, and innovation." },
+            { a: "Italy", b: "Rome", fact: "Rome is known as the Eternal City." },
+            { a: "Spain", b: "Madrid", fact: "Madrid is the sunny capital of Spain." },
+            { a: "Australia", b: "Canberra", fact: "Canberra was purpose-built as Australia's capital." },
+            { a: "Canada", b: "Ottawa", fact: "Ottawa sits along the Rideau Canal." },
+            { a: "Brazil", b: "Brasília", fact: "Brasília is famous for modern architecture." },
+            { a: "Egypt", b: "Cairo", fact: "Cairo sits near the Great Pyramids of Giza." },
+            { a: "China", b: "Beijing", fact: "Beijing is home to the Forbidden City." },
+            { a: "South Korea", b: "Seoul", fact: "Seoul blends ancient palaces with technology." },
+            { a: "Nepal", b: "Kathmandu", fact: "Kathmandu lies in a valley of the Himalayas." },
+            { a: "Sri Lanka", b: "Sri Jayawardenepura Kotte", fact: "Official legislative capital of Sri Lanka." },
+            { a: "Bangladesh", b: "Dhaka", fact: "Dhaka is a bustling city on the Buriganga River." },
+            { a: "Thailand", b: "Bangkok", fact: "Bangkok is famed for ornate shrines and food." },
+            { a: "Singapore", b: "Singapore City", fact: "A green, modern island city-state." },
+            { a: "UAE", b: "Abu Dhabi", fact: "Abu Dhabi is the capital of the UAE." },
+            { a: "Russia", b: "Moscow", fact: "Moscow is home to the historic Kremlin." },
+            { a: "South Africa", b: "Pretoria", fact: "Pretoria is South Africa's administrative capital." }
+          ]
+        },
+        csTerms: {
+          name: "Computer Science", icon: "💻", kind: "knowledge",
+          items: [
+            { a: "CPU", b: "Brain of Computer", fact: "Central Processing Unit executes program instructions." },
+            { a: "RAM", b: "Temporary Memory", fact: "Random Access Memory holds active data while powered on." },
+            { a: "ROM", b: "Read-Only Memory", fact: "Stores permanent startup instructions." },
+            { a: "Algorithm", b: "Step-by-step Recipe", fact: "A clear sequence of steps to solve a problem." },
+            { a: "Browser", b: "Web Viewer App", fact: "Software used to open and explore websites." },
+            { a: "Firewall", b: "Network Guard", fact: "Protects a computer or network from threats." },
+            { a: "Encryption", b: "Secret Coding", fact: "Scrambles data so only authorized users can read it." },
+            { a: "Compiler", b: "Code Translator", fact: "Translates source code into machine language." },
+            { a: "Database", b: "Structured Data Store", fact: "Organizes information for fast search and updates." },
+            { a: "OS", b: "Operating System", fact: "Manages hardware and runs applications." },
+            { a: "IP Address", b: "Device Address", fact: "A unique number identifying a device on a network." },
+            { a: "Cloud", b: "Online Servers", fact: "Stores and processes data over the internet." },
+            { a: "Binary", b: "0s and 1s", fact: "Computers represent all data using base-2 digits." },
+            { a: "Motherboard", b: "Main Circuit Board", fact: "Connects the CPU, RAM, and all components." },
+            { a: "Cache", b: "Ultra-fast Memory", fact: "Stores frequently used data for speedy access." },
+            { a: "Debugging", b: "Fixing Code Errors", fact: "Finding and resolving bugs in a program." },
+            { a: "HTML", b: "Webpage Structure", fact: "HyperText Markup Language defines page content." },
+            { a: "CSS", b: "Webpage Styling", fact: "Cascading Style Sheets control colors and layout." }
+          ]
+        }
+      };
+
+      const MODES = [
+        { id: "picture",   label: "🖼️ Picture Match",     allowedKinds: ["visual", "color", "shape"] },
+        { id: "wordPic",   label: "📝 Word & Picture",    allowedKinds: ["visual", "color", "shape"] },
+        { id: "alphabet",  label: "🔤 Alphabet Match",    fixedCat: "alphabets" },
+        { id: "hindi",     label: "अ Hindi Match",       fixedCat: "hindi" },
+        { id: "math",      label: "🧮 Math Match",        fixedCat: null },
+        { id: "knowledge", label: "🧠 Knowledge Match",   allowedKinds: ["knowledge"] },
+        { id: "mixed",     label: "🌈 Mixed Challenge",   fixedCat: null }
+      ];
+
+      const DIFFICULTIES = [
+        { id: "beginner", label: "Beginner", cols: 2, rows: 2, pairs: 2,  timeLimit: 35,  hints: 1, peeks: 1 },
+        { id: "easy",     label: "Easy",     cols: 4, rows: 3, pairs: 6,  timeLimit: 75,  hints: 2, peeks: 1 },
+        { id: "medium",   label: "Medium",   cols: 4, rows: 4, pairs: 8,  timeLimit: 110, hints: 2, peeks: 1 },
+        { id: "hard",     label: "Hard",     cols: 6, rows: 4, pairs: 12, timeLimit: 165, hints: 3, peeks: 2 },
+        { id: "expert",   label: "Expert",   cols: 6, rows: 6, pairs: 18, timeLimit: 240, hints: 4, peeks: 2 }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: "first_win",    icon: "🌟", name: "First Victory",    desc: "Complete any memory match game." },
+        { id: "flawless",     icon: "💎", name: "Flawless Memory",  desc: "Finish with 100% matching accuracy." },
+        { id: "speed_demon",  icon: "⚡", name: "Speed Demon",      desc: "Finish a game in under 30 seconds." },
+        { id: "polyglot",     icon: "अ",  name: "Polyglot",         desc: "Complete a Hindi वर्णमाला game." },
+        { id: "quiz_whiz",    icon: "🧠", name: "Quiz Whiz",        desc: "Win a Knowledge or Math game." },
+        { id: "mp_champ",     icon: "🤝", name: "Multiplayer Pro",  desc: "Finish a Two-Player match." }
+      ];
+
+      /* =====================================================================
+         Web Audio API Synthesizer (SFX + Optional Music)
+         ===================================================================== */
+      const AudioFX = {
+        ctx: null,
+        sfxOn: true,
+        musicOn: false,
+        musicTimer: null,
+        step: 0,
+        ensure() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        tone(freq, dur, type = "sine", vol = 0.11, slide = null) {
+          if (!this.sfxOn) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            if (slide) osc.frequency.exponentialRampToValueAtTime(slide, ctx.currentTime + dur);
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + dur);
+          } catch (_) {}
+        },
+        flip()     { this.tone(440, 0.06, "triangle", 0.08, 600); },
+        match()    { this.tone(523.25, 0.12, "sine", 0.12, 660); setTimeout(() => this.tone(783.99, 0.16, "triangle", 0.12), 70); },
+        mismatch() { this.tone(240, 0.15, "sawtooth", 0.06, 170); },
+        hint()     { this.tone(680, 0.12, "triangle", 0.09, 920); },
+        win()      { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.tone(f, 0.24, "triangle", 0.13), i * 85)); },
+        startMusic() {
+          if (this.musicTimer || !this.musicOn) return;
+          this.ensure();
+          const notes = [261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 349.23];
+          this.musicTimer = setInterval(() => {
+            if (!this.musicOn || !state.inGame || state.paused) return;
+            const ctx = this.ensure();
+            if (!ctx) return;
+            try {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(notes[this.step++ % notes.length], ctx.currentTime);
+              gain.gain.setValueAtTime(0.028, ctx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start();
+              osc.stop(ctx.currentTime + 0.38);
+            } catch (_) {}
+          }, 460);
+        },
+        stopMusic() {
+          if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = null; }
+        }
+      };
+
+      /* =====================================================================
+         Confetti Engine
+         ===================================================================== */
+      const Confetti = {
+        canvas: document.getElementById("confettiCanvas"),
+        ctx: null, parts: [], raf: null,
+        launch() {
+          if (!this.ctx) this.ctx = this.canvas.getContext("2d");
+          const w = (this.canvas.width = window.innerWidth);
+          const h = (this.canvas.height = window.innerHeight);
+          const colors = ["#F5C542", "#D4AF37", "#0E7C7B", "#D9534F", "#2E7D4F", "#7B4B94"];
+          for (let i = 0; i < 110; i++) {
+            this.parts.push({
+              x: w * 0.5 + (Math.random() - 0.5) * w * 0.4,
+              y: h * 0.25,
+              vx: (Math.random() - 0.5) * 11,
+              vy: -Math.random() * 9 - 3,
+              g: 0.23,
+              s: 6 + Math.random() * 6,
+              c: colors[i % colors.length],
+              life: 1
+            });
+          }
+          if (!this.raf) this.loop();
+        },
+        loop() {
+          const ctx = this.ctx, w = this.canvas.width, h = this.canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          this.parts = this.parts.filter(p => {
+            p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life -= 0.008;
+            if (p.life <= 0 || p.y > h + 20) return false;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.c;
+            ctx.fillRect(p.x, p.y, p.s, p.s * 0.65);
+            return true;
+          });
+          if (this.parts.length > 0) this.raf = requestAnimationFrame(() => this.loop());
+          else { this.raf = null; ctx.clearRect(0, 0, w, h); }
+        }
+      };
+
+      /* =====================================================================
+         Game State & localStorage Persistence
+         ===================================================================== */
+      const STORAGE_KEY = "gyangem_memory_match_v1";
+
+      const state = {
+        mode: "picture",
+        category: "fruits",
+        diff: "easy",
+        players: 1,
+        previewSecs: 3,
+        timedChallenge: false,
+        inGame: false,
+        paused: false,
+        locked: false,
+        deck: [],
+        flippedIdx: [],
+        matchedPairs: 0,
+        totalPairs: 6,
+        moves: 0,
+        seconds: 0,
+        remainingSeconds: 0,
+        hintsLeft: 2,
+        revealsLeft: 1,
+        mpTurn: 1,
+        mpScores: [0, 0],
+        timers: { clock: null, flip: null, preview: null, peek: null },
+        records: {
+          gamesWon: 0,
+          highScore: 0,
+          bestTime: null,
+          fewestMoves: null,
+          totalAccuracySum: 0,
+          badges: {},
+          byCategory: {}
+        }
+      };
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (typeof d.sfxOn === "boolean") AudioFX.sfxOn = d.sfxOn;
+          if (typeof d.musicOn === "boolean") AudioFX.musicOn = d.musicOn;
+          if (d.records) state.records = { ...state.records, ...d.records };
+        } catch (_) {}
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            sfxOn: AudioFX.sfxOn,
+            musicOn: AudioFX.musicOn,
+            records: state.records
+          }));
+        } catch (_) {}
+      }
+
+      /* =====================================================================
+         DOM References
+         ===================================================================== */
+      const els = {
+        setupView: document.getElementById("setupView"),
+        gameView: document.getElementById("gameView"),
+        modeGrid: document.getElementById("modeGrid"),
+        catGrid: document.getElementById("catGrid"),
+        catHint: document.getElementById("catHint"),
+        diffGrid: document.getElementById("diffGrid"),
+        optPlayers: document.getElementById("optPlayers"),
+        optPreview: document.getElementById("optPreview"),
+        optTimed: document.getElementById("optTimed"),
+        btnStartGame: document.getElementById("btnStartGame"),
+        hudTime: document.getElementById("hudTime"),
+        timerLabel: document.getElementById("timerLabel"),
+        timerCard: document.getElementById("timerCard"),
+        hudMoves: document.getElementById("hudMoves"),
+        hudMatched: document.getElementById("hudMatched"),
+        hudRemaining: document.getElementById("hudRemaining"),
+        mpBar: document.getElementById("mpBar"),
+        mpP1: document.getElementById("mpP1"),
+        mpP2: document.getElementById("mpP2"),
+        mpP1Score: document.getElementById("mpP1Score"),
+        mpP2Score: document.getElementById("mpP2Score"),
+        factBanner: document.getElementById("factBanner"),
+        boardGrid: document.getElementById("boardGrid"),
+        previewPill: document.getElementById("previewPill"),
+        pauseOverlay: document.getElementById("pauseOverlay"),
+        btnResumeOverlay: document.getElementById("btnResumeOverlay"),
+        btnHint: document.getElementById("btnHint"),
+        hintCount: document.getElementById("hintCount"),
+        btnReveal: document.getElementById("btnReveal"),
+        revealCount: document.getElementById("revealCount"),
+        btnPause: document.getElementById("btnPause"),
+        btnRestart: document.getElementById("btnRestart"),
+        btnNewGame: document.getElementById("btnNewGame"),
+        btnSfx: document.getElementById("btnSfx"),
+        btnMusic: document.getElementById("btnMusic"),
+        btnStats: document.getElementById("btnStats"),
+        resultModal: document.getElementById("resultModal"),
+        resTitle: document.getElementById("resTitle"),
+        resStars: document.getElementById("resStars"),
+        resSubtitle: document.getElementById("resSubtitle"),
+        resScore: document.getElementById("resScore"),
+        resTime: document.getElementById("resTime"),
+        resMoves: document.getElementById("resMoves"),
+        resAcc: document.getElementById("resAcc"),
+        resPairs: document.getElementById("resPairs"),
+        resBest: document.getElementById("resBest"),
+        resNewBadges: document.getElementById("resNewBadges"),
+        btnResPlayAgain: document.getElementById("btnResPlayAgain"),
+        btnResNewSetup: document.getElementById("btnResNewSetup"),
+        statsModal: document.getElementById("statsModal"),
+        btnCloseStats: document.getElementById("btnCloseStats"),
+        btnStatsDone: document.getElementById("btnStatsDone"),
+        stGames: document.getElementById("stGames"),
+        stHigh: document.getElementById("stHigh"),
+        stBestTime: document.getElementById("stBestTime"),
+        stMoves: document.getElementById("stMoves"),
+        stAcc: document.getElementById("stAcc"),
+        stBadgeCount: document.getElementById("stBadgeCount"),
+        badgesGrid: document.getElementById("badgesGrid"),
+        catStatsWrap: document.getElementById("catStatsWrap"),
+        toast: document.getElementById("toast")
+      };
+
+      /* =====================================================================
+         Utilities
+         ===================================================================== */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+      }
+
+      function clearAllTimers() {
+        Object.keys(state.timers).forEach(k => {
+          if (state.timers[k]) {
+            clearInterval(state.timers[k]);
+            clearTimeout(state.timers[k]);
+            state.timers[k] = null;
+          }
+        });
+      }
+
+      function getAvailablePairCount() {
+        if (state.mode === "math") return 30;
+        if (state.mode === "mixed") return 30;
+        if (state.mode === "alphabet") return CATEGORIES.alphabets.items.length;
+        if (state.mode === "hindi") return CATEGORIES.hindi.items.length;
+        const cat = CATEGORIES[state.category];
+        return cat ? cat.items.length : 0;
+      }
+
+      /* =====================================================================
+         Setup UI Rendering
+         ===================================================================== */
+      function renderSetup() {
+        // Modes
+        els.modeGrid.innerHTML = MODES.map(m =>
+          `<button class="pill-btn ${state.mode === m.id ? "active" : ""}" data-mode="${m.id}">${m.label}</button>`
+        ).join("");
+        els.modeGrid.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.mode = btn.dataset.mode;
+            const modeObj = MODES.find(x => x.id === state.mode);
+            if (modeObj.fixedCat) {
+              state.category = modeObj.fixedCat;
+            } else if (modeObj.allowedKinds && !modeObj.allowedKinds.includes(CATEGORIES[state.category].kind)) {
+              const firstValid = Object.keys(CATEGORIES).find(k => modeObj.allowedKinds.includes(CATEGORIES[k].kind));
+              if (firstValid) state.category = firstValid;
+            }
+            AudioFX.flip();
+            renderSetup();
+          });
+        });
+
+        // Categories
+        const modeObj = MODES.find(x => x.id === state.mode);
+        els.catHint.textContent =
+          state.mode === "math" ? "Dynamic Arithmetic" :
+          state.mode === "mixed" ? "All Categories Combined" :
+          modeObj.fixedCat ? `Locked to ${CATEGORIES[modeObj.fixedCat].name}` : "";
+
+        els.catGrid.innerHTML = Object.keys(CATEGORIES).map(key => {
+          const cat = CATEGORIES[key];
+          let enabled = true;
+          if (state.mode === "math" || state.mode === "mixed") enabled = false;
+          else if (modeObj.fixedCat) enabled = (key === modeObj.fixedCat);
+          else if (modeObj.allowedKinds) enabled = modeObj.allowedKinds.includes(cat.kind);
+          const active = enabled && state.category === key;
+          return `<button class="cat-btn ${active ? "active" : ""}" data-cat="${key}" ${enabled ? "" : "disabled"}><span>${cat.icon}</span><span>${cat.name}</span></button>`;
+        }).join("");
+
+        els.catGrid.querySelectorAll("button:not(:disabled)").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.category = btn.dataset.cat;
+            AudioFX.flip();
+            renderSetup();
+          });
+        });
+
+        // Difficulties (dynamically disabled if insufficient unique pairs)
+        const avail = getAvailablePairCount();
+        const curDiffObj = DIFFICULTIES.find(d => d.id === state.diff);
+        if (curDiffObj && curDiffObj.pairs > avail) {
+          const fallback = [...DIFFICULTIES].reverse().find(d => d.pairs <= avail) || DIFFICULTIES[0];
+          state.diff = fallback.id;
+        }
+
+        els.diffGrid.innerHTML = DIFFICULTIES.map(d => {
+          const disabled = d.pairs > avail;
+          return `<button class="pill-btn ${state.diff === d.id ? "active" : ""}" data-diff="${d.id}" ${disabled ? "disabled" : ""} style="flex-direction:column; gap:2px; padding:8px 6px;">
+            <span>${d.label}</span>
+            <small style="font-size:0.68rem; opacity:0.85;">${d.cols}×${d.rows} (${d.pairs}p)</small>
+          </button>`;
+        }).join("");
+
+        els.diffGrid.querySelectorAll("button:not(:disabled)").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.diff = btn.dataset.diff;
+            AudioFX.flip();
+            renderSetup();
+          });
+        });
+      }
+
+      /* =====================================================================
+         Deck Generation (Guaranteed Unique Counterparts)
+         ===================================================================== */
+      function generateMathPairs(count) {
+        const usedAnswers = new Set();
+        const pairs = [];
+        let guard = 0;
+        while (pairs.length < count && guard < 500) {
+          guard++;
+          const op = Math.random() < 0.45 ? "+" : Math.random() < 0.8 ? "−" : "×";
+          let a, b, ans, expr;
+          if (op === "+") {
+            a = 1 + Math.floor(Math.random() * 18);
+            b = 1 + Math.floor(Math.random() * 18);
+            ans = a + b;
+            expr = `${a} + ${b}`;
+          } else if (op === "−") {
+            a = 4 + Math.floor(Math.random() * 20);
+            b = 1 + Math.floor(Math.random() * (a - 1));
+            ans = a - b;
+            expr = `${a} − ${b}`;
+          } else {
+            a = 2 + Math.floor(Math.random() * 9);
+            b = 2 + Math.floor(Math.random() * 9);
+            ans = a * b;
+            expr = `${a} × ${b}`;
+          }
+          if (usedAnswers.has(ans)) continue;
+          usedAnswers.add(ans);
+          pairs.push({
+            id: `math_${pairs.length}`,
+            left: { type: "text", val: expr, large: true },
+            right: { type: "text", val: String(ans), large: true },
+            fact: `${expr} = ${ans}`
+          });
+        }
+        return pairs;
+      }
+
+      function buildDeck(diffObj) {
+        const needed = diffObj.pairs;
+        let rawPairs = [];
+
+        if (state.mode === "math") {
+          rawPairs = generateMathPairs(needed);
+        } else if (state.mode === "mixed") {
+          const pool = [];
+          Object.keys(CATEGORIES).forEach(k => {
+            const cat = CATEGORIES[k];
+            cat.items.forEach((it, idx) => {
+              pool.push({ catKey: k, kind: cat.kind, item: it, key: `${k}_${idx}` });
+            });
+          });
+          const picked = shuffle(pool).slice(0, needed);
+          rawPairs = picked.map((p, i) => ({
+            id: `mix_${i}`,
+            left: makeFaceFromItem(p.kind, p.item.a, true),
+            right: { type: "text", val: p.item.b, large: p.kind === "alpha" },
+            fact: p.item.fact
+          }));
+        } else {
+          const catKey = state.mode === "alphabet" ? "alphabets" : state.mode === "hindi" ? "hindi" : state.category;
+          const cat = CATEGORIES[catKey];
+          const picked = shuffle(cat.items).slice(0, needed);
+          rawPairs = picked.map((item, i) => {
+            if (state.mode === "picture") {
+              const face = makeFaceFromItem(cat.kind, item.a, true);
+              return { id: `${catKey}_${i}`, left: face, right: face, fact: `${item.b} — ${item.fact}` };
+            }
+            return {
+              id: `${catKey}_${i}`,
+              left: makeFaceFromItem(cat.kind, item.a, state.mode !== "knowledge" && state.mode !== "hindi" && state.mode !== "alphabet"),
+              right: { type: "text", val: item.b, large: state.mode === "alphabet" || state.mode === "hindi" },
+              fact: item.fact
+            };
+          });
+        }
+
+        const deck = [];
+        rawPairs.forEach(p => {
+          deck.push({ pairId: p.id, face: p.left, fact: p.fact, matched: false, flipped: false });
+          deck.push({ pairId: p.id, face: p.right, fact: p.fact, matched: false, flipped: false });
+        });
+        return shuffle(deck);
+      }
+
+      function makeFaceFromItem(kind, value, isVisual) {
+        if (kind === "color") return { type: "color", val: value };
+        if (kind === "shape") return { type: "shape", val: value };
+        if (kind === "visual" && isVisual) return { type: "emoji", val: value };
+        return { type: "text", val: value, large: kind === "alpha" || kind === "hindi" };
+      }
+
+      function renderFaceHtml(face) {
+        if (face.type === "emoji") return `<span class="card-emoji">${face.val}</span>`;
+        if (face.type === "color") return `<div class="color-swatch" style="background:${face.val};"></div>`;
+        if (face.type === "shape") return SHAPE_SVGS[face.val] || face.val;
+        return `<span class="card-text ${face.large ? "lg" : ""}">${face.val}</span>`;
+      }
+
+      /* =====================================================================
+         Gameplay Flow
+         ===================================================================== */
+      function startGame() {
+        clearAllTimers();
+        const diffObj = DIFFICULTIES.find(d => d.id === state.diff);
+        state.players = Number(els.optPlayers.value);
+        state.previewSecs = Number(els.optPreview.value);
+        state.timedChallenge = els.optTimed.value === "on";
+        state.inGame = true;
+        state.paused = false;
+        state.locked = false;
+        state.deck = buildDeck(diffObj);
+        state.flippedIdx = [];
+        state.matchedPairs = 0;
+        state.totalPairs = diffObj.pairs;
+        state.moves = 0;
+        state.seconds = 0;
+        state.remainingSeconds = diffObj.timeLimit;
+        state.hintsLeft = diffObj.hints;
+        state.revealsLeft = diffObj.peeks;
+        state.mpTurn = 1;
+        state.mpScores = [0, 0];
+
+        els.setupView.classList.add("hidden");
+        els.gameView.classList.add("active");
+        els.resultModal.classList.remove("open");
+        els.pauseOverlay.classList.remove("visible");
+        els.timerCard.classList.remove("timer-warn");
+        els.mpBar.classList.toggle("visible", state.players === 2);
+        els.factBanner.textContent = "Find matching pairs to reveal educational facts!";
+
+        renderBoard(diffObj);
+        updateHUD();
+        AudioFX.startMusic();
+
+        if (state.previewSecs > 0) {
+          runPreviewCountdown(state.previewSecs);
+        } else {
+          startClock();
+        }
+      }
+
+      function runPreviewCountdown(secs) {
+        state.locked = true;
+        let left = secs;
+        els.previewPill.textContent = `Memorize! Starting in ${left}...`;
+        els.previewPill.classList.add("visible");
+        document.querySelectorAll(".memory-card").forEach(c => c.classList.add("flipped"));
+
+        state.timers.preview = setInterval(() => {
+          if (state.paused) return;
+          left--;
+          if (left > 0) {
+            els.previewPill.textContent = `Memorize! Starting in ${left}...`;
+          } else {
+            clearInterval(state.timers.preview);
+            state.timers.preview = null;
+            els.previewPill.classList.remove("visible");
+            document.querySelectorAll(".memory-card").forEach(c => c.classList.remove("flipped"));
+            state.locked = false;
+            startClock();
+          }
+        }, 1000);
+      }
+
+      function startClock() {
+        if (state.timers.clock) clearInterval(state.timers.clock);
+        state.timers.clock = setInterval(() => {
+          if (state.paused || !state.inGame) return;
+          state.seconds++;
+          if (state.timedChallenge) {
+            state.remainingSeconds--;
+            if (state.remainingSeconds <= 10) els.timerCard.classList.add("timer-warn");
+            if (state.remainingSeconds <= 0) {
+              clearAllTimers();
+              endGame(true);
+              return;
+            }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function renderBoard(diffObj) {
+        els.boardGrid.style.gridTemplateColumns = `repeat(${diffObj.cols}, 1fr)`;
+        els.boardGrid.className = `board-grid ${diffObj.cols === 6 ? "grid-6" : ""}`;
+        els.boardGrid.style.maxWidth = diffObj.cols === 2 ? "320px" : diffObj.cols === 4 ? "540px" : "660px";
+
+        const frag = document.createDocumentFragment();
+        state.deck.forEach((card, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "memory-card";
+          btn.dataset.idx = String(idx);
+          btn.setAttribute("role", "gridcell");
+          btn.setAttribute("aria-label", `Memory card ${idx + 1}`);
+          btn.innerHTML = `
+            <div class="card-inner">
+              <div class="card-face card-back">✦</div>
+              <div class="card-face card-front">${renderFaceHtml(card.face)}</div>
+            </div>
+          `;
+          btn.addEventListener("click", () => onCardClick(idx));
+          frag.appendChild(btn);
+        });
+        els.boardGrid.innerHTML = "";
+        els.boardGrid.appendChild(frag);
+      }
+
+      function onCardClick(idx) {
+        if (state.paused || state.locked) return;
+        const card = state.deck[idx];
+        if (!card || card.matched || card.flipped) return;
+        if (state.flippedIdx.length >= 2) return;
+
+        card.flipped = true;
+        state.flippedIdx.push(idx);
+        const btn = els.boardGrid.querySelector(`[data-idx="${idx}"]`);
+        if (btn) {
+          btn.classList.add("flipped");
+          btn.classList.remove("hint-pulse");
+        }
+        AudioFX.flip();
+
+        if (state.flippedIdx.length === 2) {
+          state.moves++;
+          state.locked = true;
+          const [i1, i2] = state.flippedIdx;
+          const c1 = state.deck[i1], c2 = state.deck[i2];
+
+          if (c1.pairId === c2.pairId) {
+            // MATCH!
+            c1.matched = true;
+            c2.matched = true;
+            state.matchedPairs++;
+            if (state.players === 2) state.mpScores[state.mpTurn - 1]++;
+            const b1 = els.boardGrid.querySelector(`[data-idx="${i1}"]`);
+            const b2 = els.boardGrid.querySelector(`[data-idx="${i2}"]`);
+            if (b1) { b1.classList.add("matched"); b1.disabled = true; }
+            if (b2) { b2.classList.add("matched"); b2.disabled = true; }
+            els.factBanner.textContent = `✅ ${c1.fact}`;
+            AudioFX.match();
+            state.flippedIdx = [];
+            state.locked = false;
+            updateHUD();
+
+            if (state.matchedPairs === state.totalPairs) {
+              clearAllTimers();
+              state.locked = true;
+              state.timers.flip = setTimeout(() => endGame(false), 380);
+            }
+          } else {
+            // MISMATCH
+            AudioFX.mismatch();
+            state.timers.flip = setTimeout(() => {
+              state.timers.flip = null;
+              c1.flipped = false;
+              c2.flipped = false;
+              const b1 = els.boardGrid.querySelector(`[data-idx="${i1}"]`);
+              const b2 = els.boardGrid.querySelector(`[data-idx="${i2}"]`);
+              if (b1) b1.classList.remove("flipped");
+              if (b2) b2.classList.remove("flipped");
+              state.flippedIdx = [];
+              if (state.players === 2) state.mpTurn = state.mpTurn === 1 ? 2 : 1;
+              state.locked = false;
+              updateHUD();
+            }, 820);
+          }
+          updateHUD();
+        }
+      }
+
+      function useHint() {
+        if (state.paused || state.locked || state.hintsLeft <= 0) return;
+        const unmatched = state.deck.map((c, i) => ({ c, i })).filter(x => !x.c.matched && !x.c.flipped);
+        if (unmatched.length < 2) return;
+        const targetId = unmatched[0].c.pairId;
+        const pair = unmatched.filter(x => x.c.pairId === targetId);
+        if (pair.length < 2) return;
+        state.hintsLeft--;
+        pair.forEach(p => {
+          const el = els.boardGrid.querySelector(`[data-idx="${p.i}"]`);
+          if (el) el.classList.add("hint-pulse");
+        });
+        AudioFX.hint();
+        updateHUD();
+        setTimeout(() => {
+          pair.forEach(p => {
+            const el = els.boardGrid.querySelector(`[data-idx="${p.i}"]`);
+            if (el) el.classList.remove("hint-pulse");
+          });
+        }, 1600);
+      }
+
+      function usePeekAll() {
+        if (state.paused || state.locked || state.revealsLeft <= 0) return;
+        state.revealsLeft--;
+        state.locked = true;
+        AudioFX.hint();
+        document.querySelectorAll(".memory-card:not(.matched)").forEach(c => c.classList.add("flipped"));
+        updateHUD();
+        state.timers.peek = setTimeout(() => {
+          state.timers.peek = null;
+          document.querySelectorAll(".memory-card:not(.matched)").forEach(c => {
+            const idx = Number(c.dataset.idx);
+            if (!state.flippedIdx.includes(idx)) c.classList.remove("flipped");
+          });
+          state.locked = false;
+        }, 1900);
+      }
+
+      function togglePause() {
+        if (!state.inGame) return;
+        state.paused = !state.paused;
+        els.pauseOverlay.classList.toggle("visible", state.paused);
+        els.btnPause.textContent = state.paused ? "▶ Resume" : "⏸ Pause";
+      }
+
+      function endGame(timedOut) {
+        state.inGame = false;
+        AudioFX.stopMusic();
+        const accuracy = state.moves > 0 ? Math.min(100, Math.round((state.matchedPairs / state.moves) * 100)) : 0;
+        const score = Math.max(0, state.matchedPairs * 100 + Math.round(accuracy * 3) - state.seconds);
+        const stars = timedOut ? 1 : accuracy >= 75 ? 3 : accuracy >= 50 ? 2 : 1;
+
+        if (!timedOut) {
+          AudioFX.win();
+          Confetti.launch();
+        }
+
+        // Update persistent records
+        const r = state.records;
+        const newBadges = [];
+        const unlock = (id) => {
+          if (!r.badges[id]) {
+            r.badges[id] = true;
+            const obj = ACHIEVEMENTS.find(a => a.id === id);
+            if (obj) newBadges.push(obj);
+          }
+        };
+
+        if (!timedOut) {
+          r.gamesWon++;
+          if (score > r.highScore) r.highScore = score;
+          if (r.bestTime === null || state.seconds < r.bestTime) r.bestTime = state.seconds;
+          if (r.fewestMoves === null || state.moves < r.fewestMoves) r.fewestMoves = state.moves;
+          r.totalAccuracySum += accuracy;
+
+          const ck = state.mode === "math" ? "Math" : state.mode === "mixed" ? "Mixed" : CATEGORIES[state.category].name;
+          const prev = r.byCategory[ck] || { wins: 0, bestScore: 0 };
+          prev.wins++;
+          if (score > prev.bestScore) prev.bestScore = score;
+          r.byCategory[ck] = prev;
+
+          unlock("first_win");
+          if (accuracy === 100) unlock("flawless");
+          if (state.seconds < 30) unlock("speed_demon");
+          if (state.mode === "hindi") unlock("polyglot");
+          if (state.mode === "math" || state.mode === "knowledge") unlock("quiz_whiz");
+          if (state.players === 2) unlock("mp_champ");
+          saveRecords();
+        }
+
+        // Populate Victory Modal
+        els.resTitle.textContent = timedOut ? "⏰ Time's Up!" :
+          state.players === 2 ? (state.mpScores[0] > state.mpScores[1] ? "🏆 Player 1 Wins!" : state.mpScores[1] > state.mpScores[0] ? "🏆 Player 2 Wins!" : "🤝 It's a Draw!") :
+          "🎉 Excellent Memory!";
+        els.resStars.textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+        els.resSubtitle.textContent = state.players === 2
+          ? `Player 1: ${state.mpScores[0]} pts  •  Player 2: ${state.mpScores[1]} pts`
+          : `You matched ${state.matchedPairs} of ${state.totalPairs} pairs!`;
+        els.resScore.textContent = score;
+        els.resTime.textContent = formatTime(state.seconds);
+        els.resMoves.textContent = state.moves;
+        els.resAcc.textContent = `${accuracy}%`;
+        els.resPairs.textContent = `${state.matchedPairs}/${state.totalPairs}`;
+        els.resBest.textContent = r.highScore;
+
+        els.resNewBadges.innerHTML = newBadges.length
+          ? `<div class="badges-grid">${newBadges.map(b => `<div class="badge-item unlocked"><span style="font-size:1.3rem;">${b.icon}</span><span><strong>${b.name}</strong></span></div>`).join("")}</div>`
+          : "";
+
+        els.resultModal.classList.add("open");
+      }
+
+      function updateHUD() {
+        els.timerLabel.textContent = state.timedChallenge ? "Time Left" : "Elapsed";
+        els.hudTime.textContent = formatTime(state.timedChallenge ? state.remainingSeconds : state.seconds);
+        els.hudMoves.textContent = state.moves;
+        els.hudMatched.textContent = `${state.matchedPairs} / ${state.totalPairs}`;
+        els.hudRemaining.textContent = state.totalPairs - state.matchedPairs;
+        els.hintCount.textContent = state.hintsLeft;
+        els.revealCount.textContent = state.revealsLeft;
+        els.btnHint.disabled = state.hintsLeft <= 0 || state.paused;
+        els.btnReveal.disabled = state.revealsLeft <= 0 || state.paused;
+        els.mpP1Score.textContent = state.mpScores[0];
+        els.mpP2Score.textContent = state.mpScores[1];
+        els.mpP1.classList.toggle("active", state.mpTurn === 1);
+        els.mpP2.classList.toggle("active", state.mpTurn === 2);
+      }
+
+      function openStatsModal() {
+        const r = state.records;
+        els.stGames.textContent = r.gamesWon;
+        els.stHigh.textContent = r.highScore;
+        els.stBestTime.textContent = r.bestTime !== null ? formatTime(r.bestTime) : "—";
+        els.stMoves.textContent = r.fewestMoves !== null ? r.fewestMoves : "—";
+        els.stAcc.textContent = r.gamesWon > 0 ? `${Math.round(r.totalAccuracySum / r.gamesWon)}%` : "0%";
+        const unlockedCount = Object.keys(r.badges).length;
+        els.stBadgeCount.textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
+
+        els.badgesGrid.innerHTML = ACHIEVEMENTS.map(b => {
+          const ok = Boolean(r.badges[b.id]);
+          return `<div class="badge-item ${ok ? "unlocked" : ""}">
+            <span style="font-size:1.3rem;">${b.icon}</span>
+            <span><strong style="display:block;">${b.name}</strong><small style="color:var(--brown-light);">${b.desc}</small></span>
+          </div>`;
+        }).join("");
+
+        const keys = Object.keys(r.byCategory);
+        els.catStatsWrap.innerHTML = keys.length === 0
+          ? `<p style="font-size:0.82rem; color:var(--brown-light);">Play a game to track category records!</p>`
+          : `<table class="cat-stats-table"><thead><tr><th>Category</th><th>Wins</th><th>Best Score</th></tr></thead><tbody>${
+              keys.map(k => `<tr><td><strong>${k}</strong></td><td>${r.byCategory[k].wins}</td><td>${r.byCategory[k].bestScore}</td></tr>`).join("")
+            }</tbody></table>`;
+
+        els.statsModal.classList.add("open");
+      }
+
+      /* =====================================================================
+         Event Wiring
+         ===================================================================== */
+      els.btnStartGame.addEventListener("click", startGame);
+      els.btnHint.addEventListener("click", useHint);
+      els.btnReveal.addEventListener("click", usePeekAll);
+      els.btnPause.addEventListener("click", togglePause);
+      els.btnResumeOverlay.addEventListener("click", togglePause);
+      els.btnRestart.addEventListener("click", startGame);
+      els.btnNewGame.addEventListener("click", () => {
+        clearAllTimers();
+        state.inGame = false;
+        AudioFX.stopMusic();
+        els.gameView.classList.remove("active");
+        els.setupView.classList.remove("hidden");
+        renderSetup();
+      });
+
+      els.btnResPlayAgain.addEventListener("click", startGame);
+      els.btnResNewSetup.addEventListener("click", () => {
+        els.resultModal.classList.remove("open");
+        els.gameView.classList.remove("active");
+        els.setupView.classList.remove("hidden");
+        renderSetup();
+      });
+
+      els.btnSfx.addEventListener("click", () => {
+        AudioFX.sfxOn = !AudioFX.sfxOn;
+        els.btnSfx.textContent = AudioFX.sfxOn ? "🔊" : "🔇";
+        els.btnSfx.classList.toggle("off", !AudioFX.sfxOn);
+        saveRecords();
+      });
+
+      els.btnMusic.addEventListener("click", () => {
+        AudioFX.musicOn = !AudioFX.musicOn;
+        if (AudioFX.musicOn && state.inGame) AudioFX.startMusic();
+        else AudioFX.stopMusic();
+        els.btnMusic.textContent = AudioFX.musicOn ? "🎵" : "🎶";
+        els.btnMusic.classList.toggle("off", !AudioFX.musicOn);
+        saveRecords();
+      });
+
+      els.btnStats.addEventListener("click", openStatsModal);
+      els.btnCloseStats.addEventListener("click", () => els.statsModal.classList.remove("open"));
+      els.btnStatsDone.addEventListener("click", () => els.statsModal.classList.remove("open"));
+
+      // Keyboard Arrow navigation on cards
+      els.boardGrid.addEventListener("keydown", e => {
+        const active = document.activeElement;
+        if (!active || !active.classList.contains("memory-card")) return;
+        const diffObj = DIFFICULTIES.find(d => d.id === state.diff);
+        const cols = diffObj.cols;
+        const total = state.deck.length;
+        const idx = Number(active.dataset.idx);
+        let next = -1;
+        if (e.key === "ArrowRight") next = (idx + 1) % total;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + total) % total;
+        else if (e.key === "ArrowDown") next = (idx + cols) % total;
+        else if (e.key === "ArrowUp") next = (idx - cols + total) % total;
+        if (next !== -1) {
+          e.preventDefault();
+          const target = els.boardGrid.querySelector(`[data-idx="${next}"]`);
+          if (target) target.focus();
+        }
+      });
+
+      /* =====================================================================
+         Boot
+         ===================================================================== */
+      loadRecords();
+      els.btnSfx.textContent = AudioFX.sfxOn ? "🔊" : "🔇";
+      els.btnSfx.classList.toggle("off", !AudioFX.sfxOn);
+      els.btnMusic.textContent = AudioFX.musicOn ? "🎵" : "🎶";
+      els.btnMusic.classList.toggle("off", !AudioFX.musicOn);
+      renderSetup();
+    })();
+  </script>
+</body>
+</html>

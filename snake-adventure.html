@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GyanGem Snake Adventure</title>
+  <style>
+    :root {
+      --cream-bg: #FDF6E3;
+      --cream-surface: #F7ECD5;
+      --cream-card: #FFFBF0;
+      --brown-dark: #3E2723;
+      --brown-main: #4E342E;
+      --brown-soft: #6D4C41;
+      --brown-muted: #8D6E63;
+      --gold-main: #D4AF37;
+      --gold-bright: #F5C542;
+      --gold-dark: #A67C00;
+      --garden-green: #388E3C;
+      --garden-leaf: #66BB6A;
+      --shadow-soft: 0 8px 24px rgba(62, 39, 35, 0.14);
+      --shadow-btn: 0 4px 0 rgba(62, 39, 35, 0.25);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(102, 187, 106, 0.18), transparent 34%),
+        radial-gradient(circle at 90% 90%, rgba(212, 175, 55, 0.20), transparent 38%),
+        linear-gradient(160deg, var(--cream-bg) 0%, var(--cream-surface) 100%);
+      color: var(--brown-dark);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button, select {
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--cream-card);
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1rem, 3.8vw, 1.3rem);
+      line-height: 1.15;
+      color: var(--brown-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--cream-surface);
+      border: 2px solid rgba(109, 76, 65, 0.22);
+      color: var(--brown-main);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover { background: #F0DFBB; }
+    .icon-btn:active { transform: translateY(2px); }
+    .icon-btn.off { opacity: 0.55; }
+
+    /* Stats HUD */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--cream-card);
+      border: 2px solid rgba(109, 76, 65, 0.16);
+      border-radius: var(--radius-md);
+      padding: 7px 6px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.06);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--brown-muted);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
+    /* Mode / Difficulty / Theme Bar */
+    .config-bar {
+      background: var(--cream-card);
+      border: 2px solid rgba(109, 76, 65, 0.15);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.05);
+    }
+
+    .config-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .config-field label {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--brown-muted);
+    }
+
+    .config-field select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid rgba(109, 76, 65, 0.22);
+      background: var(--cream-surface);
+      color: var(--brown-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Canvas Stage */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 62vh;
+      background: var(--brown-main);
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--gold-main);
+      box-shadow: 0 12px 28px rgba(62, 39, 35, 0.24);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Overlays on Canvas */
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      color: var(--cream-bg);
+      z-index: 5;
+      gap: 12px;
+    }
+
+    .canvas-overlay.visible {
+      display: flex;
+    }
+
+    .countdown-number {
+      font-size: clamp(3.5rem, 16vw, 6rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      animation: popScale 0.55s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.4); opacity: 0; }
+      55% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .overlay-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      color: var(--gold-bright);
+    }
+
+    .overlay-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #F7ECD5;
+      max-width: 340px;
+      line-height: 1.45;
+    }
+
+    /* Action Buttons */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 2px solid rgba(109, 76, 65, 0.25);
+      background: var(--cream-card);
+      color: var(--brown-dark);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) { background: #F3E4C6; }
+    .action-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(62, 39, 35, 0.25); }
+    .action-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .action-btn.primary {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-main));
+      border-color: var(--gold-dark);
+      color: var(--brown-dark);
+    }
+
+    .action-btn.secondary {
+      background: var(--brown-main);
+      border-color: var(--brown-dark);
+      color: var(--cream-bg);
+    }
+
+    /* Mobile D-Pad */
+    .dpad-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 2px;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(2, 54px);
+      gap: 8px;
+    }
+
+    .dpad-btn {
+      border: 2px solid var(--brown-soft);
+      background: linear-gradient(180deg, #FFFBF0, #EFE0BE);
+      color: var(--brown-dark);
+      border-radius: 16px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 rgba(62, 39, 35, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(62, 39, 35, 0.28);
+      background: #F5C542;
+    }
+
+    .dpad-up    { grid-column: 2; grid-row: 1; }
+    .dpad-left  { grid-column: 1; grid-row: 2; }
+    .dpad-down  { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    /* Legend & Footer */
+    .fruit-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      background: var(--cream-card);
+      border: 2px solid rgba(109, 76, 65, 0.14);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--brown-soft);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--brown-muted);
+      margin: 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream-card);
+      border: 3px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 1.4rem;
+      color: var(--brown-dark);
+    }
+
+    .modal-sub {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--brown-soft);
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-stat {
+      background: var(--cream-surface);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .modal-stat .lbl {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brown-muted);
+    }
+
+    .modal-stat .val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .badge-item {
+      background: var(--cream-surface);
+      border: 2px solid rgba(109, 76, 65, 0.16);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      opacity: 0.5;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--gold-main);
+      background: linear-gradient(145deg, #FFF8E1, #F6E4B5);
+    }
+
+    .badge-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .badge-name { font-weight: 900; color: var(--brown-dark); display: block; }
+    .badge-desc { font-size: 0.68rem; color: var(--brown-soft); display: block; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .action-btn { flex: 1 1 130px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--brown-dark);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-main);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 460px) {
+      .config-bar { grid-template-columns: 1fr 1fr; }
+      .config-field:last-child { grid-column: span 2; }
+      .controls-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+<meta name="description" content="Collect fruit in themed gardens, with classic, relaxed and adventure modes.">
+<link rel="canonical" href="https://www.gyangem.com/snake-adventure.html">
+<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+</head>
+<body>
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html#all-tools">All Utility Tools</a></nav>
+  <div class="app-shell">
+    <!-- Branded Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGem" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE082"/>
+              <stop offset="55%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8D6E63"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="#4E342E" stroke="#D4AF37" stroke-width="3"/>
+          <path d="M18 40 C18 22, 42 18, 42 32 C42 42, 26 42, 26 32" fill="none" stroke="#66BB6A" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="44" cy="24" r="7" fill="url(#gGem)" stroke="#3E2723" stroke-width="2"/>
+          <circle cx="42.5" cy="22.5" r="1.6" fill="#3E2723"/>
+          <circle cx="46.5" cy="22.5" r="1.6" fill="#3E2723"/>
+        </svg>
+        <div class="brand-text">
+          <span>GyanGem.com</span>
+          <h1>Snake Adventure</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnBadges" class="icon-btn" title="Achievements" aria-label="Achievements">🏆</button>
+        <button id="btnSfx" class="icon-btn" title="Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+        <button id="btnMusic" class="icon-btn" title="Background Music" aria-label="Toggle Background Music">🎵</button>
+      </div>
+    </header>
+
+    <!-- Stats HUD -->
+    <section class="stats-grid" aria-label="Game stats">
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="statScore">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="statBest">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Fruits</span>
+        <span class="stat-value" id="statFruits">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="statLevel">1</span>
+      </div>
+    </section>
+
+    <!-- Configuration Bar -->
+    <section class="config-bar" aria-label="Game settings">
+      <div class="config-field">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect">
+          <option value="relaxed">Relaxed (Wrap)</option>
+          <option value="challenge">Challenge (Walls)</option>
+          <option value="adventure">Adventure (Obstacles)</option>
+        </select>
+      </div>
+      <div class="config-field">
+        <label for="diffSelect">Difficulty</label>
+        <select id="diffSelect">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="config-field">
+        <label for="themeSelect">Garden Theme</label>
+        <select id="themeSelect">
+          <option value="meadow">Sunny Meadow</option>
+          <option value="orchard">Berry Orchard (Lv 2)</option>
+          <option value="autumn">Autumn Harvest (Lv 3)</option>
+          <option value="twilight">Royal Twilight (Lv 4)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Canvas Stage -->
+    <main class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="gameCanvas" width="600" height="600" aria-label="GyanGem Snake Adventure game canvas"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="canvas-overlay visible" id="startOverlay">
+        <h2 class="overlay-title">🐍 Ready to Slither?</h2>
+        <p class="overlay-sub">Collect colorful garden fruits, chase timed Golden Starfruits (+50), and unlock new garden themes!</p>
+        <button class="action-btn primary" id="btnOverlayStart" style="padding:12px 28px; font-size:0.95rem;">Start Game</button>
+      </div>
+
+      <!-- Countdown Overlay -->
+      <div class="canvas-overlay" id="countdownOverlay">
+        <div class="countdown-number" id="countdownNumber">3</div>
+        <p class="overlay-sub" style="margin:0;">Get ready!</p>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="canvas-overlay" id="pauseOverlay">
+        <h2 class="overlay-title">⏸ Game Paused</h2>
+        <p class="overlay-sub">Your snake is resting in the shade.</p>
+        <button class="action-btn primary" id="btnOverlayResume" style="padding:11px 26px;">Resume Game</button>
+      </div>
+    </main>
+
+    <!-- Control Buttons -->
+    <section class="controls-row" aria-label="Game controls">
+      <button class="action-btn primary" id="btnStart">▶ Start</button>
+      <button class="action-btn" id="btnPause" disabled>⏸ Pause</button>
+      <button class="action-btn" id="btnResume" disabled>⏵ Resume</button>
+      <button class="action-btn secondary" id="btnRestart">🔄 Restart</button>
+    </section>
+
+    <!-- Mobile D-Pad -->
+    <section class="dpad-wrap" aria-label="Directional controls">
+      <div class="dpad">
+        <button class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">▶</button>
+      </div>
+    </section>
+
+    <!-- Fruit Legend -->
+    <div class="fruit-legend" aria-label="Fruit point values">
+      <span>🍎 +10</span>
+      <span>🍓 +15</span>
+      <span>🍌 +20</span>
+      <span>🍇 +25</span>
+      <span>⭐ Golden +50 (Timed!)</span>
+    </div>
+
+    <p class="footer-note"><strong>Desktop:</strong> Arrow Keys or WASD &bull; <strong>Mobile:</strong> Swipe on garden or use D-pad</p>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Achievements Modal -->
+  <div class="modal-backdrop" id="modalBadges" role="dialog" aria-modal="true" aria-labelledby="badgesTitle">
+    <div class="modal-card">
+      <h2 id="badgesTitle">🏆 Achievement Badges</h2>
+      <p class="modal-sub">Unlock badges as you explore GyanGem's gardens!</p>
+      <div class="badges-grid" id="badgesGridModal"></div>
+      <div class="modal-actions">
+        <button class="action-btn primary" id="btnCloseBadges">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-backdrop" id="modalGameOver" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card">
+      <h2 id="gameOverTitle">Game Over</h2>
+      <p class="modal-sub" id="gameOverReason">Your snake bumped into something!</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="lbl">Score</div>
+          <div class="val" id="goScore">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Best</div>
+          <div class="val" id="goBest">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Fruits</div>
+          <div class="val" id="goFruits">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Level</div>
+          <div class="val" id="goLevel">1</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Max Length</div>
+          <div class="val" id="goLength">3</div>
+        </div>
+        <div class="modal-stat">
+          <div class="lbl">Golden</div>
+          <div class="val" id="goGolden">0</div>
+        </div>
+      </div>
+      <div id="goNewBadges" style="margin-bottom:12px;"></div>
+      <div class="modal-actions">
+        <button class="action-btn primary" id="btnGoRestart">Play Again</button>
+        <button class="action-btn secondary" id="btnGoClose">View Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================
+         Constants & Configurations
+         ========================================= */
+      const GRID_COUNT = 20;
+      const STORAGE_KEY = "gyangem_snake_adventure_v1";
+
+      const DIFF_CONFIG = {
+        easy:   { label: "Easy",   baseInterval: 185, minInterval: 95,  speedStep: 8,  obstacleBonus: 0 },
+        medium: { label: "Medium", baseInterval: 140, minInterval: 72,  speedStep: 8,  obstacleBonus: 2 },
+        hard:   { label: "Hard",   baseInterval: 105, minInterval: 55,  speedStep: 7,  obstacleBonus: 4 }
+      };
+
+      const FRUITS = [
+        { type: "apple",      name: "Apple",      points: 10, color: "#E53935", weight: 38 },
+        { type: "strawberry", name: "Strawberry", points: 15, color: "#D81B60", weight: 28 },
+        { type: "banana",     name: "Banana",     points: 20, color: "#FBC02D", weight: 20 },
+        { type: "grapes",     name: "Grapes",     points: 25, color: "#8E24AA", weight: 14 }
+      ];
+
+      const THEMES = {
+        meadow: {
+          name: "Sunny Meadow",
+          unlockLevel: 1,
+          tileA: "#A5D66B",
+          tileB: "#96C95D",
+          border: "#5D4037",
+          obstacleFill: "#8D6E63",
+          obstacleTop: "#A1887F",
+          flowerColors: ["#FFF59D", "#FFAB91", "#FFFFFF"]
+        },
+        orchard: {
+          name: "Berry Orchard",
+          unlockLevel: 2,
+          tileA: "#7CB368",
+          tileB: "#6EA35B",
+          border: "#4E342E",
+          obstacleFill: "#6D4C41",
+          obstacleTop: "#8D6E63",
+          flowerColors: ["#F48FB1", "#CE93D8", "#FFF9C4"]
+        },
+        autumn: {
+          name: "Autumn Harvest",
+          unlockLevel: 3,
+          tileA: "#E6B86A",
+          tileB: "#D9A858",
+          border: "#4E342E",
+          obstacleFill: "#795548",
+          obstacleTop: "#A1887F",
+          flowerColors: ["#FF7043", "#FFD54F", "#FFF3E0"]
+        },
+        twilight: {
+          name: "Royal Twilight",
+          unlockLevel: 4,
+          tileA: "#455A64",
+          tileB: "#37474F",
+          border: "#D4AF37",
+          obstacleFill: "#546E7A",
+          obstacleTop: "#78909C",
+          flowerColors: ["#FFE082", "#80CBC4", "#B39DDB"]
+        }
+      };
+
+      const ACHIEVEMENTS = [
+        { id: "first_bite",      icon: "🍎", name: "First Bite",       desc: "Eat your first fruit." },
+        { id: "golden_hunter",   icon: "⭐", name: "Golden Hunter",    desc: "Catch a Golden Starfruit." },
+        { id: "century_club",    icon: "💯", name: "Century Club",     desc: "Score 100+ points." },
+        { id: "garden_explorer", icon: "🌻", name: "Garden Explorer",  desc: "Reach Level 3." },
+        { id: "speed_runner",    icon: "⚡", name: "Speed Runner",     desc: "Score 100+ on Hard mode." },
+        { id: "master_serpent",  icon: "👑", name: "Master Serpent",   desc: "Grow snake to length 20+." }
+      ];
+
+      /* =========================================
+         Web Audio Synthesizer (SFX + Music)
+         ========================================= */
+      const AudioEngine = {
+        ctx: null,
+        sfxEnabled: true,
+        musicEnabled: false,
+        musicTimer: null,
+        musicStep: 0,
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        tone(freq, dur, type = "sine", vol = 0.12, slideTo = null) {
+          if (!this.sfxEnabled) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          try {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            if (slideTo !== null) {
+              osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+            }
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + dur);
+          } catch (_) {}
+        },
+
+        playEat(isGolden = false) {
+          if (isGolden) {
+            [660, 880, 1100, 1320].forEach((f, i) => {
+              setTimeout(() => this.tone(f, 0.14, "triangle", 0.14), i * 50);
+            });
+          } else {
+            this.tone(420, 0.09, "sine", 0.14, 720);
+          }
+        },
+
+        playLevelUp() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.tone(f, 0.18, "triangle", 0.15), i * 80);
+          });
+        },
+
+        playCrash() {
+          this.tone(220, 0.25, "sawtooth", 0.12, 85);
+        },
+
+        playCountdown(go = false) {
+          this.tone(go ? 880 : 440, go ? 0.2 : 0.1, "triangle", 0.13);
+        },
+
+        startMusic() {
+          if (this.musicTimer) return;
+          if (!this.musicEnabled) return;
+          this.ensureCtx();
+          const melody = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 440.0];
+          this.musicTimer = setInterval(() => {
+            if (!this.musicEnabled || state.status !== "playing") return;
+            const ctx = this.ensureCtx();
+            if (!ctx) return;
+            try {
+              const freq = melody[this.musicStep % melody.length];
+              this.musicStep++;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, ctx.currentTime);
+              gain.gain.setValueAtTime(0.032, ctx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start();
+              osc.stop(ctx.currentTime + 0.38);
+            } catch (_) {}
+          }, 420);
+        },
+
+        stopMusic() {
+          if (this.musicTimer) {
+            clearInterval(this.musicTimer);
+            this.musicTimer = null;
+          }
+        }
+      };
+
+      /* =========================================
+         Game State & Persistence
+         ========================================= */
+      const saved = {
+        highScores: {},
+        achievements: {},
+        unlockedThemes: ["meadow"],
+        mode: "relaxed",
+        difficulty: "easy",
+        theme: "meadow",
+        sfxEnabled: true,
+        musicEnabled: false
+      };
+
+      const state = {
+        status: "idle", // idle | countdown | playing | paused | gameover
+        mode: "relaxed",
+        difficulty: "easy",
+        theme: "meadow",
+        snake: [],
+        dir: { x: 1, y: 0 },
+        dirQueue: [],
+        food: null,
+        goldenFood: null,
+        goldenTimer: 0,
+        goldenDuration: 8000,
+        obstacles: [],
+        decorations: [],
+        particles: [],
+        popups: [],
+        score: 0,
+        fruitsEaten: 0,
+        goldenEaten: 0,
+        level: 1,
+        maxLength: 3,
+        stepAccum: 0,
+        lastFrameTime: 0,
+        rafId: null,
+        countdownTimer: null,
+        tongueTimer: 0,
+        blinkTimer: 0,
+        newBadgesThisRun: []
+      };
+
+      /* =========================================
+         DOM References
+         ========================================= */
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const els = {
+        canvasWrapper: document.getElementById("canvasWrapper"),
+        statScore: document.getElementById("statScore"),
+        statBest: document.getElementById("statBest"),
+        statFruits: document.getElementById("statFruits"),
+        statLevel: document.getElementById("statLevel"),
+        modeSelect: document.getElementById("modeSelect"),
+        diffSelect: document.getElementById("diffSelect"),
+        themeSelect: document.getElementById("themeSelect"),
+        startOverlay: document.getElementById("startOverlay"),
+        countdownOverlay: document.getElementById("countdownOverlay"),
+        countdownNumber: document.getElementById("countdownNumber"),
+        pauseOverlay: document.getElementById("pauseOverlay"),
+        btnStart: document.getElementById("btnStart"),
+        btnOverlayStart: document.getElementById("btnOverlayStart"),
+        btnPause: document.getElementById("btnPause"),
+        btnResume: document.getElementById("btnResume"),
+        btnOverlayResume: document.getElementById("btnOverlayResume"),
+        btnRestart: document.getElementById("btnRestart"),
+        btnSfx: document.getElementById("btnSfx"),
+        btnMusic: document.getElementById("btnMusic"),
+        btnBadges: document.getElementById("btnBadges"),
+        modalBadges: document.getElementById("modalBadges"),
+        badgesGridModal: document.getElementById("badgesGridModal"),
+        btnCloseBadges: document.getElementById("btnCloseBadges"),
+        modalGameOver: document.getElementById("modalGameOver"),
+        gameOverReason: document.getElementById("gameOverReason"),
+        goScore: document.getElementById("goScore"),
+        goBest: document.getElementById("goBest"),
+        goFruits: document.getElementById("goFruits"),
+        goLevel: document.getElementById("goLevel"),
+        goLength: document.getElementById("goLength"),
+        goGolden: document.getElementById("goGolden"),
+        goNewBadges: document.getElementById("goNewBadges"),
+        btnGoRestart: document.getElementById("btnGoRestart"),
+        btnGoClose: document.getElementById("btnGoClose"),
+        toast: document.getElementById("toast"),
+        dpadBtns: Array.from(document.querySelectorAll(".dpad-btn"))
+      };
+
+      /* =========================================
+         LocalStorage Helpers
+         ========================================= */
+      function getBestKey() {
+        return `${state.mode}_${state.difficulty}`;
+      }
+
+      function getCurrentBest() {
+        return saved.highScores[getBestKey()] || 0;
+      }
+
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.highScores && typeof data.highScores === "object") saved.highScores = data.highScores;
+          if (data.achievements && typeof data.achievements === "object") saved.achievements = data.achievements;
+          if (Array.isArray(data.unlockedThemes)) saved.unlockedThemes = data.unlockedThemes;
+          if (data.mode) saved.mode = data.mode;
+          if (data.difficulty) saved.difficulty = data.difficulty;
+          if (data.theme && THEMES[data.theme]) saved.theme = data.theme;
+          if (typeof data.sfxEnabled === "boolean") saved.sfxEnabled = data.sfxEnabled;
+          if (typeof data.musicEnabled === "boolean") saved.musicEnabled = data.musicEnabled;
+        } catch (_) {}
+
+        state.mode = saved.mode;
+        state.difficulty = saved.difficulty;
+        state.theme = saved.theme;
+        AudioEngine.sfxEnabled = saved.sfxEnabled;
+        AudioEngine.musicEnabled = saved.musicEnabled;
+      }
+
+      function persistStorage() {
+        try {
+          saved.mode = state.mode;
+          saved.difficulty = state.difficulty;
+          saved.theme = state.theme;
+          saved.sfxEnabled = AudioEngine.sfxEnabled;
+          saved.musicEnabled = AudioEngine.musicEnabled;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        } catch (_) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+      }
+
+      function unlockBadge(id) {
+        if (saved.achievements[id]) return;
+        const badge = ACHIEVEMENTS.find(a => a.id === id);
+        if (!badge) return;
+        saved.achievements[id] = true;
+        state.newBadgesThisRun.push(badge);
+        persistStorage();
+        showToast(`Badge Unlocked: ${badge.icon} ${badge.name}!`);
+      }
+
+      function syncThemeOptions() {
+        Array.from(els.themeSelect.options).forEach(opt => {
+          const key = opt.value;
+          const th = THEMES[key];
+          const unlocked = saved.unlockedThemes.includes(key) || state.level >= th.unlockLevel;
+          opt.disabled = !unlocked;
+          opt.textContent = unlocked ? th.name : `${th.name} (Lv ${th.unlockLevel})`;
+        });
+        els.themeSelect.value = state.theme;
+      }
+
+      function renderBadgesModal() {
+        els.badgesGridModal.innerHTML = ACHIEVEMENTS.map(b => {
+          const unlocked = Boolean(saved.achievements[b.id]);
+          return `
+            <div class="badge-item ${unlocked ? "unlocked" : ""}">
+              <span class="badge-icon">${b.icon}</span>
+              <span>
+                <span class="badge-name">${b.name}</span>
+                <span class="badge-desc">${b.desc}</span>
+              </span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* =========================================
+         Canvas & Decorations
+         ========================================= */
+      function resizeCanvas() {
+        const rect = els.canvasWrapper.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = Math.max(240, Math.floor(rect.width));
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function generateDecorations() {
+        state.decorations = [];
+        for (let i = 0; i < 18; i++) {
+          state.decorations.push({
+            x: Math.floor(Math.random() * GRID_COUNT),
+            y: Math.floor(Math.random() * GRID_COUNT),
+            type: Math.random() < 0.55 ? "flower" : "pebble",
+            colorIdx: i % 3
+          });
+        }
+      }
+
+      function buildObstaclesForLevel() {
+        state.obstacles = [];
+        if (state.mode !== "adventure") return;
+        const count = Math.min(18, (state.level - 1) * 2 + DIFF_CONFIG[state.difficulty].obstacleBonus);
+        const head = state.snake[0] || { x: 10, y: 10 };
+        let attempts = 0;
+        while (state.obstacles.length < count && attempts < 200) {
+          attempts++;
+          const x = 1 + Math.floor(Math.random() * (GRID_COUNT - 2));
+          const y = 1 + Math.floor(Math.random() * (GRID_COUNT - 2));
+          const nearHead = Math.abs(x - head.x) <= 2 && Math.abs(y - head.y) <= 2;
+          if (nearHead) continue;
+          if (isOccupied(x, y, true)) continue;
+          state.obstacles.push({ x, y });
+        }
+      }
+
+      function isOccupied(x, y, includeFood = true) {
+        if (state.snake.some(s => s.x === x && s.y === y)) return true;
+        if (state.obstacles.some(o => o.x === x && o.y === y)) return true;
+        if (includeFood) {
+          if (state.food && state.food.x === x && state.food.y === y) return true;
+          if (state.goldenFood && state.goldenFood.x === x && state.goldenFood.y === y) return true;
+        }
+        return false;
+      }
+
+      function pickFruitType() {
+        const total = FRUITS.reduce((acc, f) => acc + f.weight, 0);
+        let r = Math.random() * total;
+        for (const f of FRUITS) {
+          r -= f.weight;
+          if (r <= 0) return f;
+        }
+        return FRUITS[0];
+      }
+
+      function spawnFood() {
+        state.food = null;
+        const free = [];
+        for (let y = 0; y < GRID_COUNT; y++) {
+          for (let x = 0; x < GRID_COUNT; x++) {
+            if (!isOccupied(x, y, true)) free.push({ x, y });
+          }
+        }
+        if (!free.length) return;
+        const pos = free[Math.floor(Math.random() * free.length)];
+        state.food = { ...pos, ...pickFruitType() };
+      }
+
+      function maybeSpawnGoldenFood() {
+        if (state.goldenFood) return;
+        if (Math.random() > 0.28) return;
+        for (let i = 0; i < 150; i++) {
+          const x = Math.floor(Math.random() * GRID_COUNT);
+          const y = Math.floor(Math.random() * GRID_COUNT);
+          if (!isOccupied(x, y, true)) {
+            state.goldenFood = { x, y, name: "Golden Starfruit", points: 50 };
+            state.goldenTimer = state.goldenDuration;
+            return;
+          }
+        }
+      }
+
+      /* =========================================
+         Particles & Score Popups
+         ========================================= */
+      function spawnParticles(gx, gy, color, count = 12) {
+        const cell = canvas.clientWidth / GRID_COUNT;
+        const cx = (gx + 0.5) * cell;
+        const cy = (gy + 0.5) * cell;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 1.4 + Math.random() * 2.6;
+          state.particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            color,
+            r: 2.5 + Math.random() * 2.5
+          });
+        }
+      }
+
+      function spawnPopup(gx, gy, text, color = "#FFF8E1") {
+        const cell = canvas.clientWidth / GRID_COUNT;
+        state.popups.push({
+          x: (gx + 0.5) * cell,
+          y: (gy + 0.3) * cell,
+          text,
+          color,
+          life: 1
+        });
+      }
+
+      /* =========================================
+         Game Lifecycle & Countdown
+         ========================================= */
+      function resetGameState() {
+        state.snake = [
+          { x: 10, y: 10 },
+          { x: 9, y: 10 },
+          { x: 8, y: 10 }
+        ];
+        state.dir = { x: 1, y: 0 };
+        state.dirQueue = [];
+        state.score = 0;
+        state.fruitsEaten = 0;
+        state.goldenEaten = 0;
+        state.level = 1;
+        state.maxLength = 3;
+        state.goldenFood = null;
+        state.goldenTimer = 0;
+        state.particles = [];
+        state.popups = [];
+        state.stepAccum = 0;
+        state.newBadgesThisRun = [];
+        generateDecorations();
+        buildObstaclesForLevel();
+        spawnFood();
+        updateHUD();
+      }
+
+      function clearCountdown() {
+        if (state.countdownTimer) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+        }
+      }
+
+      function startCountdown(onComplete) {
+        clearCountdown();
+        state.status = "countdown";
+        els.startOverlay.classList.remove("visible");
+        els.pauseOverlay.classList.remove("visible");
+        els.countdownOverlay.classList.add("visible");
+        let n = 3;
+        els.countdownNumber.textContent = n;
+        AudioEngine.playCountdown(false);
+        updateControlButtons();
+
+        state.countdownTimer = setInterval(() => {
+          n--;
+          if (n > 0) {
+            els.countdownNumber.textContent = n;
+            els.countdownNumber.style.animation = "none";
+            void els.countdownNumber.offsetWidth;
+            els.countdownNumber.style.animation = "popScale 0.55s ease";
+            AudioEngine.playCountdown(false);
+          } else if (n === 0) {
+            els.countdownNumber.textContent = "GO!";
+            AudioEngine.playCountdown(true);
+          } else {
+            clearCountdown();
+            els.countdownOverlay.classList.remove("visible");
+            onComplete();
+          }
+        }, 650);
+      }
+
+      function startGame() {
+        els.modalGameOver.classList.remove("open");
+        resetGameState();
+        startCountdown(() => {
+          state.status = "playing";
+          state.lastFrameTime = performance.now();
+          updateControlButtons();
+          AudioEngine.startMusic();
+          ensureLoop();
+        });
+      }
+
+      function pauseGame() {
+        if (state.status !== "playing") return;
+        state.status = "paused";
+        els.pauseOverlay.classList.add("visible");
+        updateControlButtons();
+      }
+
+      function resumeGame() {
+        if (state.status !== "paused") return;
+        startCountdown(() => {
+          state.status = "playing";
+          state.lastFrameTime = performance.now();
+          updateControlButtons();
+          AudioEngine.startMusic();
+          ensureLoop();
+        });
+      }
+
+      function gameOver(reason) {
+        state.status = "gameover";
+        AudioEngine.playCrash();
+        AudioEngine.stopMusic();
+
+        const key = getBestKey();
+        if (state.score > (saved.highScores[key] || 0)) {
+          saved.highScores[key] = state.score;
+          persistStorage();
+        }
+
+        els.gameOverReason.textContent = reason;
+        els.goScore.textContent = state.score;
+        els.goBest.textContent = getCurrentBest();
+        els.goFruits.textContent = state.fruitsEaten;
+        els.goLevel.textContent = state.level;
+        els.goLength.textContent = state.maxLength;
+        els.goGolden.textContent = state.goldenEaten;
+
+        if (state.newBadgesThisRun.length > 0) {
+          els.goNewBadges.innerHTML =
+            `<div style="font-size:0.75rem; font-weight:800; color:#A67C00; text-align:center; margin-bottom:6px;">New Badges Unlocked!</div>` +
+            `<div class="badges-grid" style="margin:0;">` +
+            state.newBadgesThisRun.map(b => `
+              <div class="badge-item unlocked">
+                <span class="badge-icon">${b.icon}</span>
+                <span><span class="badge-name">${b.name}</span></span>
+              </div>`).join("") +
+            `</div>`;
+        } else {
+          els.goNewBadges.innerHTML = "";
+        }
+
+        updateHUD();
+        updateControlButtons();
+        els.modalGameOver.classList.add("open");
+      }
+
+      /* =========================================
+         Movement & Step Logic
+         ========================================= */
+      function getStepInterval() {
+        const cfg = DIFF_CONFIG[state.difficulty];
+        return Math.max(cfg.minInterval, cfg.baseInterval - (state.level - 1) * cfg.speedStep);
+      }
+
+      function queueDirection(dirName) {
+        const map = {
+          up:    { x: 0, y: -1 },
+          down:  { x: 0, y: 1 },
+          left:  { x: -1, y: 0 },
+          right: { x: 1, y: 0 }
+        };
+        const next = map[dirName];
+        if (!next) return;
+        const last = state.dirQueue.length > 0 ? state.dirQueue[state.dirQueue.length - 1] : state.dir;
+        if (next.x === -last.x && next.y === -last.y) return;
+        if (next.x === last.x && next.y === last.y) return;
+        if (state.dirQueue.length < 2) {
+          state.dirQueue.push(next);
+        }
+      }
+
+      function stepSimulation() {
+        if (state.dirQueue.length > 0) {
+          state.dir = state.dirQueue.shift();
+        }
+
+        const head = state.snake[0];
+        let nx = head.x + state.dir.x;
+        let ny = head.y + state.dir.y;
+
+        // Boundary check
+        if (nx < 0 || nx >= GRID_COUNT || ny < 0 || ny >= GRID_COUNT) {
+          if (state.mode === "relaxed") {
+            nx = (nx + GRID_COUNT) % GRID_COUNT;
+            ny = (ny + GRID_COUNT) % GRID_COUNT;
+          } else {
+            gameOver("You bumped into the garden fence!");
+            return;
+          }
+        }
+
+        // Obstacle collision
+        if (state.obstacles.some(o => o.x === nx && o.y === ny)) {
+          gameOver("You bumped into a garden stone!");
+          return;
+        }
+
+        // Self collision
+        if (state.snake.some((s, i) => i < state.snake.length - 1 && s.x === nx && s.y === ny)) {
+          gameOver("Oops! You ran into your own tail.");
+          return;
+        }
+
+        state.snake.unshift({ x: nx, y: ny });
+
+        let ate = false;
+        if (state.food && nx === state.food.x && ny === state.food.y) {
+          ate = true;
+          state.score += state.food.points;
+          state.fruitsEaten++;
+          AudioEngine.playEat(false);
+          spawnParticles(nx, ny, state.food.color, 12);
+          spawnPopup(nx, ny, `+${state.food.points}`, "#FFF8E1");
+          unlockBadge("first_bite");
+          spawnFood();
+          maybeSpawnGoldenFood();
+        } else if (state.goldenFood && nx === state.goldenFood.x && ny === state.goldenFood.y) {
+          ate = true;
+          state.score += state.goldenFood.points;
+          state.fruitsEaten++;
+          state.goldenEaten++;
+          AudioEngine.playEat(true);
+          spawnParticles(nx, ny, "#FFD54F", 18);
+          spawnPopup(nx, ny, "+50 ⭐", "#FFE082");
+          unlockBadge("golden_hunter");
+          state.goldenFood = null;
+          state.goldenTimer = 0;
+        }
+
+        if (!ate) {
+          state.snake.pop();
+        }
+        if (!state.food && !state.goldenFood) {
+          gameOver("Garden complete! You filled every available square.");
+          return;
+        }
+
+        if (state.snake.length > state.maxLength) {
+          state.maxLength = state.snake.length;
+        }
+
+        // Achievements
+        if (state.score >= 100) {
+          unlockBadge("century_club");
+          if (state.difficulty === "hard") unlockBadge("speed_runner");
+        }
+        if (state.maxLength >= 20) unlockBadge("master_serpent");
+
+        // Level progression (every 5 fruits)
+        const newLevel = 1 + Math.floor(state.fruitsEaten / 5);
+        if (newLevel > state.level) {
+          state.level = newLevel;
+          AudioEngine.playLevelUp();
+          showToast(`Level ${state.level}! Speed increased.`);
+          if (state.level >= 3) unlockBadge("garden_explorer");
+
+          // Unlock themes by level
+          Object.keys(THEMES).forEach(k => {
+            if (state.level >= THEMES[k].unlockLevel && !saved.unlockedThemes.includes(k)) {
+              saved.unlockedThemes.push(k);
+              showToast(`Theme Unlocked: ${THEMES[k].name}!`);
+            }
+          });
+          syncThemeOptions();
+          if (state.mode === "adventure") {
+            buildObstaclesForLevel();
+          }
+          persistStorage();
+        }
+
+        if (state.score > getCurrentBest()) {
+          saved.highScores[getBestKey()] = state.score;
+          persistStorage();
+        }
+
+        updateHUD();
+      }
+
+      /* =========================================
+         Rendering
+         ========================================= */
+      function drawGarden(size, cell) {
+        const th = THEMES[state.theme] || THEMES.meadow;
+        for (let y = 0; y < GRID_COUNT; y++) {
+          for (let x = 0; x < GRID_COUNT; x++) {
+            ctx.fillStyle = (x + y) % 2 === 0 ? th.tileA : th.tileB;
+            ctx.fillRect(x * cell, y * cell, cell + 0.5, cell + 0.5);
+          }
+        }
+
+        // Subtle garden flowers & pebbles
+        state.decorations.forEach(d => {
+          const cx = (d.x + 0.5) * cell;
+          const cy = (d.y + 0.5) * cell;
+          if (d.type === "flower") {
+            ctx.fillStyle = th.flowerColors[d.colorIdx];
+            ctx.globalAlpha = 0.42;
+            ctx.beginPath();
+            ctx.arc(cx, cy - cell * 0.14, cell * 0.09, 0, Math.PI * 2);
+            ctx.arc(cx + cell * 0.14, cy, cell * 0.09, 0, Math.PI * 2);
+            ctx.arc(cx, cy + cell * 0.14, cell * 0.09, 0, Math.PI * 2);
+            ctx.arc(cx - cell * 0.14, cy, cell * 0.09, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          } else {
+            ctx.fillStyle = "rgba(62, 39, 35, 0.12)";
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, cell * 0.16, cell * 0.1, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      function drawObstacles(cell) {
+        const th = THEMES[state.theme] || THEMES.meadow;
+        state.obstacles.forEach(o => {
+          const px = o.x * cell + 2;
+          const py = o.y * cell + 2;
+          const s = cell - 4;
+          ctx.fillStyle = th.obstacleFill;
+          roundRect(px, py, s, s, cell * 0.22);
+          ctx.fill();
+          ctx.fillStyle = th.obstacleTop;
+          roundRect(px + 2, py + 2, s - 4, s * 0.55, cell * 0.16);
+          ctx.fill();
+        });
+      }
+
+      function drawFruit(cell, fruit, now) {
+        if (!fruit) return;
+        const cx = (fruit.x + 0.5) * cell;
+        const cy = (fruit.y + 0.5) * cell;
+        const r = cell * 0.36;
+        const bob = Math.sin(now * 0.005) * (cell * 0.04);
+
+        ctx.save();
+        ctx.translate(cx, cy + bob);
+
+        if (fruit.type === "apple") {
+          ctx.fillStyle = "#E53935";
+          ctx.beginPath();
+          ctx.arc(0, 1, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#43A047";
+          ctx.beginPath();
+          ctx.ellipse(r * 0.35, -r * 0.9, r * 0.35, r * 0.18, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (fruit.type === "strawberry") {
+          ctx.fillStyle = "#D81B60";
+          ctx.beginPath();
+          ctx.moveTo(0, r * 1.05);
+          ctx.quadraticCurveTo(r * 1.1, 0, 0, -r * 0.75);
+          ctx.quadraticCurveTo(-r * 1.1, 0, 0, r * 1.05);
+          ctx.fill();
+          ctx.fillStyle = "#43A047";
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.7, r * 0.5, r * 0.22, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (fruit.type === "banana") {
+          ctx.strokeStyle = "#FBC02D";
+          ctx.lineWidth = r * 0.55;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.1, r * 0.75, 0.35, Math.PI - 0.35);
+          ctx.stroke();
+        } else {
+          // Grapes
+          ctx.fillStyle = "#8E24AA";
+          [
+            [-r * 0.32, -r * 0.25], [r * 0.32, -r * 0.25],
+            [-r * 0.45, r * 0.15],  [0, r * 0.15], [r * 0.45, r * 0.15],
+            [0, r * 0.55]
+          ].forEach(([gx, gy]) => {
+            ctx.beginPath();
+            ctx.arc(gx, gy, r * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Specular shine
+        ctx.fillStyle = "rgba(255,255,255,0.4)";
+        ctx.beginPath();
+        ctx.arc(-r * 0.28, -r * 0.28, r * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGoldenFruit(cell, now) {
+        if (!state.goldenFood) return;
+        const g = state.goldenFood;
+        const cx = (g.x + 0.5) * cell;
+        const cy = (g.y + 0.5) * cell;
+        const pulse = 1 + Math.sin(now * 0.01) * 0.12;
+        const r = cell * 0.38 * pulse;
+
+        // Aura glow
+        const grad = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.5);
+        grad.addColorStop(0, "rgba(255, 224, 130, 0.85)");
+        grad.addColorStop(1, "rgba(255, 193, 7, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Countdown ring
+        const pct = Math.max(0, state.goldenTimer / state.goldenDuration);
+        ctx.strokeStyle = "#FFF8E1";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, cell * 0.45, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+        ctx.stroke();
+
+        // 5-point Starfruit
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(now * 0.002);
+        ctx.fillStyle = "#FFD54F";
+        ctx.strokeStyle = "#A67C00";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.48;
+          const ang = (Math.PI * i) / 5 - Math.PI / 2;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSnake(cell, now) {
+        const len = state.snake.length;
+        for (let i = len - 1; i >= 0; i--) {
+          const seg = state.snake[i];
+          const cx = (seg.x + 0.5) * cell;
+          const cy = (seg.y + 0.5) * cell;
+          const isHead = i === 0;
+          const radius = isHead ? cell * 0.46 : cell * (0.42 - (i / Math.max(len, 10)) * 0.12);
+
+          ctx.fillStyle = isHead ? "#2E7D32" : i % 2 === 0 ? "#43A047" : "#66BB6A";
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(cell * 0.24, radius), 0, Math.PI * 2);
+          ctx.fill();
+
+          if (isHead) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            const angle = Math.atan2(state.dir.y, state.dir.x);
+            ctx.rotate(angle);
+
+            // Animated Tongue flick
+            if (Math.sin(now * 0.008) > 0.65) {
+              ctx.strokeStyle = "#E53935";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.moveTo(radius * 0.85, 0);
+              ctx.lineTo(radius * 1.45, 0);
+              ctx.lineTo(radius * 1.65, -3);
+              ctx.moveTo(radius * 1.45, 0);
+              ctx.lineTo(radius * 1.65, 3);
+              ctx.stroke();
+            }
+
+            // Expressive blinking eyes
+            const blinking = (now % 3400) < 130;
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.ellipse(radius * 0.35, -radius * 0.42, radius * 0.26, blinking ? 1.5 : radius * 0.26, 0, 0, Math.PI * 2);
+            ctx.ellipse(radius * 0.35, radius * 0.42, radius * 0.26, blinking ? 1.5 : radius * 0.26, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!blinking) {
+              ctx.fillStyle = "#212121";
+              ctx.beginPath();
+              ctx.arc(radius * 0.44, -radius * 0.42, radius * 0.13, 0, Math.PI * 2);
+              ctx.arc(radius * 0.44, radius * 0.42, radius * 0.13, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawParticlesAndPopups(dt) {
+        const step = dt / 16.67;
+        state.particles = state.particles.filter(p => {
+          p.x += p.vx * step;
+          p.y += p.vy * step;
+          p.life -= 0.035 * step;
+          if (p.life <= 0) return false;
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          return true;
+        });
+
+        state.popups = state.popups.filter(pop => {
+          pop.y -= 0.9 * step;
+          pop.life -= 0.025 * step;
+          if (pop.life <= 0) return false;
+          ctx.globalAlpha = pop.life;
+          ctx.font = "900 15px Trebuchet MS, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#3E2723";
+          ctx.fillText(pop.text, pop.x + 1, pop.y + 1);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.globalAlpha = 1;
+          return true;
+        });
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function renderFrame(now, dt) {
+        const size = canvas.clientWidth;
+        const cell = size / GRID_COUNT;
+        ctx.clearRect(0, 0, size, size);
+        drawGarden(size, cell);
+        drawObstacles(cell);
+        drawFruit(cell, state.food, now);
+        drawGoldenFruit(cell, now);
+        drawSnake(cell, now);
+        drawParticlesAndPopups(dt);
+      }
+
+      /* =========================================
+         Main Loop (Guarded against duplicates)
+         ========================================= */
+      function loop(now) {
+        if (!state.lastFrameTime) state.lastFrameTime = now;
+        const dt = Math.min(100, now - state.lastFrameTime);
+        state.lastFrameTime = now;
+
+        if (state.status === "playing") {
+          state.stepAccum += dt;
+          const interval = getStepInterval();
+          if (state.stepAccum >= interval) {
+            state.stepAccum -= interval;
+            stepSimulation();
+          }
+
+          if (state.goldenFood) {
+            state.goldenTimer -= dt;
+            if (state.goldenTimer <= 0) {
+              state.goldenFood = null;
+              state.goldenTimer = 0;
+            }
+          }
+        }
+
+        renderFrame(now, dt);
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      function ensureLoop() {
+        if (state.rafId === null) {
+          state.lastFrameTime = performance.now();
+          state.rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      /* =========================================
+         HUD & Controls Sync
+         ========================================= */
+      function updateHUD() {
+        els.statScore.textContent = state.score;
+        els.statBest.textContent = getCurrentBest();
+        els.statFruits.textContent = state.fruitsEaten;
+        els.statLevel.textContent = state.level;
+      }
+
+      function updateControlButtons() {
+        els.btnStart.disabled = state.status === "playing" || state.status === "countdown";
+        els.btnPause.disabled = state.status !== "playing";
+        els.btnResume.disabled = state.status !== "paused";
+        els.btnSfx.textContent = AudioEngine.sfxEnabled ? "🔊" : "🔇";
+        els.btnSfx.classList.toggle("off", !AudioEngine.sfxEnabled);
+        els.btnMusic.textContent = AudioEngine.musicEnabled ? "🎵" : "🎶";
+        els.btnMusic.classList.toggle("off", !AudioEngine.musicEnabled);
+      }
+
+      /* =========================================
+         Event Listeners
+         ========================================= */
+      els.btnStart.addEventListener("click", startGame);
+      els.btnOverlayStart.addEventListener("click", startGame);
+      els.btnPause.addEventListener("click", pauseGame);
+      els.btnResume.addEventListener("click", resumeGame);
+      els.btnOverlayResume.addEventListener("click", resumeGame);
+      els.btnRestart.addEventListener("click", startGame);
+      els.btnGoRestart.addEventListener("click", startGame);
+      els.btnGoClose.addEventListener("click", () => els.modalGameOver.classList.remove("open"));
+
+      els.btnSfx.addEventListener("click", () => {
+        AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
+        persistStorage();
+        updateControlButtons();
+        showToast(AudioEngine.sfxEnabled ? "SFX enabled" : "SFX muted");
+      });
+
+      els.btnMusic.addEventListener("click", () => {
+        AudioEngine.musicEnabled = !AudioEngine.musicEnabled;
+        if (AudioEngine.musicEnabled && state.status === "playing") {
+          AudioEngine.startMusic();
+        } else {
+          AudioEngine.stopMusic();
+        }
+        persistStorage();
+        updateControlButtons();
+        showToast(AudioEngine.musicEnabled ? "Music on" : "Music off");
+      });
+
+      els.btnBadges.addEventListener("click", () => {
+        renderBadgesModal();
+        els.modalBadges.classList.add("open");
+      });
+      els.btnCloseBadges.addEventListener("click", () => els.modalBadges.classList.remove("open"));
+      els.modalBadges.addEventListener("click", e => {
+        if (e.target === els.modalBadges) els.modalBadges.classList.remove("open");
+      });
+
+      els.modeSelect.addEventListener("change", () => {
+        state.mode = els.modeSelect.value;
+        persistStorage();
+        resetGameState();
+        showToast(`${els.modeSelect.options[els.modeSelect.selectedIndex].text}`);
+      });
+
+      els.diffSelect.addEventListener("change", () => {
+        state.difficulty = els.diffSelect.value;
+        persistStorage();
+        resetGameState();
+        showToast(`Difficulty: ${DIFF_CONFIG[state.difficulty].label}`);
+      });
+
+      els.themeSelect.addEventListener("change", () => {
+        state.theme = els.themeSelect.value;
+        persistStorage();
+        showToast(`Theme: ${THEMES[state.theme].name}`);
+      });
+
+      // D-pad buttons
+      els.dpadBtns.forEach(btn => {
+        btn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          queueDirection(btn.dataset.dir);
+        });
+      });
+
+      // Keyboard controls
+      window.addEventListener("keydown", e => {
+        const keyMap = {
+          ArrowUp: "up", w: "up", W: "up",
+          ArrowDown: "down", s: "down", S: "down",
+          ArrowLeft: "left", a: "left", A: "left",
+          ArrowRight: "right", d: "right", D: "right"
+        };
+        if (keyMap[e.key] || e.key === " ") {
+          e.preventDefault();
+        }
+        if (keyMap[e.key]) {
+          queueDirection(keyMap[e.key]);
+        } else if (e.key.toLowerCase() === "p") {
+          if (state.status === "playing") pauseGame();
+          else if (state.status === "paused") resumeGame();
+        }
+      });
+
+      // Touch swipe gestures on canvas
+      let touchStart = null;
+      canvas.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) {
+          touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchend", e => {
+        if (!touchStart || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStart.x;
+        const dy = e.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          queueDirection(dx > 0 ? "right" : "left");
+        } else {
+          queueDirection(dy > 0 ? "down" : "up");
+        }
+      }, { passive: true });
+
+      // Auto-pause when tab becomes inactive
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.status === "playing") {
+          pauseGame();
+          showToast("Paused while tab is inactive");
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      /* =========================================
+         Boot
+         ========================================= */
+      loadStorage();
+      els.modeSelect.value = state.mode;
+      els.diffSelect.value = state.difficulty;
+      syncThemeOptions();
+      resizeCanvas();
+      resetGameState();
+      updateControlButtons();
+      ensureLoop();
+    })();
+  </script>
+</body>
+</html>
