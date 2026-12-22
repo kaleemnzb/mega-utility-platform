@@ -7,7 +7,7 @@ const run=(f,args)=>execFileSync(f,args,{stdio:['ignore','pipe','pipe']});
 const probe=f=>JSON.parse(run('ffprobe',['-v','error','-show_format','-show_streams','-of','json',f]).toString());
 const save=async(p,id,name)=>{const [download]=await Promise.all([p.waitForEvent('download'),p.locator(id).click()]);const dest=path.join(tmp,name);await download.saveAs(dest);return dest;};
 const setTime=async(p,id,value)=>{await p.locator(id).fill(value);await p.locator(id).press('Tab');};
-async function padMp4(file,bytes){
+function padMp4(file,bytes){
  const size=fs.statSync(file).size,remaining=bytes-size;
  assert.ok(remaining>=8,'Padding fixture is too small');
  const header=Buffer.alloc(8);header.writeUInt32BE(remaining);header.write('free',4);
@@ -32,7 +32,7 @@ async function main(){
  const largeVideo=path.join(tmp,'video-100.webm');fs.copyFileSync(path.join(tmp,'original.webm'),largeVideo);padWebm(largeVideo,100*mb);
  const overVideo=path.join(tmp,'video-over.webm');fs.writeFileSync(overVideo,'');fs.truncateSync(overVideo,100*mb+1);
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,channel:process.env.GG_MEDIA_BROWSER_CHANNEL||undefined,args:['--no-sandbox']});
  try{
   const ctx=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
   await ctx.route('**/*',r=>{const u=r.request().url();return /^https?:/.test(u)&&!u.startsWith(base)?r.abort():r.continue()});
@@ -47,9 +47,10 @@ async function main(){
   result=probe(await save(p,'#ggAcDownloadLink','trim.mp3'));assert.equal(result.streams[0].codec_name,'mp3');assert.ok(Math.abs(Number(result.format.duration)-1.5)<.15);await mobile();console.log('Browser WAV and MP3 export verified');
   // Reproduces the original failure: a ~50-minute M4A that would require
   // >1 GB of fully decoded PCM. Only the chosen 1.5 s is encoded.
+  console.log('Native AAC support:',await p.evaluate(()=>new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')));
   await p.locator('#ggAcNewFileBtn').click();
   await p.locator('#ggAcFileInput').setInputFiles(long);
-  await p.locator('#ggAcLargeModeNotice').waitFor({state:'visible',timeout:30000});
+  try{await p.locator('#ggAcLargeModeNotice').waitFor({state:'visible',timeout:30000});}catch(err){console.log('M4A load diagnostics',await p.evaluate(()=>({canPlay:new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"'),error:document.getElementById('ggAcErrorBanner').textContent,info:document.getElementById('ggAcInfoBanner').textContent,streaming:!!GyanGemAudioCutter.state.streamMedia})));throw err;}
   assert.ok(await p.evaluate(()=>GyanGemAudioCutter.state.audioBuffer.streaming&&GyanGemAudioCutter.state.audioBuffer.duration>2500));
   assert.equal(await p.locator('#ggAcMetaSize').textContent(),'60.00 MB');
   await setTime(p,'#ggAcStartInput','00:20:00.000');await setTime(p,'#ggAcEndInput','00:20:01.500');
