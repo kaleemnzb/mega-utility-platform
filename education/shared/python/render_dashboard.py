@@ -213,14 +213,18 @@ def render_dashboard(config, root):
     if config.get("syllabusPath") == "syllabus/":
         before = before.replace(' </section><div class="gg-ad-slot"',
                                 ' <p><a class="syllabus-link" href="syllabus/">View the ' + str(count) + '-day syllabus</a></p>\n </section><div class="gg-ad-slot"', 1)
-    if has_published_maps(config, root):
-        before = before.replace(' </section><div class="gg-ad-slot"',
-                                ' <p><a class="syllabus-link" href="maps/">Interactive Maps</a></p>\n </section><div class="gg-ad-slot"', 1)
+    published_maps = has_published_maps(config, root)
+    maps_link = '<a class="gg-maps-link" href="maps/">Interactive Maps</a>'
     if enhanced_navigation(config):
+        toolbar = SIDEBAR_TOGGLE.replace("</div>", maps_link + "</div>", 1) if published_maps else SIDEBAR_TOGGLE
         before = before.replace('<section class="dashboard" aria-label=',
-                                SIDEBAR_TOGGLE + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
+                                toolbar + '<section class="dashboard gg-sidebar-enabled" aria-label=', 1)
         before = before.replace('<aside class="panel days-panel" aria-labelledby="daysTitle">',
                                 '<aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">', 1)
+    elif published_maps:
+        # Keep the map catalogue accessible even when the programme opts out of the day toggle.
+        before = before.replace('<section class="dashboard" aria-label=',
+                                '<div class="gg-study-toolbar">' + maps_link + '</div>\n <section class="dashboard" aria-label=', 1)
     controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
