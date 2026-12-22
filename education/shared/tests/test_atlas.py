@@ -66,25 +66,35 @@ class AtlasTests(unittest.TestCase):
             (maps/"catalog.json").write_text('{"maps":[{"path":"districts/","published":false}]}')
             self.assertFalse(has_published_maps(PROGRAMME,root))
         page=(M.parent/"index.html").read_text()
-        self.assertRegex(page,r'<div class="gg-study-toolbar"><button[^>]+id="gg-sidebar-toggle"[^>]+>Hide study days</button><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>')
+        self.assertRegex(page,r'<div class="gg-study-toolbar gg-map-toolbar"><button[^>]+id="gg-sidebar-toggle"[^>]+>Hide study days</button><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>')
         self.assertEqual(page.count('href="maps/">Interactive Maps'),1)
         self.assertNotIn('href="maps/">Interactive Maps',(ROOT/"education/dyeo/index.html").read_text())
         fallback=render_dashboard({**PROGRAMME,"enhancedNavigation":False},ROOT)
-        self.assertIn('<div class="gg-study-toolbar"><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>',fallback)
+        self.assertIn('<div class="gg-study-toolbar gg-map-toolbar"><a class="gg-maps-link" href="maps/">Interactive Maps</a></div>',fallback)
         self.assertNotIn('id="gg-sidebar-toggle"',fallback)
-        css=(ROOT/"education/shared/assets/study-navigation.css").read_text()
-        self.assertIn('.gg-study-toolbar:has(.gg-maps-link)',css)
-        self.assertIn('flex-wrap: wrap',css)
+        # The styling must travel with the generated HTML, even when the
+        # browser still has the old shared navigation stylesheet cached.
+        for generated in (page, fallback):
+            self.assertEqual(generated.count('id="gg-map-toolbar-style"'),1)
+            css=generated.split('<style id="gg-map-toolbar-style">',1)[1].split('</style>',1)[0]
+            for requirement in ('.gg-study-toolbar.gg-map-toolbar', 'display: flex;',
+                                'align-items: stretch;', 'flex-wrap: wrap;', 'gap: 10px;',
+                                '.gg-map-toolbar > .gg-sidebar-toggle,',
+                                '.gg-map-toolbar > .gg-maps-link {',
+                                'min-height: 44px;', 'background: #694730;',
+                                'color: #fff;', 'text-decoration: none;',
+                                '.gg-map-toolbar > [hidden]', 'gap: 8px;',
+                                ':focus-visible'):
+                self.assertIn(requirement,css)
+        self.assertNotIn('id="gg-map-toolbar-style"',(ROOT/"education/dyeo/index.html").read_text())
 
     def test_day_23_geographical_coordinates(self):
         data=json.loads((M.parent/"content/day-23.json").read_text())
         blocks={b["id"]:b for part in data["parts"] for sub in part["subsections"] for b in sub["blocks"]}
         expected=[
             ["Particular","Information"],
-            ["Approximate northern latitude","19°47′ N"],
-            ["Approximate southern latitude","15°46′ N"],
-            ["Approximate western longitude","77°16′ E"],
-            ["Approximate eastern longitude","81°43′ E"],
+            ["Latitude range","15°46′ N to 19°47′ N"],
+            ["Longitude range","77°16′ E to 81°43′ E"],
             ["Total geographical area","Approximately 1,12,077 km²"],
             ["Capital","Hyderabad"],
             ["Geographical region","Deccan Plateau"],
