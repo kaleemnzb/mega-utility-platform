@@ -31,20 +31,19 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 </style>
 <meta name="description" content="Explore solvable mazes, practice spatial reasoning, and download printable A4 maze puzzles.">
 <link rel="canonical" href="https://www.gyangem.com/little-maze-adventures.html">
-<style>
-.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
-.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
-</style>
+
+<link rel="stylesheet" href="assets/brain-gym-games.css">
 </head>
-<body>
-<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="brain-gym.html">← Brain Gym</a></nav>
+<body class="gg-game-page gg-maze">
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
 <main class="app">
 <header class="hero">
  <div class="eyebrow">PLAY · THINK · EXPLORE</div>
  <h1>Little Maze Adventures 🐻</h1>
  <p>Can you find your way through the maze and reach the treasure?</p>
 </header>
-<section class="panel">
+<div class="gg-maze-side">
+<section class="panel gg-maze-levels">
  <h2>Choose your challenge</h2>
  <div class="levels">
   <button class="level active" data-level="0">🟢 Easy<span class="sub">7 × 7</span></button>
@@ -52,24 +51,14 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
   <button class="level" data-level="2" disabled>🔴 Hard<span class="sub">19 × 19</span></button>
  </div>
  <p class="small">Complete each level to unlock the next one. Every new maze is different!</p>
-</section>
-<section class="panel">
- <div class="stats">
-  <div class="stat"><div class="label">LEVEL</div><div class="value" id="levelstat">Easy</div></div>
-  <div class="stat"><div class="label">MOVES</div><div class="value" id="moves">0</div></div>
-  <div class="stat"><div class="label">TIME</div><div class="value" id="time">00:00</div></div>
- </div>
- <div class="board-title"><h2 style="margin:0">Your maze 🧩</h2><span class="small" id="maze-size">7 × 7 grid</span></div>
- <canvas id="maze" width="560" height="560" role="img" aria-label="Maze. Use arrow keys to move from START to FINISH."></canvas>
- <div id="status" class="notice" role="status" aria-live="polite">Ready, explorer? Use the arrow keys to begin!</div>
- <div class="actions">
+<div class="actions">
   <button class="action" id="newmaze">🔄 New Maze</button>
   <button class="action" id="hint">💡 Hint</button>
   <button class="action primary" id="download">📄 Download Maze PDF</button>
  </div>
  <p class="small">The PDF contains a printable maze with start and finish markers. No internet connection or extra library is needed.</p>
 </section>
-<section class="panel">
+<section class="panel gg-maze-move">
  <h2>Move your explorer</h2>
  <div class="bottom">
   <div>
@@ -84,6 +73,17 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
    <p class="small">🟢 Start at the green square.</p><p class="small">🧱 Walls block your way.</p><p class="small">⭐ Reach the golden finish.</p><p class="small">🏆 Finish to unlock the next challenge.</p>
   </div>
  </div>
+</section>
+</div>
+<section class="panel gg-maze-board">
+ <div class="stats">
+  <div class="stat"><div class="label">LEVEL</div><div class="value" id="levelstat">Easy</div></div>
+  <div class="stat"><div class="label">MOVES</div><div class="value" id="moves">0</div></div>
+  <div class="stat"><div class="label">TIME</div><div class="value" id="time">00:00</div></div>
+ </div>
+ <div class="board-title"><h2 style="margin:0">Your maze 🧩</h2><span class="small" id="maze-size">7 × 7 grid</span></div>
+ <canvas id="maze" width="560" height="560" role="img" aria-label="Maze. Use arrow keys to move from START to FINISH."></canvas>
+ <div id="status" class="notice" role="status" aria-live="polite">Ready, explorer? Use the arrow keys to begin!</div>
 </section>
 <section class="panel win hidden" id="winbox">
  <div style="font-size:2.5rem">🏆🎉</div><h2 id="win-title">Amazing work!</h2>

@@ -28,20 +28,22 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(max-width:380px){.trw{flex-wrap:wrap}.trw .tray{flex-basis:100%}.trw #rot{padding:8px 14px;width:100%}.sh{min-width:0}}
 </style><meta name="description" content="Guide a chick home with rotating blocks and logical strategy across three timed levels.">
 <link rel="canonical" href="https://www.gyangem.com/bring-chick-home.html">
-<style>
-.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
-.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
-</style>
+
+<link rel="stylesheet" href="assets/brain-gym-games.css">
 </head>
-<body>
-<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="brain-gym.html">← Brain Gym</a></nav>
-<h1>Bring Chick Home</h1>
+<body class="gg-game-page gg-chick">
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
+<main class="gg-simple-shell">
+<header class="gg-simple-title"><div class="gg-title-text"><span class="gg-title-icon" aria-hidden="true">🐣</span><h1>Bring Chick Home</h1></div></header>
+<section class="gg-simple-panel gg-simple-play" aria-label="Game board"><canvas id="cv" tabindex="0" aria-label="Garden. Use arrow keys to move the block cursor; Enter to place."></canvas></section>
+<section class="gg-simple-panel gg-simple-controls" aria-label="Game controls">
 <div class="top"><span id="lv"></span><span id="clock" aria-label="Time remaining"></span><span id="bl"></span></div>
-<canvas id="cv" tabindex="0" aria-label="Garden. Use arrow keys to move the block cursor; Enter to place."></canvas>
 <div id="msg" aria-live="polite"></div>
 <div class="trw"><div class="tray" id="tray"></div><button class="b" id="rot">Rotate (R)</button></div>
 <div class="row"><button class="b" id="und">Undo (Z)</button><button class="b" id="rst">Restart</button><button class="b" id="pause">Start game</button></div>
 <div class="row"><button class="b" id="mu">Music: on</button><label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label></div>
+</section>
+</main>
 <div id="ov"><div id="card"><h2 id="ot"></h2><div id="stars"></div><div id="os"></div><button id="ob"></button></div></div>
 <script>
 const $=id=>document.getElementById(id),N=10,cv=$('cv'),cx=cv.getContext('2d');

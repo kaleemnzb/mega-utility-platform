@@ -97,6 +97,45 @@ async function runGame(p, slug, preview){
     case 'little-maze-adventures':await shot('#maze');break;
   }
 }
+
+// The whole default board and the controls used to start/play must be in the initial
+// viewport on normal desktop and tablet sizes. Instructions/records may remain below.
+const fitSelectors={
+ 'bring-chick-home':['#cv','#tray','#rot','#pause','#rst','#mu'],
+ 'snakes-and-ladders':['#board','#go','#die','#modes'],
+ 'little-maze-adventures':['#maze','.levels','#newmaze','#hint','#download','.controls','#status'],
+ 'number-merge-quest':['#gridBoard','.difficulty-group','#btnUndo','#btnHint','#btnNewGame'],
+ 'snake-adventure':['#canvasWrapper','#modeSelect','#diffSelect','#themeSelect','#btnStart','#btnPause','.dpad'],
+ 'tic-tac-toe':['#boardGrid','#modeSelect','#sizeSelect','#diffSelect','#p1NameInput','#p2NameInput','#btnNewGame'],
+ 'sudoku-master':['#playGrid','#playSize','#btnNewPuzzle','#playNumpad','#btnHint','#btnRestart'],
+ 'memory-match':['#boardGrid','#btnHint','#btnPause','#btnNewGame'],
+ 'word-search-adventure':['#gridContainer','#langSelect','#categorySelect','#difficultySelect','#generateStandardBtn','#hintBtn','#pauseBtn','#newPuzzleBtn','.wordlist-panel'],
+ 'reaction-time-challenge':['#arena','#modeGrid','#difficultySelect','#trialsSelect','#startBtn','#pauseBtn','#restartBtn'],
+ 'treasure-detector':['#grid','#diffSelect','#modeSelect','#envSelect','#newGameBtn','#actionModeBtn','#hintBtn','#pauseBtn']
+};
+async function verifyFit(p,slug,viewport){
+ await p.evaluate(()=>window.scrollTo(0,0));
+ const nav=p.locator('nav.gg-game-nav');assert.equal(await nav.count(),1);
+ assert.deepEqual(await nav.locator('a').allTextContents(),['← GyanGem Home','← Brain Gym']);
+ assert.deepEqual(await nav.locator('a').evaluateAll(x=>x.map(a=>a.getAttribute('href'))),['index.html','brain-gym.html']);
+ assert.equal(await p.locator('link[href="assets/brain-gym-games.css"]').count(),1);
+ assert(['flex','inline-flex'].includes(await nav.locator('a').first().evaluate(e=>getComputedStyle(e).display)),'Shared button style is applied');
+ if(slug==='memory-match'){
+  await check(['#modeGrid','#catGrid','#diffGrid','#optPlayers','#optPreview','#optTimed','#btnStartGame']);
+  await click(p,'btnStartGame');await waitFor(p,'#boardGrid .memory-card');
+ }
+ if(slug==='sudoku-master')await p.locator('#genOverlay').waitFor({state:'hidden',timeout:20000});
+ await check(['nav.gg-game-nav',...fitSelectors[slug]]);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Page must fit viewport horizontally');
+ async function check(selectors){
+  const boxes=await p.evaluate(selectors=>selectors.map(sel=>{const e=document.querySelector(sel),r=e?.getBoundingClientRect();return {sel,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}:null}}),selectors);
+  for(const {sel,rect:r} of boxes){
+   assert(r&&r.w>0&&r.h>0,slug+' missing visible '+sel);
+   assert(r.x>=-2&&r.y>=-2&&r.right<=viewport.width+3&&r.bottom<=viewport.height+3,slug+' '+viewport.width+'x'+viewport.height+' '+sel+' outside screen '+JSON.stringify(r));
+  }
+ }
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -117,6 +156,18 @@ async function runGame(p, slug, preview){
         console.log('PASS '+slug+' '+viewport.width+'px');
       } catch(e){failures.push(slug+' '+viewport.width+': '+e.stack);console.log('FAIL '+slug+' '+viewport.width+': '+e.message);}
       await ctx.close();
+    }
+  }
+  for(const slug of groups[process.argv[2]]||slugs){
+    for(const viewport of [{width:1366,height:650},{width:1024,height:768},{width:768,height:1024},{width:1024,height:600}]){
+      const p=await browser.newPage({viewport});const errors=[];
+      p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('blob:')||r.request().url().startsWith('data:')?r.continue():r.abort());
+      try{
+        await p.goto(base+'/'+slug+'.html');await verifyFit(p,slug,viewport);
+        assert.deepEqual(errors,[]);
+        console.log('PASS viewport '+slug+' '+viewport.width+'x'+viewport.height);
+      }catch(e){failures.push(slug+' '+viewport.width+'x'+viewport.height+': '+e.stack);console.log('FAIL viewport '+slug+' '+viewport.width+'x'+viewport.height+': '+e.message);}
+      await p.close();
     }
   }
   if(process.argv[2]==='three'||!process.argv[2]){

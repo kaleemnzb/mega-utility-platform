@@ -9,6 +9,7 @@ on:
       - little-maze-adventures.html
       - utility-tools.html
       - brain-gym.html
+      - assets/brain-gym-games.css
       - index.html
       - sitemap.xml
       - 'libs/lame*'
