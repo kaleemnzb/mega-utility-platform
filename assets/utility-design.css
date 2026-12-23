@@ -1,0 +1,212 @@
+/* GyanGem Utility Tools: shared screen design. Keep print/export and application logic independent.
+   New standalone tools use gg-utility-page, gg-utility-header, gg-utility-nav and the same tokens. */
+@media screen {
+  .gg-utility-page, .gg-utility-catalogue {
+    --ut-bg:#faf6f0;
+    --ut-surface:#fffdf9;
+    --ut-soft:#f4eadf;
+    --ut-text:#342820;
+    --ut-muted:#6e5e52;
+    --ut-line:#e2d3c2;
+    --ut-primary:#6f472d;
+    --ut-primary-hover:#56351f;
+    --ut-on-primary:#fffdf9;
+    --ut-accent:#795238;
+    --ut-focus:#a16c40;
+    --ut-radius:14px;
+    --ut-small-radius:9px;
+    --ut-shadow:0 5px 20px rgba(78,52,31,.07);
+    --ut-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  }
+
+  /* Adapt the existing tool palettes, rather than rewriting their controls or scripts. */
+  .gg-utility-legacy {
+    --surf:var(--ut-surface); --surf2:var(--ut-bg);
+    --txt:var(--ut-text); --txt2:var(--ut-muted); --brd:var(--ut-line);
+    --g:var(--ut-accent); --gd:var(--ut-primary-hover); --r:var(--ut-radius);
+    --sh:var(--ut-shadow); --ff:var(--ut-font);
+  }
+  .gg-utility-number {
+    --bg:var(--ut-bg); --surface:var(--ut-surface); --surface2:var(--ut-bg);
+    --text:var(--ut-text); --muted:var(--ut-muted); --border:var(--ut-line);
+    --green:var(--ut-accent); --green-dark:var(--ut-primary-hover); --shadow:var(--ut-shadow);
+  }
+  .gg-utility-media {
+    --gg-ac-bg:var(--ut-bg); --gg-ac-bg-alt:var(--ut-soft);
+    --gg-ac-surface:var(--ut-surface); --gg-ac-surface-ivory:var(--ut-surface);
+    --gg-ac-border:var(--ut-line); --gg-ac-primary:var(--ut-primary);
+    --gg-ac-primary-hover:var(--ut-primary-hover); --gg-ac-text:var(--ut-text);
+    --gg-ac-text-muted:var(--ut-muted); --gg-ac-radius:var(--ut-radius);
+    --gg-ac-radius-sm:var(--ut-small-radius); --gg-ac-shadow:var(--ut-shadow);
+    --gg-vc-bg:var(--ut-bg); --gg-vc-surface:var(--ut-surface);
+    --gg-vc-surface-alt:var(--ut-soft); --gg-vc-primary:var(--ut-primary);
+    --gg-vc-primary-hover:var(--ut-primary-hover); --gg-vc-border:var(--ut-line);
+    --gg-vc-text:var(--ut-text); --gg-vc-text-muted:var(--ut-muted);
+    --gg-vc-radius:var(--ut-radius); --gg-vc-radius-sm:var(--ut-small-radius);
+    --gg-vc-shadow:var(--ut-shadow);
+  }
+
+  /* Honour the legacy automatic dark theme and Number to Words' explicit toggle. */
+  @media (prefers-color-scheme:dark) {
+    .gg-utility-page.gg-utility-legacy {
+      --ut-bg:#211b18; --ut-surface:#2c2420; --ut-soft:#362c26;
+      --ut-text:#f7eee4; --ut-muted:#c6b4a7; --ut-line:#514137;
+      --ut-primary:#dfb58e; --ut-primary-hover:#edc8a5; --ut-on-primary:#2f2119;
+      --ut-accent:#deb48f; --ut-focus:#edc8a5; --ut-shadow:0 5px 20px rgba(0,0,0,.18);
+      color-scheme:dark;
+    }
+  }
+  [data-theme="dark"] .gg-utility-page.gg-utility-number {
+    --ut-bg:#211b18; --ut-surface:#2c2420; --ut-soft:#362c26;
+    --ut-text:#f7eee4; --ut-muted:#c6b4a7; --ut-line:#514137;
+    --ut-primary:#dfb58e; --ut-primary-hover:#edc8a5; --ut-on-primary:#2f2119;
+    --ut-accent:#deb48f; --ut-focus:#edc8a5; --ut-shadow:0 5px 20px rgba(0,0,0,.18);
+    --output:#79d8be; --blue:#9abaff;
+    color-scheme:dark;
+  }
+
+  body.gg-utility-page, body.gg-utility-page.gg-ac-body, body.gg-utility-page.gg-vc-body {
+    background:var(--ut-bg); color:var(--ut-text); font-family:var(--ut-font);
+  }
+  .gg-utility-page .gg-utility-header {
+    box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:12px 20px; background:var(--ut-surface); border:1px solid var(--ut-line);
+    border-radius:var(--ut-radius); box-shadow:var(--ut-shadow);
+    min-height:0; height:auto; padding:12px 16px; position:relative; top:auto;
+    margin:16px auto; width:calc(100% - 32px); max-width:1100px;
+  }
+  .gg-utility-page.gg-utility-media .gg-utility-header {
+    width:100%; margin:0 0 18px;
+  }
+  .gg-utility-page :is(.gg-ac-root,.gg-vc-root) {max-width:1132px;padding-top:16px;}
+  .gg-utility-page .gg-utility-nav {
+    box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start;
+    gap:8px; flex:1 0 100%; order:0; padding-bottom:10px; border-bottom:1px solid var(--ut-line);
+  }
+  .gg-utility-page .gg-utility-nav a {
+    display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+    padding:8px 14px; border:1px solid var(--ut-line); border-radius:var(--ut-small-radius);
+    background:var(--ut-surface); color:var(--ut-text); font:650 14px/1.25 var(--ut-font);
+    text-decoration:none; white-space:normal; text-align:center;
+  }
+  .gg-utility-page .gg-utility-nav a:hover {background:var(--ut-soft);border-color:var(--ut-accent);}
+  .gg-utility-page .gg-utility-header :is(.logo,.gg-ac-brand,.gg-vc-brand) {
+    flex:1 1 240px; order:1; min-width:0; overflow-wrap:anywhere;
+    color:var(--ut-text); text-decoration:none; align-items:center;
+  }
+  .gg-utility-page .gg-utility-header :is(.ltxt,.gg-ac-title,.gg-vc-title,.logo) {
+    color:var(--ut-text); font-size:clamp(16px,2vw,20px); font-weight:750; letter-spacing:-.025em;
+  }
+  .gg-utility-page .gg-utility-header .ltxt em {font-weight:650;}
+  .gg-utility-page .gg-utility-header :is(.dot,.logo-dot) {flex:none;background:var(--ut-accent);}
+  .gg-utility-page .gg-utility-header :is(.hpill,.header-right,.gg-ac-privacy-note,.gg-vc-privacy-pill) {
+    order:2; margin-left:auto; flex:0 1 auto; max-width:100%; min-width:0;
+  }
+  .gg-utility-page .gg-utility-header :is(.hpill,.header-pill,.gg-ac-privacy-note,.gg-vc-privacy-pill) {
+    color:var(--ut-muted); background:var(--ut-bg); border:1px solid var(--ut-line);
+    padding:6px 10px; border-radius:999px; font-size:11px; font-weight:650; line-height:1.35;
+    letter-spacing:.02em; white-space:normal;
+  }
+
+  .gg-utility-page :is(.card,.gg-ac-card,.gg-vc-card) {
+    background:var(--ut-surface); border-color:var(--ut-line); border-radius:var(--ut-radius);
+    box-shadow:var(--ut-shadow);
+  }
+  .gg-utility-page :is(.chd,.card-heading) {
+    padding:13px 16px; border-bottom-color:var(--ut-line);
+  }
+  .gg-utility-page :is(.chd h2,.card-heading,.gg-ac-card-title,.gg-vc-card-title) {
+    font-size:15px; line-height:1.4; font-weight:750; letter-spacing:0;
+    text-transform:none; color:var(--ut-text);
+  }
+  .gg-utility-page :is(.cbody,.card-body) {padding:16px;}
+  .gg-utility-page :is(.field label,.slb2,.clbl,.kpi-lbl,.result-label) {
+    font-size:12px; line-height:1.35; letter-spacing:.025em;
+  }
+  .gg-utility-page :is(.note,.info-note) {
+    font-size:13px; line-height:1.55; color:var(--ut-muted);
+    background:var(--ut-soft); border-left-color:var(--ut-accent);
+  }
+  .gg-utility-page :is(.bp,.btn-primary,.gg-ac-btn--primary,.gg-vc-btn--primary) {
+    background:var(--ut-primary); color:var(--ut-on-primary);
+    border-radius:var(--ut-small-radius); font-size:14px; min-height:42px;
+    font-weight:700; box-shadow:none;
+  }
+  .gg-utility-page :is(.bp,.btn-primary,.gg-ac-btn--primary,.gg-vc-btn--primary):hover:not(:disabled) {
+    background:var(--ut-primary-hover); color:var(--ut-on-primary); box-shadow:none;
+  }
+  .gg-utility-page :is(.bs,.btn-secondary,.gg-ac-btn--secondary,.gg-vc-btn--secondary) {
+    border-radius:var(--ut-small-radius); color:var(--ut-text);
+    background:var(--ut-surface); border-color:var(--ut-line); font-size:14px;
+    min-height:42px; font-weight:650;
+  }
+  .gg-utility-page :is(.bs,.btn-secondary,.gg-ac-btn--secondary,.gg-vc-btn--secondary):hover:not(:disabled) {
+    background:var(--ut-soft); border-color:var(--ut-accent); color:var(--ut-text);
+  }
+  .gg-utility-page :is(.si.done .snum,.ib.on) {color:var(--ut-on-primary);}
+  .gg-utility-page :is(.field input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea) {
+    border-radius:var(--ut-small-radius); font-family:var(--ut-font); font-size:14px;
+  }
+  .gg-utility-page :is(a,button,input,select,textarea):focus-visible,
+  .gg-utility-catalogue :is(a,button,input,select):focus-visible {
+    outline:2px solid var(--ut-focus); outline-offset:3px;
+  }
+
+  /* Catalogue: retain search/filter behaviour and category/order; uniform native links. */
+  .gg-utility-catalogue {font-family:var(--ut-font);}
+  .gg-utility-catalogue .category-grid {gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));}
+  .gg-utility-catalogue .category-card {border-radius:var(--ut-radius);padding:16px 10px;}
+  .gg-utility-catalogue .category-card strong {font-size:14px;line-height:1.4;}
+  .gg-utility-catalogue .category-card small {font-size:12px;}
+  .gg-utility-catalogue .category-card.selected {background:var(--ut-soft);border-color:var(--ut-accent);}
+  .gg-utility-catalogue :is(.directory-grid:not(.is-grouped),.tools-category-grid) {
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;
+  }
+  .gg-utility-catalogue .tool-card {
+    display:flex; flex-direction:column; min-width:0; min-height:190px; gap:0;
+    background:var(--ut-surface); border:1px solid var(--ut-line);
+    border-radius:var(--ut-radius); box-shadow:var(--ut-shadow); padding:16px; overflow-wrap:anywhere;
+  }
+  .gg-utility-catalogue .tool-card:hover {transform:none;border-color:var(--ut-accent);}
+  .gg-utility-catalogue .tool-icon {
+    display:grid; place-items:center; width:40px; height:40px; border-radius:10px;
+    margin-bottom:12px; background:var(--ut-soft); color:var(--ut-primary); font-size:21px; flex:none;
+  }
+  .gg-utility-catalogue .tool-card h3 {font-size:17px;line-height:1.35;color:var(--ut-text);margin:0 0 8px;}
+  .gg-utility-catalogue .tool-card p {font-size:14px;line-height:1.5;color:var(--ut-muted);margin:0 0 16px;flex:1;}
+  .gg-utility-catalogue .tool-card .tool-launch-btn {
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:42px;
+    padding:10px 12px; border-radius:var(--ut-small-radius); text-decoration:none;
+    font-size:14px; font-weight:700; background:var(--ut-primary); color:var(--ut-on-primary); margin-top:auto;
+  }
+  .gg-utility-catalogue .tool-card .tool-launch-btn:hover {background:var(--ut-primary-hover);}
+  .gg-utility-catalogue .tool-category-head span {font-size:13px;}
+  .gg-utility-catalogue .directory-controls :is(input,select) {height:44px;font-size:14px;}
+  @media (max-width:1024px) {
+    .gg-utility-catalogue :is(.directory-grid:not(.is-grouped),.tools-category-grid) {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .gg-utility-catalogue .category-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:800px) {
+    .gg-utility-catalogue :is(.directory-grid:not(.is-grouped),.tools-category-grid) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:600px) {
+    .gg-utility-page .gg-utility-header {width:calc(100% - 20px);padding:12px;margin:10px auto;gap:10px;}
+    .gg-utility-page .gg-utility-nav {gap:6px;}
+    .gg-utility-page .gg-utility-nav a {flex:1 1 120px;padding:8px 9px;font-size:13px;}
+    .gg-utility-page .gg-utility-header :is(.hpill,.header-right,.gg-ac-privacy-note,.gg-vc-privacy-pill) {margin-left:0;}
+    .gg-utility-page :is(.field input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea) {font-size:16px;}
+    .gg-utility-catalogue .category-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .gg-utility-catalogue .tool-card {padding:14px;}
+  }
+  @media (max-width:480px) {
+    .gg-utility-catalogue :is(.directory-grid:not(.is-grouped),.tools-category-grid) {grid-template-columns:1fr;}
+    .gg-utility-catalogue .tool-card {min-height:0;}
+    .gg-utility-catalogue .directory-controls :is(input,select) {width:100%;min-width:0;}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .gg-utility-catalogue :is(.tool-card,.category-card) {transition:none;transform:none;}
+  }
+}
+@media print {
+  .gg-utility-page .gg-utility-nav {display:none!important;}
+}
