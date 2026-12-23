@@ -48,8 +48,11 @@ main .container{padding:25px 0 35px}
 .game-info{display:flex;flex:1;flex-direction:column;min-width:0}
 .game-info h2{font-size:16px;line-height:1.3;color:var(--navy);margin:0 0 6px}
 .game-info p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 13px;flex:1}
-.play-link{display:block;text-align:center;padding:10px 12px;background:var(--accent);color:#fff;text-decoration:none;border-radius:9px;font-size:13px;font-weight:750}
-.play-link:hover{background:#62402b}
+.game-card{color:inherit;text-decoration:none;cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s}
+.game-card:hover{border-color:#b89066;box-shadow:0 6px 20px rgba(73,51,38,.12);background:#fffdf9}
+.game-card:focus-visible{outline:3px solid #8b5e3c;outline-offset:3px}
+.game-info p{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none}}
 #noGames{padding:24px;text-align:center;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px}
 .site-footer{border-top:1px solid var(--line);background:var(--paper);padding:20px 0;color:var(--muted);font-size:12px}
 .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -74,50 +77,50 @@ main .container{padding:25px 0 35px}
 <main><div class="container">
   <div class="catalogue-controls"><p id="gameCount" role="status">11 games</p><input type="search" id="gameSearch" placeholder="Search games..." aria-label="Search games" hidden></div>
   <div class="game-grid" id="gameGrid">
-    <article class="game-card">
+    <a class="game-card" href="bring-chick-home.html" aria-label="Open Bring Chick Home">
       <img class="game-preview" src="assets/game-previews/bring-chick-home.jpg" alt="Gameplay preview of Bring Chick Home" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Bring Chick Home</h2><p>Guide the chick to Mama with rotating blocks and timed strategy challenges.</p><a class="play-link" href="bring-chick-home.html" aria-label="Open Bring Chick Home">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Bring Chick Home</h2><p>Guide the chick to Mama with rotating blocks and timed strategy challenges.</p></div>
+    </a>
+    <a class="game-card" href="snakes-and-ladders.html" aria-label="Open Snakes &amp; Ladders">
       <img class="game-preview" src="assets/game-previews/snakes-and-ladders.jpg" alt="Gameplay preview of Snakes &amp; Ladders" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Snakes &amp; Ladders</h2><p>Play against the computer or a second player in the classic board game.</p><a class="play-link" href="snakes-and-ladders.html" aria-label="Open Snakes &amp; Ladders">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Snakes &amp; Ladders</h2><p>Play against the computer or a second player in the classic board game.</p></div>
+    </a>
+    <a class="game-card" href="little-maze-adventures.html" aria-label="Open Little Maze Adventures">
       <img class="game-preview" src="assets/game-previews/little-maze-adventures.jpg" alt="Gameplay preview of Little Maze Adventures" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Little Maze Adventures</h2><p>Explore three difficulty levels and download printable A4 maze puzzles.</p><a class="play-link" href="little-maze-adventures.html" aria-label="Open Little Maze Adventures">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Little Maze Adventures</h2><p>Explore three difficulty levels and download printable A4 maze puzzles.</p></div>
+    </a>
+    <a class="game-card" href="number-merge-quest.html" aria-label="Open Number Merge Quest">
       <img class="game-preview" src="assets/game-previews/number-merge-quest.jpg" alt="Gameplay preview of Number Merge Quest" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Number Merge Quest</h2><p>Merge matching adjacent number gems, plan combos and reach new levels. A 2048-style number challenge.</p><a class="play-link" href="number-merge-quest.html" aria-label="Open Number Merge Quest">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Number Merge Quest</h2><p>Merge matching adjacent number gems, plan combos and reach new levels. A 2048-style number challenge.</p></div>
+    </a>
+    <a class="game-card" href="snake-adventure.html" aria-label="Open Snake Adventure">
       <img class="game-preview" src="assets/game-previews/snake-adventure.jpg" alt="Gameplay preview of Snake Adventure" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Snake Adventure</h2><p>Collect fruit in themed gardens, with classic, relaxed and adventure modes.</p><a class="play-link" href="snake-adventure.html" aria-label="Open Snake Adventure">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Snake Adventure</h2><p>Collect fruit in themed gardens, with classic, relaxed and adventure modes.</p></div>
+    </a>
+    <a class="game-card" href="tic-tac-toe.html" aria-label="Open Tic Tac Toe">
       <img class="game-preview" src="assets/game-previews/tic-tac-toe.jpg" alt="Gameplay preview of Tic Tac Toe" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Tic Tac Toe</h2><p>Challenge a friend or the computer on multiple board sizes and in tournaments.</p><a class="play-link" href="tic-tac-toe.html" aria-label="Open Tic Tac Toe">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Tic Tac Toe</h2><p>Challenge a friend or the computer on multiple board sizes and in tournaments.</p></div>
+    </a>
+    <a class="game-card" href="sudoku-master.html" aria-label="Open Sudoku Master">
       <img class="game-preview" src="assets/game-previews/sudoku-master.jpg" alt="Gameplay preview of Sudoku Master" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Sudoku Master</h2><p>Play, solve and print Sudoku puzzles with multiple grid sizes, hints and pencil notes.</p><a class="play-link" href="sudoku-master.html" aria-label="Open Sudoku Master">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Sudoku Master</h2><p>Play, solve and print Sudoku puzzles with multiple grid sizes, hints and pencil notes.</p></div>
+    </a>
+    <a class="game-card" href="memory-match.html" aria-label="Open Memory Match">
       <img class="game-preview" src="assets/game-previews/memory-match.jpg" alt="Gameplay preview of Memory Match" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Memory Match</h2><p>Match educational cards, practise mathematics and train memory with multiple modes.</p><a class="play-link" href="memory-match.html" aria-label="Open Memory Match">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Memory Match</h2><p>Match educational cards, practise mathematics and train memory with multiple modes.</p></div>
+    </a>
+    <a class="game-card" href="word-search-adventure.html" aria-label="Open Word Search Adventure">
       <img class="game-preview" src="assets/game-previews/word-search-adventure.jpg" alt="Gameplay preview of Word Search Adventure" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Word Search Adventure</h2><p>Find themed words across languages or create and print custom word puzzles.</p><a class="play-link" href="word-search-adventure.html" aria-label="Open Word Search Adventure">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Word Search Adventure</h2><p>Find themed words across languages or create and print custom word puzzles.</p></div>
+    </a>
+    <a class="game-card" href="reaction-time-challenge.html" aria-label="Open Reaction Time Challenge">
       <img class="game-preview" src="assets/game-previews/reaction-time-challenge.jpg" alt="Gameplay preview of Reaction Time Challenge" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Reaction Time Challenge</h2><p>Measure reaction time with visual, audio, colour and coordination challenges.</p><a class="play-link" href="reaction-time-challenge.html" aria-label="Open Reaction Time Challenge">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
-    <article class="game-card">
+      <div class="game-info"><h2>Reaction Time Challenge</h2><p>Measure reaction time with visual, audio, colour and coordination challenges.</p></div>
+    </a>
+    <a class="game-card" href="treasure-detector.html" aria-label="Open Treasure Detector">
       <img class="game-preview" src="assets/game-previews/treasure-detector.jpg" alt="Gameplay preview of Treasure Detector" width="320" height="180" loading="lazy" decoding="async">
-      <div class="game-info"><h2>Treasure Detector</h2><p>Minesweeper-style logic puzzle: uncover safe squares, mark traps and find treasure.</p><a class="play-link" href="treasure-detector.html" aria-label="Open Treasure Detector">Open Game <span aria-hidden="true">→</span></a></div>
-    </article>
+      <div class="game-info"><h2>Treasure Detector</h2><p>Minesweeper-style logic puzzle: uncover safe squares, mark traps and find treasure.</p></div>
+    </a>
   </div>
   <p id="noGames" hidden>No matching games found. Try another keyword.</p>
 </div></main>
