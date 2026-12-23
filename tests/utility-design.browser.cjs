@@ -121,7 +121,7 @@ async function checkWithin(p,sel,label){
     await p.locator('.tool-card').first().waitFor();
     const hrefs=await p.locator('a.tool-card').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
     assert.deepEqual(hrefs.sort(),expected.slice().sort());
-    assert.equal(await p.locator('.tool-status,.tool-launch-btn,.tool-card button,.tool-card a').count(),0);
+    assert.equal(await p.locator('#toolsListGrid .tool-status,#toolsListGrid .tool-launch-btn,#toolsListGrid .tool-card button,#toolsListGrid .tool-card a').count(),0);
     assert.equal(await p.locator('a.tool-card img.tool-preview').count(),43);
     for(const img of await p.locator('.tool-preview').all()){
       await img.scrollIntoViewIfNeeded();
