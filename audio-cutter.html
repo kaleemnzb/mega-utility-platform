@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Audio Cutter | GyanGem</title>
+  <title>Audio Cutter &amp; Noise Reducer | GyanGem</title>
   <style>
     /* ==========================================================================
        GyanGem Audio Cutter — Scoped Stylesheet (.gg-ac-*)
@@ -731,8 +731,16 @@
       .gg-ac-handle { width: 24px; margin-left: -12px; }
       .gg-ac-wave-stage { height: 145px; }
     }
+      .gg-ac-noise-panel {margin-bottom:16px; padding:16px; min-width:0;}
+    .gg-ac-noise-panel .gg-ac-slider {width:100%; max-width:520px;}
+    .gg-ac-noise-panel .gg-ac-helper {margin:8px 0;}
+    .gg-ac-noise-panel output {margin-left:8px;font-weight:bold;color:var(--gg-ac-primary);}
+    .gg-ac-noise-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;}
+    .gg-ac-noise-compare > div {min-width:0;}
+    .gg-ac-noise-compare audio {width:100%;max-width:100%;height:44px;}
+    @media(max-width:600px){.gg-ac-noise-compare{grid-template-columns:1fr;}}
   </style>
-<meta name="description" content="Trim, preview, fade and export audio locally as WAV or MP3 without uploading files.">
+<meta name="description" content="Trim, reduce background noise, compare audio previews and export WAV or MP3 locally without uploading files.">
 <link rel="canonical" href="https://www.gyangem.com/audio-cutter.html">
 <style>
 .gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
@@ -754,7 +762,7 @@
         </div>
         <div>
           <h1 class="gg-ac-title">GyanGem Audio Cutter</h1>
-          <p class="gg-ac-subtitle">Trim, fade &amp; export audio locally in your browser</p>
+          <p class="gg-ac-subtitle">Trim, reduce background noise, fade &amp; export audio locally</p>
         </div>
       </div>
       <div class="gg-ac-privacy-note" role="status">
@@ -903,7 +911,35 @@
 
         <!-- 4. Audio Effects -->
         <section class="gg-ac-card" aria-labelledby="ggAcEffectsHeading">
-          <h2 class="gg-ac-card-title" id="ggAcEffectsHeading" style="margin-bottom:14px;">4. Audio Effects (Live Preview &amp; Export)</h2>
+          <h2 class="gg-ac-card-title" id="ggAcEffectsHeading" style="margin-bottom:14px;">4. Audio Effects</h2>
+          <div class="gg-ac-effect-panel gg-ac-noise-panel">
+            <div class="gg-ac-effect-row">
+              <label class="gg-ac-checkbox"><input type="checkbox" id="ggAcNoiseToggle" /><strong>Reduce background noise</strong></label>
+              <span class="gg-ac-helper">Local processing</span>
+            </div>
+            <p class="gg-ac-helper">Reduce steady fan, AC, hiss and background hum. Processing is optional and never changes your original file. Stronger settings may affect speech quality.</p>
+            <div class="gg-ac-field">
+              <label class="gg-ac-label" for="ggAcNoiseStrength">Reduction intensity <output id="ggAcNoiseValue" for="ggAcNoiseStrength">60%</output></label>
+              <input type="range" id="ggAcNoiseStrength" class="gg-ac-slider" min="0" max="100" step="5" value="60" />
+            </div>
+            <p id="ggAcNoiseProfileStatus" class="gg-ac-helper" aria-live="polite">Automatic noise estimate from the start of the selected audio.</p>
+            <div class="gg-ac-actions-row">
+              <button type="button" id="ggAcLearnNoiseBtn" class="gg-ac-btn gg-ac-btn--secondary">Learn noise from selection</button>
+              <button type="button" id="ggAcClearNoiseBtn" class="gg-ac-btn gg-ac-btn--secondary" disabled>Use automatic estimate</button>
+            </div>
+            <p class="gg-ac-helper">For best results, first select 0.25–3 seconds containing background noise only, learn it, then select the audio you want to clean. Otherwise use automatic estimation.</p>
+            <div class="gg-ac-actions-row">
+              <button type="button" id="ggAcNoisePreviewBtn" class="gg-ac-btn gg-ac-btn--primary" disabled>Compare before &amp; after (up to 10 sec)</button>
+              <button type="button" id="ggAcNoiseCancelBtn" class="gg-ac-btn gg-ac-btn--danger gg-ac-hidden">Cancel noise processing</button>
+            </div>
+            <p id="ggAcNoiseStatus" class="gg-ac-helper" role="status" aria-live="polite"></p>
+            <div id="ggAcNoiseComparison" class="gg-ac-noise-compare gg-ac-hidden">
+              <div><label class="gg-ac-label" for="ggAcNoiseBefore">Original</label><audio id="ggAcNoiseBefore" controls preload="metadata" aria-label="Original audio preview"></audio></div>
+              <div><label class="gg-ac-label" for="ggAcNoiseAfter">Noise reduced</label><audio id="ggAcNoiseAfter" controls preload="metadata" aria-label="Noise reduced audio preview"></audio></div>
+            </div>
+            <p class="gg-ac-helper">The comparison previews the first 10 seconds of the selected range without fades. Export applies noise reduction to the entire selected range, followed by any enabled fades.</p>
+          </div>
+
           <div class="gg-ac-effects-grid">
             <div class="gg-ac-effect-panel">
               <div class="gg-ac-effect-row">
@@ -985,7 +1021,7 @@
 
           <div id="ggAcResultCard" class="gg-ac-result-card gg-ac-hidden" role="status" aria-live="polite">
             <div>
-              <h3>Your trimmed audio is ready!</h3>
+              <h3>Your processed audio is ready!</h3>
               <p id="ggAcResultMeta">—</p>
             </div>
             <a id="ggAcDownloadLink" class="gg-ac-btn gg-ac-btn--primary" download>Download Audio</a>
@@ -1013,8 +1049,8 @@
           </div>
           <div class="gg-ac-step">
             <div class="gg-ac-step-num">3</div>
-            <h3>Apply Fades</h3>
-            <p>Enable optional Fade-In and Fade-Out, then click “Preview Selection” to hear the exact result.</p>
+            <h3>Apply Noise Reduction &amp; Fades</h3>
+            <p>Reduce steady background noise with an adjustable strength, compare the original and cleaned sample, and optionally enable fades.</p>
           </div>
           <div class="gg-ac-step">
             <div class="gg-ac-step-num">4</div>
@@ -1041,6 +1077,15 @@
         self.onmessage = function(e) {
           const { channels, sampleRate, numFrames, fadeInFrames, fadeOutFrames } = e.data;
           const numChannels = channels.length;
+          const noiseStrength=Number(e.data.noiseStrength)||0;
+          const encodingPct=p=>noiseStrength>0?Math.round(65+.35*p):p;
+          if(noiseStrength>0){
+            try{
+              importScripts(e.data.noiseUrl);
+              self.GyanGemNoiseReduction.reduceInPlace(channels,{sampleRate,strength:noiseStrength,profile:e.data.noiseProfile},
+                progress=>self.postMessage({type:"progress",phase:"noise",progress:Math.round(progress*.65)}));
+            }catch(err){self.postMessage({type:"error",message:err.message||"Noise reduction failed."});return;}
+          }
           if(e.data.format==="mp3"){
             try{
               importScripts(e.data.encoderUrl);
@@ -1058,7 +1103,7 @@
                 }
                 const result=numChannels===1?encoder.encodeBuffer(pcm[0]):encoder.encodeBuffer(pcm[0],pcm[1]);
                 if(result.length){chunks.push(new Uint8Array(result));bytes+=result.length;}
-                if(from%(block*16)===0)self.postMessage({type:"progress",progress:Math.round(100*from/numFrames)});
+                if(from%(block*16)===0)self.postMessage({type:"progress",progress:encodingPct(Math.round(100*from/numFrames))});
               }
               const tail=encoder.flush();chunks.push(new Uint8Array(tail));bytes+=tail.length;
               if(!bytes)throw new Error("Empty MP3 output");
@@ -1115,7 +1160,7 @@
               const pct = Math.round(((i + 1) / numFrames) * 100);
               if (pct !== lastPct) {
                 lastPct = pct;
-                self.postMessage({ type: "progress", progress: pct });
+                self.postMessage({ type: "progress", progress: encodingPct(pct) });
               }
             }
           }
@@ -1145,7 +1190,7 @@
           draggingHandle: null,
           worker: null,
           outputUrl: null,
-          hasLameJs: false, workerUrl: null, loadToken: 0, fadeGain: null, streamMedia: null, streamSource: null, streamJob: null, playGeneration: 0
+          hasLameJs: false, workerUrl: null, loadToken: 0, fadeGain: null, streamMedia: null, streamSource: null, streamJob: null, playGeneration: 0, noiseProfile:null, noiseTask:null, noisePreviewUrls:[], noisePreviewRange:null
         },
 
         el: {},
@@ -1154,6 +1199,7 @@
           this.cacheElements();
           this.detectMp3Encoder();
           this.bindEvents();
+          this.updateNoiseUI();
         },
 
         cacheElements: function () {
@@ -1202,6 +1248,18 @@
             originalDur: id("ggAcOriginalDur"),
             selectedDur: id("ggAcSelectedDur"),
             resetTrimBtn: id("ggAcResetTrimBtn"),
+            noiseToggle:id("ggAcNoiseToggle"),
+            noiseStrength:id("ggAcNoiseStrength"),
+            noiseValue:id("ggAcNoiseValue"),
+            noiseProfileStatus:id("ggAcNoiseProfileStatus"),
+            learnNoiseBtn:id("ggAcLearnNoiseBtn"),
+            clearNoiseBtn:id("ggAcClearNoiseBtn"),
+            noisePreviewBtn:id("ggAcNoisePreviewBtn"),
+            noiseCancelBtn:id("ggAcNoiseCancelBtn"),
+            noiseStatus:id("ggAcNoiseStatus"),
+            noiseComparison:id("ggAcNoiseComparison"),
+            noiseBefore:id("ggAcNoiseBefore"),
+            noiseAfter:id("ggAcNoiseAfter"),
             fadeInToggle: id("ggAcFadeInToggle"),
             fadeInSlider: id("ggAcFadeInSlider"),
             fadeInInput: id("ggAcFadeInInput"),
@@ -1370,6 +1428,17 @@
           syncPair(e.fadeInSlider, e.fadeInInput);
           syncPair(e.fadeOutSlider, e.fadeOutInput);
 
+          e.noiseToggle.addEventListener("change",()=>this.noiseSettingsChanged());
+          e.noiseStrength.addEventListener("input",()=>this.noiseSettingsChanged());
+          e.learnNoiseBtn.addEventListener("click",()=>this.runNoiseTask("profile"));
+          e.clearNoiseBtn.addEventListener("click",()=>{this.state.noiseProfile=null;this.noiseSettingsChanged();});
+          e.noisePreviewBtn.addEventListener("click",()=>this.runNoiseTask("preview"));
+          e.noiseCancelBtn.addEventListener("click",()=>this.cancelNoiseTask(true));
+          [e.noiseBefore,e.noiseAfter].forEach(audio=>audio.addEventListener("play",()=>{
+            this.stopPlayback();
+            (audio===e.noiseBefore?e.noiseAfter:e.noiseBefore).pause();
+          }));
+
           // Format & export
           e.formatSelect.addEventListener("change", () => this.updateFormatUI());
           e.exportBtn.addEventListener("click", () => this.exportAudio());
@@ -1378,6 +1447,139 @@
           window.addEventListener("resize", () => {
             if (this.state.audioBuffer) this.drawWaveform();
           });
+        },
+
+        noiseConfig: function(){
+          return {noiseStrength:this.el.noiseToggle.checked?Math.max(0,Math.min(100,Number(this.el.noiseStrength.value)||0)):0,
+            noiseProfile:this.state.noiseProfile,noiseUrl:new URL("libs/audio-noise-reduction.js",document.baseURI).href};
+        },
+
+        updateNoiseUI: function(){
+          const e=this.el,busy=!!(this.state.noiseTask||this.state.worker||this.state.streamJob);
+          e.noiseToggle.disabled=busy;
+          e.noiseStrength.disabled=busy||!e.noiseToggle.checked;
+          e.noiseValue.textContent=e.noiseStrength.value+"%";
+          e.learnNoiseBtn.disabled=busy||!this.state.audioBuffer;
+          e.clearNoiseBtn.disabled=busy||!this.state.noiseProfile;
+          e.noisePreviewBtn.disabled=busy||!this.state.audioBuffer||!e.noiseToggle.checked||Number(e.noiseStrength.value)===0;
+          e.noiseCancelBtn.classList.toggle("gg-ac-hidden",!this.state.noiseTask);
+          e.exportBtn.disabled=busy;
+          e.noiseProfileStatus.textContent=this.state.noiseProfile
+            ?"Noise-only profile learned. Select the audio you want to clean."
+            :"Automatic noise estimate from approximately the first 1.2 seconds of the selected range.";
+        },
+
+        pauseNoiseComparison: function(){this.el.noiseBefore.pause();this.el.noiseAfter.pause();},
+
+        releaseNoisePreview: function(){
+          this.pauseNoiseComparison();
+          for(const player of [this.el.noiseBefore,this.el.noiseAfter]){player.removeAttribute("src");player.load();}
+          for(const url of this.state.noisePreviewUrls)URL.revokeObjectURL(url);
+          this.state.noisePreviewUrls=[];
+          this.state.noisePreviewRange=null;
+          this.el.noiseComparison.classList.add("gg-ac-hidden");
+        },
+
+        noiseSettingsChanged: function(){
+          this.releaseNoisePreview();
+          this.el.noiseStatus.textContent="";
+          this.el.resultCard.classList.add("gg-ac-hidden");
+          this.updateNoiseUI();
+        },
+
+        cancelNoiseTask: function(notify=false){
+          const task=this.state.noiseTask;
+          this.state.noiseTask=null;
+          if(task){
+            if(task.capture)task.capture.cancel();
+            if(task.worker)task.worker.terminate();
+            if(notify)this.el.noiseStatus.textContent="Noise processing cancelled.";
+          }
+          this.updateNoiseUI();
+        },
+
+        resetNoise: function(){
+          this.cancelNoiseTask();
+          this.releaseNoisePreview();
+          this.state.noiseProfile=null;
+          this.el.noiseToggle.checked=false;this.el.noiseStrength.value="60";
+          this.el.noiseStatus.textContent="";
+          this.updateNoiseUI();
+        },
+
+        runNoiseTask: async function(kind){
+          const buf=this.state.audioBuffer;
+          if(!buf||this.state.noiseTask||this.state.worker||this.state.streamJob)return;
+          const start=this.state.startTime,rangeEnd=this.state.endTime;
+          const end=kind==="profile"?rangeEnd:Math.min(rangeEnd,start+10);
+          if(kind==="profile"&&(end-start<.249||end-start>3.001)){
+            this.el.noiseStatus.textContent="Select 0.25–3 seconds of noise only before learning a profile.";return;
+          }
+          if(kind==="preview"&&!this.noiseConfig().noiseStrength)return;
+          this.stopPlayback();this.releaseNoisePreview();
+          const task={capture:null,worker:null};
+          this.state.noiseTask=task;
+          this.updateNoiseUI();
+          this.el.noiseStatus.textContent=buf.streaming?"Capturing the short sample locally (real-time playback)…":"Preparing audio sample locally…";
+          const failed=err=>{
+            if(this.state.noiseTask!==task)return;
+            if(task.worker)task.worker.terminate();
+            this.state.noiseTask=null;this.updateNoiseUI();
+            this.el.noiseStatus.textContent=err.message||"Noise processing failed.";
+          };
+          try{
+            let sampleRate=buf.sampleRate,channels;
+            if(buf.streaming){
+              const capture=window.GyanGemLargeAudio.exportSelection({
+                ctx:this.ensureAudioCtx(),url:this.state.streamMedia.url,start,end,format:"wav",bitrate:192,
+                fadeIn:0,fadeOut:0,encoderUrl:new URL("libs/lame.min.js",document.baseURI).href,
+                onProgress:pct=>{if(this.state.noiseTask===task)this.el.noiseStatus.textContent="Capturing sample locally… "+pct+"%";}
+              });
+              task.capture=capture;
+              const result=await capture.promise;
+              if(this.state.noiseTask!==task)return;
+              task.capture=null;
+              const decoded=await this.ensureAudioCtx().decodeAudioData(await result.blob.arrayBuffer());
+              if(this.state.noiseTask!==task)return;
+              sampleRate=decoded.sampleRate;
+              channels=Array.from({length:decoded.numberOfChannels},(_,c)=>decoded.getChannelData(c).slice());
+            }else{
+              const a=Math.floor(start*sampleRate),b=Math.min(buf.length,Math.floor(end*sampleRate));
+              channels=Array.from({length:buf.numberOfChannels},(_,c)=>buf.getChannelData(c).slice(a,b));
+            }
+            if(!channels[0].length)throw Error("The selected sample is empty.");
+            this.el.noiseStatus.textContent=kind==="profile"?"Learning the background noise…":"Preparing before-and-after comparison…";
+            const worker=new Worker(new URL("libs/audio-noise-preview.js",document.baseURI).href);
+            task.worker=worker;
+            worker.onerror=()=>failed(new Error("The noise-processing worker could not run."));
+            worker.onmessage=ev=>{
+              if(this.state.noiseTask!==task)return;
+              const m=ev.data;
+              if(m.type==="error"){failed(new Error(m.message));return;}
+              if(m.type==="progress"){this.el.noiseStatus.textContent="Reducing noise in preview… "+m.progress+"%";return;}
+              worker.terminate();this.state.noiseTask=null;
+              if(m.type==="profile"){
+                this.state.noiseProfile=m.profile;
+                this.el.noiseToggle.checked=true;
+                this.el.resultCard.classList.add("gg-ac-hidden");
+                this.el.noiseStatus.textContent="Profile learned. Now select the audio to clean.";
+              }else if(m.type==="preview"){
+                if(this.state.startTime!==start||this.state.endTime!==rangeEnd){
+                  this.el.noiseStatus.textContent="Selection changed. Generate a new comparison.";
+                }else{
+                  const urls=[m.original,m.reduced].map(data=>URL.createObjectURL(new Blob([data],{type:"audio/wav"})));
+                  this.state.noisePreviewUrls=urls;
+                  this.state.noisePreviewRange=start+":"+rangeEnd;
+                  this.el.noiseBefore.src=urls[0];this.el.noiseAfter.src=urls[1];
+                  this.el.noiseComparison.classList.remove("gg-ac-hidden");
+                  this.el.noiseStatus.textContent="Comparison ready: "+this.formatTime(start)+" – "+this.formatTime(end)+". Press Play on either preview.";
+                }
+              }
+              this.updateNoiseUI();
+            };
+            const cfg=this.noiseConfig();
+            worker.postMessage({kind,channels,sampleRate,strength:cfg.noiseStrength,profile:cfg.noiseProfile},channels.map(c=>c.buffer));
+          }catch(err){failed(err);}
         },
 
         showError: function (msg) {
@@ -1458,6 +1660,7 @@
           }
 
           this.releaseStreamMedia();
+          this.resetNoise();
           this.state.audioBuffer = null;
           this.showInfo("Checking recording duration locally…");
           let media = null;
@@ -1540,6 +1743,7 @@
           this.el.largeModeNotice.classList.toggle("gg-ac-hidden",!streaming);
           this.clearMessages();
           this.syncTrimUI();
+          this.updateNoiseUI();
           this.updatePlayheadUI(0);
           this.drawWaveform();
         },
@@ -1592,6 +1796,9 @@
 
         syncTrimUI: function () {
           if (!this.state.audioBuffer) return;
+          if(this.state.noisePreviewRange&&this.state.noisePreviewRange!==this.state.startTime+":"+this.state.endTime){
+            this.releaseNoisePreview();this.el.noiseStatus.textContent="Selection changed. Generate a new comparison.";
+          }
           const dur = this.state.audioBuffer.duration || 1;
           const startPct = (this.state.startTime / dur) * 100;
           const endPct = (this.state.endTime / dur) * 100;
@@ -1652,7 +1859,8 @@
         },
 
         startPlayback: function (selectionOnly, seekOffset) {
-          if (!this.state.audioBuffer || this.state.streamJob) return;
+          if (!this.state.audioBuffer || this.state.streamJob || this.state.noiseTask) return;
+          this.pauseNoiseComparison();
           if(this.state.streamMedia){this.startStreamPlayback(selectionOnly,seekOffset);return;}
           this.stopSourceOnly();
 
@@ -1826,7 +2034,8 @@
 
         exportAudio: function () {
           const buf = this.state.audioBuffer;
-          if (!buf || this.state.worker || this.state.streamJob) return;
+          if (!buf || this.state.worker || this.state.streamJob || this.state.noiseTask) return;
+          this.pauseNoiseComparison();
           this.clearMessages();
 
           const format = this.el.formatSelect.value;
@@ -1870,15 +2079,16 @@
           const workerBlob = new Blob([WAV_WORKER_SOURCE], { type: "application/javascript" });
           const workerUrl = URL.createObjectURL(workerBlob);
           let worker;
-          try {worker=new Worker(workerUrl);} catch(err){URL.revokeObjectURL(workerUrl);this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");this.el.progressBox.classList.add("gg-ac-hidden");this.showError("This browser cannot start the audio encoder.");return;}
+          try {worker=new Worker(workerUrl);} catch(err){URL.revokeObjectURL(workerUrl);this.updateNoiseUI();this.el.cancelBtn.classList.add("gg-ac-hidden");this.el.progressBox.classList.add("gg-ac-hidden");this.showError("This browser cannot start the audio encoder.");return;}
           this.state.workerUrl=workerUrl;
           this.state.worker = worker;
+          this.updateNoiseUI();
 
           worker.onmessage = (ev) => {
             if(this.state.worker!==worker)return;
-            if(ev.data.type==="error"){worker.onerror();return;}
+            if(ev.data.type==="error"){worker.onerror(ev.data.message);return;}
             if (ev.data.type === "progress") {
-              this.updateProgress(ev.data.progress, `Encoding ${format.toUpperCase()}… ${ev.data.progress}%`);
+              this.updateProgress(ev.data.progress, ev.data.phase==="noise"?"Reducing background noise… "+ev.data.progress+"%":`Encoding ${format.toUpperCase()}… ${ev.data.progress}%`);
             } else if (ev.data.type === "done") {
               URL.revokeObjectURL(workerUrl);this.state.workerUrl=null;
               worker.terminate();
@@ -1897,23 +2107,23 @@
               this.el.resultMeta.textContent = `${filename} • ${this.formatBytes(blob.size)} • ${sr.toLocaleString()} Hz • ${buf.numberOfChannels}ch • ${this.formatTime(segDur)}`;
               this.updateProgress(100, "Export complete!");
               this.el.resultCard.classList.remove("gg-ac-hidden");
-              this.el.exportBtn.disabled = false;
+              this.updateNoiseUI();
               this.el.cancelBtn.classList.add("gg-ac-hidden");
             }
           };
 
-          worker.onerror = () => {
+          worker.onerror = (message) => {
             if(this.state.worker!==worker)return;
             URL.revokeObjectURL(workerUrl);this.state.workerUrl=null;
             worker.terminate();
             this.state.worker = null;
-            this.el.exportBtn.disabled = false;
+            this.updateNoiseUI();
             this.el.cancelBtn.classList.add("gg-ac-hidden");
             this.el.progressBox.classList.add("gg-ac-hidden");
-            this.showError("An error occurred during audio encoding.");
+            this.showError(typeof message==="string"?message:"An error occurred during audio encoding.");
           };
 
-          try {worker.postMessage({channels,sampleRate:sr,numFrames,fadeInFrames,fadeOutFrames,format,bitrate:Number(this.el.bitrateSelect.value),encoderUrl:new URL("libs/lame.min.js",document.baseURI).href},channels.map(c=>c.buffer));}catch(_){worker.onerror();}
+          try {worker.postMessage({channels,sampleRate:sr,numFrames,fadeInFrames,fadeOutFrames,format,bitrate:Number(this.el.bitrateSelect.value),encoderUrl:new URL("libs/lame.min.js",document.baseURI).href,...this.noiseConfig()},channels.map(c=>c.buffer));}catch(_){worker.onerror();}
         },
 
         exportStreamAudio: function(format){
@@ -1932,10 +2142,11 @@
           this.updateProgress(0,"Preparing low-memory export. Keep this tab open…");
           const job=window.GyanGemLargeAudio.exportSelection({
             ctx:this.ensureAudioCtx(),url:media.url,start,end,format,bitrate:Number(this.el.bitrateSelect.value),
-            fadeIn:fades.fadeIn,fadeOut:fades.fadeOut,encoderUrl:new URL("libs/lame.min.js",document.baseURI).href,
+            fadeIn:fades.fadeIn,fadeOut:fades.fadeOut,encoderUrl:new URL("libs/lame.min.js",document.baseURI).href,...this.noiseConfig(),
             onProgress:pct=>{if(this.state.streamJob===job)this.updateProgress(pct,"Capturing selected audio… "+pct+"%");}
           });
           this.state.streamJob=job;
+          this.updateNoiseUI();
           job.promise.then(result=>{
             if(this.state.streamJob!==job)return;
             this.state.streamJob=null;
@@ -1946,11 +2157,11 @@
             this.el.metaChannels.textContent=result.channels+(result.channels===1?" (Mono)":" channels");
             this.updateProgress(100,"Export complete!");
             this.el.resultCard.classList.remove("gg-ac-hidden");
-            this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");
+            this.updateNoiseUI();this.el.cancelBtn.classList.add("gg-ac-hidden");
           }).catch(err=>{
             if(this.state.streamJob!==job)return;
             this.state.streamJob=null;
-            this.el.exportBtn.disabled=false;this.el.cancelBtn.classList.add("gg-ac-hidden");
+            this.updateNoiseUI();this.el.cancelBtn.classList.add("gg-ac-hidden");
             this.el.progressBox.classList.add("gg-ac-hidden");
             this.showError(err.message||"Large-file export failed. Try a shorter selection.");
           });
@@ -1963,7 +2174,7 @@
             this.state.worker = null;
           }
           if(this.state.workerUrl){URL.revokeObjectURL(this.state.workerUrl);this.state.workerUrl=null;}
-          this.el.exportBtn.disabled = false;
+          this.updateNoiseUI();
           this.el.cancelBtn.classList.add("gg-ac-hidden");
           this.el.progressBox.classList.add("gg-ac-hidden");
           this.showInfo("Export cancelled. Background worker terminated.");
@@ -1984,6 +2195,7 @@
             this.state.outputUrl = null;
           }
           this.releaseStreamMedia();
+          this.resetNoise();
           this.state.audioBuffer = null;
           this.state.file = null;
           this.el.fileInput.value = "";

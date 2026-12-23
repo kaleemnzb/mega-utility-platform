@@ -89,3 +89,36 @@ test('Large recording mode separates uploaded size from decoded memory, and both
   assert.match(read(f),/Maximum (?:audio|video) file size is 100 MB/);
  }
 });
+
+test('Noise reducer lowers measured noise without losing the wanted tones or length',()=>{
+ const dsp=require('../libs/audio-noise-reduction.js'),sampleRate=48000,frames=sampleRate*4;
+ let seed=5;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296*2-1;};
+ const clean=new Float32Array(frames),noisy=new Float32Array(frames);
+ for(let i=0;i<frames;i++){
+   const t=i/sampleRate;clean[i]=t<1.2?0:.22*Math.sin(2*Math.PI*440*t)+.12*Math.sin(2*Math.PI*660*t);
+   noisy[i]=clean[i]+.034*random()+.045*Math.sin(2*Math.PI*60*t);
+ }
+ const rms=(x,a,b,y)=>Math.sqrt(x.subarray(a,b).reduce((sum,v,i)=>sum+(v-(y?y[a+i]:0))**2,0)/(b-a));
+ const tone=(x,f)=>{let a=0,b=0;for(let i=2*sampleRate;i<frames;i++){const w=2*Math.PI*f*i/sampleRate;a+=x[i]*Math.cos(w);b+=x[i]*Math.sin(w);}return Math.hypot(a,b)*2/(frames-2*sampleRate);};
+ for(const profile of [null,dsp.learn([noisy.slice(0,sampleRate)],sampleRate)]){
+   const out=noisy.slice();dsp.reduceInPlace([out],{sampleRate,strength:80,profile});
+   assert.equal(out.length,frames);assert(out.every(Number.isFinite));
+   const before=rms(noisy,sampleRate/4,sampleRate),after=rms(out,sampleRate/4,sampleRate);
+   assert(20*Math.log10(before/after)>6,'Noise-only section reduced by >6 dB');
+   assert(rms(out,2*sampleRate,frames,clean)<rms(noisy,2*sampleRate,frames,clean)*.65,'Mixed signal has less error');
+   assert(Math.abs(tone(out,440)-tone(clean,440))<.025,'Wanted tone preserved');
+ }
+ const bypass=noisy.slice();dsp.reduceInPlace([bypass],{sampleRate,strength:0});assert.deepEqual(bypass,noisy);
+ const profile=dsp.learn([noisy.slice(0,sampleRate),noisy.slice(0,sampleRate)],sampleRate);
+ const all=[noisy.slice(),noisy.slice()];dsp.reduceInPlace(all,{sampleRate,strength:80,profile});
+ const stream=dsp.create({sampleRate,strength:80,profile});
+ let count=0,maxError=0;function append(block){
+   for(let ch=0;ch<2;ch++)for(let i=0;i<block[ch].length;i++)maxError=Math.max(maxError,Math.abs(block[ch][i]-all[ch][count+i]));
+   count+=block[0].length;
+ }
+ for(let i=0;i<frames;i+=3333)append(stream.push([noisy.slice(i,i+3333),noisy.slice(i,i+3333)]));
+ append(stream.finish());assert.equal(count,frames);assert(maxError<1e-6,'Chunk boundaries preserve waveform');
+ for(const length of [1,31,1024,2048,8193,48001]){
+   const x=new Float32Array(length).fill(.1);dsp.reduceInPlace([x],{sampleRate,strength:60});assert(x.every(Number.isFinite));
+ }
+});

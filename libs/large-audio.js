@@ -93,7 +93,7 @@
   `;
 
   function createEncoder() {
-    let cfg, frames=0, numChannels=0, chunks=[], bytes=0, mp3=null;
+    let cfg, frames=0, numChannels=0, chunks=[], bytes=0, mp3=null, noise=null;
     const push = data => {
       if (!data.byteLength) return;
       bytes += data.byteLength;
@@ -101,12 +101,9 @@
       chunks.push(data);
     };
     const int16 = x => x<0 ? x*32768 : x*32767;
-    self.onmessage = e => {
-      try {
-        const m=e.data;
-        if(m.type==="init"){cfg=m;return;}
-        if(m.type==="block"){
-          const channels=m.channels, n=channels[0].length;
+    function encodeBlock(channels){
+      if(!channels.length||!channels[0].length)return;
+      const n=channels[0].length;
           if(!numChannels){
             numChannels=channels.length;
             if(cfg.format==="mp3"){
@@ -135,7 +132,22 @@
           }
           frames+=n;
           self.postMessage({type:"progress",frames});
+    }
+    self.onmessage = e => {
+      try {
+        const m=e.data;
+        if(m.type==="init"){
+          cfg=m;
+          if(cfg.noiseStrength>0){
+            importScripts(cfg.noiseUrl);
+            noise=self.GyanGemNoiseReduction.create({sampleRate:cfg.sampleRate,strength:cfg.noiseStrength,profile:cfg.noiseProfile});
+          }
+          return;
+        }
+        if(m.type==="block"){
+          encodeBlock(noise?noise.push(m.channels):m.channels);
         }else if(m.type==="finish"){
+          if(noise)encodeBlock(noise.finish());
           if(!frames)throw new Error("No audio was captured. Please retry the selection.");
           let blob;
           if(mp3){push(new Uint8Array(mp3.flush()));blob=new Blob(chunks,{type:"audio/mpeg"});}
@@ -176,7 +188,7 @@
     });
   }
 
-  function exportSelection({ctx,url,start,end,format,bitrate,fadeIn,fadeOut,encoderUrl,onProgress}) {
+  function exportSelection({ctx,url,start,end,format,bitrate,fadeIn,fadeOut,encoderUrl,onProgress,noiseStrength=0,noiseProfile=null,noiseUrl=null}) {
     let worker=null,node=null,source=null,silent=null,workerUrl=null,audio=null,settled=false,finishRequested=false,stallTimer=null,rejectPromise,sentFrames=0,encodedFrames=0;
     const cleanup=()=>{
       clearTimeout(stallTimer);
@@ -211,7 +223,7 @@
           }else if(m.type==="error")fail(new Error(m.message));
           else if(m.type==="progress"){encodedFrames=m.frames;onProgress(Math.min(99,Math.round(m.frames/frames*100)));}
         };
-        worker.postMessage({type:"init",format,bitrate,sampleRate:ctx.sampleRate,frames,fadeIn:Math.floor(fadeIn*ctx.sampleRate),fadeOut:Math.floor(fadeOut*ctx.sampleRate),encoderUrl,maxBytes:MAX_OUTPUT});
+        worker.postMessage({type:"init",format,bitrate,sampleRate:ctx.sampleRate,frames,fadeIn:Math.floor(fadeIn*ctx.sampleRate),fadeOut:Math.floor(fadeOut*ctx.sampleRate),encoderUrl,maxBytes:MAX_OUTPUT,noiseStrength,noiseProfile,noiseUrl});
         node=new AudioWorkletNode(ctx,"gg-large-capture",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCountMode:"max",channelInterpretation:"discrete",processorOptions:{frames}});
         node.onprocessorerror=()=>fail(new Error("Audio capture failed in this browser."));
         node.port.onmessage=e=>{
