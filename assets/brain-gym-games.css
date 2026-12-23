@@ -1,0 +1,206 @@
+/* Brain Gym shared game chrome. Gameplay colours, states, and print styles stay game-specific. */
+:root{
+ --gg-page:#faf6f0;--gg-paper:#fffdf9;--gg-soft:#f3e9de;--gg-ink:#493326;
+ --gg-muted:#796b60;--gg-line:#e2d3c2;--gg-accent:#795238;--gg-radius:16px;
+ --gg-shadow:0 5px 18px rgba(73,51,38,.08);
+}
+html[data-theme="dark"]{
+ --gg-page:#211b18;--gg-paper:#302722;--gg-soft:#3d3028;--gg-ink:#f6e8d6;
+ --gg-muted:#d0bca7;--gg-line:#655144;--gg-accent:#e1b88d;--gg-shadow:0 5px 18px #0003;
+}
+@media screen{
+ body.gg-game-page{margin:0;padding:0;min-height:100vh;background:var(--gg-page);color:var(--gg-ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Noto Sans Telugu","Noto Nastaliq Urdu",Arial,sans-serif;line-height:1.4}
+ .gg-game-page button,.gg-game-page input,.gg-game-page select,.gg-game-page textarea{font-family:inherit}
+ .gg-game-page .gg-game-nav{width:100%;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:10px;
+  padding:6px 12px;margin:0;background:var(--gg-page);border:0;flex-wrap:wrap;font:700 13px/1.3 system-ui,sans-serif}
+ .gg-game-page .gg-game-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 14px;
+  border:1px solid var(--gg-line);border-radius:10px;background:var(--gg-paper);color:var(--gg-ink);text-decoration:none;white-space:nowrap}
+ .gg-game-page .gg-game-nav a:hover{background:var(--gg-soft);border-color:var(--gg-accent)}
+ .gg-game-page :is(a,button,input,select,textarea):focus-visible{outline:3px solid #b57a48;outline-offset:2px}
+ .gg-game-page :is(.app,.app-shell,.app-container,.gg-simple-shell){width:min(100%,1160px);max-width:1160px;margin:0 auto;padding:6px 14px 20px;gap:10px;box-sizing:border-box;min-width:0}
+ .gg-game-page :is(.app,.app-shell,.app-container,.gg-simple-shell)>header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border:1px solid var(--gg-line);border-radius:var(--gg-radius);
+  background:var(--gg-paper);color:var(--gg-ink);box-shadow:var(--gg-shadow);margin:0}
+ .gg-game-page header .brand{min-width:0}
+ .gg-game-page header h1{font-family:inherit;font-weight:800;font-size:clamp(1.15rem,2vw,1.45rem);color:var(--gg-ink);line-height:1.2;margin:0;letter-spacing:-.25px}
+ .gg-game-page header .brand-logo,.gg-game-page header .brand-gem{width:38px;height:38px}
+ .gg-game-page header .icon-btn{background:var(--gg-soft);border:1px solid var(--gg-line);color:var(--gg-ink);border-radius:10px;box-shadow:none}
+ .gg-game-page header .icon-btn:hover{background:var(--gg-paper)}
+ .gg-game-page :is(.card,.panel,.gg-simple-panel){border:1px solid var(--gg-line);border-radius:var(--gg-radius);box-shadow:var(--gg-shadow)}
+ .gg-game-page :is(.gg-simple-panel,.gg-simple-title){background:var(--gg-paper);color:var(--gg-ink)}
+ .gg-game-page .gg-simple-shell{display:flex;flex-direction:column}
+ .gg-chick,.gg-snakes{display:block;gap:0}
+ .gg-layout-play,.gg-layout-options{display:contents}
+ .gg-simple-title{width:100%;box-sizing:border-box}
+ .gg-simple-title .gg-title-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--gg-soft);font-size:24px;flex-shrink:0}
+ .gg-simple-title .gg-title-text{display:flex;align-items:center;gap:10px}
+ .gg-simple-panel{padding:12px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+ .gg-simple-play{min-width:0;align-items:center}
+ .gg-simple-panel :is(.top,.bar,.tray,.trw,.ctl){width:100%;max-width:100%}
+ .gg-simple-panel .row{width:100%}
+ .gg-simple-panel label{flex-wrap:wrap;justify-content:center}
+ .gg-simple-panel label input[type=range]{max-width:100%}
+ .gg-chick #cv{max-width:100%;height:auto;aspect-ratio:1}
+ .gg-chick .sh{background:#f5eee3;border:1.5px solid #d9c4aa;color:#493326;border-radius:10px}
+ .gg-chick .sh.sel{background:#f7e3c3;border-color:#9a693e}
+ .gg-chick button.b,.gg-chick #ov button,.gg-snakes #go,.gg-snakes #win button{background:#795238;color:#fff;border:1px solid #795238;border-radius:10px;box-shadow:none;font-weight:750}
+ .gg-snakes .row button{background:#fffdf9;border:1px solid #d9c4aa;color:#493326}
+ .gg-snakes .row button.sel{background:#795238;color:#fff;border-color:#795238}
+ .gg-snakes .chip{border:1px solid #e2d3c2;background:#faf6f0}
+ .gg-snakes .chip.on{border:2px solid #795238;background:#fffdf9;transform:none}
+ .gg-snakes #die{width:64px;height:64px;border-radius:12px;border-width:2px;box-shadow:0 2px 0 #493326;flex-shrink:0}
+ .gg-snakes #go{padding:12px 20px}
+ .gg-snakes .wrap{padding:0;width:min(100%,var(--s))}
+ .gg-snakes #board{width:100%;margin:0}
+ .gg-maze .app{display:flex;flex-direction:column}
+ .gg-maze .hero{display:block!important}
+ .gg-maze .hero .eyebrow{color:var(--gg-muted);font-size:10px;letter-spacing:.08em;margin:0 0 4px}
+ .gg-maze .hero p{font-size:13px;color:var(--gg-muted);margin:4px 0 0}
+ .gg-maze .panel{margin:0;background:var(--gg-paper);padding:12px}
+ .gg-maze h2{color:var(--gg-ink);margin-bottom:8px}
+ .gg-maze :is(.stat,.tips,.controls button){background:var(--gg-soft);color:var(--gg-ink)}
+ .gg-maze :is(.small,.label){color:var(--gg-muted)}
+ .gg-maze .level{border:1.5px solid var(--gg-line);background:var(--gg-paper);color:var(--gg-ink)}
+ .gg-maze .level.active{background:#f7e3c3;color:#493326;border-color:#9a693e}
+ .gg-maze .notice{background:var(--gg-soft);color:var(--gg-ink);font-size:13px}
+ .gg-maze .action{background:var(--gg-soft);color:var(--gg-ink);border:1px solid var(--gg-line)}
+ .gg-maze .action.primary{background:#795238;color:white;border-color:#795238}
+ .gg-maze .action.green{background:#54724a;color:white;border-color:#54724a}
+ .gg-maze #maze{width:min(100%,560px);aspect-ratio:1;height:auto;margin:auto}
+ .gg-maze .small{margin:8px 0}
+ /* Make controls and board comfortable in mobile and narrow windows, without clipping. */
+ .gg-snake .canvas-wrapper{width:min(100%,560px);max-height:none;align-self:center}
+ .gg-snake #gameCanvas{width:100%;height:100%;display:block}
+ .gg-merge .board-wrapper{width:min(100%,540px);align-self:center}
+ .gg-word .game-layout>*{min-width:0}
+ .gg-word .wordlist-panel{overflow-wrap:anywhere}
+ .gg-treasure .board-scroll{justify-content:safe center}
+ .gg-treasure #grid{flex-shrink:0;margin-inline:auto}
+ .gg-sudoku .board-scroll-viewport{justify-content:safe center}
+ /* A narrow window uses the original single-column flow. Large/zoomed boards may scroll in their own viewport. */
+ @media(min-width:740px) and (min-height:480px){
+  .gg-game-page :is(.app,.app-shell,.app-container,.gg-simple-shell){padding:6px 14px 10px;gap:9px}
+  .gg-game-page :is(.app,.app-shell,.app-container,.gg-simple-shell)>header{padding:7px 12px;min-height:50px}
+  .gg-game-page :is(.card,.panel){padding:10px}
+  .gg-game-page :is(.action-btn,.btn){min-height:34px;padding:7px 9px;font-size:clamp(.76rem,1vw,.86rem)}
+  .gg-game-page :is(.stat-card,.stat-box,.hud-card){padding:5px 6px}
+  .gg-game-page :is(.field,.config-field){min-width:0}
+  .gg-game-page :is(.field,.config-field) :is(select,input){min-width:0;max-width:100%}
+  .gg-game-page :is(.field,.config-field) label{font-size:.72rem}
+  .gg-game-page :is(.modal-card,.modal){max-height:calc(100dvh - 28px);overflow-y:auto}
+  .gg-simple-shell{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,.72fr);align-items:start}
+  .gg-simple-title{grid-column:1/-1}
+  .gg-simple-play{grid-column:1;grid-row:2}
+  .gg-simple-controls{grid-column:2;grid-row:2;gap:14px;padding:16px}
+  .gg-chick,.gg-snakes{--s:clamp(210px,calc(100dvh - 132px),540px)}
+  .gg-simple-play #cv,.gg-simple-play .wrap{width:min(100%,var(--s));margin:auto}
+  .gg-simple-controls #msg{min-height:38px}
+  .gg-simple-controls .trw{flex-wrap:wrap}
+  .gg-simple-controls .trw .tray{flex-basis:100%}
+  .gg-simple-controls #rot{width:100%;padding:8px}
+  .gg-maze .app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(265px,.85fr);grid-template-rows:auto auto 1fr;align-items:start}
+  .gg-maze .hero{grid-column:1/-1}
+  .gg-maze .gg-maze-levels{grid-column:2;grid-row:2}
+  .gg-maze .gg-maze-board{grid-column:1;grid-row:2/span 2}
+  .gg-maze .gg-maze-move{grid-column:2;grid-row:3}
+  .gg-maze .win{grid-column:1/-1}
+  .gg-maze .stats{margin-bottom:7px}
+  .gg-maze .stat{padding:6px 8px}
+  .gg-maze .board-title{margin-bottom:6px}
+  .gg-maze .notice{min-height:0;padding:7px;margin-top:7px}
+  .gg-maze .actions{margin-top:7px;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gg-maze .action{padding:7px 6px;font-size:.8rem}
+  .gg-maze .bottom{display:block}
+  .gg-maze .tips{padding:8px;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+  .gg-maze .tips strong{grid-column:1/-1}
+  .gg-maze .tips .small{margin:0;font-size:.74rem}
+  .gg-maze .level{padding:8px 3px;font-size:.8rem}
+  .gg-maze #maze{width:min(100%,clamp(210px,calc(100dvh - 305px),560px))}
+  /* Two dedicated columns: play area and options/actions. */
+  .gg-merge .app-shell,.gg-snake .app-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.74fr);align-items:start;align-content:start}
+  .gg-merge .header,.gg-snake .header{grid-column:1/-1}
+  .gg-merge .board-wrapper,.gg-snake .canvas-wrapper{grid-column:1;grid-row:2/span 5;align-self:start;justify-self:center;width:min(100%,clamp(210px,calc(100dvh - 120px),560px))}
+  .gg-merge .stats-grid,.gg-snake .stats-grid{grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-merge .next-card{grid-column:span 2;flex-direction:row;gap:8px}
+  .gg-merge .meta-bar,.gg-snake .config-bar{grid-column:2;grid-row:3}
+  .gg-merge .controls-grid,.gg-snake .controls-row{grid-column:2;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-snake .config-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-snake .config-field:last-child{grid-column:1/-1}
+  .gg-snake .dpad-wrap{grid-column:2;grid-row:5}
+  .gg-snake .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,42px);gap:5px}
+  .gg-snake .fruit-legend{grid-column:2;grid-row:6}
+  .gg-tic .main-grid{grid-template-columns:minmax(0,1fr) minmax(270px,.66fr);gap:9px}
+  .gg-tic .board-stage{max-width:clamp(185px,calc(100dvh - 245px),480px);margin-bottom:9px}
+  .gg-tic .card:has(.tournament-bar.visible) .board-stage{max-width:clamp(175px,calc(100dvh - 320px),480px)}
+  .gg-tic .status-banner{padding:7px 10px;margin-bottom:8px}
+  .gg-tic .sidebar,.gg-tic .form-grid{gap:7px}
+  .gg-tic .section-title{margin-bottom:7px;color:var(--gg-accent)}
+  .gg-tic .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .gg-sudoku .play-layout{grid-template-columns:minmax(0,1fr) minmax(255px,.54fr);gap:9px}
+  .gg-sudoku .config-row{gap:5px;margin-bottom:6px}
+  .gg-sudoku .status-strip{padding:6px 8px;margin-bottom:6px}
+  .gg-sudoku .board-zoom-bar{margin-bottom:5px}
+  .gg-sudoku .board-scroll-viewport{max-height:clamp(215px,calc(100dvh - 225px),650px)}
+  .gg-sudoku .sudoku-grid,.gg-sudoku .sudoku-grid.size-16{max-width:clamp(190px,calc(100dvh - 245px),520px)}
+  .gg-sudoku .num-btn{min-height:33px;padding:5px 3px;font-size:1rem}
+  .gg-sudoku .side-panel{gap:7px}
+  .gg-memory #setupView{padding:11px}
+  .gg-memory :is(.mode-grid,.cat-grid,.diff-grid,.options-row){gap:6px;margin-bottom:8px}
+  .gg-memory .mode-grid{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+  .gg-memory .cat-grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .gg-memory .cat-btn{padding:5px}
+  .gg-memory #gameView.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);align-items:start;gap:8px}
+  .gg-memory .board-stage{grid-column:1;grid-row:1/span 4;align-self:start;justify-self:center;width:min(100%,calc(clamp(210px,calc(100dvh - 155px),630px) * var(--gg-memory-ratio,1) + 24px))}
+  .gg-memory .hud-grid{grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-memory .mp-bar{grid-column:2;grid-row:2}
+  .gg-memory .fact-banner{grid-column:2;grid-row:3}
+  .gg-memory .controls-row{grid-column:2;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-memory .board-grid{gap:5px}
+  /* Keep setup and controls close to the active board for larger tool-like games. */
+  .gg-word .app,.gg-reaction .app,.gg-treasure .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,.69fr);align-items:start;align-content:start}
+  .gg-word .app>header,.gg-reaction .app>header,.gg-treasure .app>header{grid-column:1/-1}
+  .gg-layout-play,.gg-layout-options{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .gg-layout-play{grid-column:1;grid-row:2}
+  .gg-layout-options{grid-column:2;grid-row:2}
+  .gg-word .stats-bar,.gg-reaction .status-strip,.gg-treasure .stats-strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .gg-word .gg-game-settings :is(.controls-grid,.file-row),.gg-reaction .controls-grid,.gg-treasure .controls-grid,.gg-treasure .custom-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .gg-word .gg-game-settings .tabs{gap:5px;margin-bottom:7px}
+  .gg-word .gg-game-settings .tab-btn{padding:6px 8px;font-size:.78rem}
+  .gg-word .game-layout{grid-template-columns:minmax(0,1.7fr) minmax(122px,.75fr);gap:7px}
+  .gg-word .grid-container{width:min(100%,clamp(180px,calc(100dvh - 235px),600px));padding:4px;gap:2px}
+  .gg-word .puzzle-heading{font-size:.93rem}
+  .gg-word .wordlist-panel{max-height:clamp(220px,calc(100dvh - 190px),620px);overflow:auto}
+  .gg-word .word-list{grid-template-columns:1fr;gap:4px}
+  .gg-word .word-item{padding:4px;font-size:.78rem}
+  .gg-word .instructions{padding:7px;font-size:.76rem}
+  .gg-reaction .arena{min-height:clamp(210px,calc(100dvh - 230px),520px);padding:12px}
+  .gg-reaction .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:8px}
+  .gg-reaction .mode-btn{padding:5px 4px;font-size:.73rem}
+  .gg-reaction .toggle-row,.gg-treasure .toggles-row{gap:6px;margin-top:6px;padding-top:6px;font-size:.76rem}
+  .gg-reaction .app>#analyticsSection,.gg-treasure .app>.gg-game-secondary{grid-column:1/-1}
+  .gg-treasure .board-scroll{max-height:clamp(210px,calc(100dvh - 222px),620px)}
+  .gg-word .toolbar-group,.gg-reaction .toolbar-group,.gg-treasure .toolbar-group{gap:5px}
+  .gg-word .stat-label,.gg-reaction .stat-label,.gg-treasure .stat-label{font-size:.65rem;overflow-wrap:anywhere}
+  .gg-word .stat-value,.gg-reaction .stat-value,.gg-treasure .stat-value{font-size:.93rem}
+ }
+ @media(min-width:740px) and (max-height:700px){
+  .gg-maze .hero p{font-size:12px}
+  .gg-maze .gg-maze-move .tips{padding:5px}
+  .gg-maze .gg-maze-move .small{margin:4px 0}
+  .gg-memory :is(.section-label,.options-row){margin-bottom:6px}
+  .gg-memory :is(.mode-grid,.diff-grid) button{padding:6px}
+  .gg-sudoku .numpad{gap:4px}
+  .gg-sudoku .tool-grid{gap:4px}
+  .gg-tic .field :is(input,select){padding:6px 8px}
+  .gg-reaction .controls-card .field :is(input,select),.gg-word .gg-game-settings .field :is(input,select),.gg-treasure .gg-game-settings .field :is(input,select){padding:6px 7px;font-size:.84rem}
+ }
+ @media(max-width:739px){
+  .gg-game-page :is(.app,.app-shell,.app-container,.gg-simple-shell){padding:6px 10px 16px}
+  .gg-simple-panel{padding:10px}
+  .gg-game-page .gg-game-nav{gap:7px;padding:6px 8px}
+  .gg-game-page .gg-game-nav a{font-size:12px;padding:6px 10px}
+ }
+}
+@media print{.gg-game-nav{display:none!important}}

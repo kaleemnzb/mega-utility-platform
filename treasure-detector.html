@@ -414,9 +414,10 @@
 </style>
 <meta name="description" content="Minesweeper-style logic puzzle: uncover safe squares, mark traps and find treasure.">
 <link rel="canonical" href="https://www.gyangem.com/treasure-detector.html">
-<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+
+<link rel="stylesheet" href="assets/brain-gym-games.css">
 </head>
-<body>
+<body class="gg-game-page gg-treasure">
 <nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
 <canvas id="confettiCanvas"></canvas>
 
@@ -435,7 +436,8 @@
     </div>
   </header>
 
-  <section class="card">
+  <div class="gg-layout-options">
+<section class="card gg-game-settings">
     <div class="controls-grid">
       <div class="field">
         <label for="diffSelect">Difficulty</label>
@@ -490,8 +492,7 @@
 
     <div id="alertBox" class="alert" role="alert" style="margin-top:10px;"></div>
   </section>
-
-  <section class="card toolbar">
+<section class="card toolbar">
     <div class="toolbar-group">
       <button class="btn btn-secondary" id="actionModeBtn" type="button">⛏️ Mode: Reveal</button>
       <button class="btn btn-gold" id="hintBtn" type="button">💡 Hint (<span id="hintLeft">3</span>)</button>
@@ -503,16 +504,16 @@
       <span id="timedDisplay"></span>
     </div>
   </section>
-
-  <section class="stats-strip">
+</div>
+<div class="gg-layout-play">
+<section class="stats-strip">
     <div class="stat-box"><div class="stat-label">Timer</div><div class="stat-value" id="statTimer">00:00</div></div>
     <div class="stat-box"><div class="stat-label">Traps Left</div><div class="stat-value" id="statTraps">10</div></div>
     <div class="stat-box"><div class="stat-label">Safe Found</div><div class="stat-value" id="statSafe">0 / 71</div></div>
     <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value" id="statScore">0</div></div>
     <div class="stat-box"><div class="stat-label">Best Time</div><div class="stat-value" id="statBest">--:--</div></div>
   </section>
-
-  <main class="card board-card">
+<main class="card board-card">
     <div class="board-scroll" id="boardScroll">
       <div class="grid" id="grid" role="grid" aria-label="Treasure detector board"></div>
       <div class="pause-overlay" id="pauseOverlay">
@@ -524,8 +525,9 @@
       <strong>Controls:</strong> Click/Tap to reveal • Right-click or Long-press to flag • Toggle <strong>Reveal/Flag</strong> for mobile • Arrow keys + Enter/Space.
     </div>
   </main>
+</div>
 
-  <section class="card">
+  <section class="card gg-game-secondary">
     <h2 style="font-size:1.05rem; color:var(--primary); margin-bottom:8px;">📊 Expedition Progress</h2>
     <div class="progress-grid">
       <div class="stat-box"><div class="stat-label">Games Played</div><div class="stat-value" id="pPlayed">0</div></div>
@@ -854,8 +856,11 @@
     $("endModal").classList.remove("show");
 
     // Auto-fit cell size cleanly
-    const availW = Math.min(window.innerWidth - 60, 1040);
-    state.cellSize = Math.max(24, Math.min(44, Math.floor((availW - state.cols * 3) / state.cols)));
+    const viewport = $("boardScroll");
+    const availW = Math.min(viewport.clientWidth || window.innerWidth - 60, 1040) - 22;
+    const compact = window.matchMedia("(min-width:740px) and (min-height:480px)").matches;
+    const availH = compact ? Math.max(210, window.innerHeight - 222) - 22 : Infinity;
+    state.cellSize = Math.max(24, Math.min(44, Math.floor((availW - state.cols * 3) / state.cols), Math.floor((availH - state.rows * 3) / state.rows)));
     renderBoard();
     updateHUD();
     saveCurrentGame();

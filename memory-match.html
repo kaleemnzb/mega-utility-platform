@@ -705,9 +705,10 @@
   </style>
 <meta name="description" content="Match educational cards, practise mathematics and train memory with multiple modes.">
 <link rel="canonical" href="https://www.gyangem.com/memory-match.html">
-<style>.gg-game-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:.65rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif;background:#f7ead6;color:#4e342e}.gg-game-nav a{display:inline-block;color:#4e342e;text-decoration:none;border:1px solid #cdb598;border-radius:8px;padding:.45rem .8rem;background:#fffaf1}.gg-game-nav a:hover,.gg-game-nav a:focus-visible{text-decoration:underline;outline:2px solid #8b5a2b;outline-offset:2px}@media print{.gg-game-nav{display:none!important}}</style>
+
+<link rel="stylesheet" href="assets/brain-gym-games.css">
 </head>
-<body>
+<body class="gg-game-page gg-memory">
 <nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
@@ -1829,6 +1830,7 @@
         els.boardGrid.style.gridTemplateColumns = `repeat(${diffObj.cols}, 1fr)`;
         els.boardGrid.className = `board-grid ${diffObj.cols === 6 ? "grid-6" : ""}`;
         els.boardGrid.style.maxWidth = diffObj.cols === 2 ? "320px" : diffObj.cols === 4 ? "540px" : "660px";
+        els.boardGrid.closest(".board-stage").style.setProperty("--gg-memory-ratio", String(diffObj.cols / diffObj.rows));
 
         const frag = document.createDocumentFragment();
         state.deck.forEach((card, idx) => {

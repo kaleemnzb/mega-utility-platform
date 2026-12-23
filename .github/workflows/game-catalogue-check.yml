@@ -4,6 +4,7 @@ on:
     paths:
       - '*.html'
       - 'assets/game-previews/**'
+      - 'assets/brain-gym-games.css'
       - 'tests/game-catalogue.browser.cjs'
       - '.github/workflows/game-catalogue-check.yml'
       - 'sitemap.xml'

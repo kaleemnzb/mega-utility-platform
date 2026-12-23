@@ -47,19 +47,21 @@ svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.tok{transition:none}}
 </style><meta name="description" content="Play the traditional Snakes and Ladders board game against the computer or a second player.">
 <link rel="canonical" href="https://www.gyangem.com/snakes-and-ladders.html">
-<style>
-.gg-app-nav{box-sizing:border-box;width:min(100%,1160px);margin:0 auto 12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf8;border:1px solid #dfcdbb;border-radius:12px;color:#493326;font:600 14px/1.4 system-ui,sans-serif}
-.gg-app-nav a{color:#493326;text-decoration:none;padding:5px 3px}.gg-app-nav a:focus-visible{outline:3px solid #a16e42;outline-offset:2px}.gg-app-brand{font-size:17px;font-weight:800}
-</style>
+
+<link rel="stylesheet" href="assets/brain-gym-games.css">
 </head>
-<body>
-<nav class="gg-app-nav" aria-label="GyanGem navigation"><a class="gg-app-brand" href="index.html">🎓 GyanGem.com</a><a href="brain-gym.html">← Brain Gym</a></nav>
-<h1>Snakes & Ladders</h1>
+<body class="gg-game-page gg-snakes">
+<nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
+<main class="gg-simple-shell">
+<header class="gg-simple-title"><div class="gg-title-text"><span class="gg-title-icon" aria-hidden="true">🎲</span><h1>Snakes & Ladders</h1></div></header>
+<section class="gg-simple-panel gg-simple-play" aria-label="Game board"><div class="wrap"><div id="board" role="img" aria-label="Snakes and Ladders board, squares 1 to 100"></div></div></section>
+<section class="gg-simple-panel gg-simple-controls" aria-label="Game controls">
 <div class="bar" id="bar"></div>
-<div class="wrap"><div id="board" role="img" aria-label="Snakes and Ladders board, squares 1 to 100"></div></div>
 <div id="msg" aria-live="polite"></div>
 <div class="ctl"><button id="die" aria-label="Dice"></button><button id="go">Roll dice</button></div>
 <div class="row" id="modes"></div>
+</section>
+</main>
 <div id="win"><h2 id="wt"></h2><div id="ws"></div><button id="again">Play again</button></div>
 <script>
 const L={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91};
