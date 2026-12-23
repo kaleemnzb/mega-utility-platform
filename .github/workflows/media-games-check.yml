@@ -14,6 +14,7 @@ on:
       - sitemap.xml
       - 'libs/lame*'
       - 'libs/large-audio.js'
+      - 'libs/audio-noise*.js'
       - 'tests/media-games*'
       - '.github/workflows/media-games-check.yml'
   workflow_dispatch:
