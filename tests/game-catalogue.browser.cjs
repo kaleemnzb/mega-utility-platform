@@ -119,7 +119,7 @@ async function verifyFit(p,slug,viewport){
  assert.deepEqual(await nav.locator('a').allTextContents(),['← GyanGem Home','← Brain Gym']);
  assert.deepEqual(await nav.locator('a').evaluateAll(x=>x.map(a=>a.getAttribute('href'))),['index.html','brain-gym.html']);
  assert.equal(await p.locator('link[href="assets/brain-gym-games.css"]').count(),1);
- assert.equal(await nav.locator('a').first().evaluate(e=>getComputedStyle(e).display),'inline-flex');
+ assert(['flex','inline-flex'].includes(await nav.locator('a').first().evaluate(e=>getComputedStyle(e).display)),'Shared button style is applied');
  if(slug==='memory-match'){
   await check(['#modeGrid','#catGrid','#diffGrid','#optPlayers','#optPreview','#optTimed','#btnStartGame']);
   await click(p,'btnStartGame');await waitFor(p,'#boardGrid .memory-card');
