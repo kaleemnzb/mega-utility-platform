@@ -10,7 +10,7 @@ from pathlib import Path
 
 def content_protection_head(config):
     """Optional browser-level copying deterrent; public content is not access-controlled."""
-    if config.get("contentProtection") is not True:
+    if config.get("contentProtection", True) is not True:
         return ""
     return """<style id="gg-content-protection-css">
 body, body * {
