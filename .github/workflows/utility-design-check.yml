@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   utility-design:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --omit=optional playwright@1.56.1 jquery@3.7.1 pdf-lib@1.17.1 pdfjs-dist@3.11.174 qrcode-generator@1.4.4
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/utility-design.browser.cjs
+      - run: npm install --prefix "$RUNNER_TEMP/gg-utility-browser" --no-save --no-package-lock --omit=optional playwright@1.56.1 jquery@3.7.1 pdf-lib@1.17.1 pdfjs-dist@3.11.174 qrcode-generator@1.4.4
+      - run: '"$RUNNER_TEMP/gg-utility-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/utility-design.browser.cjs
         env:
           BASE_SHA: ${{ github.head_ref == 'feature/unified-utility-design' && github.event.pull_request.base.sha || '' }}
