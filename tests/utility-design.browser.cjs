@@ -1,0 +1,176 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const vm = require('node:vm');
+const {execFileSync} = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const expected = [
+  "passport-photo-studio.html",
+  "photo-signature-resizer.html",
+  "image-compressor.html",
+  "image-format-converter.html",
+  "photo-collage-maker.html",
+  "photo-background-changer.html",
+  "image-cropper.html",
+  "image-resizer.html",
+  "image-rotator-flipper.html",
+  "photo-contact-sheet-maker.html",
+  "pdf-merger.html",
+  "pdf-splitter.html",
+  "pdf-page-rotator.html",
+  "pdf-page-reorderer.html",
+  "pdf-page-deleter.html",
+  "pdf-to-image-converter.html",
+  "image-to-pdf-converter.html",
+  "pdf-page-extractor.html",
+  "pdf-metadata-viewer.html",
+  "age-calculator.html",
+  "percentage-calculator.html",
+  "emi-calculator.html",
+  "gst-calculator.html",
+  "discount-calculator.html",
+  "date-difference-calculator.html",
+  "unit-converter.html",
+  "land-measurement-converter.html",
+  "salary-calculator.html",
+  "compound-interest-calculator.html",
+  "word-counter.html",
+  "case-converter.html",
+  "qr-code-generator.html",
+  "typing-speed-test.html",
+  "number-to-words-converter.html",
+  "roman-numeral-converter.html",
+  "binary-decimal-converter.html",
+  "graph-paper-generator.html",
+  "calendar-generator.html",
+  "random-number-generator.html",
+  "stopwatch-countdown-timer.html",
+  "colour-picker-palette-generator.html",
+  "audio-cutter.html",
+  "video-cutter.html"
+];
+const read = f => fs.readFileSync(path.join(root,f),'utf8');
+const scripts = s => [...s.matchAll(/<script\b[\s\S]*?<\/script>/gi)].map(m=>m[0]);
+const ids = s => [...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).sort();
+// The individual tools' JavaScript and IDs must remain unchanged by this presentation-only update.
+for (const f of expected) {
+  const html = read(f);
+  assert(html.includes('href="assets/utility-design.css"'),f);
+  assert(html.includes('href="utility-tools.html"'),f);
+  if(process.env.BASE_SHA) {
+    const old = execFileSync('git',['show',process.env.BASE_SHA+':'+f],{encoding:'utf8'});
+    assert.deepEqual(scripts(html),scripts(old),f+' script preservation');
+    assert.deepEqual(ids(html),ids(old),f+' ID preservation');
+  }
+  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+    if(!/\bsrc=|application\/ld\+json/.test(m[1]))new vm.Script(m[2],{filename:f});
+  }
+}
+const deps = {
+  'jquery-3.7.1.min.js':require.resolve('jquery/dist/jquery.min.js'),
+  'pdf-lib.min.js':require.resolve('pdf-lib/dist/pdf-lib.min.js'),
+  'pdf.min.js':require.resolve('pdfjs-dist/build/pdf.min.js'),
+  'pdf.worker.min.js':require.resolve('pdfjs-dist/build/pdf.worker.min.js'),
+  'qrcode.min.js':require.resolve('qrcode-generator/qrcode.js')
+};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const server = http.createServer((req,res)=>{
+  const name = path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!name.startsWith(root+path.sep))return res.writeHead(403).end();
+  fs.readFile(name,(err,bytes)=>{
+    if(err)return res.writeHead(404).end();
+    res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream'}).end(bytes);
+  });
+});
+const sizes=[{width:1366,height:768},{width:768,height:1024},{width:375,height:812}];
+async function checkWithin(p,sel,label){
+  const broken=await p.locator(sel).evaluateAll(nodes=>nodes.filter(e=>{
+    const r=e.getBoundingClientRect();return r.width>0&&(r.left < -1 || r.right > innerWidth+1);
+  }).map(e=>e.className));
+  assert.deepEqual(broken,[],label);
+}
+(async()=>{
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const origin='http://127.0.0.1:'+server.address().port;
+  let browser;
+  try{
+    browser=await chromium.launch({headless:true});
+    const context=await browser.newContext({colorScheme:'light',viewport:sizes[0]});
+    await context.route('**/*',async r=>{
+      const u=new URL(r.request().url());
+      if(u.origin===origin && !u.pathname.startsWith('/ads/'))return r.continue();
+      const dep=deps[path.basename(u.pathname)];
+      if(dep)return r.fulfill({path:dep,contentType:'application/javascript'});
+      return r.abort();
+    });
+    const p=await context.newPage();
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    await p.goto(origin+'/utility-tools.html',{waitUntil:'domcontentloaded'});
+    await p.locator('.tool-card').first().waitFor();
+    const hrefs=await p.locator('.tool-card a.tool-launch-btn').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+    assert.deepEqual(hrefs.sort(),expected.slice().sort());
+    assert.equal(await p.locator('.tool-status').count(),0);
+    for(const size of sizes){
+      await p.setViewportSize(size);
+      await checkWithin(p,'.tool-card,.category-card,.tool-launch-btn','catalogue '+size.width);
+      assert(await p.locator('.tool-card a.tool-launch-btn').first().isVisible());
+    }
+    await p.locator('#directorySearch').fill('audio cutter');
+    assert.equal(await p.locator('.tool-card').count(),1);
+    assert.equal(await p.locator('.tool-card a').getAttribute('href'),'audio-cutter.html');
+    await p.locator('#directorySearch').fill('');
+    await p.locator('#categoryFilter').selectOption('pdf');
+    assert.equal(await p.locator('.tool-card').count(),9);
+    await p.locator('#categoryFilter').selectOption('all');
+    assert.equal(await p.locator('.tool-card').count(),43);
+    assert.deepEqual(errors,[],'catalogue JS errors');
+    let count=0;
+    for(const slug of expected){
+      errors.length=0;
+      await p.setViewportSize(sizes[0]);
+      const response=await p.goto(origin+'/'+slug,{waitUntil:'domcontentloaded'});
+      assert.equal(response.status(),200,slug);
+      await p.locator('.gg-utility-nav').waitFor();
+      assert.equal(await p.locator('.gg-utility-nav a').count(),2,slug);
+      assert.equal(await p.locator('.gg-utility-nav a').nth(0).getAttribute('href'),'index.html');
+      assert.equal(await p.locator('.gg-utility-nav a').nth(1).getAttribute('href'),'utility-tools.html');
+      assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(250, 246, 240)',slug);
+      const panel=p.locator('.card,.gg-ac-card,.gg-vc-card').filter({visible:true}).first();
+      await panel.waitFor();
+      assert.equal(await panel.evaluate(e=>getComputedStyle(e).borderTopLeftRadius),'14px',slug);
+      for(const size of sizes){
+        await p.setViewportSize(size);
+        await checkWithin(p,'.gg-utility-header,.gg-utility-nav a',slug+' navigation '+size.width);
+        // Test the initially visible workspace panels, not intentionally scrollable previews or output canvases.
+        await checkWithin(p,'.card:visible,.gg-ac-card:visible,.gg-vc-card:visible',slug+' panels '+size.width);
+        count++;
+      }
+      assert.deepEqual(errors,[],slug+' JS errors');
+      console.log('PASS '+slug+' (3 viewports)');
+    }
+    await p.goto(origin+'/age-calculator.html');
+    await p.locator('#dobInput').fill('2000-01-01');
+    await p.locator('#asOfInput').fill('2025-01-01');
+    await p.locator('#calcAgeBtn').click();
+    assert.match(await p.locator('#exactAgeOut').textContent(),/25/);
+    await p.goto(origin+'/word-counter.html');
+    await p.locator('#textInput').fill('Three little words');
+    assert.equal((await p.locator('#wordCountOut').textContent()).trim(),'3');
+    await p.goto(origin+'/number-to-words-converter.html');
+    await p.locator('#numberInput').fill('42');
+    assert.match(await p.locator('#wordsOutput').textContent(),/forty.two/i);
+    await p.locator('#themeBtn').click();
+    assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+    // The existing theme toggle animates the background for 200ms.
+    await p.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(33, 27, 24)');
+    await p.emulateMedia({colorScheme:'dark'});
+    await p.goto(origin+'/age-calculator.html');
+    assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(33, 27, 24)');
+    await p.locator('.gg-utility-nav a').nth(1).click();
+    await p.waitForURL('**/utility-tools.html');
+    console.log('PASS '+count+' utility viewport checks, 43 catalogue links, filtering, themes, and representative interactions.');
+  }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -350,8 +350,9 @@ window.addEventListener("hashchange", redirectLegacyGameCategory);
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
 <link rel="stylesheet" href="/assets/site-brand.css">
+<link rel="stylesheet" href="assets/utility-design.css">
 </head>
-<body data-gg-ads-eligible="true">
+<body data-gg-ads-eligible="true" class="gg-utility-catalogue">
 <header class="site-header">
  <div class="container header-inner">
   <a class="brand" href="index.html" aria-label="GyanGem.com home">
@@ -467,74 +468,74 @@ $(document).ready(function () {
         photo: {
           title: "Photo & Image Utilities (10 Tools — Flagship Category)",
           tools: [
-            { num: 1, name: "Passport Photo Maker", desc: "35×45mm & 2×2 inch presets, 4×6 & A4 sheets, crop, print & download.", status: "Flagship Ready", action: "passport" },
-            { num: 2, name: "Photo & Signature Resizer", desc: "Exact pixel dimensions, KB limits & Indian exam signature presets.", status: "Module Ready" },
-            { num: 3, name: "Image Compressor", desc: "Compress JPG, PNG and WebP with target KB size & quality controls.", status: "Module Ready" },
-            { num: 4, name: "Image Format Converter", desc: "Batch convert between JPG, PNG and WebP directly in browser.", status: "Module Ready" },
-            { num: 5, name: "Photo Collage Maker", desc: "2, 4, 6, 9 and 12-photo arrangements with custom borders.", status: "Planned" },
-            { num: 6, name: "Photo Background Changer", desc: "Client-side background removal with white/blue replacement.", status: "Planned" },
-            { num: 7, name: "Image Cropper", desc: "Free crop, fixed aspect ratios, circular crop and rotation.", status: "Module Ready" },
-            { num: 8, name: "Image Resizer", desc: "Resize images by pixels, percentage, centimetres and inches.", status: "Module Ready" },
-            { num: 9, name: "Image Rotator & Flipper", desc: "Rotate 90°, 180°, 270°, horizontal flip and vertical flip.", status: "Module Ready" },
-            { num: 10, name: "Photo Contact Sheet Maker", desc: "Arrange multiple photographs on A4, 4×6 and custom print sheets.", status: "Planned" }
+            { num: 1, name: "Passport Photo Maker", desc: "35×45mm & 2×2 inch presets, 4×6 & A4 sheets, crop, print & download.", href: "passport-photo-studio.html" },
+            { num: 2, name: "Photo & Signature Resizer", desc: "Exact pixel dimensions, KB limits & Indian exam signature presets.", href: "photo-signature-resizer.html" },
+            { num: 3, name: "Image Compressor", desc: "Compress JPG, PNG and WebP with target KB size & quality controls.", href: "image-compressor.html" },
+            { num: 4, name: "Image Format Converter", desc: "Batch convert between JPG, PNG and WebP directly in browser.", href: "image-format-converter.html" },
+            { num: 5, name: "Photo Collage Maker", desc: "2, 4, 6, 9 and 12-photo arrangements with custom borders.", href: "photo-collage-maker.html" },
+            { num: 6, name: "Photo Background Changer", desc: "Client-side background removal with white/blue replacement.", href: "photo-background-changer.html" },
+            { num: 7, name: "Image Cropper", desc: "Free crop, fixed aspect ratios, circular crop and rotation.", href: "image-cropper.html" },
+            { num: 8, name: "Image Resizer", desc: "Resize images by pixels, percentage, centimetres and inches.", href: "image-resizer.html" },
+            { num: 9, name: "Image Rotator & Flipper", desc: "Rotate 90°, 180°, 270°, horizontal flip and vertical flip.", href: "image-rotator-flipper.html" },
+            { num: 10, name: "Photo Contact Sheet Maker", desc: "Arrange multiple photographs on A4, 4×6 and custom print sheets.", href: "photo-contact-sheet-maker.html" }
           ]
         },
         pdf: {
           title: "PDF & Document Utilities (9 Tools — PDF-lib & PDF.js Powered)",
           tools: [
-            { num: 11, name: "PDF Merger", desc: "Combine multiple PDF documents in order with zero server uploads.", status: "Priority 1" },
-            { num: 12, name: "PDF Splitter", desc: "Split a PDF into individual pages or custom page ranges.", status: "Planned" },
-            { num: 13, name: "PDF Page Rotator", desc: "Rotate specific or all pages in a PDF permanently.", status: "Planned" },
-            { num: 14, name: "PDF Page Reorderer", desc: "Drag and rearrange PDF pages visually before exporting.", status: "Planned" },
-            { num: 15, name: "PDF Page Deleter", desc: "Remove unwanted pages from any PDF file locally.", status: "Planned" },
-            { num: 16, name: "PDF to Image Converter", desc: "Render PDF pages and export as high-res JPG or PNG.", status: "Planned" },
-            { num: 17, name: "Image to PDF Converter", desc: "Convert JPG/PNG photos into a single print-ready PDF.", status: "Priority 1" },
-            { num: 18, name: "PDF Page Extractor", desc: "Extract selected pages into a brand-new PDF document.", status: "Planned" },
-            { num: 19, name: "PDF Metadata Viewer", desc: "Inspect author, creation date, page size and PDF properties.", status: "Planned" }
+            { num: 11, name: "PDF Merger", desc: "Combine multiple PDF documents in order with zero server uploads.", href: "pdf-merger.html" },
+            { num: 12, name: "PDF Splitter", desc: "Split a PDF into individual pages or custom page ranges.", href: "pdf-splitter.html" },
+            { num: 13, name: "PDF Page Rotator", desc: "Rotate specific or all pages in a PDF permanently.", href: "pdf-page-rotator.html" },
+            { num: 14, name: "PDF Page Reorderer", desc: "Drag and rearrange PDF pages visually before exporting.", href: "pdf-page-reorderer.html" },
+            { num: 15, name: "PDF Page Deleter", desc: "Remove unwanted pages from any PDF file locally.", href: "pdf-page-deleter.html" },
+            { num: 16, name: "PDF to Image Converter", desc: "Render PDF pages and export as high-res JPG or PNG.", href: "pdf-to-image-converter.html" },
+            { num: 17, name: "Image to PDF Converter", desc: "Convert JPG/PNG photos into a single print-ready PDF.", href: "image-to-pdf-converter.html" },
+            { num: 18, name: "PDF Page Extractor", desc: "Extract selected pages into a brand-new PDF document.", href: "pdf-page-extractor.html" },
+            { num: 19, name: "PDF Metadata Viewer", desc: "Inspect author, creation date, page size and PDF properties.", href: "pdf-metadata-viewer.html" }
           ]
         },
         calculators: {
           title: "Calculators & Converters (10 Tools — India & Global)",
           tools: [
-            { num: 21, name: "Age Calculator", desc: "Exact age in years, months, days, weeks and next birthday countdown.", status: "Ready" },
-            { num: 22, name: "EMI Calculator", desc: "Home/car/personal loan EMI with Indian Rupee (₹) formatting.", status: "Ready" },
-            { num: 23, name: "Percentage Calculator", desc: "Quick percentage increase, decrease, marks and ratio calculations.", status: "Planned" },
-            { num: 24, name: "GST Calculator", desc: "Inclusive & exclusive Indian GST breakdown (5%, 12%, 18%, 28%).", status: "Planned" },
-            { num: 25, name: "Discount Calculator", desc: "Calculate final sale price and total savings instantly.", status: "Planned" },
-            { num: 26, name: "Date Difference Calculator", desc: "Exact duration in days, weeks and months between any two dates.", status: "Ready" },
-            { num: 27, name: "Unit Converter", desc: "Convert length, weight, temperature, area, speed and volume.", status: "Planned" },
-            { num: 28, name: "Land Measurement Converter", desc: "Convert Acre, Gunta, Cent, Sq. Yard, Sq. Metre & Sq. Feet.", status: "India Focus" },
-            { num: 29, name: "Salary Calculator", desc: "In-hand take-home pay estimator with configurable PF/tax deductions.", status: "Planned" },
-            { num: 30, name: "Compound Interest Calculator", desc: "Wealth growth & SIP/FD compounding visualizer.", status: "Planned" }
+            { num: 21, name: "Age Calculator", desc: "Exact age in years, months, days, weeks and next birthday countdown.", href: "age-calculator.html" },
+            { num: 22, name: "EMI Calculator", desc: "Home/car/personal loan EMI with Indian Rupee (₹) formatting.", href: "emi-calculator.html" },
+            { num: 23, name: "Percentage Calculator", desc: "Quick percentage increase, decrease, marks and ratio calculations.", href: "percentage-calculator.html" },
+            { num: 24, name: "GST Calculator", desc: "Inclusive & exclusive Indian GST breakdown (5%, 12%, 18%, 28%).", href: "gst-calculator.html" },
+            { num: 25, name: "Discount Calculator", desc: "Calculate final sale price and total savings instantly.", href: "discount-calculator.html" },
+            { num: 26, name: "Date Difference Calculator", desc: "Exact duration in days, weeks and months between any two dates.", href: "date-difference-calculator.html" },
+            { num: 27, name: "Unit Converter", desc: "Convert length, weight, temperature, area, speed and volume.", href: "unit-converter.html" },
+            { num: 28, name: "Land Measurement Converter", desc: "Convert Acre, Gunta, Cent, Sq. Yard, Sq. Metre & Sq. Feet.", href: "land-measurement-converter.html" },
+            { num: 29, name: "Salary Calculator", desc: "In-hand take-home pay estimator with configurable PF/tax deductions.", href: "salary-calculator.html" },
+            { num: 30, name: "Compound Interest Calculator", desc: "Wealth growth & SIP/FD compounding visualizer.", href: "compound-interest-calculator.html" }
           ]
         },
         student: {
           title: "Educational & Productivity Utilities (8 Tools)",
           tools: [
-            { num: 31, name: "Word Counter", desc: "Live count of words, characters, sentences, paragraphs & reading time.", status: "Planned" },
-            { num: 32, name: "Case Converter", desc: "Convert text to UPPERCASE, lowercase, Title Case & Sentence case.", status: "Planned" },
-            { num: 33, name: "QR Code Generator", desc: "Generate downloadable QR codes for URLs, Wi-Fi, text & vCards.", status: "Planned" },
-            { num: 34, name: "Typing Speed Test", desc: "Measure WPM, accuracy percentage and keystroke errors.", status: "Planned" },
-            { num: 35, name: "Number to Words Converter", desc: "Convert numbers into Indian (Lakhs/Crores) & International words.", status: "Planned" },
-            { num: 36, name: "Roman Numeral Converter", desc: "Convert between standard numbers and Roman numerals.", status: "Planned" },
-            { num: 37, name: "Binary / Decimal Converter", desc: "Instant conversion across Binary, Decimal, Octal & Hexadecimal.", status: "Planned" },
-            { num: 38, name: "Graph Paper & Ruled Sheet Generator", desc: "Printable A4 & Letter ruled, grid and dot sheets with custom spacing.", status: "Planned" }
+            { num: 31, name: "Word Counter", desc: "Live count of words, characters, sentences, paragraphs & reading time.", href: "word-counter.html" },
+            { num: 32, name: "Case Converter", desc: "Convert text to UPPERCASE, lowercase, Title Case & Sentence case.", href: "case-converter.html" },
+            { num: 33, name: "QR Code Generator", desc: "Generate downloadable QR codes for URLs, Wi-Fi, text & vCards.", href: "qr-code-generator.html" },
+            { num: 34, name: "Typing Speed Test", desc: "Measure WPM, accuracy percentage and keystroke errors.", href: "typing-speed-test.html" },
+            { num: 35, name: "Number to Words Converter", desc: "Convert numbers into Indian (Lakhs/Crores) & International words.", href: "number-to-words-converter.html" },
+            { num: 36, name: "Roman Numeral Converter", desc: "Convert between standard numbers and Roman numerals.", href: "roman-numeral-converter.html" },
+            { num: 37, name: "Binary / Decimal Converter", desc: "Instant conversion across Binary, Decimal, Octal & Hexadecimal.", href: "binary-decimal-converter.html" },
+            { num: 38, name: "Graph Paper & Ruled Sheet Generator", desc: "Printable A4 & Letter ruled, grid and dot sheets with custom spacing.", href: "graph-paper-generator.html" }
           ]
         },
         media: {
           title: "Media Tools",
           tools: [
-            { num: 51, name: "Audio Cutter", desc: "Trim audio, preview fades and download genuine WAV or MP3 locally.", status: "Ready", href: "audio-cutter.html" },
-            { num: 52, name: "Video Cutter", desc: "Preview and trim browser-playable videos, select quality and mute audio. Re-encoded locally.", status: "Ready", href: "video-cutter.html" }
+            { num: 51, name: "Audio Cutter", desc: "Trim audio, preview fades and download genuine WAV or MP3 locally.", href: "audio-cutter.html" },
+            { num: 52, name: "Video Cutter", desc: "Preview and trim browser-playable videos, select quality and mute audio. Re-encoded locally.", href: "video-cutter.html" }
           ]
         },
         utilities: {
           title: "Everyday Utilities (4 Tools)",
           tools: [
-            { num: 47, name: "Calendar Generator", desc: "Printable monthly & yearly calendars plus Hijri date conversion.", status: "Ready" },
-            { num: 48, name: "Random Number Generator", desc: "Generate custom ranges, dice rolls and lottery/raffle picks.", status: "Planned" },
-            { num: 49, name: "Stopwatch & Countdown Timer", desc: "Precision lap stopwatch and audible countdown timer.", status: "Planned" },
-            { num: 50, name: "Colour Picker & Palette Generator", desc: "HEX, RGB, HSL picker with harmonious palette export.", status: "Planned" }
+            { num: 47, name: "Calendar Generator", desc: "Printable monthly & yearly calendars plus Hijri date conversion.", href: "calendar-generator.html" },
+            { num: 48, name: "Random Number Generator", desc: "Generate custom ranges, dice rolls and lottery/raffle picks.", href: "random-number-generator.html" },
+            { num: 49, name: "Stopwatch & Countdown Timer", desc: "Precision lap stopwatch and audible countdown timer.", href: "stopwatch-countdown-timer.html" },
+            { num: 50, name: "Colour Picker & Palette Generator", desc: "HEX, RGB, HSL picker with harmonious palette export.", href: "colour-picker-palette-generator.html" }
           ]
         }
       };
@@ -559,22 +560,16 @@ $(document).ready(function () {
     return list;
   }
 
+  // One card design for every category and every future utility.
+  const utilityIcons = {photo:"📷", pdf:"📄", calculators:"🔢", student:"✎", media:"▶", utilities:"⚙"};
   function appendToolCards($target, toolArray) {
     $.each(toolArray, function (_, tool) {
-      const isReady = tool.status.includes("Ready") ||
-                      tool.status.includes("Priority") ||
-                      tool.status.includes("Focus");
-      const badgeClass = isReady ? "tool-status" : "tool-status planned";
-      const btnLabel = tool.action === "passport" ? "Open Live Tool" : "View Module";
       const cardHtml = `
         <article class="tool-card">
-          <div class="tool-top">
-            <span class="tool-icon">✦</span>
-            <span class="${badgeClass}">${tool.status}</span>
-          </div>
+          <span class="tool-icon" aria-hidden="true">${utilityIcons[tool.categoryKey] || "✦"}</span>
           <h3>${tool.name}</h3>
           <p>${tool.desc}</p>
-          ${tool.href ? `<a class="tool-launch-btn" href="${tool.href}">Open Tool →</a>` : `<button type="button" class="tool-launch-btn" data-action="${tool.action || ''}" data-name="${tool.name}">${btnLabel} →</button>`}
+          <a class="tool-launch-btn" href="${tool.href}" aria-label="Open ${tool.name}">Open Tool →</a>
         </article>`;
       $target.append(cardHtml);
     });
@@ -686,126 +681,7 @@ $(document).ready(function () {
   });
 
 
-      // Launch Tool Action
-      $(document).on("click", "button.tool-launch-btn", function () {
-        const action = $(this).data("action");
-        const toolName = $(this).data("name");
-
-        if (action === "passport") {
-          window.location.href = "passport-photo-studio.html";
-        } else if (toolName === "Photo & Signature Resizer") {
-          window.location.href = "photo-signature-resizer.html";
-        } else if (toolName === "Image Compressor") {
-          window.location.href = "image-compressor.html";
-        } else if (toolName === "Image Format Converter") {
-          window.location.href = "image-format-converter.html";
-        } else if (toolName === "Photo Collage Maker") {
-          window.location.href = "photo-collage-maker.html";
-        } else if (toolName === "Photo Background Changer") {
-          window.location.href = "photo-background-changer.html";
-        } else if (toolName === "Image Cropper") {
-          window.location.href = "image-cropper.html";
-        } else if (toolName === "Image Resizer") {
-          window.location.href = "image-resizer.html";
-        } else if (toolName === "Image Rotator & Flipper") {
-          window.location.href = "image-rotator-flipper.html";
-        } else if (toolName === "Photo Contact Sheet Maker") {
-          window.location.href = "photo-contact-sheet-maker.html";
-        } else if (toolName === "PDF Merger") {
-          window.location.href = "pdf-merger.html";
-        } else if (toolName === "PDF Splitter") {
-          window.location.href = "pdf-splitter.html";
-        } else if (toolName === "PDF Page Rotator") {
-          window.location.href = "pdf-page-rotator.html";
-        } else if (toolName === "PDF Page Reorderer") {
-          window.location.href = "pdf-page-reorderer.html";
-        } else if (toolName === "PDF Page Deleter") {
-          window.location.href = "pdf-page-deleter.html";
-        } else if (toolName === "PDF to Image Converter") {
-          window.location.href = "pdf-to-image-converter.html";
-        } else if (toolName === "Image to PDF Converter") {
-          window.location.href = "image-to-pdf-converter.html";
-        } else if (toolName === "PDF Page Extractor") {
-          window.location.href = "pdf-page-extractor.html";
-        } else if (toolName === "PDF Metadata Viewer") {
-          window.location.href = "pdf-metadata-viewer.html";
-        }
-        else if (toolName === "Age Calculator") {
-          window.location.href = "age-calculator.html";
-        } else if (toolName === "Percentage Calculator") {
-          window.location.href = "percentage-calculator.html";
-        }
-         else if (toolName === "EMI Calculator") {
-          window.location.href = "emi-calculator.html";
-        }
-        else if (toolName === "GST Calculator") {
-          window.location.href = "gst-calculator.html";
-        }
-
-        else if (toolName === "Discount Calculator") {
-          window.location.href = "discount-calculator.html";
-        }
-        else if (toolName === "Date Difference Calculator") {
-          window.location.href = "date-difference-calculator.html";
-        }
-        else if (toolName === "Unit Converter") {
-          window.location.href = "unit-converter.html";
-        }
-        else if (toolName === "Land Measurement Converter") {
-          window.location.href = "land-measurement-converter.html";
-        }
-        else if (toolName === "Salary Calculator") {
-          window.location.href = "salary-calculator.html";
-        }
-        else if (toolName === "Compound Interest Calculator") {
-          window.location.href = "compound-interest-calculator.html";
-        }
-        else if (toolName === "Word Counter") {
-          window.location.href = "word-counter.html";
-        }
-        else if (toolName === "Case Converter") {
-          window.location.href = "case-converter.html";
-        }
-        else if (toolName === "QR Code Generator") {
-          window.location.href = "qr-code-generator.html";
-        }
-
-        else if (toolName === "Typing Speed Test") {
-          window.location.href = "typing-speed-test.html";
-        }
-        
-else if (toolName === "Number to Words Converter") {
-          window.location.href = "number-to-words-converter.html";
-        }
-        else if (toolName === "Roman Numeral Converter") {
-          window.location.href = "roman-numeral-converter.html";
-        }
-        else if (toolName === "Binary / Decimal Converter") {
-          window.location.href = "binary-decimal-converter.html";
-        }
-        else if (toolName === "Graph Paper & Ruled Sheet Generator") {
-          window.location.href = "graph-paper-generator.html";
-        }
-        else if (toolName === "Calendar Generator") {
-          window.location.href = "calendar-generator.html";
-        }
-        else if (toolName === "Random Number Generator") {
-          window.location.href = "random-number-generator.html";
-        }
-        else if (toolName === "Stopwatch & Countdown Timer") {
-          window.location.href = "stopwatch-countdown-timer.html";
-        }
-        else if (toolName === "Colour Picker & Palette Generator") {
-          window.location.href = "colour-picker-palette-generator.html";
-        }
-
-         else {
-          alert(toolName + " - Ready to build next in our modular HTML/jQuery structure!");
-        }
-      });
-
-
-  // Existing Passport Photo Maker canvas engine retained from the original index.html.
+      // Existing Passport Photo Maker canvas engine retained from the original index.html.
       // 3. Flagship Passport Photo Maker Canvas Engine
       let uploadedImg = null;
       const canvas = document.getElementById("passportCanvas");
