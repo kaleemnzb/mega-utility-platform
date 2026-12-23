@@ -163,7 +163,9 @@ async function checkWithin(p,sel,label){
     await p.locator('#numberInput').fill('42');
     assert.match(await p.locator('#wordsOutput').textContent(),/forty.two/i);
     await p.locator('#themeBtn').click();
-    assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(33, 27, 24)');
+    assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+    // The existing theme toggle animates the background for 200ms.
+    await p.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(33, 27, 24)');
     await p.emulateMedia({colorScheme:'dark'});
     await p.goto(origin+'/age-calculator.html');
     assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(33, 27, 24)');
