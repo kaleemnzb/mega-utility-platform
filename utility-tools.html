@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore free browser-based PDF, photo, calculator, student, media tools and games by category on GyanGem."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="Free Online Utility Tools | GyanGem"><meta property="og:description" content="Browse free photo, PDF, calculator and student tools by category."><meta property="og:url" content="https://www.gyangem.com/utility-tools.html"><meta name="twitter:card" content="summary">
+<meta name="description" content="Explore free browser-based PDF, photo, calculator, student and media tools by category on GyanGem."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="Free Online Utility Tools | GyanGem"><meta property="og:description" content="Browse free photo, PDF, calculator and student tools by category."><meta property="og:url" content="https://www.gyangem.com/utility-tools.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#10234a">
 <title>Free Online Utility Tools | GyanGem</title>
 <script type="application/ld+json">{ "@context":"https://schema.org", "@type":"WebSite", "name":"GyanGem", "url":"https://www.gyangem.com/utility-tools.html", "description":"Exam preparation resources and free online utility tools." }</script>
@@ -67,20 +67,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6ad
 .section-title{font-size:23px;letter-spacing:-.6px;color:var(--navy);margin:0}
 .section-sub{font-size:12px;color:var(--muted);margin:4px 0 0}
 .text-link{font-size:12px;font-weight:800;color:var(--blue);text-decoration:none;white-space:nowrap}
-.category-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .category-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:17px 10px;text-align:center;text-decoration:none;transition:.18s ease;box-shadow:0 3px 12px rgba(24,48,91,.035)}
 .category-card:hover,.category-card.selected,.category-card.active{transform:translateY(-3px);border-color:#8db5ff;box-shadow:var(--shadow)}
 .cat-icon{width:48px;height:48px;border-radius:14px;margin:0 auto 9px;display:grid;place-items:center;font-size:25px}
 .category-card strong{display:block;font-size:13px;color:var(--navy)}
 .category-card small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.cat-photo{background:#eaf2ff}.cat-pdf{background:#fff0f0}.cat-calc{background:#eaf9f0}.cat-student{background:#fff5e8}.cat-games{background:#f3edff}.cat-utils{background:#e8f9fb}.cat-media{background:#fff0d9}
+.cat-photo{background:#eaf2ff}.cat-pdf{background:#fff0f0}.cat-calc{background:#eaf9f0}.cat-student{background:#fff5e8}.cat-utils{background:#e8f9fb}.cat-media{background:#fff0d9}
 .ad-slot{min-height:106px;border:1.5px dashed #a8a6ee;border-radius:13px;background:linear-gradient(100deg,#f5f3ff,#f8faff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#59627c;margin:12px 0 24px;padding:14px}
 .ad-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4b4d86}
 .ad-tag{background:#e7e5ff;border:1px solid #c8c4ff;border-radius:5px;padding:2px 6px;font-size:10px}
 .ad-slot small{font-size:10px;color:#8992aa;margin-top:4px}
 .popular-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:218px;box-shadow:0 4px 14px rgba(24,48,91,.035);transition:.18s}
-.game-preview{display:block;width:100%;max-width:100%;height:160px;flex-shrink:0;object-fit:contain;background:#f7ead6;border:1px solid #dfd3c1;border-radius:10px;margin:0 0 12px}.game-card .tool-top{margin-bottom:8px}.game-card h3{font-size:16px}
 .tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b7cdf5}
 .tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .tool-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#eaf2ff}
@@ -197,7 +196,7 @@ canvas#passportCanvas{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.1);max-w
 #directorySearch{flex:1;min-width:190px}
 #categoryFilter{min-width:150px}
 @media(max-width:1000px){#toolsListGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#toolsListGrid{grid-template-columns:1fr}.game-preview{height:180px}}
+@media(max-width:520px){#toolsListGrid{grid-template-columns:1fr}}
 
 
 /* Warm editorial education homepage */
@@ -321,6 +320,32 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
 @media(max-width:520px){.tools-category-grid{grid-template-columns:1fr}.tool-category-head{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 
+<style>
+.brain-gym-link{margin-top:10px!important}
+.brain-gym-link a{color:#6f472d;font-weight:750;text-underline-offset:3px}
+/* Keep the five navigation links and search usable at intermediate widths. */
+@media(min-width:701px) and (max-width:980px){
+ .header-inner{min-height:66px;gap:10px;flex-wrap:wrap;padding:10px 0}
+ .main-nav{display:none;order:4;width:100%;margin:0;padding:8px 0 3px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
+ .main-nav.open{display:flex}
+ .header-search{margin-left:auto;width:min(44%,280px)}
+ .menu-toggle{display:block}
+}
+@media(max-width:700px){.main-nav.open{flex-wrap:wrap;gap:6px 14px}}
+</style>
+<script>
+/* Preserve old direct links to the former Mini Games category. */
+function redirectLegacyGameCategory() {
+ const params = new URLSearchParams(location.search);
+ if (location.hash === "#tool-category-games" || params.get("category") === "games") {
+   const target = new URL("brain-gym.html", location.href);
+   if (params.has("q")) target.searchParams.set("q",params.get("q"));
+   location.replace(target.href);
+ }
+}
+redirectLegacyGameCategory();
+window.addEventListener("hashchange", redirectLegacyGameCategory);
+</script>
 <link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
@@ -334,14 +359,14 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
    <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Work with smart tools.</span></span>
   </a>
   <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-   <a href="index.html">Home</a><a href="index.html#subjects">Subjects</a><a class="active" href="#all-tools">Utility Tools</a><a href="#contact">About</a>
+   <a href="index.html">Home</a><a href="index.html#subjects">Subjects</a><a class="active" href="#all-tools">Utility Tools</a><a href="brain-gym.html">Brain Gym</a><a href="#contact">About</a>
   </nav>
   <form class="header-search" action="utility-tools.html" method="get" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="toolSearchInput" name="q" type="search" placeholder="Search tools..." aria-label="Search utility tools"></form>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
  </div>
 </header>
 
-<main><noscript><nav class="container" aria-label="New tools and games"><a href="audio-cutter.html">Audio Cutter</a> · <a href="video-cutter.html">Video Cutter</a> · <a href="bring-chick-home.html">Bring Chick Home</a> · <a href="snakes-and-ladders.html">Snakes &amp; Ladders</a> · <a href="little-maze-adventures.html">Little Maze Adventures</a> · <a href="number-merge-quest.html">Number Merge Quest</a> · <a href="snake-adventure.html">Snake Adventure</a> · <a href="tic-tac-toe.html">Tic Tac Toe</a> · <a href="sudoku-master.html">Sudoku Master</a> · <a href="memory-match.html">Memory Match</a> · <a href="word-search-adventure.html">Word Search Adventure</a> · <a href="reaction-time-challenge.html">Reaction Time Challenge</a> · <a href="treasure-detector.html">Treasure Detector</a></nav></noscript><section class="utility-page-intro"><div class="container"><span class="eyebrow">✦ GYANGEM TOOL DIRECTORY</span><h1>Free Online Utility Tools</h1><p>Browse the complete collection by category, or search for a tool by name or task.</p></div></section><div class="gg-ad-slot" data-gg-ad-slot="directory-intro" role="complementary" aria-label="Advertisement" hidden></div><div class="container"><section class="section" aria-labelledby="categoriesTitle">
+<main><noscript><nav class="container" aria-label="New tools"><a href="audio-cutter.html">Audio Cutter</a> · <a href="video-cutter.html">Video Cutter</a> · <a href="brain-gym.html">Brain Gym</a></nav></noscript><section class="utility-page-intro"><div class="container"><span class="eyebrow">✦ GYANGEM TOOL DIRECTORY</span><h1>Free Online Utility Tools</h1><p>Browse the complete collection by category, or search for a tool by name or task.</p><p class="brain-gym-link">Looking for games? <a href="brain-gym.html">Visit Brain Gym →</a></p></div></section><div class="gg-ad-slot" data-gg-ad-slot="directory-intro" role="complementary" aria-label="Advertisement" hidden></div><div class="container"><section class="section" aria-labelledby="categoriesTitle">
   <div class="section-head"><div><h2 class="section-title" id="categoriesTitle">Browse Utility Categories</h2><p class="section-sub">Jump directly to a tool collection.</p></div></div>
   <div class="category-grid" id="categoryGrid">
    <a class="category-card cat-pill" href="#all-tools" data-category="photo"><span class="cat-icon cat-photo">📷</span><strong>Photo Tools</strong><small>10 Tools</small></a>
@@ -349,7 +374,6 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
    <a class="category-card cat-pill" href="#all-tools" data-category="calculators"><span class="cat-icon cat-calc">🧮</span><strong>Calculators</strong><small>10 Tools</small></a>
    <a class="category-card cat-pill" href="#all-tools" data-category="student"><span class="cat-icon cat-student">🎓</span><strong>Student Tools</strong><small>8 Tools</small></a>
    <a class="category-card cat-pill" href="#all-tools" data-category="media"><span class="cat-icon cat-media">🎞️</span><strong>Media Tools</strong><small>2 Tools</small></a>
-   <a class="category-card cat-pill" href="#all-tools" data-category="games"><span class="cat-icon cat-games">🎮</span><strong>Mini Games</strong><small>11 Games</small></a>
    <a class="category-card cat-pill" href="#all-tools" data-category="utilities"><span class="cat-icon cat-utils">🔧</span><strong>Utilities</strong><small>4 Tools</small></a>
   </div>
  </section>
@@ -358,7 +382,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
  <div class="directory"><div class="directory-controls">
   <input id="directorySearch" type="search" placeholder="Search all tools..." aria-label="Search all tools">
   <select id="categoryFilter" aria-label="Filter by category">
-   <option value="all">All categories</option><option value="photo">Photo Tools</option><option value="pdf">PDF Tools</option><option value="calculators">Calculators</option><option value="student">Student Tools</option><option value="media">Media Tools</option><option value="games">Mini Games</option><option value="utilities">Utilities</option>
+   <option value="all">All categories</option><option value="photo">Photo Tools</option><option value="pdf">PDF Tools</option><option value="calculators">Calculators</option><option value="student">Student Tools</option><option value="media">Media Tools</option><option value="utilities">Utilities</option>
   </select>
  </div><div class="directory-grid" id="toolsListGrid" aria-live="polite"></div></div>
 </section>
@@ -420,7 +444,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#f4e7d6 0,transparent 32%),var
  <div class="container">
   <div class="footer-grid">
    <div class="footer-brand"><a class="brand" href="#" style="margin-bottom:8px"><span class="brand-mark">🎓</span><span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Free Online Utility Tools</span></span></a><p style="font-size:11px;color:#c6d2e4;max-width:220px">Simple, helpful browser tools for everyday needs.</p></div>
-   <div class="footer-col"><h3>Explore Tools</h3><a href="#categoryGrid">Photo Tools</a><a href="#categoryGrid">PDF Tools</a><a href="#categoryGrid">Calculators</a><a href="#categoryGrid">Student Tools</a><a href="#categoryGrid">Media Tools</a><a href="#categoryGrid">Mini Games</a><a href="#categoryGrid">Utilities</a></div>
+   <div class="footer-col"><h3>Explore Tools</h3><a href="#categoryGrid">Photo Tools</a><a href="#categoryGrid">PDF Tools</a><a href="#categoryGrid">Calculators</a><a href="#categoryGrid">Student Tools</a><a href="#categoryGrid">Media Tools</a><a href="brain-gym.html">Brain Gym</a><a href="#categoryGrid">Utilities</a></div>
    
    <div class="footer-col"><h3>Legal</h3><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/disclaimer.html">Disclaimer</a></div>
    <div class="footer-col"><h3>Connect</h3><a href="#contact">Follow GyanGem</a></div>
@@ -504,22 +528,6 @@ $(document).ready(function () {
             { num: 52, name: "Video Cutter", desc: "Preview and trim browser-playable videos, select quality and mute audio. Re-encoded locally.", status: "Ready", href: "video-cutter.html" }
           ]
         },
-        games: {
-          title: "Mini Games",
-          tools: [
-            { num: 53, name: "Bring Chick Home", desc: "Guide the chick to Mama with rotating blocks and timed strategy challenges.", status: "Ready", href: "bring-chick-home.html", preview: "assets/game-previews/bring-chick-home.jpg" },
-            { num: 54, name: "Snakes & Ladders", desc: "Play against the computer or a second player in the classic board game.", status: "Ready", href: "snakes-and-ladders.html", preview: "assets/game-previews/snakes-and-ladders.jpg" },
-            { num: 55, name: "Little Maze Adventures", desc: "Explore three difficulty levels and download printable A4 maze puzzles.", status: "Ready", href: "little-maze-adventures.html", preview: "assets/game-previews/little-maze-adventures.jpg" },
-            { num: 39, name: "Number Merge Quest", desc: "Merge matching adjacent number gems, plan combos and reach new levels. A 2048-style number challenge.", status: "Ready", href: "number-merge-quest.html", preview: "assets/game-previews/number-merge-quest.jpg" },
-            { num: 40, name: "Snake Adventure", desc: "Collect fruit in themed gardens, with classic, relaxed and adventure modes.", status: "Ready", href: "snake-adventure.html", preview: "assets/game-previews/snake-adventure.jpg" },
-            { num: 41, name: "Tic Tac Toe", desc: "Challenge a friend or the computer on multiple board sizes and in tournaments.", status: "Ready", href: "tic-tac-toe.html", preview: "assets/game-previews/tic-tac-toe.jpg" },
-            { num: 42, name: "Sudoku Master", desc: "Play, solve and print Sudoku puzzles with multiple grid sizes, hints and pencil notes.", status: "Ready", href: "sudoku-master.html", preview: "assets/game-previews/sudoku-master.jpg" },
-            { num: 43, name: "Memory Match", desc: "Match educational cards, practise mathematics and train memory with multiple modes.", status: "Ready", href: "memory-match.html", preview: "assets/game-previews/memory-match.jpg" },
-            { num: 44, name: "Word Search Adventure", desc: "Find themed words across languages or create and print custom word puzzles.", status: "Ready", href: "word-search-adventure.html", preview: "assets/game-previews/word-search-adventure.jpg" },
-            { num: 45, name: "Reaction Time Challenge", desc: "Measure reaction time with visual, audio, colour and coordination challenges.", status: "Ready", href: "reaction-time-challenge.html", preview: "assets/game-previews/reaction-time-challenge.jpg" },
-            { num: 46, name: "Treasure Detector", desc: "Minesweeper-style logic puzzle: uncover safe squares, mark traps and find treasure.", status: "Ready", href: "treasure-detector.html", preview: "assets/game-previews/treasure-detector.jpg" }
-          ]
-        },
         utilities: {
           title: "Everyday Utilities (4 Tools)",
           tools: [
@@ -538,7 +546,6 @@ $(document).ready(function () {
     calculators: "Calculators",
     student: "Student Tools",
     media: "Media Tools",
-    games: "Mini Games",
     utilities: "Utilities"
   };
 
@@ -560,15 +567,14 @@ $(document).ready(function () {
       const badgeClass = isReady ? "tool-status" : "tool-status planned";
       const btnLabel = tool.action === "passport" ? "Open Live Tool" : "View Module";
       const cardHtml = `
-        <article class="tool-card${tool.preview ? ' game-card' : ''}">
+        <article class="tool-card">
           <div class="tool-top">
             <span class="tool-icon">✦</span>
             <span class="${badgeClass}">${tool.status}</span>
           </div>
-          ${tool.preview ? `<img class="game-preview" src="${tool.preview}" alt="Gameplay preview of ${tool.name}" loading="lazy" decoding="async">` : ""}
           <h3>${tool.name}</h3>
           <p>${tool.desc}</p>
-          ${tool.href ? `<a class="tool-launch-btn" href="${tool.href}">Open ${tool.categoryKey === "games" ? "Game" : "Tool"} →</a>` : `<button type="button" class="tool-launch-btn" data-action="${tool.action || ''}" data-name="${tool.name}">${btnLabel} →</button>`}
+          ${tool.href ? `<a class="tool-launch-btn" href="${tool.href}">Open Tool →</a>` : `<button type="button" class="tool-launch-btn" data-action="${tool.action || ''}" data-name="${tool.name}">${btnLabel} →</button>`}
         </article>`;
       $target.append(cardHtml);
     });

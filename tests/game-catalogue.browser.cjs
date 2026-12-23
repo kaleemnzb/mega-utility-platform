@@ -110,6 +110,7 @@ async function runGame(p, slug, preview){
       p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base)||u.startsWith('blob:')||u.startsWith('data:'))return r.continue();external.push(u);return r.abort();});
       try{
         assert.equal((await p.goto(base+'/'+slug+'.html')).status(),200);
+        assert.equal(await p.locator('nav[aria-label="GyanGem navigation"] a[href="brain-gym.html"]').count(),1,'Game returns to Brain Gym');
         await runGame(p,slug,viewport.width===640);
         assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Page must fit viewport');
@@ -120,11 +121,28 @@ async function runGame(p, slug, preview){
   }
   if(process.argv[2]==='three'||!process.argv[2]){
     assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All eleven preview files must exist');
+    const noJs=await browser.newContext({javaScriptEnabled:false});
+    const staticPage=await noJs.newPage();await staticPage.goto(base+'/brain-gym.html');
+    assert.equal(await staticPage.locator('#gameGrid .game-card a').count(),11,'Static game links remain visible without JavaScript');
+    await noJs.close();
     for(const [width,columns] of [[1440,4],[1024,4],[900,2],[640,2],[375,1]]){
       const p=await browser.newPage({viewport:{width,height:900}});
       await p.route('https://code.jquery.com/**',r=>r.fulfill({path:jquery,contentType:'text/javascript'}));
-      await p.goto(base+'/utility-tools.html');
-      const rootGrid=p.locator('#toolsListGrid');
+      const errors=[];p.on('pageerror',e=>errors.push(e.message));
+      await p.goto(base+'/index.html');
+      assert.equal(await p.locator('.study-card').count(),7);
+      assert.equal(await p.locator('.study-card[href="utility-tools.html"]').count(),1);
+      assert.equal(await p.locator('.study-card[href="brain-gym.html"]').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Home must fit viewport');
+      if(width<=980){
+        await p.locator('#menuToggle').click();
+        assert(await p.locator('#mainNav a[href="brain-gym.html"]').isVisible());
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Expanded menu must fit');
+        await p.locator('#menuToggle').click();
+      }
+      await p.locator('.study-card[href="brain-gym.html"]').click();
+      await p.waitForURL('**/brain-gym.html');
+      const rootGrid=p.locator('#gameGrid');
       async function checkLayout(grid,cards,expected){
         assert.equal(await cards.count(),expected);
         const layout=await grid.evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.trim().split(' ').filter(Boolean).length,rect:el.getBoundingClientRect().toJSON()}));
@@ -143,17 +161,33 @@ async function runGame(p, slug, preview){
           if(columns>1)assert(first[1].card.left>first[0].card.left,'Cards must appear side by side');
         }
       }
-      const grouped=rootGrid.locator('#tool-category-games .tools-category-grid');
-      await checkLayout(grouped,grouped.locator('.game-card'),11);
-      await p.locator('[data-category="games"]').first().click();
-      const cards=rootGrid.locator('.game-card');await checkLayout(rootGrid,cards,11);
-      const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
-      assert.equal(await cards.locator('img.game-preview').count(),11);
-      for(const img of await cards.locator('img').all()){await img.scrollIntoViewIfNeeded();await p.waitForFunction(e=>e.complete&&e.naturalWidth>0,await img.elementHandle());}
-      await p.locator('#categoryFilter').selectOption('all');await checkLayout(grouped,grouped.locator('.game-card'),11);
-      await p.locator('#directorySearch').fill('Bring Chick Home');await checkLayout(rootGrid,rootGrid.locator('.game-card'),1);
-      await p.locator('#categoryFilter').selectOption('games');await checkLayout(rootGrid,rootGrid.locator('.game-card'),11);
-      console.log('PASS game catalogue '+width+'px: '+columns+' columns, compact previews, grouped/category/search views and links');await p.close();
+      const cards=rootGrid.locator('.game-card:visible');
+      await checkLayout(rootGrid,cards,11);
+      const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+      assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
+      for(const img of await cards.locator('img').all()){
+        await img.scrollIntoViewIfNeeded();
+        await p.waitForFunction(e=>e.complete&&e.naturalWidth>0,await img.elementHandle());
+      }
+      await p.locator('#gameSearch').fill('Bring Chick Home');await checkLayout(rootGrid,cards,1);
+      await p.locator('#gameSearch').fill('not a real game');assert.equal(await cards.count(),0);assert(await p.locator('#noGames').isVisible());
+      await p.locator('#gameSearch').fill('');await checkLayout(rootGrid,cards,11);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Brain Gym must fit viewport');
+      await p.locator('.main-nav a[href="utility-tools.html"]').click();
+      await p.waitForURL('**/utility-tools.html');
+      assert.equal(await p.locator('#categoryFilter option[value="games"]').count(),0);
+      assert.equal(await p.locator('#toolsListGrid .game-card').count(),0);
+      assert.equal(await p.locator('#toolsListGrid .tool-card').count(),43);
+      await p.locator('a[data-category="media"]').click();
+      assert.equal(await p.locator('#toolsListGrid .tool-card').count(),2);
+      await p.locator('#directorySearch').fill('Audio Cutter');
+      assert.equal(await p.locator('#toolsListGrid .tool-card a[href="audio-cutter.html"]').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Utility tools must fit viewport');
+      await p.goto(base+'/utility-tools.html#tool-category-games');
+      await p.waitForURL('**/brain-gym.html');
+      await checkLayout(rootGrid,cards,11);
+      assert.deepEqual(errors,[]);
+      console.log('PASS Brain Gym '+width+'px: '+columns+' columns, home navigation, compact previews, search, utility separation and legacy link');await p.close();
     }
   }
  }finally{await browser.close();server.close();}

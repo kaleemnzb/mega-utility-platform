@@ -8,6 +8,8 @@ on:
       - snakes-and-ladders.html
       - little-maze-adventures.html
       - utility-tools.html
+      - brain-gym.html
+      - index.html
       - sitemap.xml
       - 'libs/lame*'
       - 'libs/large-audio.js'
