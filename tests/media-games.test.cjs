@@ -12,11 +12,16 @@ function mock(){
 }
 const pages=['audio-cutter.html','video-cutter.html','bring-chick-home.html','snakes-and-ladders.html','little-maze-adventures.html'];
 test('All pages parse, have sitemap and catalogue links, and do not load CDN scripts/fonts',()=>{
- const sitemap=read('sitemap.xml'),catalogue=read('utility-tools.html');
- for(const f of [...pages,'utility-tools.html'])for(const s of scripts(f))new vm.Script(s);
+ const sitemap=read('sitemap.xml'),catalogue=read('utility-tools.html'),games=read('brain-gym.html');
+ assert.ok(sitemap.includes('https://www.gyangem.com/brain-gym.html'));
+ for(const f of [...pages,'utility-tools.html','index.html','brain-gym.html'])for(const s of scripts(f))new vm.Script(s);
  for(const f of pages){
-  assert.match(catalogue,new RegExp('href: "'+f.replace('.','\\.')+'"'));
-  assert.ok(sitemap.includes('https://www.gyangem.com/'+f));assert.ok(read(f).includes('href="utility-tools.html"'));
+  if(f==='audio-cutter.html'||f==='video-cutter.html'){
+   assert.ok(catalogue.includes('href: "'+f+'"'));assert.ok(read(f).includes('href="utility-tools.html"'));
+  }else{
+   assert.ok(games.includes('href="'+f+'"'));assert.ok(!catalogue.includes('href: "'+f+'"'));assert.ok(read(f).includes('href="brain-gym.html"'));
+  }
+  assert.ok(sitemap.includes('https://www.gyangem.com/'+f));
   assert.doesNotMatch(read(f),/<(?:script|link)\b[^>]*(?:src|href)="https?:\/\/[^"]+"[^>]*(?:rel="stylesheet"|<\/script>)/);
  }
 });
