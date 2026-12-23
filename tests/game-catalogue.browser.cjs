@@ -103,7 +103,7 @@ async function runGame(p, slug, preview){
 const fitSelectors={
  'bring-chick-home':['#cv','#tray','#rot','#pause','#rst','#mu'],
  'snakes-and-ladders':['#board','#go','#die','#modes'],
- 'little-maze-adventures':['#maze','.levels','#newmaze','#hint','#download','.controls'],
+ 'little-maze-adventures':['#maze','.levels','#newmaze','#hint','#download','.controls','#status'],
  'number-merge-quest':['#gridBoard','.difficulty-group','#btnUndo','#btnHint','#btnNewGame'],
  'snake-adventure':['#canvasWrapper','#modeSelect','#diffSelect','#themeSelect','#btnStart','#btnPause','.dpad'],
  'tic-tac-toe':['#boardGrid','#modeSelect','#sizeSelect','#diffSelect','#p1NameInput','#p2NameInput','#btnNewGame'],

@@ -55,6 +55,11 @@ html[data-theme="dark"]{
  .gg-snakes .wrap{padding:0;width:min(100%,var(--s))}
  .gg-snakes #board{width:100%;margin:0}
  .gg-maze .app{display:flex;flex-direction:column}
+ .gg-maze .gg-maze-side{display:contents}
+ .gg-maze .gg-maze-levels{order:1}
+ .gg-maze .gg-maze-board{order:2}
+ .gg-maze .gg-maze-move{order:3}
+ .gg-maze .win{order:4}
  .gg-maze .hero{display:block!important}
  .gg-maze .hero .eyebrow{color:var(--gg-muted);font-size:10px;letter-spacing:.08em;margin:0 0 4px}
  .gg-maze .hero p{font-size:13px;color:var(--gg-muted);margin:4px 0 0}
@@ -100,11 +105,11 @@ html[data-theme="dark"]{
   .gg-simple-controls .trw{flex-wrap:wrap}
   .gg-simple-controls .trw .tray{flex-basis:100%}
   .gg-simple-controls #rot{width:100%;padding:8px}
-  .gg-maze .app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(265px,.85fr);grid-template-rows:auto auto 1fr;align-items:start}
+  .gg-maze .app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(265px,.85fr);align-items:start;align-content:start}
   .gg-maze .hero{grid-column:1/-1}
-  .gg-maze .gg-maze-levels{grid-column:2;grid-row:2}
-  .gg-maze .gg-maze-board{grid-column:1;grid-row:2/span 2}
-  .gg-maze .gg-maze-move{grid-column:2;grid-row:3}
+  .gg-maze .gg-maze-side{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:2;min-width:0}
+  .gg-maze .gg-maze-board{grid-column:1;grid-row:2}
+  .gg-maze :is(.gg-maze-levels,.gg-maze-move){order:0}
   .gg-maze .win{grid-column:1/-1}
   .gg-maze .stats{margin-bottom:7px}
   .gg-maze .stat{padding:6px 8px}
@@ -117,7 +122,7 @@ html[data-theme="dark"]{
   .gg-maze .tips strong{grid-column:1/-1}
   .gg-maze .tips .small{margin:0;font-size:.74rem}
   .gg-maze .level{padding:8px 3px;font-size:.8rem}
-  .gg-maze #maze{width:min(100%,clamp(210px,calc(100dvh - 305px),560px))}
+  .gg-maze #maze{width:min(100%,clamp(200px,calc(100dvh - 330px),560px))}
   /* Two dedicated columns: play area and options/actions. */
   .gg-merge .app-shell,.gg-snake .app-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.74fr);align-items:start;align-content:start}
   .gg-merge .header,.gg-snake .header{grid-column:1/-1}
@@ -142,8 +147,8 @@ html[data-theme="dark"]{
   .gg-sudoku .config-row{gap:5px;margin-bottom:6px}
   .gg-sudoku .status-strip{padding:6px 8px;margin-bottom:6px}
   .gg-sudoku .board-zoom-bar{margin-bottom:5px}
-  .gg-sudoku .board-scroll-viewport{max-height:clamp(215px,calc(100dvh - 225px),650px)}
-  .gg-sudoku .sudoku-grid,.gg-sudoku .sudoku-grid.size-16{max-width:clamp(190px,calc(100dvh - 245px),520px)}
+  .gg-sudoku .board-scroll-viewport{max-height:clamp(215px,calc(100dvh - 280px),650px)}
+  .gg-sudoku .sudoku-grid,.gg-sudoku .sudoku-grid.size-16{max-width:clamp(190px,calc(100dvh - 300px),520px)}
   .gg-sudoku .num-btn{min-height:33px;padding:5px 3px;font-size:1rem}
   .gg-sudoku .side-panel{gap:7px}
   .gg-memory #setupView{padding:11px}
@@ -175,7 +180,7 @@ html[data-theme="dark"]{
   .gg-word .word-list{grid-template-columns:1fr;gap:4px}
   .gg-word .word-item{padding:4px;font-size:.78rem}
   .gg-word .instructions{padding:7px;font-size:.76rem}
-  .gg-reaction .arena{min-height:clamp(210px,calc(100dvh - 230px),520px);padding:12px}
+  .gg-reaction .arena{min-height:clamp(210px,calc(100dvh - 265px),520px);padding:12px}
   .gg-reaction .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:8px}
   .gg-reaction .mode-btn{padding:5px 4px;font-size:.73rem}
   .gg-reaction .toggle-row,.gg-treasure .toggles-row{gap:6px;margin-top:6px;padding-top:6px;font-size:.76rem}

@@ -42,6 +42,7 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
  <h1>Little Maze Adventures 🐻</h1>
  <p>Can you find your way through the maze and reach the treasure?</p>
 </header>
+<div class="gg-maze-side">
 <section class="panel gg-maze-levels">
  <h2>Choose your challenge</h2>
  <div class="levels">
@@ -50,17 +51,7 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
   <button class="level" data-level="2" disabled>🔴 Hard<span class="sub">19 × 19</span></button>
  </div>
  <p class="small">Complete each level to unlock the next one. Every new maze is different!</p>
-</section>
-<section class="panel gg-maze-board">
- <div class="stats">
-  <div class="stat"><div class="label">LEVEL</div><div class="value" id="levelstat">Easy</div></div>
-  <div class="stat"><div class="label">MOVES</div><div class="value" id="moves">0</div></div>
-  <div class="stat"><div class="label">TIME</div><div class="value" id="time">00:00</div></div>
- </div>
- <div class="board-title"><h2 style="margin:0">Your maze 🧩</h2><span class="small" id="maze-size">7 × 7 grid</span></div>
- <canvas id="maze" width="560" height="560" role="img" aria-label="Maze. Use arrow keys to move from START to FINISH."></canvas>
- <div id="status" class="notice" role="status" aria-live="polite">Ready, explorer? Use the arrow keys to begin!</div>
- <div class="actions">
+<div class="actions">
   <button class="action" id="newmaze">🔄 New Maze</button>
   <button class="action" id="hint">💡 Hint</button>
   <button class="action primary" id="download">📄 Download Maze PDF</button>
@@ -82,6 +73,17 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
    <p class="small">🟢 Start at the green square.</p><p class="small">🧱 Walls block your way.</p><p class="small">⭐ Reach the golden finish.</p><p class="small">🏆 Finish to unlock the next challenge.</p>
   </div>
  </div>
+</section>
+</div>
+<section class="panel gg-maze-board">
+ <div class="stats">
+  <div class="stat"><div class="label">LEVEL</div><div class="value" id="levelstat">Easy</div></div>
+  <div class="stat"><div class="label">MOVES</div><div class="value" id="moves">0</div></div>
+  <div class="stat"><div class="label">TIME</div><div class="value" id="time">00:00</div></div>
+ </div>
+ <div class="board-title"><h2 style="margin:0">Your maze 🧩</h2><span class="small" id="maze-size">7 × 7 grid</span></div>
+ <canvas id="maze" width="560" height="560" role="img" aria-label="Maze. Use arrow keys to move from START to FINISH."></canvas>
+ <div id="status" class="notice" role="status" aria-live="polite">Ready, explorer? Use the arrow keys to begin!</div>
 </section>
 <section class="panel win hidden" id="winbox">
  <div style="font-size:2.5rem">🏆🎉</div><h2 id="win-title">Amazing work!</h2>
