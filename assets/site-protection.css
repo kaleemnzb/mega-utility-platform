@@ -1,0 +1,16 @@
+/* Public-page copying deterrent. Editable/user-generated content remains usable. */
+@media screen {
+  body, body * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none;
+  }
+  body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+  body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default;
+  }
+}

@@ -7,6 +7,11 @@ on:
       - 'assets/utility-previews/**'
       - 'tests/capture-utility-previews.cjs'
       - 'assets/site-brand.css'
+      - 'assets/site-protection.*'
+      - 'education/**/*.html'
+      - 'education/shared/assets/study-navigation.css'
+      - 'education/shared/python/gyangem_education/html_rendering.py'
+      - 'tests/site-presentation.browser.cjs'
       - 'tests/utility-design.browser.cjs'
       - '.github/workflows/utility-design-check.yml'
 permissions:
@@ -27,3 +32,5 @@ jobs:
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/utility-design.browser.cjs
         env:
           BASE_SHA: ${{ github.head_ref == 'feature/clickable-preview-cards' && github.event.pull_request.base.sha || '' }}
+
+      - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/site-presentation.browser.cjs

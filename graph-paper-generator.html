@@ -112,6 +112,8 @@ canvas#sheetCanvas {
 <script src="/ads/ads.js" defer></script>
 <link rel="stylesheet" href="/assets/site-brand.css">
 <link rel="stylesheet" href="assets/utility-design.css">
+<link rel="stylesheet" href="/assets/site-protection.css">
+<script defer src="/assets/site-protection.js"></script>
 </head>
 <body data-gg-ads-eligible="true" class="gg-utility-page gg-utility-legacy">
 
@@ -186,7 +188,7 @@ canvas#sheetCanvas {
 
 <script>
 $(function () {
-  $(document).on("contextmenu", function (e) { e.preventDefault(); return false; });
+
   $(document).on("keydown", function (e) {
     if (e.keyCode === 123) return false;
     if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
