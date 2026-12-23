@@ -4,6 +4,8 @@ on:
     paths:
       - '*.html'
       - 'assets/utility-design.css'
+      - 'assets/utility-previews/**'
+      - 'tests/capture-utility-previews.cjs'
       - 'assets/site-brand.css'
       - 'tests/utility-design.browser.cjs'
       - '.github/workflows/utility-design-check.yml'
@@ -24,4 +26,4 @@ jobs:
       - run: '"$RUNNER_TEMP/gg-utility-browser/node_modules/.bin/playwright" install --with-deps chromium'
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/utility-design.browser.cjs
         env:
-          BASE_SHA: ${{ github.head_ref == 'feature/unified-utility-design' && github.event.pull_request.base.sha || '' }}
+          BASE_SHA: ${{ github.head_ref == 'feature/clickable-preview-cards' && github.event.pull_request.base.sha || '' }}

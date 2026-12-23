@@ -174,7 +174,7 @@ async function verifyFit(p,slug,viewport){
     assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All eleven preview files must exist');
     const noJs=await browser.newContext({javaScriptEnabled:false});
     const staticPage=await noJs.newPage();await staticPage.goto(base+'/brain-gym.html');
-    assert.equal(await staticPage.locator('#gameGrid .game-card a').count(),11,'Static game links remain visible without JavaScript');
+    assert.equal(await staticPage.locator('#gameGrid a.game-card').count(),11,'Static game links remain visible without JavaScript');
     await noJs.close();
     for(const [width,columns] of [[1440,4],[1024,4],[900,2],[640,2],[375,1]]){
       const p=await browser.newPage({viewport:{width,height:900}});
@@ -214,12 +214,16 @@ async function verifyFit(p,slug,viewport){
       }
       const cards=rootGrid.locator('.game-card:visible');
       await checkLayout(rootGrid,cards,11);
-      const urls=await cards.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+      assert.equal(await rootGrid.locator('.play-link,.game-card a,.game-card button').count(),0);
+      const urls=await cards.evaluateAll(a=>a.map(x=>x.getAttribute('href')));
       assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
       for(const img of await cards.locator('img').all()){
         await img.scrollIntoViewIfNeeded();
         await p.waitForFunction(e=>e.complete&&e.naturalWidth>0,await img.elementHandle());
       }
+      await p.locator('a.game-card[href="bring-chick-home.html"] img').click();
+      await p.waitForURL('**/bring-chick-home.html');
+      await p.goto(base+'/brain-gym.html');
       await p.locator('#gameSearch').fill('Bring Chick Home');await checkLayout(rootGrid,cards,1);
       await p.locator('#gameSearch').fill('not a real game');assert.equal(await cards.count(),0);assert(await p.locator('#noGames').isVisible());
       await p.locator('#gameSearch').fill('');await checkLayout(rootGrid,cards,11);
@@ -232,7 +236,7 @@ async function verifyFit(p,slug,viewport){
       await p.locator('a[data-category="media"]').click();
       assert.equal(await p.locator('#toolsListGrid .tool-card').count(),2);
       await p.locator('#directorySearch').fill('Audio Cutter');
-      assert.equal(await p.locator('#toolsListGrid .tool-card a[href="audio-cutter.html"]').count(),1);
+      assert.equal(await p.locator('#toolsListGrid a.tool-card[href="audio-cutter.html"]').count(),1);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Utility tools must fit viewport');
       await p.goto(base+'/utility-tools.html#tool-category-games');
       await p.waitForURL('**/brain-gym.html');

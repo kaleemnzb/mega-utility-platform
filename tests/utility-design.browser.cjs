@@ -108,25 +108,52 @@ async function checkWithin(p,sel,label){
     const p=await context.newPage();
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
+    if(process.env.CAPTURE_PREVIEWS==='1'){
+      await require('./capture-utility-previews.cjs')(p,origin,expected,root);
+      errors.length=0;
+    }
+    for(const f of expected){
+      const file=path.join(root,'assets','utility-previews',f.replace(/\.html$/,'.jpg'));
+      assert(fs.existsSync(file),f+' committed preview');
+      const data=fs.readFileSync(file);assert(data[0]===255&&data[1]===216&&data.length>1800&&data.length<100000,f+' valid lightweight JPEG');
+    }
     await p.goto(origin+'/utility-tools.html',{waitUntil:'domcontentloaded'});
     await p.locator('.tool-card').first().waitFor();
-    const hrefs=await p.locator('.tool-card a.tool-launch-btn').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+    const hrefs=await p.locator('a.tool-card').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
     assert.deepEqual(hrefs.sort(),expected.slice().sort());
-    assert.equal(await p.locator('.tool-status').count(),0);
+    assert.equal(await p.locator('#toolsListGrid .tool-status,#toolsListGrid .tool-launch-btn,#toolsListGrid .tool-card button,#toolsListGrid .tool-card a').count(),0);
+    assert.equal(await p.locator('a.tool-card img.tool-preview').count(),43);
+    for(const img of await p.locator('.tool-preview').all()){
+      await img.scrollIntoViewIfNeeded();
+      await p.waitForFunction(e=>e.complete&&e.naturalWidth===480,await img.elementHandle());
+    }
     for(const size of sizes){
       await p.setViewportSize(size);
-      await checkWithin(p,'.tool-card,.category-card,.tool-launch-btn','catalogue '+size.width);
-      assert(await p.locator('.tool-card a.tool-launch-btn').first().isVisible());
+      await checkWithin(p,'.tool-card,.category-card,.tool-preview','catalogue '+size.width);
+      assert(await p.locator('a.tool-card').first().isVisible());
+      const boxes=await p.locator('a.tool-card').evaluateAll(es=>es.map(e=>{
+        const b=e.getBoundingClientRect();const i=e.querySelector('img').getBoundingClientRect();
+        return {width:b.width,height:b.height,imageWidth:i.width,imageHeight:i.height};
+      }));
+      assert(boxes.every(b=>Math.abs(b.width-b.height)<2&&b.imageWidth>0&&b.imageHeight>0),'Square preview cards '+size.width);
+      const cols=await p.locator('.tools-category-grid').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+      assert.equal(cols,size.width>1024?4:size.width>800?3:2,'Responsive column count');
     }
     await p.locator('#directorySearch').fill('audio cutter');
     assert.equal(await p.locator('.tool-card').count(),1);
-    assert.equal(await p.locator('.tool-card a').getAttribute('href'),'audio-cutter.html');
+    assert.equal(await p.locator('a.tool-card').getAttribute('href'),'audio-cutter.html');
     await p.locator('#directorySearch').fill('');
     await p.locator('#categoryFilter').selectOption('pdf');
     assert.equal(await p.locator('.tool-card').count(),9);
     await p.locator('#categoryFilter').selectOption('all');
     assert.equal(await p.locator('.tool-card').count(),43);
     assert.deepEqual(errors,[],'catalogue JS errors');
+    // Actual pointer navigation from a preview and native keyboard navigation from a card.
+    await p.locator('a.tool-card[href="photo-signature-resizer.html"] img').click();
+    await p.waitForURL('**/photo-signature-resizer.html');
+    await p.goto(origin+'/utility-tools.html');
+    await p.locator('a.tool-card[href="age-calculator.html"]').focus();
+    await p.keyboard.press('Enter');await p.waitForURL('**/age-calculator.html');
     let count=0;
     for(const slug of expected){
       errors.length=0;

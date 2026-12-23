@@ -561,16 +561,15 @@ $(document).ready(function () {
   }
 
   // One card design for every category and every future utility.
-  const utilityIcons = {photo:"📷", pdf:"📄", calculators:"🔢", student:"✎", media:"▶", utilities:"⚙"};
   function appendToolCards($target, toolArray) {
     $.each(toolArray, function (_, tool) {
+      const slug = tool.href.replace(/\.html$/, "");
       const cardHtml = `
-        <article class="tool-card">
-          <span class="tool-icon" aria-hidden="true">${utilityIcons[tool.categoryKey] || "✦"}</span>
-          <h3>${tool.name}</h3>
-          <p>${tool.desc}</p>
-          <a class="tool-launch-btn" href="${tool.href}" aria-label="Open ${tool.name}">Open Tool →</a>
-        </article>`;
+        <a class="tool-card" href="${tool.href}" aria-labelledby="tool-name-${slug}" aria-describedby="tool-desc-${slug}" title="${tool.name}">
+          <img class="tool-preview" src="assets/utility-previews/${slug}.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+          <h3 id="tool-name-${slug}">${tool.name}</h3>
+          <p id="tool-desc-${slug}">${tool.desc}</p>
+        </a>`;
       $target.append(cardHtml);
     });
   }
