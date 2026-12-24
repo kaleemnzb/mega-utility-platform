@@ -54,31 +54,32 @@ const server=http.createServer((req,res)=>{
   for(const width of [1366,768,375]){
     await p.setViewportSize({width,height:900});
     await p.goto(base+'/index.html');
-    assert.equal(await font('header .brand-name'),width<=700?30:34.5);
-    assert.equal(await font('header .brand-tag'),width<=700?15:16.5);
-    assert.equal(await font('#subjects .study-card h2'),27);
-    assert.equal(await font('#subjects .study-card p'),18.75);
+    assert.equal(await font('header .brand-name'),width<=700?20:23);
+    assert.equal(await font('header .brand-tag'),width<=700?10:11);
+    assert.equal(await font('#subjects .study-card h2'),18);
+    assert.equal(await font('#subjects .study-card p'),12.5);
     assert.equal(await p.locator('.home-activities-head + .home-trust-message + .home-activities').count(),1);
     assert.equal(await p.locator('.home-trust-message').count(),1);
+    assert.equal(await font('.home-trust-message'),13);
     await verifyProtection('#subjects .study-card h2');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Home overflow '+width);
     await p.goto(base+'/brain-gym.html');
-    assert.equal(await font('.game-info h2'),24);
-    assert.equal(await font('.game-info p'),19.5);
+    assert.equal(await font('.game-info h2'),16);
+    assert.equal(await font('.game-info p'),13);
     await verifyProtection('.game-info h2');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Brain Gym overflow '+width);
     await p.goto(base+'/utility-tools.html');
     await p.locator('.tool-card').first().waitFor();
-    assert.equal(await font('.tool-card h3'),width<=600?19.5:24);
-    assert.equal(await font('.tool-card p'),18);
+    assert.equal(await font('.tool-card h3'),width<=600?13:16);
+    assert.equal(await font('.tool-card p'),12);
     await verifyProtection('.tool-card h3');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Utility overflow '+width);
     await p.goto(base+'/education/telangana-history-geography/maps/index.html');
-    assert.equal(await font('.catalog h2'),33);
+    assert.equal(await font('.catalog h2'),22);
     await verifyProtection('.catalog h2');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Atlas overflow '+width);
     await p.goto(base+'/education/dyeo/day-01/index.html');
-    assert.equal(await font('header .gg-brand-name'),30);
+    assert.equal(await font('header .gg-brand-name'),20);
     await verifyProtection('header .gg-brand-name');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Study page overflow '+width);
   }
@@ -90,6 +91,6 @@ const server=http.createServer((req,res)=>{
     let ran=false;const canvas=document.querySelector('canvas');canvas.addEventListener('contextmenu',()=>{ran=true},{once:true});
     canvas.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2}));return ran;
   }));
-  console.log('Verified enlarged card/brand text at desktop, tablet and mobile; protected static text; preserved edit and game actions.');
+  console.log('Verified restored original card/brand text at desktop, tablet and mobile; protected static text; preserved edit and game actions.');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

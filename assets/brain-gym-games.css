@@ -191,8 +191,6 @@ html[data-theme="dark"]{
   .gg-word .stat-value,.gg-reaction .stat-value,.gg-treasure .stat-value{font-size:.93rem}
  }
  @media(min-width:740px) and (max-height:700px){
-  /* The 1.5x site wordmark increases the header height; reserve its space. */
-  .gg-snake .canvas-wrapper{width:min(100%,clamp(210px,calc(100dvh - 140px),560px))}
   .gg-maze .hero p{font-size:12px}
   .gg-maze .gg-maze-move .tips{padding:5px}
   .gg-maze .gg-maze-move .small{margin:4px 0}

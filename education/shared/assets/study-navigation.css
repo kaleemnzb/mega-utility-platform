@@ -72,8 +72,8 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
-.gg-day-number { display: block; font-size: 16.5px; font-weight: 800; }
-.gg-day-topic { display: block; font-size: 19.5px; font-weight: 650; }
+.gg-day-number { display: block; font-size: 11px; font-weight: 800; }
+.gg-day-topic { display: block; font-size: 13px; font-weight: 650; }
 
 .gg-back-to-top {
     position: fixed;
@@ -136,10 +136,4 @@
 .gg-assertion-set-heading { font-weight: 700; }
 @media (max-width: 520px) {
     .gg-assertion-rules { padding: 11px 12px; }
-}
-
-/* Scale study navigation tiles without changing lesson text or tables. */
-@media screen {
-  .section-grid .section-button {font-size:18px;line-height:1.4;overflow-wrap:anywhere;min-width:0;white-space:normal}
-  @media(max-width:520px) {.section-grid .section-button {font-size:16.5px}}
 }
