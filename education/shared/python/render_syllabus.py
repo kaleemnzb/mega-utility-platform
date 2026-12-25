@@ -45,10 +45,10 @@ tbody th{{white-space:nowrap}}td:nth-child(2){{width:29%}}.unit{{display:block;c
 footer{{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}}
 @media(max-width:580px){{.wrap{{width:calc(100% - 24px)}}.nav{{flex-direction:column;align-items:flex-start;padding:12px 0}}table{{min-width:620px}}}}
 </style>
-<link rel="stylesheet" href="/ads/ads.css">
+{content_protection_head(config)}{navigation_head(config)}{STYLESHEET}<link rel="stylesheet" href="/ads/ads.css">
 <script src="/ads/ads-config.js" defer></script>
 <script src="/ads/ads.js" defer></script>
-{content_protection_head(config)}{navigation_head(config)}{STYLESHEET}</head>
+</head>
 <body data-gg-ads-eligible="true">
 <header><div class="wrap nav"><a class="brand" href="/" aria-label="GyanGem.com home">{compact_brand_markup()}</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="../">Study dashboard</a><a href="/utility-tools.html">Utility Tools</a></nav></div></header>
 <main class="wrap"><a href="../">← Back to study dashboard</a><h1>{esc(title)}</h1>
