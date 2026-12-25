@@ -62,6 +62,8 @@ def render_day(data, config, root_url=None):
     title = data["title"]
     presentation = data.get("presentation", {})
     # Preserve the published abbreviations and two hidden placements on DyEO Day 1.
+    # The shared ads.js adds a hidden end-of-lesson placement to every approved
+    # day page at runtime, including future subjects, without changing note HTML.
     legacy = programme == "dyeo" and config["displayName"] == "Deputy Educational Officer (DyEO) Preparation"
     name = "DyEO" if legacy else config["displayName"]
     full_name = "Deputy Educational Officer" if legacy else name

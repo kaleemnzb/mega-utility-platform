@@ -750,8 +750,11 @@
 <link rel="stylesheet" href="/assets/site-brand.css">
 <link rel="stylesheet" href="/assets/site-protection.css">
 <script defer src="/assets/site-protection.js"></script>
+<link rel="stylesheet" href="/ads/ads.css">
+<script src="/ads/ads-config.js" defer></script>
+<script src="/ads/ads.js" defer></script>
 </head>
-<body class="gg-ac-body gg-utility-page gg-utility-media">
+<body data-gg-ads-eligible="true" class="gg-ac-body gg-utility-page gg-utility-media">
 <div class="gg-ac-root" id="ggAcApp">
     <!-- Header -->
     <header class="gg-ac-header gg-utility-header"><nav class="gg-utility-nav" aria-label="Utility navigation"><a href="index.html">← GyanGem Home</a><a href="utility-tools.html">← Utility Tools</a></nav>
@@ -1062,7 +1065,8 @@
           </div>
         </div>
       </section>
-    </main>
+    <div class="gg-ad-slot" data-gg-ad-slot="tool-after-interface" role="complementary" aria-label="Advertisement" hidden></div>
+</main>
 
     <footer class="gg-ac-footer">
       <strong>GyanGem Audio Cutter</strong> &bull; 100% private, offline-capable Web Audio API utility. Zero tracking or server uploads.

@@ -1,7 +1,7 @@
-/* Central responsive AdSense placements. Empty slots remain hidden. */
+/* Central responsive monetisation placements. Empty slots remain hidden. */
 .gg-ad-slot[hidden] { display: none !important; }
 
- .gg-ad-slot:not([hidden]) {
+.gg-ad-slot:not([hidden]) {
   display: block;
   box-sizing: border-box;
   clear: both;
@@ -36,3 +36,34 @@
     padding: 0.75rem 0.25rem 0;
   }
 }
+
+/* Contextual promotions are visually separate from learning and tool controls. */
+.gg-ad-promotion {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid #dfd1c1;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: #493326;
+  font: 400 0.95rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.gg-ad-promotion p { margin: 0; color: #5f5147; }
+.gg-ad-promotion .gg-ad-disclosure { font-size: 0.8rem; }
+.gg-ad-promotion .gg-ad-link {
+  display: inline-block;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid #694730;
+  border-radius: 9px;
+  background: #694730;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.gg-ad-promotion .gg-ad-link:focus-visible { outline: 3px solid #c38c5c; outline-offset: 3px; }

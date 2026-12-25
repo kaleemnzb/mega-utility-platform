@@ -1,22 +1,38 @@
-/* Central GyanGem AdSense settings.
- * Ads are deliberately disabled. Do not enable until the real publisher and
- * unit IDs are supplied, the privacy notice is published, and the consent
- * provider exposes the approved GyanGemConsent.adsAllowed signal.
+/* GyanGem monetisation: public configuration, never credentials.
+ * Keep disabled until a separate reviewed activation. Missing entries are hidden.
+ * See ads/README.md for the approval, consent and placement requirements.
  */
 window.GyanGemAdsConfig = Object.freeze({
   enabled: false,
-  publisherId: "ca-pub-REPLACE_WITH_PUBLISHER_ID",
-  adUnitIds: Object.freeze({
-    "home-intro": "REPLACE_WITH_AD_UNIT_ID",
-    "home-after-content": "REPLACE_WITH_AD_UNIT_ID",
-    "directory-intro": "REPLACE_WITH_AD_UNIT_ID",
-    "directory-after-content": "REPLACE_WITH_AD_UNIT_ID",
-    "dyeo-intro": "REPLACE_WITH_AD_UNIT_ID",
-    "dyeo-after-navigation": "REPLACE_WITH_AD_UNIT_ID",
-    "study-intro": "REPLACE_WITH_AD_UNIT_ID",
-    "study-mid-content": "REPLACE_WITH_AD_UNIT_ID",
-    "study-end": "REPLACE_WITH_AD_UNIT_ID",
-    "tool-after-interface": "REPLACE_WITH_AD_UNIT_ID"
+  providers: Object.freeze({
+    affiliate: false,
+    sponsored: false,
+    adsense: false
   }),
-  requireConsentSignal: true
+  adsense: Object.freeze({
+    publisherId: "",
+    // Conservative candidates only. Review page content and policy before activation.
+    allowedPlacements: Object.freeze(["study-end", "atlas-after-content"])
+  }),
+  // Each placement maps a page context to { mode, campaignId } or { mode, unitId }.
+  // An exact page context takes precedence over its programme context.
+  // No context entry (or { mode: "hidden" }) means no advertising.
+  placements: Object.freeze({
+    "home-intro": {},
+    "home-after-content": {},
+    "directory-intro": {},
+    "directory-after-content": {},
+    "dyeo-intro": {},
+    "dyeo-after-navigation": {},
+    "study-intro": {},
+    "study-mid-content": {},
+    "study-end": {},
+    "syllabus-after-content": {},
+    "atlas-after-content": {},
+    "tool-after-interface": {},
+    "brain-gym-after-content": {}
+  }),
+  // Only manually reviewed, authorised campaigns with approved HTTPS link hosts.
+  // No automated link rewriting, remote images, scripts or tracking pixels.
+  campaigns: Object.freeze({})
 });

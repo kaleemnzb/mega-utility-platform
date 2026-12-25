@@ -7,6 +7,10 @@ on:
       - 'assets/utility-previews/**'
       - 'tests/capture-utility-previews.cjs'
       - 'assets/site-brand.css'
+      - 'ads/**'
+      - 'tests/monetisation.browser.cjs'
+      - 'education/shared/python/render_syllabus.py'
+      - 'education/shared/python/gyangem_education/day_v2.py'
       - 'assets/site-protection.*'
       - 'education/**/*.html'
       - 'education/shared/assets/study-navigation.css'
@@ -34,3 +38,6 @@ jobs:
           BASE_SHA: ${{ github.head_ref == 'feature/clickable-preview-cards' && github.event.pull_request.base.sha || '' }}
 
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/site-presentation.browser.cjs
+
+      - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/monetisation.browser.cjs
+      - run: python3 -m unittest discover -s education/shared/tests -p 'test_syllabus.py'
