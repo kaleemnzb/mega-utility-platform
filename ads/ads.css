@@ -17,7 +17,12 @@
 .gg-ad-label {
   display: block;
   margin: 0 auto 0.45rem;
-  color: #736b63;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: #635349;
   font: 500 0.72rem/1.4 system-ui, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -52,10 +57,12 @@
   font: 400 0.95rem/1.55 system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
+.gg-ad-promotion strong { color: #493326; }
 .gg-ad-promotion p { margin: 0; color: #5f5147; }
 .gg-ad-promotion .gg-ad-disclosure { font-size: 0.8rem; }
 .gg-ad-promotion .gg-ad-link {
   display: inline-block;
+  box-sizing: border-box;
   min-height: 44px;
   max-width: 100%;
   padding: 0.65rem 1rem;

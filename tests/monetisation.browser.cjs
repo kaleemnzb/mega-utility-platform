@@ -39,10 +39,48 @@ const googleRule = {mode:'adsense',unitId:'1234567890'};
 const production = {window:{}};
 vm.runInNewContext(read('ads/ads-config.js'), production);
 const realConfig = production.window.GyanGemAdsConfig;
-assert.equal(realConfig.enabled,false);
-assert(Object.values(realConfig.providers).every(v=>v===false));
-assert(Object.values(realConfig.placements).every(v=>Object.keys(v).length===0));
-assert.equal(Object.keys(realConfig.campaigns).length,0);
+assert.equal(realConfig.enabled,true);
+assert.equal(realConfig.providers.affiliate,true);
+assert.equal(realConfig.providers.sponsored,false);
+assert.equal(realConfig.providers.adsense,false);
+assert.equal(realConfig.adsense.publisherId,'');
+const approved = {
+  'dyeo-foundations':'8175418265',
+  'telangana-gk':'9378166326',
+  'typing-keyboard':'B0DXPHG886'
+};
+const disclosure='As an Amazon Associate I earn from qualifying purchases.';
+assert.deepEqual(Object.keys(realConfig.campaigns).sort(),Object.keys(approved).sort());
+for (const [id,asin] of Object.entries(approved)) {
+  const c=realConfig.campaigns[id], u=new URL(c.url);
+  assert.equal(c.approved,true);
+  assert.equal(c.mode,'affiliate');
+  assert.equal(u.href,'https://www.amazon.in/dp/'+asin+'?tag=gyangem-21');
+  assert.equal(c.disclosure,disclosure);
+  assert.match(c.linkLabel,/paid link/i);
+  assert.equal(c.allowedHosts.join(','),'www.amazon.in');
+}
+const placementMap={
+  'dyeo-after-navigation': {
+    'education/dyeo':'dyeo-foundations',
+    'education/telangana-history-geography':'telangana-gk'
+  },
+  'study-end': {},
+  'syllabus-after-content':{'education/dyeo/syllabus':'dyeo-foundations'},
+  'atlas-after-content':{'education/telangana-history-geography/maps/districts':'telangana-gk'},
+  'tool-after-interface':{'utility/typing-speed-test':'typing-keyboard'}
+};
+for (let n=1;n<=70;n++) if(n<=15||(n>=21&&n<=40))
+  placementMap['study-end']['education/dyeo/day-'+String(n).padStart(2,'0')]='dyeo-foundations';
+for (let n=1;n<=45;n++)
+  placementMap['study-end']['education/telangana-history-geography/day-'+String(n).padStart(2,'0')]='telangana-gk';
+const actualRules=Object.entries(realConfig.placements).flatMap(([slot,rules])=>
+  Object.entries(rules).map(([ctx,r])=>[slot,ctx,r.mode,r.campaignId].join('|'))).sort();
+const expectedRules=Object.entries(placementMap).flatMap(([slot,rules])=>
+  Object.entries(rules).map(([ctx,id])=>[slot,ctx,'affiliate',id].join('|'))).sort();
+assert.deepEqual(actualRules,expectedRules);
+assert.equal(actualRules.length,85);
+for(const name of ['privacy-policy.html','disclaimer.html']) assert(read(name).includes(disclosure),name+' missing disclosure');
 
 const server = http.createServer((req,res)=>{
   const u = new URL(req.url, 'http://localhost');
@@ -86,7 +124,7 @@ const server = http.createServer((req,res)=>{
   try{
     browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
     const context=await browser.newContext();
-    let substitute=null, requests=0, externalPromo=0, googleResponse='filled';
+    let substitute=null, requests=0, externalPromo=0, amazonRequests=0, googleResponse='filled';
     await context.route('**/*',r=>{
       const u=new URL(r.request().url());
       if(u.origin===base){
@@ -100,6 +138,7 @@ const server = http.createServer((req,res)=>{
           'window.mockPushes=0;window.adsbygoogle={push(){window.mockPushes++;document.querySelectorAll("ins.adsbygoogle").forEach(e=>e.setAttribute("data-ad-status",'+JSON.stringify(googleResponse)+'))}};'});
       }
       if(u.hostname===host)externalPromo++;
+      if(/(^|\.)amazon\.in$/.test(u.hostname))amazonRequests++;
       return r.abort(); // No third-party network calls during testing.
     });
     const page=await context.newPage();
@@ -108,18 +147,65 @@ const server = http.createServer((req,res)=>{
       await page.evaluate(allowed=>{window.GyanGemConsent={adsAllowed:allowed};document.dispatchEvent(new Event('gyangem:consentchange'));},allowed);
     }
     async function go(url=day){await page.goto(base+url,{waitUntil:'load'});}
+    const representative = [
+      ['index.html'], ['utility-tools.html'], ['brain-gym.html'], ['pdf-merger.html'],
+      ['audio-cutter.html'], ['video-cutter.html'],
+      ['education/dyeo/index.html','dyeo-after-navigation','dyeo-foundations'],
+      ['education/dyeo/day-01/index.html','study-end','dyeo-foundations'],
+      ['education/dyeo/day-16/index.html'],
+      ['education/dyeo/day-31/index.html','study-end','dyeo-foundations'],
+      ['education/dyeo/syllabus/index.html','syllabus-after-content','dyeo-foundations'],
+      ['education/telangana-history-geography/index.html','dyeo-after-navigation','telangana-gk'],
+      ['education/telangana-history-geography/day-23/index.html','study-end','telangana-gk'],
+      ['education/telangana-history-geography/maps/districts/index.html','atlas-after-content','telangana-gk'],
+      ['typing-speed-test.html','tool-after-interface','typing-keyboard'],
+      ['privacy-policy.html'], ['disclaimer.html']
+    ];
     for(const width of [375,768,1366]){
       await page.setViewportSize({width,height:900});
-      for(const p of ['index.html','utility-tools.html','education/dyeo/index.html','education/telangana-history-geography/index.html','education/dyeo/day-01/index.html','education/telangana-history-geography/day-23/index.html','pdf-merger.html',...newPages]){
+      for(const [p,placement,id] of representative){
         await go('/'+p);
-        assert.equal(await visible(),0,p+' has active ads at '+width);
-        assert(await page.locator('.gg-ad-slot').evaluateAll(es=>es.every(e=>getComputedStyle(e).display==='none'&&e.getBoundingClientRect().height===0)),p+' has reserved space');
+        assert.equal(await visible(),id?1:0,p+' incorrect promotion count at '+width);
+        assert(await page.locator('.gg-ad-slot[hidden]').evaluateAll(es=>es.every(e=>getComputedStyle(e).display==='none'&&e.getBoundingClientRect().height===0)),p+' has reserved space');
         if(p.includes('/day-')) assert.equal(await page.locator('main > article > [data-gg-ad-slot="study-end"]').count(),1,p);
+        if(!id) continue;
+        const active=page.locator('.gg-ad-slot:not([hidden])');
+        assert.equal(await active.getAttribute('data-gg-ad-slot'),placement);
+        assert.equal(await active.getAttribute('data-gg-ad-mode'),'affiliate');
+        const link=active.locator('.gg-ad-link');
+        assert.equal(await link.getAttribute('href'),realConfig.campaigns[id].url);
+        assert.equal(await link.getAttribute('rel'),'sponsored noopener noreferrer');
+        assert.equal(await link.getAttribute('target'),'_blank');
+        assert((await active.locator('.gg-ad-disclosure').textContent()).includes(disclosure));
+        assert.match(await link.textContent(),/paid link/i);
+        assert.equal(await active.locator('img,iframe,script').count(),0);
+        assert(await active.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1;}),p+' promotion outside viewport at '+width);
+        if(placement==='study-end') assert.equal(await page.locator('main > article > [data-gg-ad-slot="study-end"]:not([hidden])').count(),1);
+        await grant();
+        assert.equal(await visible(),1,p+' duplicate after consent event');
       }
     }
+    // Promotion labels, title and disclosure stay readable on dark pages too.
+    await page.emulateMedia({colorScheme:'dark'});
+    for (const p of ['typing-speed-test.html','education/telangana-history-geography/day-23/index.html']){
+      await go('/'+p);
+      const active=page.locator('.gg-ad-slot:not([hidden])');
+      assert.equal(await active.count(),1,p);
+      const colors=await active.evaluate(e=>{
+        const style=selector=>getComputedStyle(e.querySelector(selector));
+        return [style('.gg-ad-label').color,style('.gg-ad-label').backgroundColor,
+          style('.gg-ad-promotion strong').color,style('.gg-ad-promotion').backgroundColor,
+          style('.gg-ad-disclosure').color,style('.gg-ad-link').color,style('.gg-ad-link').backgroundColor];
+      });
+      assert.deepEqual(colors,['rgb(99, 83, 73)','rgb(255, 253, 249)','rgb(73, 51, 38)','rgb(255, 253, 249)','rgb(95, 81, 71)','rgb(255, 255, 255)','rgb(105, 71, 48)'],p+' unreadable promotion theme');
+    }
+    await page.emulateMedia({colorScheme:'light'});
+    await go(day); // An unpublished route must not inherit a real campaign.
+    assert.equal(await visible(),0);
     await grant();
     assert.equal(requests,0,'Production config called Google');
     assert.equal(externalPromo,0);
+    assert.equal(amazonRequests,0,'Production config contacted Amazon before click');
     // Exact context overrides ignore query/hashes and preserve the partner URL.
     substitute=config({'study-end':{'education/dyeo':rule(), 'education/dyeo/day-99':rule('sponsored','sponsor')},
       'study-intro':defaultRule(rule()), 'study-mid-content':defaultRule(rule())});
@@ -171,6 +257,7 @@ const server = http.createServer((req,res)=>{
     await page.waitForFunction(()=>!document.querySelector('.gg-ad-slot:not([hidden])'));
     assert.equal(await visible(),0);
     assert.equal(externalPromo,0);
-    console.log('Passed disabled layouts, contextual affiliate/sponsor, approvals, consent, one mock loader, withdrawal and fallback checks.');
+    assert.equal(amazonRequests,0,'Test contacted Amazon');
+    console.log('Passed production affiliate and disabled layouts, contextual affiliate/sponsor, approvals, consent, one mock loader, withdrawal and fallback checks.');
   }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
