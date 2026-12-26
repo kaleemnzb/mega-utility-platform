@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
-const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 
 function htmlFiles(dir) {
@@ -47,7 +46,12 @@ assert.equal(realConfig.adsense.publisherId,'');
 const approved = {
   'dyeo-foundations':'8175418265',
   'telangana-gk':'9378166326',
-  'typing-keyboard':'B0DXPHG886'
+  'typing-keyboard':'B0DXPHG886',
+  'cs-exam-guide':'9364377648',
+  'cs-algorithms':'8193245288',
+  'cs-database':'9390727502',
+  'cs-machine-learning':'9364443535',
+  'media-headphones':'B00JMEEURO'
 };
 const disclosure='As an Amazon Associate I earn from qualifying purchases.';
 assert.deepEqual(Object.keys(realConfig.campaigns).sort(),Object.keys(approved).sort());
@@ -61,25 +65,41 @@ for (const [id,asin] of Object.entries(approved)) {
   assert.equal(c.allowedHosts.join(','),'www.amazon.in');
 }
 const placementMap={
-  'dyeo-after-navigation': {
+  'dyeo-intro': {
     'education/dyeo':'dyeo-foundations',
-    'education/telangana-history-geography':'telangana-gk'
+    'education/telangana-history-geography':'telangana-gk',
+    'education/computer-science':'cs-exam-guide'
   },
-  'study-end': {},
-  'syllabus-after-content':{'education/dyeo/syllabus':'dyeo-foundations'},
+  'study-intro': {},
+  'syllabus-after-content': {
+    'education/dyeo/syllabus':'dyeo-foundations',
+    'education/computer-science/syllabus':'cs-exam-guide'
+  },
   'atlas-after-content':{'education/telangana-history-geography/maps/districts':'telangana-gk'},
-  'tool-after-interface':{'utility/typing-speed-test':'typing-keyboard'}
+  'tool-after-interface': {
+    'utility/typing-speed-test':'typing-keyboard',
+    'utility/audio-cutter':'media-headphones',
+    'utility/video-cutter':'media-headphones'
+  }
 };
 for (let n=1;n<=70;n++) if(n<=15||(n>=21&&n<=40))
-  placementMap['study-end']['education/dyeo/day-'+String(n).padStart(2,'0')]='dyeo-foundations';
+  placementMap['study-intro']['education/dyeo/day-'+String(n).padStart(2,'0')]='dyeo-foundations';
 for (let n=1;n<=45;n++)
-  placementMap['study-end']['education/telangana-history-geography/day-'+String(n).padStart(2,'0')]='telangana-gk';
+  placementMap['study-intro']['education/telangana-history-geography/day-'+String(n).padStart(2,'0')]='telangana-gk';
+for (let n=1;n<=60;n++) {
+  let id;
+  if (n<=14||(n>=26&&n<=32)||(n>=41&&n<=43)||(n>=46&&n<=50)||n===60) id='cs-exam-guide';
+  else if (n>=15&&n<=20) id='cs-algorithms';
+  else if (n>=21&&n<=25) id='cs-database';
+  else if (n>=51&&n<=53) id='cs-machine-learning';
+  if(id) placementMap['study-intro']['education/computer-science/day-'+String(n).padStart(2,'0')]=id;
+}
 const actualRules=Object.entries(realConfig.placements).flatMap(([slot,rules])=>
   Object.entries(rules).map(([ctx,r])=>[slot,ctx,r.mode,r.campaignId].join('|'))).sort();
 const expectedRules=Object.entries(placementMap).flatMap(([slot,rules])=>
   Object.entries(rules).map(([ctx,id])=>[slot,ctx,'affiliate',id].join('|'))).sort();
 assert.deepEqual(actualRules,expectedRules);
-assert.equal(actualRules.length,85);
+assert.equal(actualRules.length,133);
 for(const name of ['privacy-policy.html','disclaimer.html']) assert(read(name).includes(disclosure),name+' missing disclosure');
 
 const server = http.createServer((req,res)=>{
@@ -98,7 +118,7 @@ const server = http.createServer((req,res)=>{
   const files = htmlFiles(root);
   const pages = files.map(p=>path.relative(root,p).replaceAll(path.sep,'/'));
   const days = pages.filter(p=>/^education\/[a-z0-9-]+\/day-\d+\/index\.html$/.test(p));
-  assert(days.length>=115, 'All published lessons must be audited');
+  assert(days.length>=175, 'All published lessons must be audited');
   let eligible=0;
   for(const p of pages){
     const content=read(p);
@@ -116,8 +136,21 @@ const server = http.createServer((req,res)=>{
   }
   const newPages=['brain-gym.html','audio-cutter.html','video-cutter.html','education/dyeo/syllabus/index.html','education/telangana-history-geography/maps/districts/index.html'];
   for(const p of newPages) assert(/<body\b[^>]*data-gg-ads-eligible="true"/.test(read(p)),p);
+  for(const [placement,rules] of Object.entries(placementMap)) {
+    for(const ctx of Object.keys(rules)) {
+      const pagePath=ctx.startsWith('utility/')?ctx.slice(8)+'.html':ctx+'/index.html';
+      assert(pages.includes(pagePath), ctx+' is not published');
+      assert(read(pagePath).includes('data-gg-ad-slot="'+placement+'"'),ctx+' missing exact candidate');
+      assert(/<body\b[^>]*data-gg-ads-eligible="true"/.test(read(pagePath)),ctx+' is ineligible');
+    }
+  }
   console.log('Audited '+pages.length+' HTML files; '+eligible+' eligible pages; '+days.length+' day pages.');
 
+  if (process.argv.includes('--static-only')) {
+    console.log('Static affiliate configuration and page audit passed.');
+    return;
+  }
+  const { chromium } = require('playwright');
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port;
   let browser;
@@ -149,16 +182,27 @@ const server = http.createServer((req,res)=>{
     async function go(url=day){await page.goto(base+url,{waitUntil:'load'});}
     const representative = [
       ['index.html'], ['utility-tools.html'], ['brain-gym.html'], ['pdf-merger.html'],
-      ['audio-cutter.html'], ['video-cutter.html'],
-      ['education/dyeo/index.html','dyeo-after-navigation','dyeo-foundations'],
-      ['education/dyeo/day-01/index.html','study-end','dyeo-foundations'],
+      ['audio-cutter.html','tool-after-interface','media-headphones'], ['video-cutter.html','tool-after-interface','media-headphones'],
+      ['education/dyeo/index.html','dyeo-intro','dyeo-foundations'],
+      ['education/dyeo/day-01/index.html','study-intro','dyeo-foundations'],
       ['education/dyeo/day-16/index.html'],
-      ['education/dyeo/day-31/index.html','study-end','dyeo-foundations'],
+      ['education/dyeo/day-31/index.html','study-intro','dyeo-foundations'],
       ['education/dyeo/syllabus/index.html','syllabus-after-content','dyeo-foundations'],
-      ['education/telangana-history-geography/index.html','dyeo-after-navigation','telangana-gk'],
-      ['education/telangana-history-geography/day-23/index.html','study-end','telangana-gk'],
+      ['education/telangana-history-geography/index.html','dyeo-intro','telangana-gk'],
+      ['education/telangana-history-geography/day-23/index.html','study-intro','telangana-gk'],
       ['education/telangana-history-geography/maps/districts/index.html','atlas-after-content','telangana-gk'],
       ['typing-speed-test.html','tool-after-interface','typing-keyboard'],
+      ['education/computer-science/index.html','dyeo-intro','cs-exam-guide'],
+      ['education/computer-science/day-01/index.html','study-intro','cs-exam-guide'],
+      ['education/computer-science/day-15/index.html','study-intro','cs-algorithms'],
+      ['education/computer-science/day-23/index.html','study-intro','cs-database'],
+      ['education/computer-science/day-30/index.html','study-intro','cs-exam-guide'],
+      ['education/computer-science/day-38/index.html'],
+      ['education/computer-science/day-44/index.html'],
+      ['education/computer-science/day-53/index.html','study-intro','cs-machine-learning'],
+      ['education/computer-science/day-59/index.html'],
+      ['education/computer-science/day-60/index.html','study-intro','cs-exam-guide'],
+      ['education/computer-science/syllabus/index.html','syllabus-after-content','cs-exam-guide'],
       ['privacy-policy.html'], ['disclaimer.html']
     ];
     for(const width of [375,768,1366]){
@@ -180,7 +224,30 @@ const server = http.createServer((req,res)=>{
         assert.match(await link.textContent(),/paid link/i);
         assert.equal(await active.locator('img,iframe,script').count(),0);
         assert(await active.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1;}),p+' promotion outside viewport at '+width);
-        if(placement==='study-end') assert.equal(await page.locator('main > article > [data-gg-ad-slot="study-end"]:not([hidden])').count(),1);
+        if(placement==='study-intro') {
+          assert.equal(await page.locator('main > article > [data-gg-ad-slot="study-intro"]:not([hidden])').count(),1);
+          assert(await active.evaluate(e => {
+            const first = e.parentElement.querySelector('section.source-part');
+            return first && !!(e.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING);
+          }), p+' card is not before the lesson sections');
+        }
+        if(placement==='dyeo-intro') {
+          assert(await active.evaluate(e => {
+            const dashboard=document.querySelector('.dashboard');
+            return dashboard && !!(e.compareDocumentPosition(dashboard) & Node.DOCUMENT_POSITION_FOLLOWING);
+          }),p+' card is not before the study dashboard');
+        }
+        assert(await active.locator('.gg-ad-link').evaluate(e => {
+          const r=e.getBoundingClientRect();
+          return r.height>=44 && r.left>=-1 && r.right<=innerWidth+1;
+        }),p+' inaccessible action at '+width);
+        assert(await active.evaluate(e => {
+          const panel=e.querySelector('.gg-ad-promotion');
+          const copy=e.querySelector('.gg-ad-copy');
+          const link=e.querySelector('.gg-ad-link');
+          const a=copy.getBoundingClientRect(), b=link.getBoundingClientRect();
+          return panel.scrollWidth<=panel.clientWidth+1 && (a.right<=b.left+1 || a.bottom<=b.top+1);
+        }),p+' card content overlaps or overflows at '+width);
         await grant();
         assert.equal(await visible(),1,p+' duplicate after consent event');
       }
