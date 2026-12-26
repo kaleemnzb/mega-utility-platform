@@ -180,9 +180,9 @@ body{margin:0;background:#faf6f0;color:#382a21;font:1.05rem/1.85 system-ui,"Noto
 main{width:min(100% - 2rem,850px);margin:1.5rem auto 4rem}
 header{padding:1rem max(1rem,calc((100% - 850px)/2));background:#fffdf9;border-bottom:1px solid #decfc0}
 header strong{font-size:1.2rem} h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.45}
-h2{font-size:1.2rem} .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.languages{display:flex;gap:.25rem;padding:.25rem;background:#f0e5d9;border-radius:12px}
-.languages a{min-height:44px;padding:.42rem .85rem;display:inline-flex;align-items:center;color:#503720;text-decoration:none;border-radius:9px}
+h2{font-size:1.2rem} .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:20;padding:.5rem 0;background:#faf6f0;border-bottom:1px solid #e7d9ca}
+.languages{display:flex;gap:.25rem;padding:.25rem;background:#f0e5d9;border:1px solid #d9bea4;border-radius:12px;max-width:100%}
+.languages a{min-height:44px;padding:.42rem .85rem;display:inline-flex;align-items:center;justify-content:center;color:#503720;text-decoration:none;border-radius:9px;font-weight:650;white-space:nowrap} .languages a:not([aria-current="page"]):hover{background:#e6d4c1;text-decoration:underline}
 .languages a[aria-current="page"]{background:#704a2e;color:#fff;font-weight:650}
 a:focus-visible{outline:3px solid #805a20;outline-offset:3px}
 .notice{background:#fff4d5;border:1px solid #d5bc7a;border-radius:10px;padding:1rem;margin:1rem 0}
@@ -193,10 +193,11 @@ th,td{border:1px solid #e7d9ca;padding:.65rem;text-align:start;vertical-align:to
 :lang(te){word-break:normal;line-height:1.85}
 .section-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
 .section-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .7rem;border:1px solid #ddcbb9;background:#fffdf9;border-radius:8px;text-decoration:none;color:#503720}
-.study-part{margin:0 0 1.25rem;scroll-margin-top:1rem;min-width:0}
+.study-part{margin:0 0 1.25rem;scroll-margin-top:8rem;min-width:0}
 .study-part>h2{border-bottom:1px solid #e7d9ca;padding-bottom:.5rem;margin:0 0 1rem}
 .source-paragraph{white-space:pre-line}
 .table-scroll{max-width:100%}
+@media(max-width:520px){.toolbar{gap:.25rem}.toolbar>span{font-size:.93rem}.study-part{scroll-margin-top:10rem}.languages a{padding-inline:.7rem}}
 
 """
 
@@ -227,7 +228,7 @@ def render_preview(sample, blocks, visible_total, language):
             f" {excluded} reference/process-text source blocks are documented for review and excluded from this preview."
         )
     links = "".join(
-        f'<a href="{lang}.html" lang="{lang}" hreflang="{lang}"'
+        f'<a href="{lang}.html" data-language-page="{lang}.html" lang="{lang}" hreflang="{lang}"'
         + (' aria-current="page"' if lang == language else '')
         + f'>{text}</a>' for lang, text in (("en", "English"), ("te", "తెలుగు"))
     )
@@ -245,17 +246,25 @@ def render_preview(sample, blocks, visible_total, language):
         body = toc + "".join(chunks)
     else:
         body = f'<article class="panel reading-normalized">{render_source_blocks(blocks, {"reading": True})}</article>' 
+    # Inline the shared production navigation stylesheet to keep the offline
+    # review self-contained; no live site files or scripts are modified.
+    shared_navigation_css = (HERE.parent / "assets" / "study-navigation.css").read_text(encoding="utf-8")
+    navigation_js = (HERE / "preview-navigation.js").read_text(encoding="utf-8")
+    top_label = "పైకి" if te else "Top"
+    top_aria = "పాఠం ప్రారంభానికి వెళ్లండి" if te else "Go to top"
     return f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{esc(name)} · {esc(title)} · GyanGem</title>
-<style>{STYLE}{reading_css()}</style>
+<style>{STYLE}{reading_css()}{shared_navigation_css}</style>
 </head><body><header><strong>GyanGem</strong></header><main>
 <div class="toolbar"><span>{esc(name)} · {"రోజు" if te else "Day"} {day:02d}</span>
 <nav class="languages" aria-label="{label}">{links}</nav></div>
 <h1>{esc(title)}</h1><p class="notice">{esc(notice)}</p>
-{body}</main></body></html>
+{body}</main>
+<button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="{esc(top_aria)}" hidden><span aria-hidden="true">↑</span> {esc(top_label)}</button>
+<script>{navigation_js}</script></body></html>
 '''
 
 
