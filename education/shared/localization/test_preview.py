@@ -43,7 +43,14 @@ class PreviewTests(unittest.TestCase):
                     section_ids = {attrs.get("id") for tag, attrs in parser.tags if tag == "section"}
                     self.assertEqual({p["id"] for p in sample["studyParts"]}, section_ids)
                     self.assertIn(("article", {"class": "question", "data-question-type": "mcq"}), parser.tags)
-                    self.assertNotIn("<script", html)
+                    self.assertEqual(len([attrs for tag, attrs in parser.tags if attrs.get("id") == "gg-back-to-top"]), 1)
+                    top = next(attrs for tag, attrs in parser.tags if attrs.get("id") == "gg-back-to-top")
+                    self.assertIn("hidden", top)
+                    self.assertEqual(top["aria-label"], "పాఠం ప్రారంభానికి వెళ్లండి" if lang == "te" else "Go to top")
+                    self.assertEqual({a["data-language-page"] for a in links}, {"en.html", "te.html"})
+                    self.assertNotIn("<script src=", html)
+                    self.assertIn("position:sticky", html)
+                    self.assertIn("window.scrollY < 500", html)
                     self.assertNotIn("rel=\"canonical\"", html)
                     self.assertIn("<table>", html)
 
