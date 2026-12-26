@@ -1,34 +1,55 @@
-# GyanGem monetisation engine — phase 2
+# GyanGem monetisation engine — phase 3
 
-The owner approved activation of contextual Amazon.in Associates text links
+The owner approved contextual Amazon.in Associates recommendation cards
 using the public tracking ID `gyangem-21`. The master switch and affiliate
 provider are enabled; sponsored and AdSense providers remain disabled.
 No Google ad IDs, verification tags, advertising scripts or consent bypass
 were added. Unconfigured placements remain hidden.
 
-## Initial reviewed affiliate campaigns
+## Reviewed affiliate campaigns
 
 | Campaign | Product code (ASIN) | Placement |
 | --- | --- | --- |
-| dyeo-foundations | 8175418265 | DyEO dashboard, syllabus and days 1–15 and 21–40 (psychology, philosophy and sociology units) |
-| telangana-gk | 9378166326 | Telangana dashboard, days 1–45 and district atlas after notes |
+| dyeo-foundations | 8175418265 | DyEO dashboard, syllabus and days 1–15 and 21–40 |
+| telangana-gk | 9378166326 | Telangana dashboard, days 1–45 and district atlas |
 | typing-keyboard | B0DXPHG886 | Typing Speed Test, after interface |
+| cs-exam-guide | 9364377648 | Computer Science dashboard, syllabus, days 1–14, 26–32, 41–43, 46–50 and 60 |
+| cs-algorithms | 8193245288 | Computer Science days 15–20 (data structures and algorithm design) |
+| cs-database | 9390727502 | Computer Science days 21–25 (DBMS) |
+| cs-machine-learning | 9364443535 | Computer Science days 51–53 (ML) |
+| media-headphones | B00JMEEURO | Audio Cutter and Video Cutter, after instructional guide |
 
-Each active page has one optional text recommendation, away from questions,
-day controls and tool inputs. The homepage, utility directory, other utility
-pages, Brain Gym and individual games stay promotion-free. Hindi Sahitya
-and Computer Science will be reviewed when their content is published.
-Day rules are explicit so future days do not automatically inherit ads.
+Each active page has a single optional, clearly disclosed card. Programme and
+day cards now appear after the title and introduction, before the day-navigation
+or learning sections. Tools still show the card after the interface/guide, and
+syllabus and atlas cards remain after their content. There are 133 exact
+placement rules (124 day pages, 3 programme dashboards, 2 syllabuses,
+1 atlas and 3 utilities). The homepage, utility directory, unreviewed utilities,
+Brain Gym and individual games stay promotion-free. Hindi Sahitya and 16
+Computer Science days covering Java, Python, web and newer specialist topics
+remain promotion-free pending relevant references. Day rules are explicit so
+future days do not automatically inherit ads.
 
-Product identity/code references checked for this initial selection:
+Product identity/code references checked:
 
 - [J. C. Aggarwal foundations title and Amazon product code](https://pricehistory.app/p/psychological-philosophical-sociological-foundations-education-zgy1qmce).
 - [Arihant's 2026 Telangana guide, ISBN 9789378166327](https://arihantbooks.com/products/know-your-state-telangana-general-knowledge-highly-useful-for-tgpsc-other-competitive-exams-with-important-map-flow-charts-tables-practice-mcqs-pyqs-budget-2026-27) and [direct Amazon listing linked by Anantam IAS](https://anantamias.com/tspsc/).
 - [HP India K120 keyboard](https://www.hp.com/in-en/shop/products/accessories/hp-k120-wired-keyboard-ab3c9aa-acj) and [Amazon product code](https://pricehistory.app/p/hp-k120-wired-keyboard-LUPIPCIm).
+- [Arihant Computer Science Paper 2 guide (publisher, ISBN 9364377648)](https://arihantbooks.com/products/nta-ugc-net-jrf-set-paper-2-computer-science-applications) and [matching Amazon product code](https://pricehistory.app/p/arihant-nta-ugc-net-jrf-set-paper-DT1FFv2h); supplementary overlapping topics, not a Degree Lecturer-specific book.
+- [Karumanchi data structures book, ISBN 8193245288 (Google Books bibliographic entry)](https://books.google.com/books?id=DeMQ0AEACAAJ) and [matching Amazon product code](https://pricehistory.app/p/data-structures-algorithms-made-easy-y8PQiq2h).
+- [Database System Concepts (McGraw Hill India)](https://www.mheducation.co.in/computer-science-engineering/databases/database-systems), [library ISBN record](https://library.uis.edu.my/Home/Details/189606) and [Amazon product code](https://pricehistory.app/p/database-system-concepts-7th-edition-abraham-silberschatz-TDef9sSj).
+- [Machine Learning: For Business Applications (McGraw Hill India, ISBN 9364443535)](https://www.mheducation.co.in/machine-learning-for-business-applications-9789364443531-india), which links directly to the matching Amazon product page.
+- [Sony India MDR-ZX110AP headset specifications](https://www.sony.co.in/electronics/headband-headphones/mdr-zx110-zx110a-zx110ap/specifications) and [matching Amazon product code](https://pricehistory.app/p/sony-mdr-zx110ap-ear-stereo-headphones-mic-U8KOmvyp).
 
 Amazon's [manual-tag guidance](https://affiliate-program.amazon.in/help/node/topic/GGXJF6V8XHHJNQBY) and [disclosure guidance](https://affiliate-program.amazon.in/help/node/topic/GPXFHVYZMTGPUMPE) were checked. Each URL uses HTTPS, the exact Amazon India product code and the owner's tag;
 each recommendation includes the Amazon Associate disclosure. Prices, stock,
 ratings, product images and claims of endorsement are intentionally omitted.
+No product photographs, book covers or Amazon logos were downloaded or
+copied. The [Amazon India Operating Agreement](https://affiliate-program.amazon.in/help/operating/agreement/)
+restricts use and storage of Product Advertising Content; any future actual
+product imagery must come through a licensed, approved mechanism with
+appropriate refresh/licence controls, or separately documented permission.
+No API credentials are present in public code.
 The direct Amazon listings could not be opened through public research (robot
 restriction), so availability and commission attribution are not guaranteed;
 use Associates Central's Link Checker to verify tags and periodically review listings.
@@ -39,8 +60,8 @@ disable the affiliate provider); no HTML rebuild is required.
 
 ## Placement inventory and eligible pages
 
-The current site has 181 HTML files. The completed day-wise lessons (70 DyEO
-and 45 Telangana Studies) already have the shared loader and study-intro
+The completed day-wise lessons (70 DyEO, 45 Telangana Studies and 60
+Computer Science) already have the shared loader and study-intro
 placement. The loader adds one hidden study-end placement to the end of each
 eligible standalone day article, including future subjects using the shared
 day renderer. This is outside all source sections, questions and tables.
@@ -68,8 +89,9 @@ the syllabus generator creates the same hidden placement as the published
 syllabus. New standalone tools/catalogues must be assessed before adding
 the body flag, three local ads assets and a hidden slot.
 
-At most two placements per standalone lesson and one per other page can be
-visible at a time, preferring end-of-content positions. These are conservative
+Production phase 3 config selects at most one affiliate card per page.
+The general engine still caps at two placements per standalone lesson and
+one per other page, preferring end-of-content positions if ever configured. These are conservative
 GyanGem limits, not provider rules. No reserved white space is displayed for
 disabled/missing/invalid entries. Individual games have no ads; do not activate
 on the Brain Gym catalogue without an audience and child-safety review.
@@ -144,6 +166,8 @@ consent withdrawal/reload appropriately.
 ## Testing and maintenance
 
 Run node tests/monetisation.browser.cjs with Playwright/Chromium installed.
+Run node tests/monetisation.browser.cjs --static-only for the configuration
+and published-page audit without a browser.
 The test audits every current HTML file and verifies the reviewed active affiliate placements and the inactive UI elsewhere on
 representative pages at desktop/tablet/mobile widths. Mock-only fixtures
 exercise approved promotion rendering, exact context overrides, missing
@@ -151,5 +175,5 @@ approvals, invalid links/IDs, cap, duplicate initialization, consent,
 single-loader behaviour, failed loading and unfilled slots. No real ad
 impressions or affiliate purchases are generated.
 
-Phase 2 is enabled only for the three campaigns documented above. Phase 3 needs approved publisher and unit IDs plus actual verification,
+Phase 3 is enabled only for the eight affiliate campaigns documented above. Future AdSense activation needs approved publisher and unit IDs plus actual verification,
 consent and policy work. This change does not request publisher approval or enable AdSense.
