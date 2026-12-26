@@ -24,7 +24,7 @@ class PreviewTests(unittest.TestCase):
         for sample in self.samples:
             with self.subTest(programme=sample["programme"]):
                 versions, total = load_preview(sample)
-                self.assertLess(len(versions["te"]), total)
+                self.assertEqual(len(versions["te"]), total)
                 for original, localized in zip(versions["en"], versions["te"]):
                     # Preserve all structural data exactly, including question
                     # group refs, roles, labels, list IDs and item order.
@@ -55,7 +55,7 @@ class PreviewTests(unittest.TestCase):
                     self.assertIn("<table>", html)
 
     def test_current_pilot_coverage_and_exclusions(self):
-        expected = {"dyeo": (836, 839), "telangana-history-geography": (867, 891)}
+        expected = {"dyeo": (822, 822), "telangana-history-geography": (867, 867)}
         for sample in self.samples:
             versions, total = load_preview(sample)
             self.assertEqual((len(versions["te"]), total), expected[sample["programme"]])
@@ -89,7 +89,7 @@ class PreviewTests(unittest.TestCase):
         from preview import visible
         visible_ids = {b["id"] for p in source["parts"] for sub in p["subsections"] for b in sub["blocks"] if visible(b)}
         self.assertEqual(visible_ids - {b["id"] for b in versions["te"]}, set(sample["excludedSourceBlocks"]))
-        self.assertEqual(len(sample["excludedSourceBlocks"]), 24)
+        self.assertEqual(len(sample["reviewedHiddenSourceBlocks"]), 24)
         # A multilingual glossary is intentionally not translated word for word.
         sample["blocks"]["d1-b531"][1][0] = "పురావస్తు శాస్త్రం"
         with self.assertRaisesRegex(ValueError, "glossary term changed"):
@@ -98,7 +98,7 @@ class PreviewTests(unittest.TestCase):
     def test_reject_incomplete_question(self):
         sample = copy.deepcopy(self.samples[0])
         # Exclude the last explanation yet claim the shortened range is complete.
-        sample["sections"][-1:] = [["d1-b730", "d1-b737"], ["d1-b740", "d1-b1002"]]
+        sample["sections"] = [["d1-b1", "d1-b737"], ["d1-b740", "d1-b1002"]]
         sample["blocks"].pop("d1-b738")
         sample["excludedSourceBlocks"]["d1-b738"] = "Test-only attempt to omit explanation."
         with self.assertRaisesRegex(ValueError, "question"):
@@ -107,7 +107,9 @@ class PreviewTests(unittest.TestCase):
     def test_complete_coverage_gate_and_matching_truth_values(self):
         for original in self.samples:
             sample = copy.deepcopy(original)
-            sample["excludedSourceBlocks"].pop(next(iter(sample["excludedSourceBlocks"])))
+            first = sample["sections"][0][0]
+            sample["sections"][0][0] = "d1-b2"
+            sample["blocks"].pop(first)
             with self.assertRaisesRegex(ValueError, "every untranslated"):
                 load_preview(sample)
         sample = copy.deepcopy(self.samples[0])

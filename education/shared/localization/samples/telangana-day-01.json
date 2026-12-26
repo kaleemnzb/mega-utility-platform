@@ -1,7 +1,7 @@
 {
   "programme": "telangana-history-geography",
   "day": 1,
-  "sourceBlob": "5fa9116428cb4bf30562ea6ea35e8d8403b205b4",
+  "sourceBlob": "7cf382ed55d5492abddf3b6e4dd9281601c56278",
   "status": "preview",
   "title": {
     "en": "Historical and geographical foundations of Telangana",
@@ -1483,103 +1483,10 @@
   "sections": [
     [
       "d1-b1",
-      "d1-b165"
-    ],
-    [
-      "d1-b168",
-      "d1-b180"
-    ],
-    [
-      "d1-b183",
-      "d1-b192"
-    ],
-    [
-      "d1-b195",
-      "d1-b252"
-    ],
-    [
-      "d1-b255",
-      "d1-b272"
-    ],
-    [
-      "d1-b274",
-      "d1-b284"
-    ],
-    [
-      "d1-b285",
-      "d1-b324"
-    ],
-    [
-      "d1-b327",
-      "d1-b375"
-    ],
-    [
-      "d1-b378",
-      "d1-b393"
-    ],
-    [
-      "d1-b396",
-      "d1-b408"
-    ],
-    [
-      "d1-b413",
-      "d1-b515"
-    ],
-    [
-      "d1-b517",
-      "d1-b517"
-    ],
-    [
-      "d1-b519",
-      "d1-b546"
-    ],
-    [
-      "d1-b548",
-      "d1-b594"
-    ],
-    [
-      "d1-b604",
-      "d1-b661"
-    ],
-    [
-      "d1-b664",
-      "d1-b675"
-    ],
-    [
-      "d1-b677",
-      "d1-b740"
-    ],
-    [
-      "d1-b742",
-      "d1-b1041"
+      "d1-b1042"
     ]
   ],
-  "excludedSourceBlocks": {
-    "d1-b166": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b167": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b181": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b182": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b193": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b194": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b253": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b254": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b273": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b325": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b326": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b376": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b377": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b394": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b395": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b409": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b410": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b411": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b516": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b518": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b603": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
-    "d1-b412": "Standalone source artifact numeral, not educational content.",
-    "d1-b662": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664.",
-    "d1-b663": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664."
-  },
+  "excludedSourceBlocks": {},
   "coverageStatus": "all-study-blocks-translated-for-review",
   "studyParts": [
     {
@@ -1612,5 +1519,31 @@
       "en": "MCQs and revision",
       "te": "బహుళైచ్ఛిక ప్రశ్నలు, పునశ్చరణ"
     }
-  ]
+  ],
+  "reviewedHiddenSourceBlocks": {
+    "d1-b166": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b167": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b181": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b182": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b193": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b194": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b253": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b254": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b273": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b325": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b326": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b376": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b377": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b394": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b395": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b409": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b410": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b411": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b516": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b518": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b603": "Reference/image/merchant fragment; preserve provenance in reviewed source reference metadata, not as loose study text.",
+    "d1-b412": "Standalone source artifact numeral, not educational content.",
+    "d1-b662": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664.",
+    "d1-b663": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664."
+  }
 }

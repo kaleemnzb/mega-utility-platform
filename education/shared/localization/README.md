@@ -1,60 +1,50 @@
-# Academic Telugu pilot (offline; not ready for publication)
+# Academic Telugu pilot — Day 1 website trial
 
-GyanGem's English day-wise programmes remain authoritative and unchanged.
-This is an offline complete-coverage translation review tool, **not** an
-approved production language switch. It does not create routes under the public site,
-update dashboards, change advertising or alter the sitemap.
+The two Day 1 language pairs have been prepared for a controlled public-site
+review. English URLs, dashboard navigation, other days/programmes, existing
+advertising and the sitemap are retained. Only Day 1 is enabled via the two
+programme configs. Telugu test routes are `day-01/te/`, explicitly labelled as
+under review, noindex/follow, and have no ad scripts. Indexable Telugu pages
+and reciprocal head-level hreflang will be enabled only after academic
+and live mobile/desktop approval. English remains indexable.
 
-## Preview the two Day 1 samples
+## Generate and test
 
-From the repository root, with Python 3:
+From the repository root:
 
 ```sh
+python education/shared/localization/render_live_pilot.py
 python education/shared/localization/preview.py --out /tmp/gyangem-telugu-preview
+python -m unittest discover -s education/shared/localization -p 'test_*.py'
+node --test education/shared/localization/test_preview_navigation.cjs education/shared/localization/test_live_navigation.cjs
+python -m unittest discover -s education/shared/tests -p 'test_seo.py'
 ```
 
-On Windows use an absolute directory outside the checkout, for example
-`--out C:\Users\Public\gyangem-telugu-preview`. Open the generated
-`dyeo-day-01/en.html` or `telangana-day-01/en.html` in a browser, and select
-**తెలుగు** or **English** in the sticky language toolbar. Both links work
-without JavaScript, sign-in or internet. Local JavaScript keeps the current
-study section when switching languages and shows the same bottom-right
-floating Top control as the live English lesson after scrolling 500 pixels.
-In Telugu the control reads పైకి; both support reduced motion and keyboard
-focus. No live-site navigation files have changed.
-Both languages contain exactly the same selected block ranges, including
-comparison tables, practice questions, answers and revision notes. Section links
-are grouped according to the original source parts.
+Rebuild the two English Day 1 pages and dashboards using the normal
+`education/shared/python/render_day.py` and `render_dashboard.py`
+commands (use a fresh dashboard output path and replace the approved
+generated file). The English reading dashboard's selector appears only
+when Day 1 is selected. The full study pages contain the sticky bilingual
+selector, equivalent part anchors, and the existing production floating
+Top control (500-pixel threshold). The dashboard switch opens the matching
+full-day language page at the first source part for the selected study tab.
+The static language links still work without JavaScript.
 
-Current offline pilot coverage (not publication-ready):
+## Coverage and source review
 
-- DyEO: 836 of 839 visible source blocks translated. All substantive foundation
-  and detailed theory notes, exam-focused concepts, practice, master test and
-  revision content are included. The three unselected blocks are an internal
-  coverage-audit heading/table and an irrelevant dummy formula. Some other
-  audit headings/tables remain in the preview because they are erroneously
-  included in source question-group boundaries; remove these from both
-  language variants only after reviewing those boundaries.
-- Telangana: 867 of 891 visible source blocks translated. All ten textbook
-  topics, advanced notes, 28 question-answer revision items, 20 high-yield
-  MCQs with option explanations, five self-assessment questions and revision
-  content. The 24 unselected source IDs are documented individually as
-  reference/image/merchant fragments, an artifact numeral or source-production
-  commentary. Retain meaningful reference provenance in reviewed source
-  metadata, not as loose study text. The multilingual terminology glossary
-  retains original English, Telugu and Urdu/Persian terms exactly.
-- Both manifests document every unselected visible block. This is a complete
-  translation coverage **review milestone**, not a declaration of academic
-  correctness or permission to publish. Exclusions require review and no
-  existing English files are changed.
-
-Run the validation tests:
-
-```sh
-cd education/shared/localization
-python -m unittest -v test_preview
-node --test test_preview_navigation.cjs
-```
+- DyEO: 822/822 visible source blocks translated after hiding 17 documented
+  audit/dummy-formula blocks. Telangana: 867/867 after hiding 24 documented
+  reference/image/merchant fragments and process commentary. All 41 hidden
+  records remain in their original source JSON; see each manifest's
+  `reviewedHiddenSourceBlocks` inventory. Original source history is retained.
+- All substantive sections, questions, tables and revision content remain.
+  English Day 1 and Telugu use the updated same-day source. Dashboard fetch
+  integrity hashes are regenerated. Other days retain their exact HTML.
+- Targeted known source problems were corrected in both languages. This
+  remains a review pilot, not a certification of every academic claim.
+- The two test pages are deliberately absent from the sitemap and have a
+  separate self-canonical locale URL. No reciprocal head-level hreflang
+  points to a non-indexable test page.
 
 ## Translation approach
 
@@ -109,10 +99,8 @@ answer letters, matching-pair or labelled assertion truth changes, empty
 translation strings, changed table dimensions and unaccounted source blocks.
 Structural metadata remains unchanged; English character-offset emphasis is
 removed from localized blocks rather than applied to the wrong characters.
-The checks cannot guarantee semantic accuracy. A documented exclusion must refer to an existing visible, unselected source
-block with a reason. The complete-coverage review gate requires exact accounting
-for all source blocks in both manifests. A human subject review is still needed. Formula segments, illustration/caption localization,
-and all complete-day UI and metadata are not yet supported.
+The checks cannot guarantee semantic accuracy. A documented review exclusion must refer to an existing source block with a reason; live generation requires zero untranslated visible blocks. The complete-coverage review gate requires exact accounting
+for all source blocks in both manifests. A human subject review is still needed. Translation adapters for math, illustrations and future numbered subsections are not enabled for this pilot.
 
 ## Terminology references and academic review flags
 
@@ -126,51 +114,36 @@ GyanGem practice questions are verbatim PYQs:
 - [TGTET January 2026 Social, final key (scaffolding and ZPD)](https://tgtet.aptonline.in/tgtet/viewFinalKey/Social%20Telugu%2006th%20Jan%202026%20Shift%201.pdf#page=10)
 - [In-service TGTET November 2026 Social initial key (Piaget stage terminology)](https://tgtet.aptonline.in/TGTET-In-Service-II/Documents/InitialKeys/Social%20Telugu%2022nd%20November%202026%20Shift1.pdf#page=5)
 
-Source review flags, especially DyEO Day 1:
+## Targeted source fixes for the live review
 
-- b276, b306 and probability tables b327, b331, b335, b339: past-paper
-  frequency and probability are not substantiated in the source packet.
-  Treat these as exam-oriented practice rather than verified frequencies.
-- b363–367: the first statement is overbroad. Piaget did acknowledge social
-  interaction/environment; the distinction is relative emphasis on social
-  interaction compared with Vygotsky. Preserve the supplied key in this
-  offline preview but correct the English source and its localized version
-  together before publication.
-- b404–412: the assertion and reason concern related ideas but the reason
-  as written does not clearly establish an explanatory relationship.
-  Subject review should clarify the reason or the key.
-- b571 and b920: the categorical claim that growth stops after maturity
-  needs qualification to distinguish typical physical growth from all forms
-  of physical change.
-- b758–840: several source MCQs include an answer but no explanation.
-  b856–861 and b875–881 depend on options shown with previous questions.
-  Supply explicit choices and reasoned explanation if needed after source review;
-  do not imply these missing explanations existed in the source.
-- Oversized question groups beginning b285, b415, b715 and b939 attach
-  revision material and internal audits to a preceding question. Review the
-  source grouping so these sections can be presented normally and
-  housekeeping blocks can be excluded from student-facing pages.
+- DyEO b109/b276/b288/b306/b309/b311/b319/b326/330/334/338 and related
+  tables: replaced unverified past-exam-frequency and probability claims
+  with practice/revision priority wording; no verified PYQs are promised.
+- b356, b363–367, b408, b571 and b920: clarified typical physical height
+  growth, relative emphasis on social interaction, and language-mediated
+  cognition so the existing answer keys are defensible.
+- b285, b404, b415, b715 and b939: shortened oversized question-group
+  boundaries. Preserved independent revision headings and material.
+- b763/770/777/784/791/798/805/812/819/826/833/840: added concise
+  rationales to the previously answer-only MCQs. b860/880: included
+  explicit choices; b869/870 and b879: clarified the assertion-reason
+  convention and explanatory relation. The source answer letters are preserved.
+- Telangana b996/1003/1010/1017/1024: linked the existing reviewed
+  explanations to corroborating earlier same-day material (not fabricated
+  evidence references).
 
-## Publication gate / subsequent work
+Review references (for specific conceptual corrections, not full syllabus
+verification):
 
-1. Review both source and localized lessons in context, with Telugu-medium
-   subject review; resolve the listed source issues and provenance candidates,
-   verify factual claims/answers, and confirm educational exclusions.
-2. Apply the complete-day gate to reviewed production fields (day, study
-   sections, UI and syllabus/schedule labels, metadata, questions and
-   illustrations). Never expose a Telugu page with an English content
-   fallback or unsupported math or images.
-3. Integrate the language selector into the existing day-wise dashboard,
-   only enabling Telugu where an approved complete counterpart exists. Keep
-   English URLs and metadata intact; preserve day and study-section context.
-4. Produce actual static Telugu pages at separate URLs, with lang="te",
-   localized title/description, self-canonical URLs and reciprocal English/
-   Telugu hreflang annotations. Include only complete published alternatives
-   in the sitemap. Test study navigation, search, accessibility, SEO, ads
-   and mobile/desktop layout.
-5. Expand in batches across the remaining 44 Telangana and 69 DyEO days,
-   only after both pilot days are complete and approved.
+- OpenStax, [Lifespan Development, major theories](https://openstax.org/books/lifespan-development/pages/1-3-major-theories-and-theorists)
+- OpenStax, [Physical growth and development in adolescence](https://openstax.org/books/lifespan-development/pages/9-1-physical-growth-and-development-in-adolescence)
+- UNESCO, [Mudumal Megalithic Menhirs tentative-list submission](https://whc.unesco.org/en/tentativelists/6802/)
+- Telangana State Portal, [State profile](https://www.telangana.gov.in/about/state-profile/)
+- Karimnagar district government, [Archaeology & museums](https://karimnagar.telangana.gov.in/archaeology-museums/)
 
-The preview generator deliberately refuses a "complete" publication status
-and any output directory inside the site checkout. Do not merge this draft
-as if it were an active bilingual website.
+## Next gate
+
+Review the live trial on mobile and desktop, complete subject-level semantic
+review, then lift Telugu noindex, enable reciprocal head-level hreflang and
+add the locale URLs to the sitemap. Expand in reviewed batches across the
+remaining 113 days; no incomplete language fallback should ever be linked.

@@ -108,6 +108,12 @@ def load_preview(sample, education=EDUCATION):
         for i, reason in excluded.items()
     ):
         raise ValueError("Invalid documented source exclusion")
+    reviewed_hidden = sample.get("reviewedHiddenSourceBlocks", {})
+    if not isinstance(reviewed_hidden, dict) or any(
+        i not in positions or visible(ordered[positions[i]]) or not isinstance(reason, str) or not reason.strip()
+        for i, reason in reviewed_hidden.items()
+    ):
+        raise ValueError("Invalid reviewed hidden source block inventory")
     if sample.get("coverageStatus") == "all-study-blocks-translated-for-review":
         all_visible = {b["id"] for b in ordered if visible(b)}
         if all_visible - ids != set(excluded):
