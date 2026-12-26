@@ -29,6 +29,17 @@ class RichStudyTests(unittest.TestCase):
         self.assertNotIn("study-illustration", reading_css())
         self.assertIn("study-illustration", reading_css(True))
 
+    def test_display_formula_scrolls_in_html_wrapper_not_mathml(self):
+        tex = r"\[A+0=A\]"
+        math = MATH.replace("<math ", '<math display="block" ', 1)
+        rendered = render_text(tex, {"mathML": {tex: math}})
+        self.assertEqual(rendered, '<span class="study-math-display">' + math + '</span>')
+        css = reading_css(True)
+        self.assertIn("overflow-x: auto; overflow-y: hidden", css)
+        self.assertIn("max-width: none; overflow: visible", css)
+        self.assertNotIn("study-math-display", reading_css())
+        self.assertNotIn("study-math-display", render_text(TEX, {"mathML": {TEX: MATH}}))
+
     def test_untrusted_markup_rejected(self):
         for s in ['<script>alert(1)</script>',
                   '<math xmlns="http://www.w3.org/1998/Math/MathML" onload="alert(1)"><mi>x</mi></math>',

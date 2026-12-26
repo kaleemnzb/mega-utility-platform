@@ -22,7 +22,7 @@ function studyMath(node){
    if(start&&match.index+match[0].length<=next){end=[t,match.index+match[0].length-pos];break;}
    pos=next;
   }
-  if(start&&end){const range=document.createRange();range.setStart(...start);range.setEnd(...end);range.deleteContents();range.insertNode(document.importNode(math,true));}
+  if(start&&end){const range=document.createRange();range.setStart(...start);range.setEnd(...end);range.deleteContents();const result=document.importNode(math,true);if(math.getAttribute("display")==="block"){const wrapper=document.createElement("span");wrapper.className="study-math-display";wrapper.appendChild(result);range.insertNode(wrapper);}else{range.insertNode(result);}}
  }
  return node;
 }
