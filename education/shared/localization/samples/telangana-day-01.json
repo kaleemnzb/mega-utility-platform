@@ -1579,5 +1579,38 @@
     "d1-b412": "Standalone source artifact numeral, not educational content.",
     "d1-b662": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664.",
     "d1-b663": "Source-production commentary; student-facing PYQ verification caveat retained in b661 and b664."
-  }
+  },
+  "coverageStatus": "all-study-blocks-translated-for-review",
+  "studyParts": [
+    {
+      "id": "overview",
+      "start": "d1-b1",
+      "en": "Day overview",
+      "te": "అధ్యయనాంశాల అవలోకనం"
+    },
+    {
+      "id": "master-notes",
+      "start": "d1-b22",
+      "en": "Master notes",
+      "te": "సమగ్ర అధ్యయనాంశాలు"
+    },
+    {
+      "id": "advanced",
+      "start": "d1-b548",
+      "en": "Advanced concepts",
+      "te": "లోతైన భావనాత్మక అవగాహన"
+    },
+    {
+      "id": "qa",
+      "start": "d1-b677",
+      "en": "Question and answer analysis",
+      "te": "ప్రశ్నోత్తర విశ్లేషణ"
+    },
+    {
+      "id": "practice",
+      "start": "d1-b742",
+      "en": "MCQs and revision",
+      "te": "బహుళైచ్ఛిక ప్రశ్నలు, పునశ్చరణ"
+    }
+  ]
 }
