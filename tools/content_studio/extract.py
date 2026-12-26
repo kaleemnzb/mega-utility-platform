@@ -29,7 +29,7 @@ RULES = {
 }
 QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|(?:question|q)\s*:)")
 ANSWER = re.compile(
-    r"(?i)^\s*(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
+    r"(?i)^\s*(?:\*(?=(?:correct\s+)?answer\s*[:：]))?(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
     r"(?:framework|outline|structure)|expected\s+(?:answer\s+)?dimensions)|"
     r"(?:(?:correct|model|suggested|expected)[\s-]+)?(?:ans(?:wer)?|उत्तर)|correct\s+matching|matching\s+answer)\s*(?:[:：.–—-]\s*|$)")
 # Initials can begin a person's name even in the middle of a question group.
@@ -88,7 +88,7 @@ def read_schedule(raw, count):
         # explicitly identifies days. Keep the legacy first-table fallback.
         if index and (not header or not re.fullmatch(r"day(?:\s*(?:no\.?|number))?", header[0])):
             continue
-        title_col = next((i for i, label in enumerate(header) if label in {"topic", "title", "day title", "study topic"}), None)
+        title_col = next((i for i, label in enumerate(header) if label in {"topic", "topic name", "title", "day title", "study topic"}), None)
         for row in table.rows:
             cells = [c.text.strip() for c in row.cells]
             if not cells:
@@ -743,6 +743,8 @@ def has_choice_sequence(candidates):
 ASSESSMENT_CUE = re.compile(r"(?i)^(?:\d+[.)]\s*)?(?:(?:day \d+\s*[–—:-]\s*|final day \d+\s+)?(?:final (?:examination )?)?self[- ]assessment|test your understanding|(?:quick |day \d+ )?knowledge (?:test|check))$")
 ASSESSMENT_FEEDBACK = re.compile(r"(?i)^(?:correct!?|incorrect!?|(?:score:\s*)?\d+\s*/\s*\d+(?:\s+(?:correct|answered))?)$")
 CORRECT_CHOICE = re.compile(r"(?i)^correct\s*[–—:-]\s*(\S.*)$")
+CORRECT_KEY = re.compile(r"(?i)^(?:in)?correct\s*[–—:-]\s*answer\s*[:：]\s*([A-H])")
+INLINE_VERDICT = re.compile(r"(?i)^\s*\(?([A-H])[.):]\s+.+?\s+[–—-]\s*(incorrect|correct)(?=\s*[:：.,(–—-]|\s+(?:because|as|since)\b|\s*$)")
 
 
 def unlabelled_assessment_options(blocks, headings, structural):
@@ -834,6 +836,25 @@ def group_question(items, tab, tabs, warnings, assessment):
             b["readingRole"] = "option"
             options.add(b["optionLabel"].lower())
             continue
+        # Copied assessment feedback may contain an explicit answer even
+        # when the attempted response was marked Incorrect. A compact label
+        # joined to a word is trusted only with a verified bold run boundary.
+        key_match = CORRECT_KEY.match(text) if options else None
+        if key_match:
+            end = key_match.end()
+            boundary = (end == len(text) or not text[end].isalnum()
+                        or any(run.get("bold") and run.get("offset") == 0
+                               and run.get("text", "").strip() == text[:end]
+                               for run in b.get("formatting", [])))
+            if boundary:
+                key = key_match[1].lower()
+                if key in options:
+                    b["readingRole"] = "answer"
+                    b["answerLabel"] = key.upper()
+                    answer = b["id"]
+                    keys.add(key)
+                    continue
+                warnings.add(f'{b["id"]}: answer outside options')
         feedback = CORRECT_CHOICE.match(text) if assessment and options else None
         if feedback:
             matches = [x for x in items[1:] if x.get("optionLabel")
@@ -879,6 +900,12 @@ def group_question(items, tab, tabs, warnings, assessment):
                 if option in options:
                     warnings.add(f'{b["id"]}: repeated option')
                 options.add(option)
+                # Explicit inline verdicts are source evidence, not inferred
+                # answers. Keep the option and its explanation together.
+                verdict = INLINE_VERDICT.match(line)
+                if verdict and verdict[1].lower() == option:
+                    (correct if verdict[2].lower() == "correct" else incorrect).add(option)
+                    explained = True
         elif EXPLANATION.match(text):
             explained = True
         elif stem_pending and not options and not answer:

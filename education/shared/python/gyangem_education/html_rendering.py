@@ -115,8 +115,9 @@ def render_block(block, lookup, rendered_groups, presentation):
         return f'<{tag} class="study-{role}">{block_text(block, presentation)}</{tag}>'
     if kind == "paragraph" and role in ("prompt", "option", "answer", "explanation"):
         answer_label = block.get("answerLabel", "") if role == "answer" else ""
-        if re.fullmatch(r"[A-H]", answer_label) and (match := re.match(r"(?i)^correct\s*[–—:-]\s*(\S.*)$", block.get("text", ""))):
-            return f'<p class="source-paragraph study-answer">Correct answer: {esc(answer_label)}. {esc(match[1])}</p>'
+        if re.fullmatch(r"[A-H]", answer_label) and (match := re.match(r"(?i)^(?:in)?correct\s*[–—:-]\s*(\S.*)$", block.get("text", ""))):
+            explanation = re.sub(r"(?i)^answer\s*[:：]\s*" + answer_label + r"\s*", "", match[1], count=1)
+            return f'<p class="source-paragraph study-answer">Correct answer: {esc(answer_label)}. {esc(explanation)}</p>'
         label = block.get("optionLabel", "") if role == "option" else ""
         prefix = esc(label) + ". " if re.fullmatch(r"[A-H]", label) else ""
         return f'<p class="source-paragraph study-{role}">{prefix}{block_text(block, presentation)}</p>'
