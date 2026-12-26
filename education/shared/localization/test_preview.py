@@ -4,7 +4,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from preview import HERE, load_preview, render_preview
+from preview import HERE, check_text, load_preview, render_preview
 
 
 class PageParser(HTMLParser):
@@ -44,6 +44,17 @@ class PreviewTests(unittest.TestCase):
                     self.assertNotIn("<script", html)
                     self.assertNotIn("rel=\"canonical\"", html)
                     self.assertIn("<table>", html)
+
+    def test_current_pilot_coverage_and_exclusions(self):
+        expected = {"dyeo": (231, 839), "telangana-history-geography": (215, 891)}
+        for sample in self.samples:
+            versions, total = load_preview(sample)
+            self.assertEqual((len(versions["te"]), total), expected[sample["programme"]])
+            html = render_preview(sample, versions["te"], total, "te")
+            self.assertNotIn("thequint.com", html)
+            self.assertNotIn("f(x)=", html)
+        # Scholar initials are not multiple-choice option labels.
+        check_text("B.F. Skinner", "బి.ఎఫ్. స్కిన్నర్", "scholar-test")
 
     def test_reject_incomplete_or_stale_source(self):
         for sample in self.samples:
