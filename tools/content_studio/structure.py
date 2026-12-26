@@ -25,7 +25,7 @@ PART = re.compile(r"(?i)^(?:day\s*(\d+)\b.{0,130}?)?\(?\s*part\s*(\d{1,2})\b"
                   r"\s*(?:of\s*\d+\b\s*)?(?:[:：–—\-→.)]\s*|$)(.*)$")
 DAY_TITLE = re.compile(r"(?i)^day\s*(\d+)\s*[:：–—-]\s*(\S.*)$")
 COMPLETE = re.compile(r"(?i)^(?:(?:day\s*\d+\s*[,–—-]\s*)?part\s*\d+|day\s*\d+)"
-                      r"\s+(?:is\s+)?complete[.!]?(?:\s*(?:type|proceed|go|day\s*\d+\s+(?:is\s+)?complete)\b.{0,140})?$")
+                      r"\s+(?:is\s+)?complet(?:e|ed)(?: successfully)?[.!]?(?:\s*(?:type|proceed|go|day\s*\d+\s+(?:is\s+)?complet(?:e|ed))\b.{0,140})?$")
 ACK = re.compile(r"(?i)^(?:go|next|yes|continue|proceed|ok|okay|sure)[.!]?$" )
 WORKED = re.compile(r"(?i)^worked for \d+\s*(?:s|seconds?|m|min(?:utes?)?)$")
 PROCEED = re.compile(r"(?i)^(?:type\s+)?[\"'‘’“”]?proceed to part\s*\d+[\"'‘’“”]?(?:\s+to continue)?[.!]?$" )

@@ -1,0 +1,362 @@
+[
+  {
+    "day": 1,
+    "title": "Computer Fundamentals and Evolution",
+    "coverage": "Evolution and generations of computers; classification of computers; characteristics and applications; hardware, software and firmware; system software and application software; computer system components; input, output and storage devices; primary and secondary memory; data processing cycle; computer codes; ASCII and Unicode.",
+    "unit": ""
+  },
+  {
+    "day": 2,
+    "title": "Number Systems and Data Representation",
+    "coverage": "Decimal, binary, octal and hexadecimal number systems; conversions between number systems; binary arithmetic; 1's and 2's complements; signed and unsigned numbers; fixed-point and floating-point representation; character representation; BCD; ASCII; Unicode; error-detecting codes; data representation and storage.",
+    "unit": ""
+  },
+  {
+    "day": 3,
+    "title": "Programming Fundamentals and Algorithms",
+    "coverage": "Programming languages: generations and classification; machine language, assembly language and high-level languages; translators; compiler and interpreter; program execution process; compilation, interpretation, loading and linking; algorithms; characteristics of algorithms; pseudocode; flowcharts; symbols and conventions; problem-solving techniques; debugging fundamentals.",
+    "unit": ""
+  },
+  {
+    "day": 4,
+    "title": "C Programming – Language Fundamentals",
+    "coverage": "Introduction to C; features and applications; structure of a C program; C tokens; keywords; identifiers; constants; variables; data types; declaration and initialization; operators; arithmetic, relational, logical, assignment, bitwise and conditional operators; operator precedence; associativity; expression evaluation; implicit and explicit type conversion.",
+    "unit": ""
+  },
+  {
+    "day": 5,
+    "title": "C Programming – Input, Output and Control Statements",
+    "coverage": "Formatted and non-formatted input/output functions; printf() and scanf(); character and string I/O; escape sequences; sequence statements; selection statements; if, if-else and nested if; switch; conditional operator; iterative statements; while, do-while and for loops; nested loops; goto, break, continue, return and exit.",
+    "unit": ""
+  },
+  {
+    "day": 6,
+    "title": "C Programming – Arrays and Strings",
+    "coverage": "One-dimensional arrays; declaration, initialization and traversal; multidimensional arrays; matrix operations; character arrays; strings; string input and output; string manipulation; standard string functions; character handling functions from ctype; searching and processing array elements.",
+    "unit": ""
+  },
+  {
+    "day": 7,
+    "title": "C Programming – Functions and Recursion",
+    "coverage": "Function declaration, definition and calling; function prototypes; types of functions; arguments and return values; call-by-value; call-by-reference; passing arrays to functions; recursion; inline functions; scope and lifetime of variables; local and global variables; storage classes: auto, register, static and extern.",
+    "unit": ""
+  },
+  {
+    "day": 8,
+    "title": "C Programming – Pointers and Dynamic Memory",
+    "coverage": "Introduction to pointers; address-of operator; dereferencing; pointer declaration and initialization; pointers and arrays; pointers and strings; pointer arithmetic; pointer to pointer; array of pointers; passing pointers to functions; dynamic memory allocation; malloc(), calloc(), realloc() and free(); applications of pointers.",
+    "unit": ""
+  },
+  {
+    "day": 9,
+    "title": "C Programming – Structures, Unions and Files",
+    "coverage": "User-defined data types; structures; declaration, initialization and accessing members; arrays of structures; nested structures; structure pointers; structures versus unions; enumeration types (enum); file handling; file opening and closing; reading and writing; file functions; text files and binary files; file operations and error handling.",
+    "unit": ""
+  },
+  {
+    "day": 10,
+    "title": "C Programming Laboratory and Problem Solving",
+    "coverage": "Programs for largest of two or three numbers; reversing a number; prime numbers; roots of quadratic equations; star patterns; largest and smallest array elements; 3×3 matrix multiplication; GCD using recursion; storage classes; call-by-value and call-by-reference; command-line arguments; enum; string library functions; structures and unions; character counting in files; file copying.",
+    "unit": ""
+  },
+  {
+    "day": 11,
+    "title": "Discrete Mathematics – Sets, Relations and Functions",
+    "coverage": "Sets and set operations; subsets; power sets; Cartesian products; relations; properties of relations; equivalence relations; partial orders; closures; functions; domain, codomain and range; injective, surjective and bijective functions; composition of functions; inverse functions.",
+    "unit": ""
+  },
+  {
+    "day": 12,
+    "title": "Mathematical Logic and Algebraic Structures",
+    "coverage": "Propositions; logical connectives; truth tables; tautologies and contradictions; logical equivalences; predicates; quantifiers; propositional and predicate logic; rules of inference; mathematical induction; Boolean algebra; algebraic structures; semigroups, monoids and groups; basic properties and applications.",
+    "unit": ""
+  },
+  {
+    "day": 13,
+    "title": "Combinatorics, Probability and Statistics",
+    "coverage": "Permutations and combinations; counting principles; pigeonhole principle; recurrence relations; probability fundamentals; conditional probability; Bayes' theorem; random variables; probability distributions; descriptive statistics; mean, median and mode; variance; standard deviation; statistical foundations and applications.",
+    "unit": ""
+  },
+  {
+    "day": 14,
+    "title": "Graph Theory and Trees",
+    "coverage": "Graph terminology; directed and undirected graphs; simple graphs; multigraphs; degree; paths and circuits; connected graphs; graph representations; adjacency matrices and lists; graph traversal; trees; rooted trees; spanning trees; binary trees; applications of graph theory.",
+    "unit": ""
+  },
+  {
+    "day": 15,
+    "title": "Data Structures – Introduction, Arrays and Linked Lists",
+    "coverage": "Data structures and their classification; abstract data types; linear and non-linear data structures; static and dynamic structures; arrays; operations on arrays; linked lists; singly linked lists; doubly linked lists; circular linked lists; insertion, deletion, traversal and searching; applications and implementation using C.",
+    "unit": ""
+  },
+  {
+    "day": 16,
+    "title": "Stacks and Queues",
+    "coverage": "Stack operations; push and pop; array and linked-list implementation; applications of stacks; infix, postfix and prefix expressions; infix-to-postfix conversion; postfix evaluation; queue operations; linear queues; circular queues; priority queues; deque; linked-list implementation of queues.",
+    "unit": ""
+  },
+  {
+    "day": 17,
+    "title": "Trees and Advanced Tree Structures",
+    "coverage": "Binary trees; tree terminology; tree representation; preorder, inorder and postorder traversal; binary search trees; insertion, deletion and searching; AVL trees; balancing; heaps; B-trees; B+ trees; tree applications and implementation.",
+    "unit": ""
+  },
+  {
+    "day": 18,
+    "title": "Graph Data Structures, Hashing, Searching and Sorting",
+    "coverage": "Graph representation; adjacency matrix and adjacency list; BFS and DFS; hashing; hash functions; collision resolution; linear probing; quadratic probing; chaining; linear search; binary search; selection sort; bubble sort; insertion sort; merge sort; quick sort; comparison of sorting and searching techniques.",
+    "unit": ""
+  },
+  {
+    "day": 19,
+    "title": "Data Structures Laboratory",
+    "coverage": "Implementation of stacks and queues using arrays; circular queue; infix-to-postfix conversion; postfix evaluation; singly, doubly and circular linked lists; stacks and queues using linked lists; linear and binary search; binary-tree operations; binary search trees; graph traversal; selection, bubble and insertion sort; merge sort; quick sort.",
+    "unit": ""
+  },
+  {
+    "day": 20,
+    "title": "Design and Analysis of Algorithms",
+    "coverage": "Algorithm design principles; time and space complexity; asymptotic notations O, Ω and Θ; best, average and worst-case analysis; recurrence relations; divide and conquer; greedy method; dynamic programming; backtracking; branch and bound; graph algorithms; P, NP, NP-hard and NP-complete problems.",
+    "unit": ""
+  },
+  {
+    "day": 21,
+    "title": "Database Management Systems – Fundamentals",
+    "coverage": "Database systems; database management system; file-based systems and their drawbacks; advantages of DBMS; database architecture; three-schema architecture; data independence; database users; database administrator; database languages; data models; types of databases; database applications; database environment.",
+    "unit": ""
+  },
+  {
+    "day": 22,
+    "title": "Database Design and Relational Model",
+    "coverage": "Entity-relationship model; entities; attributes; relationships; cardinality; participation constraints; ER diagrams; relational model; relations; tuples; attributes; keys; primary, candidate, foreign and composite keys; integrity constraints; relational schemas; mapping ER models to relational databases.",
+    "unit": ""
+  },
+  {
+    "day": 23,
+    "title": "Relational Algebra, SQL and Database Programming",
+    "coverage": "Relational algebra; selection; projection; union; intersection; difference; Cartesian product; joins; relational calculus; SQL fundamentals; DDL, DML, DCL and TCL; CREATE, ALTER, DROP; INSERT, UPDATE, DELETE; SELECT; WHERE; AND, OR, NOT; BETWEEN; LIKE; IN; IS NULL; aggregate functions; GROUP BY; HAVING; ORDER BY; joins; subqueries; views; PL/SQL fundamentals and database programming.",
+    "unit": ""
+  },
+  {
+    "day": 24,
+    "title": "Database Normalization and Transactions",
+    "coverage": "Functional dependencies; attribute closure; candidate keys; normalization; 1NF, 2NF, 3NF and BCNF; decomposition; lossless decomposition; dependency preservation; database transactions; ACID properties; transaction states; concurrency control; serializability; locking; deadlocks; database recovery; logging; checkpoints.",
+    "unit": ""
+  },
+  {
+    "day": 25,
+    "title": "Advanced DBMS and Database Laboratory",
+    "coverage": "File organization; indexing; hashing; B-tree and B+ tree indexing; database security; authorization; backup and recovery; distributed databases; NoSQL databases; relational versus non-relational databases; database applications; creating college databases; Student, Course and Enrollment tables; SQL queries; data insertion; updates; deletion; joins; aggregate functions; PL/SQL programs; triggers, including row-level triggers.",
+    "unit": ""
+  },
+  {
+    "day": 26,
+    "title": "Operating Systems – Fundamentals and Processes",
+    "coverage": "Operating system concepts; functions and services; operating system architecture; types of operating systems; system calls; processes; process states; process control blocks; process creation and termination; threads; multithreading; process scheduling; CPU scheduling algorithms; interprocess communication.",
+    "unit": ""
+  },
+  {
+    "day": 27,
+    "title": "Operating Systems – Synchronization and Deadlocks",
+    "coverage": "Process synchronization; critical-section problem; race conditions; semaphores; monitors; mutexes; classical synchronization problems; producer-consumer problem; readers-writers problem; dining philosophers problem; deadlock characterization; deadlock prevention; avoidance; detection and recovery.",
+    "unit": ""
+  },
+  {
+    "day": 28,
+    "title": "Operating Systems – Memory and File Management",
+    "coverage": "Memory management; contiguous allocation; paging; segmentation; virtual memory; demand paging; page replacement algorithms; FIFO; LRU; optimal page replacement; thrashing; file systems; file allocation methods; directory structures; disk scheduling; FCFS; SSTF; SCAN; C-SCAN; protection and security.",
+    "unit": ""
+  },
+  {
+    "day": 29,
+    "title": "Computer Organization and Architecture",
+    "coverage": "Computer organization; CPU organization; ALU; control unit; registers; instruction formats; instruction cycles; instruction execution; addressing modes; data paths; memory hierarchy; cache memory; primary and secondary memory; input-output organization; interrupts; DMA; RISC and CISC architectures; pipelining; parallel processing; microprocessors; assembly language.",
+    "unit": ""
+  },
+  {
+    "day": 30,
+    "title": "Digital Logic and Computer Hardware",
+    "coverage": "Boolean algebra; logic gates; AND, OR, NOT, NAND, NOR, XOR and XNOR; truth tables; Boolean expressions; Boolean simplification; Karnaugh maps; combinational circuits; adders; subtractors; encoders; decoders; multiplexers; demultiplexers; sequential circuits; flip-flops; registers; counters; memory circuits.",
+    "unit": ""
+  },
+  {
+    "day": 31,
+    "title": "C++ Programming and Object-Oriented Programming",
+    "coverage": "Procedural versus object-oriented programming; principles of OOP; classes and objects; data members; member functions; access specifiers; encapsulation; abstraction; constructors; parameterized constructors; copy constructors; destructors; static members; friend functions; this pointer.",
+    "unit": ""
+  },
+  {
+    "day": 32,
+    "title": "C++ – Inheritance and Polymorphism",
+    "coverage": "Types of inheritance; single, multiple, multilevel, hierarchical and hybrid inheritance; function overloading; operator overloading; compile-time polymorphism; runtime polymorphism; virtual functions; pure virtual functions; abstract classes; dynamic binding; templates; exception handling; Standard Template Library (STL).",
+    "unit": ""
+  },
+  {
+    "day": 33,
+    "title": "Java Programming – Fundamentals",
+    "coverage": "Introduction to Java; features and applications; Java architecture; JVM, JDK and JRE; bytecode; Java program structure; tokens; variables; data types; operators; type conversion; input and output; control statements; loops; arrays; strings; classes and objects; methods; constructors; access modifiers.",
+    "unit": ""
+  },
+  {
+    "day": 34,
+    "title": "Java – Object-Oriented Programming",
+    "coverage": "Encapsulation; abstraction; inheritance; single-level and multilevel inheritance; polymorphism; method overloading; method overriding; abstract classes; interfaces; packages; access protection; static and final keywords; Java object-oriented programming applications.",
+    "unit": ""
+  },
+  {
+    "day": 35,
+    "title": "Java – Exception Handling, Multithreading and Collections",
+    "coverage": "Exception handling; try, catch, finally, throw and throws; built-in and user-defined exceptions; multithreading; Thread class; Runnable interface; thread lifecycle; thread synchronization; inter-thread communication; packages; Java Collections Framework; ArrayList and other collection classes; generics; lambda expressions.",
+    "unit": ""
+  },
+  {
+    "day": 36,
+    "title": "Java – File Handling, GUI and Database Connectivity",
+    "coverage": "Java I/O streams; byte and character streams; file handling; serialization; event handling; AWT; Swing; JavaFX; GUI components; layouts; grid layout; forms; event listeners; JDBC; database connectivity; Java networking; socket fundamentals.",
+    "unit": ""
+  },
+  {
+    "day": 37,
+    "title": "Java Programming Laboratory",
+    "coverage": "Programs demonstrating classes and methods; integer input and processing; single-level and multilevel inheritance; interfaces and abstract classes; exception handling; threads using Thread and Runnable; thread synchronization; package creation and importing; ArrayList and collection classes; I/O streams; serialization; calculator using grid layout; Swing user-profile form; JavaFX application development.",
+    "unit": ""
+  },
+  {
+    "day": 38,
+    "title": "Python Programming – Fundamentals",
+    "coverage": "Introduction to Python; features and applications; Python interpreter; syntax; identifiers; variables; data types; operators; expressions; type conversion; input and output; conditional statements; loops; break, continue and pass; strings; string operations; lists; tuples; sets; dictionaries; collection operations.",
+    "unit": ""
+  },
+  {
+    "day": 39,
+    "title": "Python – Functions, Modules and OOP",
+    "coverage": "Function definition and calling; arguments; return values; default arguments; keyword arguments; variable-length arguments; recursion; lambda functions; scope; modules; packages; importing modules; built-in modules; classes and objects; constructors; inheritance; polymorphism; encapsulation; abstraction; exception handling.",
+    "unit": ""
+  },
+  {
+    "day": 40,
+    "title": "Python – File Handling, GUI and Scientific Libraries",
+    "coverage": "File handling; text and binary files; reading and writing; file modes; exception handling; regular expressions; GUI programming using Tkinter; widgets and event handling; NumPy arrays and operations; Pandas Series and DataFrames; data manipulation; Matplotlib; charts and visualisation; Python programming applications.",
+    "unit": ""
+  },
+  {
+    "day": 41,
+    "title": "Computer Networks – Fundamentals",
+    "coverage": "Data communication fundamentals; components of data communication; network classification; LAN, MAN and WAN; network topologies; bus, star, ring, mesh and hybrid topologies; network architecture; OSI reference model; TCP/IP model; layers and their functions; transmission media; guided and unguided media.",
+    "unit": ""
+  },
+  {
+    "day": 42,
+    "title": "Computer Networks – Data Link and Network Layers",
+    "coverage": "Error detection and correction; parity; checksum; CRC; flow control; error control; Ethernet; wireless networking; switching techniques; circuit switching; packet switching; IPv4; IPv6; IP addressing; subnetting; CIDR; routing algorithms; routing protocols.",
+    "unit": ""
+  },
+  {
+    "day": 43,
+    "title": "Computer Networks – Transport, Application and Security",
+    "coverage": "TCP and UDP; transport-layer services; ports and sockets; DNS; HTTP; HTTPS; FTP; SMTP; application-layer protocols; client-server communication; socket programming; network security; basic network attacks; network protection and secure communication.",
+    "unit": ""
+  },
+  {
+    "day": 44,
+    "title": "Web Technologies – HTML and CSS",
+    "coverage": "Internet and World Wide Web; web browsers; web servers; client-server architecture; HTML; HTML5; document structure; headings; paragraphs; lists; hyperlinks; images; tables; forms; input elements; multimedia; semantic HTML; CSS; CSS3; selectors; properties; box model; layouts; positioning; responsive web design; Bootstrap.",
+    "unit": ""
+  },
+  {
+    "day": 45,
+    "title": "Web Technologies – JavaScript and Advanced Web Development",
+    "coverage": "JavaScript fundamentals; variables; data types; operators; functions; conditional and iterative statements; arrays; objects; DOM manipulation; event handling; form validation; jQuery; AJAX; JSON; XML; client-server interaction; APIs; REST fundamentals; web application architecture.",
+    "unit": ""
+  },
+  {
+    "day": 46,
+    "title": "Software Engineering – Fundamentals and Development Models",
+    "coverage": "Software engineering principles; software characteristics; software crisis; software development life cycle; requirements and development activities; Waterfall model; Spiral model; Incremental model; Prototype model; Agile methodology; Scrum fundamentals; requirements engineering; functional and non-functional requirements; feasibility study.",
+    "unit": ""
+  },
+  {
+    "day": 47,
+    "title": "Software Engineering – Design, Testing and Project Management",
+    "coverage": "Software design and architecture; modularity; cohesion and coupling; UML; use-case diagrams; class diagrams; sequence diagrams; activity diagrams; software estimation; software metrics; COCOMO; software testing; unit testing; integration testing; system testing; acceptance testing; verification and validation; software maintenance; software quality assurance; project management.",
+    "unit": ""
+  },
+  {
+    "day": 48,
+    "title": "Artificial Intelligence – Fundamentals and Search",
+    "coverage": "Foundations of artificial intelligence; history and applications of AI; intelligent agents; agent environments; problem formulation; state-space representation; problem-solving agents; uninformed search; informed search; heuristic search; best-first search; A* algorithm; adversarial search; minimax; game-playing fundamentals.",
+    "unit": ""
+  },
+  {
+    "day": 49,
+    "title": "Artificial Intelligence – Knowledge Representation and Reasoning",
+    "coverage": "Knowledge representation; propositional logic; predicate logic; inference mechanisms; logical reasoning; semantic networks; frames; production systems; expert systems; planning; fuzzy logic; natural language processing; AI applications; intelligent systems.",
+    "unit": ""
+  },
+  {
+    "day": 50,
+    "title": "Principles of Programming Languages and Theory of Computation",
+    "coverage": "Programming paradigms; procedural, object-oriented, functional and logic programming; syntax and semantics; BNF and EBNF; binding; scope and lifetime; data types and abstraction; parameter-passing mechanisms; control structures; concurrency; exception handling; alphabets, strings and languages; finite automata; DFA and NFA; regular expressions; regular languages; context-free grammars; pushdown automata; Chomsky hierarchy; Turing machines; decidability; undecidability; computability and complexity.",
+    "unit": ""
+  },
+  {
+    "day": 51,
+    "title": "Machine Learning – Fundamentals and Supervised Learning",
+    "coverage": "Introduction to machine learning; types of learning; supervised, unsupervised and reinforcement learning; machine learning workflow; data collection; data preprocessing; training and testing datasets; regression; linear regression; classification; decision trees; Naive Bayes; K-nearest neighbours; support vector machines.",
+    "unit": ""
+  },
+  {
+    "day": 52,
+    "title": "Machine Learning – Unsupervised Learning and Deep Learning",
+    "coverage": "Clustering; K-means clustering; hierarchical clustering; dimensionality reduction; feature selection; neural networks; artificial neurons; activation functions; deep learning fundamentals; reinforcement learning fundamentals; model evaluation; validation; overfitting and underfitting; performance measures and model comparison.",
+    "unit": ""
+  },
+  {
+    "day": 53,
+    "title": "Data Science and Statistical Computing; Machine Learning Classification",
+    "coverage": "Data science fundamentals; data collection; data cleaning; data preprocessing; exploratory data analysis; statistical foundations; descriptive statistics; NumPy; Pandas; data manipulation; data visualisation; Matplotlib; data interpretation; practical data analysis using Python.; classification algorithms: decision trees, Naive Bayes, K-nearest neighbors.",
+    "unit": ""
+  },
+  {
+    "day": 54,
+    "title": "Data Mining and Data Warehousing",
+    "coverage": "Data mining fundamentals; data mining process; data preprocessing; data warehouse architecture; data warehouse concepts; OLTP and OLAP; multidimensional data models; association rule mining; classification; clustering; data mining algorithms; pattern discovery; big data fundamentals; applications of data mining.",
+    "unit": ""
+  },
+  {
+    "day": 55,
+    "title": "Computer Graphics and Digital Image Processing",
+    "coverage": "Graphics display systems; graphics fundamentals; line-drawing algorithms; circle-drawing algorithms; two-dimensional transformations; three-dimensional transformations; translation; rotation; scaling; reflection; shearing; windowing; clipping; projection techniques; curves and surfaces; image representation; image enhancement; image segmentation; image compression.",
+    "unit": ""
+  },
+  {
+    "day": 56,
+    "title": "Distributed Systems and Cloud Computing",
+    "coverage": "Distributed system fundamentals; distributed system architecture; distributed communication; clock synchronization; distributed coordination; distributed file systems; fault tolerance; distributed computing; virtualization; cloud computing architecture; IaaS, PaaS and SaaS; public, private and hybrid cloud; cloud deployment models; containers; microservices.",
+    "unit": ""
+  },
+  {
+    "day": 57,
+    "title": "Cybersecurity and Information Security",
+    "coverage": "Information security fundamentals; confidentiality, integrity and availability; security threats; vulnerabilities; malware; authentication; authorization; access control; network attacks; security mechanisms; firewalls; intrusion detection systems; network security protocols; information protection; cyber hygiene; ethical considerations.",
+    "unit": ""
+  },
+  {
+    "day": 58,
+    "title": "Cryptography and Cyber Laws",
+    "coverage": "Cryptography fundamentals; plaintext and ciphertext; encryption and decryption; symmetric and asymmetric cryptography; DES; AES; RSA; cryptographic hashing; message authentication; digital signatures; digital certificates; public-key infrastructure; key management; secure communication; cyber laws; legal and ethical aspects of cybersecurity.",
+    "unit": ""
+  },
+  {
+    "day": 59,
+    "title": "Emerging Technologies in Computer Science",
+    "coverage": "Internet of Things; IoT architecture; IoT components and applications; blockchain fundamentals; blockchain architecture; blocks and distributed ledgers; consensus fundamentals; quantum computing fundamentals; augmented reality; virtual reality; generative AI fundamentals; DevOps; continuous integration and continuous delivery; edge computing; green computing; business intelligence; Power BI.",
+    "unit": ""
+  },
+  {
+    "day": 60,
+    "title": "Integrated Revision, Practical Consolidation and Examination Preparation",
+    "coverage": "Comprehensive revision of all 59 days; C, C++, Java and Python programming; data structures and algorithms; DBMS and SQL; operating systems; computer organization; digital logic; computer networks; web technologies; software engineering; AI and ML; data science; cybersecurity; cloud computing; emerging technologies; laboratory-program revision; important definitions; diagrams; algorithms; numerical problems; practical applications; unit-wise question practice; mock examination and identification of weak areas.",
+    "unit": ""
+  }
+]

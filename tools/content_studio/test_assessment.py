@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from docx import Document
-from extract import extract
+from extract import extract, read_schedule
 from enrichment import packet
 from workspace import ROOT, Session, blocks
 
@@ -44,6 +44,73 @@ class AssessmentTests(unittest.TestCase):
             self.assertIn('study-option">A. K. Jayashankar', page)
             self.assertIn('study-answer">Correct answer: A. 1992', page)
             self.assertNotIn('>Submit answers<', page)
+
+    def test_topic_name_schedule_header_preserves_short_titles(self):
+        from io import BytesIO
+        doc = Document()
+        for day, title in ((1, "Computer Fundamentals"), (2, "Data Representation")):
+            table = doc.add_table(rows=2, cols=3)
+            for cell, value in zip(table.rows[0].cells, ("Day", "Topic name", "Detailed coverage of the topic")):
+                cell.text = value
+            for cell, value in zip(table.rows[1].cells, (str(day), title, "Detailed syllabus coverage")):
+                cell.text = value
+        raw = BytesIO()
+        doc.save(raw)
+        titles, errors = read_schedule(raw.getvalue(), 2)
+        self.assertEqual(titles, {1: "Computer Fundamentals", 2: "Data Representation"})
+        self.assertFalse(errors)
+
+    def test_explicit_feedback_letter_joined_to_explanation(self):
+        from io import BytesIO
+        from gyangem_education.day_v2 import render_day
+        config = json.loads((ROOT / "education/computer-science/config.json").read_text())
+        config["navigation"].update(dayCount=1, publishedDays=[1])
+        config["publicationStatus"] = "active"
+        doc = Document()
+        doc.add_paragraph("Day 1 – Computer Fundamentals")
+        doc.add_paragraph("Self-assessment")
+        for line in ("1. Who designed the Analytical Engine?", "A. Ada Lovelace", "B. Charles Babbage",
+                     "C. Alan Turing", "D. Blaise Pascal"):
+            doc.add_paragraph(line)
+        feedback = doc.add_paragraph()
+        feedback.add_run("Correct – Answer: B").bold = True
+        feedback.add_run("Charles Babbage designed the Analytical Engine.")
+        for line in ("2. Which answer?", "A. One", "B. Two", "C. Three", "D. Four",
+                     "Correct – Answer: Because the text is ambiguous"):
+            doc.add_paragraph(line)
+        raw = BytesIO()
+        doc.save(raw)
+        data, errors, warnings = extract(raw.getvalue(), 1, config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups], ["explicit", "self-assessment"])
+        answer = next(b for b in items if b.get("answerLabel") == "B")
+        self.assertEqual(answer["text"], "Correct – Answer: BCharles Babbage designed the Analytical Engine.")
+        self.assertEqual(answer["readingRole"], "answer")
+        data["source"]["contentStatus"] = "source-complete"
+        page = render_day(data, config)
+        self.assertIn("Correct answer: B. Charles Babbage designed the Analytical Engine.", page)
+
+    def test_explicit_inline_verdicts_and_incorrect_attempt_key(self):
+        from io import BytesIO
+        config = json.loads((ROOT / "education/computer-science/config.json").read_text())
+        doc = Document()
+        for line in ("MCQ Practice", "Q1. Which device performs arithmetic?",
+                     "A. ALU – Correct: Arithmetic operations.", "B. CU – Incorrect: Controls execution.",
+                     "C. RAM – Incorrect: Stores data.", "D. Disk – Incorrect: Secondary storage.",
+                     "Q2. Which is a volatile memory?", "A. ROM", "B. RAM", "C. Disk", "D. Flash",
+                     "Incorrect – Answer: B", "RAM is volatile.",
+                     "Q3. Choose the term.", "A. Correctness without a verdict", "B. Incorrect claim",
+                     "C. Option three", "D. Option four"):
+            doc.add_paragraph(line)
+        raw = BytesIO(); doc.save(raw)
+        data, errors, warnings = extract(raw.getvalue(), 1, config)
+        self.assertFalse(errors)
+        items = blocks(data)
+        groups = [b["questionGroup"] for b in items if "questionGroup" in b]
+        self.assertEqual([g["answerStatus"] for g in groups], ["explicit-verdict", "explicit", "missing"])
+        self.assertEqual(next(b for b in items if b.get("text")=="Incorrect – Answer: B")["answerLabel"],"B")
 
     def test_short_answer_not_inferred_from_isolated_fragments(self):
         config = json.loads((ROOT / "education/telangana-history-geography/config.json").read_text())

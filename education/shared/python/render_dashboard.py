@@ -114,7 +114,7 @@ def day_links(published, count, dashboard_path, first, show_titles):
 
 
 
-def reading_controls(controls):
+def reading_controls(controls, rich=False):
     # Keep the reference shell and navigation, but use one tested implementation
     # of the section projection and block renderer for every programme.
     start = controls.index(" function renderSourceBlock(")
@@ -123,6 +123,8 @@ def reading_controls(controls):
     reading = "\n".join(path.read_text(encoding="utf-8") for path in (
         templates.parent / "assets/study-assertion-rules.js",
         templates / "study_projection.js", templates / "study_rendering.js"))
+    if rich:
+        reading += "\n" + (templates / "study_rich_content.js").read_text(encoding="utf-8")
     controls = controls[:start] + "\n let readingProjection=null;\n" + reading + controls[end:]
     controls = controls.replace('const refs=Array.isArray(section.blockRefs)?section.blockRefs:[];',
                                 'const refs=readingProjection?.tabs[selectedSection]||[];')
@@ -216,6 +218,7 @@ _MAP_TOOLBAR_STYLE = """<style id="gg-map-toolbar-style">
 def render_dashboard(config, root):
     base, published = approved_days(config, root)
     nav = config["navigation"]
+    rich = config.get("extensions", {}).get("richStudyContent") is True
     tabs = nav["studyTabs"]
     if not tabs or len({tab["id"] for tab in tabs}) != len(tabs):
         raise ValueError("Expected distinct study sections.")
@@ -255,7 +258,7 @@ def render_dashboard(config, root):
         'Growth and Development': f'Day {first:02d}',
         ' href="day-01/"': '',
         'Master Notes': esc(tabs[0]["label"]),
-        '</style>': reading_css() + '.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}\n</style>',
+        '</style>': reading_css(rich) + '.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}\n</style>',
     }
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
@@ -285,7 +288,7 @@ def render_dashboard(config, root):
         # Keep the map catalogue accessible even when the programme opts out of the day toggle.
         before = before.replace('<section class="dashboard" aria-label=',
                                 '<div class="gg-study-toolbar gg-map-toolbar">' + maps_link + '</div>\n <section class="dashboard" aria-label=', 1)
-    controls = reading_controls(controls).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
+    controls = reading_controls(controls, rich).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
     load_day = _LOAD_DAY
