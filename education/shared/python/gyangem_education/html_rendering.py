@@ -86,6 +86,11 @@ def render_math_segments(text, presentation, plain):
         markup = validated_mathml(formulas.get(match[0]))
         if markup is None:
             continue
+        # Keep native MathML overflow visible. A normal HTML wrapper owns
+        # horizontal scrolling and reserves space for tall glyphs; direct
+        # overflow on a MathML block clips equations in Chromium.
+        if ET.fromstring(markup).get("display") == "block":
+            markup = f'<span class="study-math-display">{markup}</span>'
         result.extend((plain(cursor, match.start()), markup))
         cursor = match.end()
     result.append(plain(cursor, len(text)))

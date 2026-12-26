@@ -115,7 +115,13 @@ h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.
 
 /* Native formula markup: readable, scalable and offline. */
 math { font-size: 1.06em; }
-math[display="block"] { display: block; max-width: 100%; overflow-x: auto; margin: .45em 0; }
+.study-math-display {
+  display: block; max-width: 100%; min-width: 0; box-sizing: border-box;
+  overflow-x: auto; overflow-y: hidden; padding: .35em .1em .5em; margin: .12em 0;
+}
+.study-math-display > math[display="block"] {
+  display: block; width: max-content; max-width: none; overflow: visible; margin: 0;
+}
 
 .study-illustration{margin:1.0em 0 1.5em;padding:14px;border:1px solid #c9dace;border-radius:12px;background:#fff;color:#183c32;text-align:center;overflow:hidden}
 .study-illustration img{display:block;max-width:100%;width:auto;max-height:460px;height:auto;margin:0 auto}
@@ -927,7 +933,7 @@ function studyMath(node){
    if(start&&match.index+match[0].length<=next){end=[t,match.index+match[0].length-pos];break;}
    pos=next;
   }
-  if(start&&end){const range=document.createRange();range.setStart(...start);range.setEnd(...end);range.deleteContents();range.insertNode(document.importNode(math,true));}
+  if(start&&end){const range=document.createRange();range.setStart(...start);range.setEnd(...end);range.deleteContents();const result=document.importNode(math,true);if(math.getAttribute("display")==="block"){const wrapper=document.createElement("span");wrapper.className="study-math-display";wrapper.appendChild(result);range.insertNode(wrapper);}else{range.insertNode(result);}}
  }
  return node;
 }
