@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from gyangem_education.seo import replace_dashboard_metadata
 from gyangem_education.day_v2 import validate_configured_day
 from gyangem_education.html_rendering import content_protection_head, esc, reading_css
 from gyangem_education.study_navigation import (enhanced_navigation, navigation_head,
@@ -263,6 +264,7 @@ def render_dashboard(config, root):
     # Single pass so inserted programme text cannot be interpreted as template syntax.
     pattern = "|".join(map(re.escape, changes))
     before = re.sub(pattern, lambda match: changes[match[0]], before)
+    before = replace_dashboard_metadata(before, config, base)
     before = before.replace('<div class="days-list" id="daysList"></div>',
                             '<div class="days-list" id="daysList">\n    '
                             + day_links(published, count, dashboard_path, first, enhanced_navigation(config))

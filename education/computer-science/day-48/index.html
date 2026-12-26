@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 48 Computer Science Preparation: Artificial Intelligence – Fundamentals and Search | GyanGem</title>
-<meta name="description" content="Day 48 of the Computer Science preparation programme: source-organized notes, tables, PYQs, practice questions and revision material on Artificial Intelligence – Fundamentals and Search.">
+<title>Artificial Intelligence – Fundamentals and Search – CS Day 48 | GyanGem</title>
+<meta name="description" content="Day 48 of Computer Science Degree Lecturer preparation: Intelligent agents, search algorithms, heuristics and A*. Study notes, MCQs, revision.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#493326">
 <link rel="canonical" href="https://www.gyangem.com/education/computer-science/day-48/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Day 48 Computer Science Preparation: Artificial Intelligence – Fundamentals and Search | GyanGem">
-<meta property="og:description" content="Day 48 of the Computer Science preparation programme: source-organized notes, tables, PYQs, practice questions and revision material on Artificial Intelligence – Fundamentals and Search.">
+<meta property="og:title" content="Artificial Intelligence – Fundamentals and Search – CS Day 48 | GyanGem">
+<meta property="og:description" content="Day 48 of Computer Science Degree Lecturer preparation: Intelligent agents, search algorithms, heuristics and A*. Study notes, MCQs, revision.">
 <meta property="og:url" content="https://www.gyangem.com/education/computer-science/day-48/">
 <meta property="og:site_name" content="GyanGem">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.gyangem.com/education/computer-science/day-48/","url":"https://www.gyangem.com/education/computer-science/day-48/","name":"Day 48: Artificial Intelligence – Fundamentals and Search","description":"Day 48 of Computer Science Degree Lecturer preparation: Intelligent agents, search algorithms, heuristics and A*. Study notes, MCQs, revision.","inLanguage":"en","breadcrumb":{"@id":"https://www.gyangem.com/education/computer-science/day-48/#breadcrumb"},"isPartOf":{"@id":"https://www.gyangem.com/education/computer-science/"}},{"@type":"Article","@id":"https://www.gyangem.com/education/computer-science/day-48/#article","headline":"Day 48: Artificial Intelligence – Fundamentals and Search","description":"Day 48 of Computer Science Degree Lecturer preparation: Intelligent agents, search algorithms, heuristics and A*. Study notes, MCQs, revision.","inLanguage":"en","mainEntityOfPage":{"@id":"https://www.gyangem.com/education/computer-science/day-48/"},"publisher":{"@type":"Organization","name":"GyanGem","url":"https://www.gyangem.com/"},"about":{"@type":"Thing","name":"Artificial Intelligence – Fundamentals and Search"}},{"@type":"BreadcrumbList","@id":"https://www.gyangem.com/education/computer-science/day-48/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gyangem.com/"},{"@type":"ListItem","position":2,"name":"Computer Science Preparation","item":"https://www.gyangem.com/education/computer-science/"},{"@type":"ListItem","position":3,"name":"Day 48","item":"https://www.gyangem.com/education/computer-science/day-48/"}]}]}</script>
 <style>
 :root{--ink:#382a21;--muted:#76685e;--coffee:#8b5e3c;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font:16px/1.72 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -55,6 +56,11 @@ math { font-size: 1.06em; }
 .study-illustration img{display:block;max-width:100%;width:auto;max-height:460px;height:auto;margin:0 auto}
 .study-illustration figcaption{font-size:.9em;line-height:1.4;margin-top:.6em;color:#294d41}
 .study-illustration figcaption span{display:block;font-size:.8em;color:#527f70;margin-top:.3em}
+
+.gg-day-pagination{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:24px 0 0}
+.gg-day-pagination a{display:block;max-width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#72492f;overflow-wrap:anywhere;font-weight:650;text-decoration:none}
+.gg-day-pagination a:hover{text-decoration:underline}
+.gg-day-pagination .gg-next-day{margin-inline-start:auto}
 </style>
 
 <link rel="stylesheet" href="/ads/ads.css">
@@ -128,7 +134,7 @@ C. Never overestimates the actual minimum cost.
 D. Always equals the actual cost.</p><p class="source-paragraph study-answer">Correct Answer: C. Never overestimates the actual minimum cost.</p><p class="source-paragraph study-explanation">Explanation of all four choices:</p><ul class="source-list"><li data-marker="">A. Always overestimates: Violates the admissibility requirement.</li></ul><ul class="source-list"><li data-marker="">B. Never underestimates: Describes the opposite of admissibility.</li></ul><ul class="source-list"><li data-marker="">C. Never overestimates: Ensures heuristic estimates remain optimistic.</li></ul><ul class="source-list"><li data-marker="">D. Always equals actual cost: Is unnecessarily restrictive for admissible heuristics.</li></ul></article><article class="question" data-question-type="mcq"><p class="source-paragraph study-prompt">MCQ 10. Which search strategy combines DFS-like memory efficiency with BFS completeness?</p><p class="source-paragraph study-option">A. Greedy Search
 B. Uniform Cost Search
 C. Iterative Deepening Search
-D. Hill Climbing</p><p class="source-paragraph study-answer">Correct Answer: C. Iterative Deepening Search</p><p class="source-paragraph study-explanation">Explanation of all four choices:</p><ul class="source-list"><li data-marker="">A. Greedy Search: Uses heuristic estimates to guide exploration.</li></ul><ul class="source-list"><li data-marker="">B. Uniform Cost Search: Expands nodes according to accumulated path cost.</li></ul><ul class="source-list"><li data-marker="">C. Iterative Deepening Search: Repeatedly increases depth limits while retaining low memory requirements.</li></ul><ul class="source-list"><li data-marker="">D. Hill Climbing: Selects locally better neighbouring states using an evaluation function.</li></ul></article></section></section></article></main>
+D. Hill Climbing</p><p class="source-paragraph study-answer">Correct Answer: C. Iterative Deepening Search</p><p class="source-paragraph study-explanation">Explanation of all four choices:</p><ul class="source-list"><li data-marker="">A. Greedy Search: Uses heuristic estimates to guide exploration.</li></ul><ul class="source-list"><li data-marker="">B. Uniform Cost Search: Expands nodes according to accumulated path cost.</li></ul><ul class="source-list"><li data-marker="">C. Iterative Deepening Search: Repeatedly increases depth limits while retaining low memory requirements.</li></ul><ul class="source-list"><li data-marker="">D. Hill Climbing: Selects locally better neighbouring states using an evaluation function.</li></ul></article></section></section></article><nav class="gg-day-pagination" aria-label="Adjacent study days"><a class="gg-previous-day" href="../day-47/">← Previous day: Day 47</a><a class="gg-next-day" href="../day-49/">Next day: Day 49 →</a></nav></main>
 <footer><div class="wrap"><a href="../">Return to the Computer Science programme</a> · <a href="https://www.gyangem.com/">GyanGem home</a><br><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a> · <strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></div></footer>
 <button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>
 </body></html>
