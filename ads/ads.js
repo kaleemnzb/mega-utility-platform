@@ -105,9 +105,12 @@
       ? "GyanGem may earn a commission if you buy through this link."
       : "Paid promotion.";
     if (text(campaign.disclosure, 400)) disclosure.textContent += " " + campaign.disclosure;
-    panel.append(heading, description, disclosure, link);
     var name = mode === "affiliate" ? "Affiliate recommendation" : "Sponsored promotion";
-    slot.replaceChildren(label(name), panel);
+    var copy = document.createElement("div");
+    copy.className = "gg-ad-copy";
+    copy.append(label(name), heading, description, disclosure);
+    panel.append(copy, link);
+    slot.replaceChildren(panel);
     slot.setAttribute("aria-label", name);
     slot.dataset.ggAdMode = mode;
     slot.hidden = false;
