@@ -18,7 +18,25 @@ On Windows use an absolute directory outside the checkout, for example
 `dyeo-day-01/en.html` or `telangana-day-01/en.html` in a browser, and select
 **తెలుగు** or **English**. Neither requires JavaScript, sign-in or internet.
 Both languages contain exactly the same selected block ranges, including
-the comparison table and an original practice question for each programme.
+comparison tables and an original practice question for each programme.
+
+Current offline pilot coverage (not complete days):
+
+- DyEO: 231 of 839 visible source blocks. The foundation and substantive
+  detailed-theory notes cover growth, development, maturation, maturity,
+  Piaget, Vygotsky, Erikson, Kohlberg, Havighurst, Bronfenbrenner, language
+  and aesthetic development.
+- Telangana: 215 of 891 visible source blocks. The outline and first six
+  textbook topics cover name origin, geography and historical identity,
+  the Deccan, archaeology, Stone Age and megalithic cultures.
+
+Source clean-up candidates (excluded from this partial preview, not
+removed from English source): DyEO internal coverage audit (b103–104),
+non-educational dummy formula (b151), and the remaining question/audit
+area after b274 awaiting review; Telangana bare reference fragments
+(b166–167, b181–182, b193–194, b253–254, b273). Preserve appropriate
+reference provenance when reviewing source content for publication. These
+are exclusions from a preview, not approval to drop source content.
 A notice explicitly identifies the partial coverage.
 
 Run the validation tests:
@@ -45,7 +63,7 @@ Initial glossary (to refine in academic review):
 | Growth | పెరుగుదల |
 | Development (educational psychology) | వికాసం |
 | Maturation | పరిపక్వత చెందే ప్రక్రియ |
-| Maturity | పరిపక్వత |
+| Maturity | పరిపక్వ స్థితి |
 | Quantitative change | పరిమాణాత్మక మార్పు |
 | Qualitative change | గుణాత్మక మార్పు |
 | Holistic development | సమగ్ర వికాసం |
@@ -57,6 +75,17 @@ Initial glossary (to refine in academic review):
 | Historical interpretation | చారిత్రక వ్యాఖ్యానం |
 | Linguistic evolution | భాషాపరమైన పరిణామం |
 | Cultural diversity | సాంస్కృతిక వైవిధ్యం |
+| Cognitive development | జ్ఞానాత్మక వికాసం |
+| Socio-cultural theory | సాంఘిక-సాంస్కృతిక సిద్ధాంతం |
+| Zone of Proximal Development | సమీప వికాస మండలం (ZPD) |
+| Scaffolding | తాత్కాలిక అభ్యసన మద్దతు |
+| Psychosocial development | మానోసాంఘిక వికాసం |
+| Moral development | నైతిక వికాసం |
+| Archaeology | పురావస్తు శాస్త్రం |
+| Palaeolithic Age | పురాతన రాతియుగం |
+| Mesolithic Age | మధ్య రాతియుగం |
+| Neolithic Age | నూతన రాతియుగం |
+| Megalithic culture | బృహత్ శిలా సంస్కృతి |
 
 Each sample pins the exact Git blob hash of the English source. The validator
 fails closed for stale sources, missing or unexpected selected blocks,
