@@ -1,0 +1,202 @@
+"""Render offline, noindex bilingual study previews from checked v2 source blocks.
+
+No live-site writes, automatic translation, English fallback, or sitemap updates.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EDUCATION = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent / "python"))
+from gyangem_education.html_rendering import esc, reading_css, render_source_blocks
+
+PROGRAMMES = {
+    "dyeo": ("Deputy Educational Officer", "ఉప విద్యాధికారి (DyEO)"),
+    "telangana-history-geography": ("Telangana Studies", "తెలంగాణ అధ్యయనం"),
+}
+TELUGU = re.compile(r"[\u0c00-\u0c7f]")
+NUMBERS = re.compile(r"[0-9]+")
+OPTION = re.compile(r"^\s*([A-H])\s*(?:[.)–—:-]|$)")
+ANSWER = re.compile(r"(?:correct answer|answer|సరైన సమాధానం|సమాధానం)\s*:\s*([A-H])(?=\s|[.)–—:-]|$)", re.I)
+SUPPORTED = {"paragraph", "heading", "listItem", "table"}
+
+
+def git_blob_sha(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def visible(block):
+    return (block.get("studentFacing") is not False
+            and block.get("readingRole") != "repeat"
+            and block.get("type") != "sourceSpacing")
+
+
+def check_text(original, translated, block_id):
+    if not isinstance(original, str) or not isinstance(translated, str):
+        raise ValueError(f"{block_id}: text must be a string")
+    if not original.strip():
+        if translated.strip():
+            raise ValueError(f"{block_id}: unexpected content in empty cell")
+        return
+    if not translated.strip() or not TELUGU.search(translated):
+        # A numeric-only cell, acronym, or option letter can legitimately
+        # remain unchanged, but English prose cannot silently pass this gate.
+        if original != translated or not re.fullmatch(r"[A-Z0-9.,%+×= /()–—:-]+", original):
+            # A standalone answer label is permitted with translated label.
+            raise ValueError(f"{block_id}: missing Telugu content")
+    if NUMBERS.findall(original) != NUMBERS.findall(translated):
+        raise ValueError(f"{block_id}: numerical values changed")
+    for pattern in (OPTION, ANSWER):
+        before, after = pattern.search(original), pattern.search(translated)
+        if before and (not after or before[1].upper() != after[1].upper()):
+            raise ValueError(f"{block_id}: option or correct-answer letter changed")
+
+
+def load_preview(sample, education=EDUCATION):
+    programme, day = sample["programme"], sample["day"]
+    if (sample.get("status") != "preview" or programme not in PROGRAMMES
+            or type(day) is not int or day < 1):
+        raise ValueError("Only explicit preview manifests for supported programmes are allowed")
+    raw = (education / programme / "content" / f"day-{day:02d}.json").read_bytes()
+    if git_blob_sha(raw) != sample["sourceBlob"]:
+        raise ValueError("English source changed; review and rebase translation before rendering")
+    source = json.loads(raw)
+    config = json.loads((education / programme / "config.json").read_bytes())
+    if source.get("schemaVersion") != "2.0" or source["day"] != day or source["programmeId"] != config["id"]:
+        raise ValueError("Source/schema mismatch")
+    if source.get("source", {}).get("contentStatus") != "source-complete":
+        raise ValueError("English source not complete")
+    for lang in ("en", "te"):
+        if not isinstance(sample["title"].get(lang), str) or not sample["title"][lang].strip():
+            raise ValueError("Preview titles required")
+    if not TELUGU.search(sample["title"]["te"]):
+        raise ValueError("Telugu title required")
+
+    ordered = [b for p in source["parts"] for s in p["subsections"] for b in s["blocks"]]
+    positions = {b["id"]: i for i, b in enumerate(ordered)}
+    if len(positions) != len(ordered):
+        raise ValueError("Duplicate source block IDs")
+    selection = []
+    last = -1
+    for start, end in sample["sections"]:
+        low, high = positions[start], positions[end]
+        if low <= last or high < low:
+            raise ValueError("Preview ranges must be ordered, non-overlapping and contiguous within each range")
+        selection.extend(b for b in ordered[low:high + 1] if visible(b))
+        last = high
+    ids = {b["id"] for b in selection}
+    if not ids or ids != set(sample["blocks"]):
+        raise ValueError("Every visible block in selected ranges must be translated exactly once")
+    for b in ordered:
+        group = b.get("questionGroup")
+        if isinstance(group, dict):
+            refs = set(group.get("sourceBlockRefs", [b["id"]]))
+            visible_refs = {ref for ref in refs if ref in positions and visible(ordered[positions[ref]])}
+            if ids & visible_refs and (not visible_refs <= ids or b["id"] not in ids):
+                raise ValueError("Selected question must include all visible options, answers and explanations")
+    if source.get("presentation", {}).get("mathML") or any(
+        i in source.get("presentation", {}).get("illustrations", {}) for i in ids
+    ):
+        raise ValueError("Math and diagram localization requires its own reviewed adapter")
+
+    translated = copy.deepcopy(selection)
+    for block in translated:
+        block_id, kind = block["id"], block["type"]
+        value = sample["blocks"][block_id]
+        if kind not in SUPPORTED:
+            raise ValueError(f"{block_id}: unsupported block type")
+        if kind == "table":
+            original = block["rows"]
+            if not isinstance(value, list) or len(original) != len(value):
+                raise ValueError(f"{block_id}: table row count changed")
+            for i, (old_row, new_row) in enumerate(zip(original, value)):
+                if not isinstance(new_row, list) or len(old_row) != len(new_row):
+                    raise ValueError(f"{block_id}: table column count changed at row {i + 1}")
+                for old_cell, new_cell in zip(old_row, new_row):
+                    check_text(old_cell, new_cell, block_id)
+            block["rows"] = value
+        else:
+            check_text(block["text"], value, block_id)
+            block["text"] = value
+        # Source emphasis is stored as English character offsets, which
+        # cannot safely be reused in Telugu. Structural roles remain intact.
+        block.pop("emphasis", None)
+    return {"en": selection, "te": translated}, len([b for b in ordered if visible(b)])
+
+
+STYLE = """
+*{box-sizing:border-box}
+body{margin:0;background:#faf6f0;color:#382a21;font:1.05rem/1.85 system-ui,"Noto Sans Telugu","Nirmala UI",Gautami,sans-serif}
+main{width:min(100% - 2rem,850px);margin:1.5rem auto 4rem}
+header{padding:1rem max(1rem,calc((100% - 850px)/2));background:#fffdf9;border-bottom:1px solid #decfc0}
+header strong{font-size:1.2rem} h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.45}
+h2{font-size:1.2rem} .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.languages{display:flex;gap:.25rem;padding:.25rem;background:#f0e5d9;border-radius:12px}
+.languages a{min-height:44px;padding:.42rem .85rem;display:inline-flex;align-items:center;color:#503720;text-decoration:none;border-radius:9px}
+.languages a[aria-current="page"]{background:#704a2e;color:#fff;font-weight:650}
+a:focus-visible{outline:3px solid #805a20;outline-offset:3px}
+.notice{background:#fff4d5;border:1px solid #d5bc7a;border-radius:10px;padding:1rem;margin:1rem 0}
+.panel{background:#fffdf9;border:1px solid #e7d9ca;border-radius:12px;padding:clamp(1rem,4vw,2rem)}
+.question{border:1px solid #e7d9ca;border-radius:10px;padding:1rem;margin:1rem 0}
+.table-scroll{overflow:auto;margin:1rem 0} table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #e7d9ca;padding:.65rem;text-align:start;vertical-align:top}th{background:#eee2d4}
+:lang(te){word-break:normal;line-height:1.85}
+"""
+
+
+def render_preview(sample, blocks, visible_total, language):
+    te = language == "te"
+    name = PROGRAMMES[sample["programme"]][int(te)]
+    title = sample["title"][language]
+    day = sample["day"]
+    count = len(blocks)
+    label = "భాష" if te else "Language"
+    notice = (
+        f"ఇది పరిమిత అనువాద నమూనా మాత్రమే. పూర్తి రోజు పాఠం కాదు. మూల పాఠంలోని {visible_total} అంశాల్లో {count} అంశాలు ఇక్కడ ఉన్నాయి."
+        if te else
+        f"This is a limited translation preview, not the complete day. {count} of {visible_total} visible source blocks are included."
+    )
+    links = "".join(
+        f'<a href="{lang}.html" lang="{lang}" hreflang="{lang}"'
+        + (' aria-current="page"' if lang == language else '')
+        + f'>{text}</a>' for lang, text in (("en", "English"), ("te", "తెలుగు"))
+    )
+    body = render_source_blocks(blocks, {"reading": True})
+    return f'''<!doctype html>
+<html lang="{language}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{esc(name)} · {esc(title)} · GyanGem</title>
+<style>{STYLE}{reading_css()}</style>
+</head><body><header><strong>GyanGem</strong></header><main>
+<div class="toolbar"><span>{esc(name)} · {"రోజు" if te else "Day"} {day:02d}</span>
+<nav class="languages" aria-label="{label}">{links}</nav></div>
+<h1>{esc(title)}</h1><p class="notice">{esc(notice)}</p>
+<article class="panel reading-normalized">{body}</article></main></body></html>
+'''
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path, help="Offline preview directory outside the repository")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    if out == EDUCATION.parent or EDUCATION.parent in out.parents:
+        parser.error("Use an output directory outside the live-site repository")
+    for path in sorted((HERE / "samples").glob("*.json")):
+        sample = json.loads(path.read_text(encoding="utf-8"))
+        block_sets, total = load_preview(sample)
+        folder = out / path.stem
+        folder.mkdir(parents=True, exist_ok=True)
+        for lang, blocks in block_sets.items():
+            (folder / f"{lang}.html").write_text(render_preview(sample, blocks, total, lang), encoding="utf-8")
+        print(f"{path.stem}: {len(block_sets['te'])}/{total} visible blocks; offline preview only")
+
+
+if __name__ == "__main__":
+    main()
