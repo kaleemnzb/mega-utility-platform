@@ -46,7 +46,7 @@ class PreviewTests(unittest.TestCase):
                     self.assertIn("<table>", html)
 
     def test_current_pilot_coverage_and_exclusions(self):
-        expected = {"dyeo": (231, 839), "telangana-history-geography": (215, 891)}
+        expected = {"dyeo": (408, 839), "telangana-history-geography": (867, 891)}
         for sample in self.samples:
             versions, total = load_preview(sample)
             self.assertEqual((len(versions["te"]), total), expected[sample["programme"]])
@@ -71,6 +71,20 @@ class PreviewTests(unittest.TestCase):
                         changed["blocks"]["does-not-exist"] = "తెలుగు"
                     with self.assertRaises(ValueError):
                         load_preview(changed)
+
+    def test_telangana_exclusion_inventory_and_glossary(self):
+        sample = copy.deepcopy(self.samples[1])
+        self.assertEqual(sample["programme"], "telangana-history-geography")
+        versions, total = load_preview(sample)
+        source = json.loads((HERE.parents[1] / sample["programme"] / "content/day-01.json").read_text(encoding="utf-8"))
+        from preview import visible
+        visible_ids = {b["id"] for p in source["parts"] for sub in p["subsections"] for b in sub["blocks"] if visible(b)}
+        self.assertEqual(visible_ids - {b["id"] for b in versions["te"]}, set(sample["excludedSourceBlocks"]))
+        self.assertEqual(len(sample["excludedSourceBlocks"]), 24)
+        # A multilingual glossary is intentionally not translated word for word.
+        sample["blocks"]["d1-b531"][1][0] = "పురావస్తు శాస్త్రం"
+        with self.assertRaisesRegex(ValueError, "glossary term changed"):
+            load_preview(sample)
 
     def test_reject_incomplete_question(self):
         sample = copy.deepcopy(self.samples[0])
