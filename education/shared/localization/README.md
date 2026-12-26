@@ -16,7 +16,12 @@ python education/shared/localization/preview.py --out /tmp/gyangem-telugu-previe
 On Windows use an absolute directory outside the checkout, for example
 `--out C:\Users\Public\gyangem-telugu-preview`. Open the generated
 `dyeo-day-01/en.html` or `telangana-day-01/en.html` in a browser, and select
-**తెలుగు** or **English**. Neither requires JavaScript, sign-in or internet.
+**తెలుగు** or **English** in the sticky language toolbar. Both links work
+without JavaScript, sign-in or internet. Local JavaScript keeps the current
+study section when switching languages and shows the same bottom-right
+floating Top control as the live English lesson after scrolling 500 pixels.
+In Telugu the control reads పైకి; both support reduced motion and keyboard
+focus. No live-site navigation files have changed.
 Both languages contain exactly the same selected block ranges, including
 comparison tables, practice questions, answers and revision notes. Section links
 are grouped according to the original source parts.
@@ -48,6 +53,7 @@ Run the validation tests:
 ```sh
 cd education/shared/localization
 python -m unittest -v test_preview
+node --test test_preview_navigation.cjs
 ```
 
 ## Translation approach
