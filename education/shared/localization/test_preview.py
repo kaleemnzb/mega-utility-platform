@@ -37,16 +37,18 @@ class PreviewTests(unittest.TestCase):
                     parser.feed(html)
                     self.assertIn(("html", {"lang": lang}), parser.tags)
                     self.assertIn(("meta", {"name": "robots", "content": "noindex,nofollow"}), parser.tags)
-                    links = [attrs for tag, attrs in parser.tags if tag == "a"]
+                    links = [attrs for tag, attrs in parser.tags if tag == "a" and attrs.get("hreflang")]
                     self.assertEqual({a["href"] for a in links}, {"en.html", "te.html"})
                     self.assertEqual([a["lang"] for a in links if a.get("aria-current") == "page"], [lang])
+                    section_ids = {attrs.get("id") for tag, attrs in parser.tags if tag == "section"}
+                    self.assertEqual({p["id"] for p in sample["studyParts"]}, section_ids)
                     self.assertIn(("article", {"class": "question", "data-question-type": "mcq"}), parser.tags)
                     self.assertNotIn("<script", html)
                     self.assertNotIn("rel=\"canonical\"", html)
                     self.assertIn("<table>", html)
 
     def test_current_pilot_coverage_and_exclusions(self):
-        expected = {"dyeo": (408, 839), "telangana-history-geography": (867, 891)}
+        expected = {"dyeo": (836, 839), "telangana-history-geography": (867, 891)}
         for sample in self.samples:
             versions, total = load_preview(sample)
             self.assertEqual((len(versions["te"]), total), expected[sample["programme"]])
@@ -89,9 +91,25 @@ class PreviewTests(unittest.TestCase):
     def test_reject_incomplete_question(self):
         sample = copy.deepcopy(self.samples[0])
         # Exclude the last explanation yet claim the shortened range is complete.
-        sample["sections"][-1][-1] = "d1-b737"
+        sample["sections"][-1:] = [["d1-b730", "d1-b737"], ["d1-b740", "d1-b1002"]]
         sample["blocks"].pop("d1-b738")
+        sample["excludedSourceBlocks"]["d1-b738"] = "Test-only attempt to omit explanation."
         with self.assertRaisesRegex(ValueError, "question"):
+            load_preview(sample)
+
+    def test_complete_coverage_gate_and_matching_truth_values(self):
+        for original in self.samples:
+            sample = copy.deepcopy(original)
+            sample["excludedSourceBlocks"].pop(next(iter(sample["excludedSourceBlocks"])))
+            with self.assertRaisesRegex(ValueError, "every untranslated"):
+                load_preview(sample)
+        sample = copy.deepcopy(self.samples[0])
+        sample["blocks"]["d1-b383"] = "A = తప్పు"
+        with self.assertRaisesRegex(ValueError, "truth value"):
+            load_preview(sample)
+        sample = copy.deepcopy(self.samples[0])
+        sample["blocks"]["d1-b887"] = "B–2"
+        with self.assertRaisesRegex(ValueError, "matching answer"):
             load_preview(sample)
 
     def test_reject_changed_answers_numbers_and_table_shape(self):
