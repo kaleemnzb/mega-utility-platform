@@ -1,0 +1,91 @@
+import copy
+import json
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+from preview import HERE, load_preview, render_preview
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = []
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+
+class PreviewTests(unittest.TestCase):
+    def setUp(self):
+        self.samples = [json.loads(p.read_text(encoding="utf-8"))
+                        for p in sorted((HERE / "samples").glob("*.json"))]
+
+    def test_structure_and_language_links(self):
+        for sample in self.samples:
+            with self.subTest(programme=sample["programme"]):
+                versions, total = load_preview(sample)
+                self.assertLess(len(versions["te"]), total)
+                for original, localized in zip(versions["en"], versions["te"]):
+                    # Preserve all structural data exactly, including question
+                    # group refs, roles, labels, list IDs and item order.
+                    skip = {"text", "rows", "emphasis"}
+                    self.assertEqual({k: v for k, v in original.items() if k not in skip},
+                                     {k: v for k, v in localized.items() if k not in skip})
+                for lang, blocks in versions.items():
+                    html = render_preview(sample, blocks, total, lang)
+                    parser = PageParser()
+                    parser.feed(html)
+                    self.assertIn(("html", {"lang": lang}), parser.tags)
+                    self.assertIn(("meta", {"name": "robots", "content": "noindex,nofollow"}), parser.tags)
+                    links = [attrs for tag, attrs in parser.tags if tag == "a"]
+                    self.assertEqual({a["href"] for a in links}, {"en.html", "te.html"})
+                    self.assertEqual([a["lang"] for a in links if a.get("aria-current") == "page"], [lang])
+                    self.assertIn(("article", {"class": "question", "data-question-type": "mcq"}), parser.tags)
+                    self.assertNotIn("<script", html)
+                    self.assertNotIn("rel=\"canonical\"", html)
+                    self.assertIn("<table>", html)
+
+    def test_reject_incomplete_or_stale_source(self):
+        for sample in self.samples:
+            for mutation in ("missing", "stale", "status", "extra"):
+                with self.subTest(programme=sample["programme"], mutation=mutation):
+                    changed = copy.deepcopy(sample)
+                    if mutation == "missing":
+                        changed["blocks"].pop(next(iter(changed["blocks"])))
+                    elif mutation == "stale":
+                        changed["sourceBlob"] = "0" * 40
+                    elif mutation == "status":
+                        changed["status"] = "complete"
+                    else:
+                        changed["blocks"]["does-not-exist"] = "తెలుగు"
+                    with self.assertRaises(ValueError):
+                        load_preview(changed)
+
+    def test_reject_incomplete_question(self):
+        sample = copy.deepcopy(self.samples[0])
+        # Exclude the last explanation yet claim the shortened range is complete.
+        sample["sections"][-1][-1] = "d1-b737"
+        sample["blocks"].pop("d1-b738")
+        with self.assertRaisesRegex(ValueError, "question"):
+            load_preview(sample)
+
+    def test_reject_changed_answers_numbers_and_table_shape(self):
+        tests = [
+            (0, "d1-b736", "సరైన సమాధానం: B) పరిమాణాత్మక మార్పు"),
+            (0, "d1-b732", "B) భావోద్వేగ మార్పు"),
+            (0, "d1-b15", "ఒక బాలుని ఎత్తు 110 cm నుంచి 130 cm కు పెరగడం."),
+            (0, "d1-b50", [["పెరుగుదల", "వికాసం"]]),
+            (1, "d1-b749", "సరైన సమాధానం: B"),
+            (1, "d1-b25", "ఆధునిక తెలంగాణ రాష్ట్రం 2 జూన్ 2015న ఏర్పడి, 29వ రాష్ట్రంగా అవతరించింది."),
+            (1, "d1-b24", "Untranslated prose"),
+        ]
+        for index, key, value in tests:
+            with self.subTest(key=key):
+                sample = copy.deepcopy(self.samples[index])
+                sample["blocks"][key] = value
+                with self.assertRaises(ValueError):
+                    load_preview(sample)
+
+
+if __name__ == "__main__":
+    unittest.main()
