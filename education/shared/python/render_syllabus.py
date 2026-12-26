@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from gyangem_education.html_rendering import content_protection_head, esc, render_document_metadata
+from gyangem_education.seo import syllabus_metadata, collection_schema
 from gyangem_education.site_brand import STYLESHEET, compact_brand_markup
 from gyangem_education.study_navigation import navigation_head, back_to_top_button
 
@@ -18,6 +19,8 @@ def render_syllabus(config, rows):
     base = config["baseUrl"]
     name = config["displayName"].replace(" Preparation", "")
     title = f"{name} {count}-Day Syllabus"
+    meta_title, description = syllabus_metadata(config)
+    canonical = base + "syllabus/"
     items = []
     for row in rows:
         day = row["day"]
@@ -31,7 +34,8 @@ def render_syllabus(config, rows):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{render_document_metadata(title + " | GyanGem", f"Complete day-wise syllabus for {name}.", base + "syllabus/")}
+{render_document_metadata(meta_title, description, canonical, og_type="website")}
+{collection_schema(config, canonical, meta_title, description, syllabus=True)}
 <style>
 :root{{--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}}

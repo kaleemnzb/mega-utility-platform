@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 42 Computer Science Preparation: Computer Networks – Data Link and Network Layers | GyanGem</title>
-<meta name="description" content="Day 42 of the Computer Science preparation programme: source-organized notes, tables, PYQs, practice questions and revision material on Computer Networks – Data Link and Network Layers.">
+<title>Computer Networks – Data Link and Network Layers – CS Day 42 | GyanGem</title>
+<meta name="description" content="Day 42 of Computer Science Degree Lecturer preparation: Error detection, Ethernet, IP addressing, subnetting and routing. Study notes, MCQs, revision.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#493326">
 <link rel="canonical" href="https://www.gyangem.com/education/computer-science/day-42/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Day 42 Computer Science Preparation: Computer Networks – Data Link and Network Layers | GyanGem">
-<meta property="og:description" content="Day 42 of the Computer Science preparation programme: source-organized notes, tables, PYQs, practice questions and revision material on Computer Networks – Data Link and Network Layers.">
+<meta property="og:title" content="Computer Networks – Data Link and Network Layers – CS Day 42 | GyanGem">
+<meta property="og:description" content="Day 42 of Computer Science Degree Lecturer preparation: Error detection, Ethernet, IP addressing, subnetting and routing. Study notes, MCQs, revision.">
 <meta property="og:url" content="https://www.gyangem.com/education/computer-science/day-42/">
 <meta property="og:site_name" content="GyanGem">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.gyangem.com/education/computer-science/day-42/","url":"https://www.gyangem.com/education/computer-science/day-42/","name":"Day 42: Computer Networks – Data Link and Network Layers","description":"Day 42 of Computer Science Degree Lecturer preparation: Error detection, Ethernet, IP addressing, subnetting and routing. Study notes, MCQs, revision.","inLanguage":"en","breadcrumb":{"@id":"https://www.gyangem.com/education/computer-science/day-42/#breadcrumb"},"isPartOf":{"@id":"https://www.gyangem.com/education/computer-science/"}},{"@type":"Article","@id":"https://www.gyangem.com/education/computer-science/day-42/#article","headline":"Day 42: Computer Networks – Data Link and Network Layers","description":"Day 42 of Computer Science Degree Lecturer preparation: Error detection, Ethernet, IP addressing, subnetting and routing. Study notes, MCQs, revision.","inLanguage":"en","mainEntityOfPage":{"@id":"https://www.gyangem.com/education/computer-science/day-42/"},"publisher":{"@type":"Organization","name":"GyanGem","url":"https://www.gyangem.com/"},"about":{"@type":"Thing","name":"Computer Networks – Data Link and Network Layers"}},{"@type":"BreadcrumbList","@id":"https://www.gyangem.com/education/computer-science/day-42/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gyangem.com/"},{"@type":"ListItem","position":2,"name":"Computer Science Preparation","item":"https://www.gyangem.com/education/computer-science/"},{"@type":"ListItem","position":3,"name":"Day 42","item":"https://www.gyangem.com/education/computer-science/day-42/"}]}]}</script>
 <style>
 :root{--ink:#382a21;--muted:#76685e;--coffee:#8b5e3c;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font:16px/1.72 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -55,6 +56,11 @@ math { font-size: 1.06em; }
 .study-illustration img{display:block;max-width:100%;width:auto;max-height:460px;height:auto;margin:0 auto}
 .study-illustration figcaption{font-size:.9em;line-height:1.4;margin-top:.6em;color:#294d41}
 .study-illustration figcaption span{display:block;font-size:.8em;color:#527f70;margin-top:.3em}
+
+.gg-day-pagination{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:24px 0 0}
+.gg-day-pagination a{display:block;max-width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#72492f;overflow-wrap:anywhere;font-weight:650;text-decoration:none}
+.gg-day-pagination a:hover{text-decoration:underline}
+.gg-day-pagination .gg-next-day{margin-inline-start:auto}
 </style>
 
 <link rel="stylesheet" href="/ads/ads.css">
@@ -188,7 +194,7 @@ C. Has a 40-byte base header
 D. Uses dotted-decimal notation</p><p class="source-paragraph study-answer">Correct Answer: C. Has a 40-byte base header</p><p class="source-paragraph study-explanation">Explanation of all options:</p><ul class="source-list"><li data-marker="">A. 32-bit addresses: Describes IPv4 addressing.</li></ul><ul class="source-list"><li data-marker="">B. Supports broadcast: IPv6 uses multicast instead of broadcast.</li></ul><ul class="source-list"><li data-marker="">C. 40-byte base header: IPv6 has a fixed-size base header.</li></ul><ul class="source-list"><li data-marker="">D. Dotted-decimal notation: Is standard IPv4 representation.</li></ul></article><article class="question" data-question-type="mcq"><p class="source-paragraph study-prompt">MCQ 30. Which statement about routing is correct?</p><p class="source-paragraph study-option">A. Routing determines packet forwarding paths
 B. Routing detects every transmission error
 C. Routing creates MAC addresses
-D. Routing replaces IP addressing</p><p class="source-paragraph study-answer">Correct Answer: A. Routing determines packet forwarding paths</p><p class="source-paragraph study-explanation">Explanation of all options:</p><ul class="source-list"><li data-marker="">A. Forwarding paths: Routing selects suitable network paths.</li></ul><ul class="source-list"><li data-marker="">B. Error detection: Is handled through separate mechanisms.</li></ul><ul class="source-list"><li data-marker="">C. MAC addresses: Are assigned to network interfaces.</li></ul><ul class="source-list"><li data-marker="">D. IP addressing: Remains essential for network communication.</li></ul></article></section></section></article></main>
+D. Routing replaces IP addressing</p><p class="source-paragraph study-answer">Correct Answer: A. Routing determines packet forwarding paths</p><p class="source-paragraph study-explanation">Explanation of all options:</p><ul class="source-list"><li data-marker="">A. Forwarding paths: Routing selects suitable network paths.</li></ul><ul class="source-list"><li data-marker="">B. Error detection: Is handled through separate mechanisms.</li></ul><ul class="source-list"><li data-marker="">C. MAC addresses: Are assigned to network interfaces.</li></ul><ul class="source-list"><li data-marker="">D. IP addressing: Remains essential for network communication.</li></ul></article></section></section></article><nav class="gg-day-pagination" aria-label="Adjacent study days"><a class="gg-previous-day" href="../day-41/">← Previous day: Day 41</a><a class="gg-next-day" href="../day-43/">Next day: Day 43 →</a></nav></main>
 <footer><div class="wrap"><a href="../">Return to the Computer Science programme</a> · <a href="https://www.gyangem.com/">GyanGem home</a><br><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a> · <strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></div></footer>
 <button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>
 </body></html>

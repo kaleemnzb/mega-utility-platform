@@ -285,7 +285,7 @@ def render_source_blocks(blocks, presentation, post_block_html=None):
 
 
 
-def render_document_metadata(title, description, canonical):
+def render_document_metadata(title, description, canonical, *, og_type="article"):
     """Render the shared indexable article metadata in its stable source order."""
     return "\n".join((
         f"<title>{esc(title)}</title>",
@@ -293,7 +293,7 @@ def render_document_metadata(title, description, canonical):
         '<meta name="robots" content="index,follow,max-image-preview:large">',
         '<meta name="theme-color" content="#493326">',
         f'<link rel="canonical" href="{esc(canonical)}">',
-        '<meta property="og:type" content="article">',
+        f'<meta property="og:type" content="{esc(og_type)}">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
         f'<meta property="og:url" content="{esc(canonical)}">',
