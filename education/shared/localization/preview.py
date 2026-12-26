@@ -46,7 +46,7 @@ def check_text(original, translated, block_id):
     if not translated.strip() or not TELUGU.search(translated):
         # A numeric-only cell, acronym, or option letter can legitimately
         # remain unchanged, but English prose cannot silently pass this gate.
-        if original != translated or not re.fullmatch(r"[A-Z0-9.,%+×= /()–—:-]+", original):
+        if original != translated or not (re.fullmatch(r"[A-Z0-9.,%+×= /()–—:-]+", original) or original == "✅"):
             # A standalone answer label is permitted with translated label.
             raise ValueError(f"{block_id}: missing Telugu content")
     if NUMBERS.findall(original) != NUMBERS.findall(translated):
@@ -92,6 +92,13 @@ def load_preview(sample, education=EDUCATION):
     ids = {b["id"] for b in selection}
     if not ids or ids != set(sample["blocks"]):
         raise ValueError("Every visible block in selected ranges must be translated exactly once")
+    excluded = sample.get("excludedSourceBlocks", {})
+    if not isinstance(excluded, dict) or any(
+        i not in positions or not visible(ordered[positions[i]]) or i in ids
+        or not isinstance(reason, str) or not reason.strip()
+        for i, reason in excluded.items()
+    ):
+        raise ValueError("Invalid documented source exclusion")
     for b in ordered:
         group = b.get("questionGroup")
         if isinstance(group, dict):
@@ -117,8 +124,16 @@ def load_preview(sample, education=EDUCATION):
             for i, (old_row, new_row) in enumerate(zip(original, value)):
                 if not isinstance(new_row, list) or len(old_row) != len(new_row):
                     raise ValueError(f"{block_id}: table column count changed at row {i + 1}")
-                for old_cell, new_cell in zip(old_row, new_row):
-                    check_text(old_cell, new_cell, block_id)
+                for j, (old_cell, new_cell) in enumerate(zip(old_row, new_row)):
+                    # The original English and Urdu/Persian entries in a
+                    # multilingual terminology table are study material, not
+                    # untranslated prose. Retain those cells and Telugu terms
+                    # verbatim, while requiring Telugu explanations.
+                    if original[0] == ["English", "Telugu", "Urdu/Persian", "Explanation"] and i > 0 and j < 3:
+                        if new_cell != old_cell:
+                            raise ValueError(f"{block_id}: multilingual glossary term changed")
+                    else:
+                        check_text(old_cell, new_cell, block_id)
             block["rows"] = value
         else:
             check_text(block["text"], value, block_id)
@@ -161,6 +176,13 @@ def render_preview(sample, blocks, visible_total, language):
         if te else
         f"This is a limited translation preview, not the complete day. {count} of {visible_total} visible source blocks are included."
     )
+    excluded = len(sample.get("excludedSourceBlocks", {}))
+    if excluded:
+        notice += (
+            f" మూలపాఠంలోని {excluded} ఆధార / ప్రక్రియా పాఠ్య భాగాలు సమీక్ష కోసం మినహాయించబడ్డాయి."
+            if te else
+            f" {excluded} reference/process-text source blocks are documented for review and excluded from this preview."
+        )
     links = "".join(
         f'<a href="{lang}.html" lang="{lang}" hreflang="{lang}"'
         + (' aria-current="page"' if lang == language else '')
