@@ -1,9 +1,41 @@
-# GyanGem monetisation engine — phase 1
+# GyanGem monetisation engine — phase 2
 
-All placements are hidden, all providers disabled, and the master switch is
-off. There are no live campaigns, tracking IDs, ad unit IDs, Google verification
-tags, ads.txt entries, advertising requests or consent prompts in this phase.
-A placement is only a candidate for future, separately reviewed activation.
+The owner approved activation of contextual Amazon.in Associates text links
+using the public tracking ID `gyangem-21`. The master switch and affiliate
+provider are enabled; sponsored and AdSense providers remain disabled.
+No Google ad IDs, verification tags, advertising scripts or consent bypass
+were added. Unconfigured placements remain hidden.
+
+## Initial reviewed affiliate campaigns
+
+| Campaign | Product code (ASIN) | Placement |
+| --- | --- | --- |
+| dyeo-foundations | 8175418265 | DyEO dashboard, syllabus and days 1–15 and 21–40 (psychology, philosophy and sociology units) |
+| telangana-gk | 9378166326 | Telangana dashboard, days 1–45 and district atlas after notes |
+| typing-keyboard | B0DXPHG886 | Typing Speed Test, after interface |
+
+Each active page has one optional text recommendation, away from questions,
+day controls and tool inputs. The homepage, utility directory, other utility
+pages, Brain Gym and individual games stay promotion-free. Hindi Sahitya
+and Computer Science will be reviewed when their content is published.
+Day rules are explicit so future days do not automatically inherit ads.
+
+Product identity/code references checked for this initial selection:
+
+- [J. C. Aggarwal foundations title and Amazon product code](https://pricehistory.app/p/psychological-philosophical-sociological-foundations-education-zgy1qmce).
+- [Arihant's 2026 Telangana guide, ISBN 9789378166327](https://arihantbooks.com/products/know-your-state-telangana-general-knowledge-highly-useful-for-tgpsc-other-competitive-exams-with-important-map-flow-charts-tables-practice-mcqs-pyqs-budget-2026-27) and [direct Amazon listing linked by Anantam IAS](https://anantamias.com/tspsc/).
+- [HP India K120 keyboard](https://www.hp.com/in-en/shop/products/accessories/hp-k120-wired-keyboard-ab3c9aa-acj) and [Amazon product code](https://pricehistory.app/p/hp-k120-wired-keyboard-LUPIPCIm).
+
+Amazon's [manual-tag guidance](https://affiliate-program.amazon.in/help/node/topic/GGXJF6V8XHHJNQBY) and [disclosure guidance](https://affiliate-program.amazon.in/help/node/topic/GPXFHVYZMTGPUMPE) were checked. Each URL uses HTTPS, the exact Amazon India product code and the owner's tag;
+each recommendation includes the Amazon Associate disclosure. Prices, stock,
+ratings, product images and claims of endorsement are intentionally omitted.
+The direct Amazon listings could not be opened through public research (robot
+restriction), so availability and commission attribution are not guaranteed;
+use Associates Central's Link Checker to verify tags and periodically review listings.
+No test clicks, impressions or purchases are generated.
+
+To pause every promotion, change the master switch `enabled` to false (or
+disable the affiliate provider); no HTML rebuild is required.
 
 ## Placement inventory and eligible pages
 
@@ -46,7 +78,7 @@ on the Brain Gym catalogue without an audience and child-safety review.
 
 Edit ads-config.js in a reviewed pull request, never via a browser URL or
 visitor query. The master enabled flag and relevant provider flag must both
-be true. Every placement begins with an empty context map (hidden). Per
+be true. Unconfigured context maps stay hidden. Per
 placement, the context maps to a rule with one of these modes:
 
 - hidden (or an absent rule)
@@ -112,14 +144,12 @@ consent withdrawal/reload appropriately.
 ## Testing and maintenance
 
 Run node tests/monetisation.browser.cjs with Playwright/Chromium installed.
-The test audits every current HTML file and verifies the inactive UI on
+The test audits every current HTML file and verifies the reviewed active affiliate placements and the inactive UI elsewhere on
 representative pages at desktop/tablet/mobile widths. Mock-only fixtures
 exercise approved promotion rendering, exact context overrides, missing
 approvals, invalid links/IDs, cap, duplicate initialization, consent,
 single-loader behaviour, failed loading and unfilled slots. No real ad
 impressions or affiliate purchases are generated.
 
-Phase 2 needs only approved tracking IDs, partner links and reviewed campaign
-copy. Phase 3 needs approved publisher and unit IDs plus actual verification,
-consent and policy work. A merge of phase 1 does not itself request approval
-or turn on any provider.
+Phase 2 is enabled only for the three campaigns documented above. Phase 3 needs approved publisher and unit IDs plus actual verification,
+consent and policy work. This change does not request publisher approval or enable AdSense.
