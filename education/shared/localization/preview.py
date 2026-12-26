@@ -21,7 +21,7 @@ PROGRAMMES = {
 }
 TELUGU = re.compile(r"[\u0c00-\u0c7f]")
 NUMBERS = re.compile(r"[0-9]+")
-OPTION = re.compile(r"^\s*([A-H])\s*(?:[.)–—:-]|$)")
+OPTION = re.compile(r"^\s*([A-H])\s*(?:[.)–—:-](?=\s|$)|$)")
 ANSWER = re.compile(r"(?:correct answer|answer|సరైన సమాధానం|సమాధానం)\s*:\s*([A-H])(?=\s|[.)–—:-]|$)", re.I)
 SUPPORTED = {"paragraph", "heading", "listItem", "table"}
 
