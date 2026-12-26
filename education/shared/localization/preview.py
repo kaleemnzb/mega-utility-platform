@@ -23,6 +23,8 @@ TELUGU = re.compile(r"[\u0c00-\u0c7f]")
 NUMBERS = re.compile(r"[0-9]+")
 OPTION = re.compile(r"^\s*([A-H])\s*(?:[.)–—:-](?=\s|$)|$)")
 ANSWER = re.compile(r"(?:correct answer|answer|సరైన సమాధానం|సమాధానం)\s*:\s*([A-H])(?=\s|[.)–—:-]|$)", re.I)
+MATCH_PAIR = re.compile(r"^\s*([A-H])\s*[–—-]\s*(\d+)\s*$")
+TRUTH = re.compile(r"(?<![\w])([AR]|\d+)\s*(?:=|–|—|-|❌|✅)?\s*(True|False|నిజం|తప్పు)", re.I)
 SUPPORTED = {"paragraph", "heading", "listItem", "table"}
 
 
@@ -43,6 +45,9 @@ def check_text(original, translated, block_id):
         if translated.strip():
             raise ValueError(f"{block_id}: unexpected content in empty cell")
         return
+    pair = MATCH_PAIR.fullmatch(original)
+    if pair and not (MATCH_PAIR.fullmatch(translated) and MATCH_PAIR.fullmatch(translated).groups() == pair.groups()):
+        raise ValueError(f"{block_id}: matching answer changed")
     if not translated.strip() or not TELUGU.search(translated):
         # A numeric-only cell, acronym, or option letter can legitimately
         # remain unchanged, but English prose cannot silently pass this gate.
@@ -51,6 +56,10 @@ def check_text(original, translated, block_id):
             raise ValueError(f"{block_id}: missing Telugu content")
     if NUMBERS.findall(original) != NUMBERS.findall(translated):
         raise ValueError(f"{block_id}: numerical values changed")
+    def truth_values(text):
+        return [(key.upper(), value.lower() in {"true", "నిజం"}) for key, value in TRUTH.findall(text)]
+    if truth_values(original) and truth_values(original) != truth_values(translated):
+        raise ValueError(f"{block_id}: assertion/statement truth value changed")
     for pattern in (OPTION, ANSWER):
         before, after = pattern.search(original), pattern.search(translated)
         if before and (not after or before[1].upper() != after[1].upper()):
@@ -99,6 +108,27 @@ def load_preview(sample, education=EDUCATION):
         for i, reason in excluded.items()
     ):
         raise ValueError("Invalid documented source exclusion")
+    if sample.get("coverageStatus") == "all-study-blocks-translated-for-review":
+        all_visible = {b["id"] for b in ordered if visible(b)}
+        if all_visible - ids != set(excluded):
+            raise ValueError("A complete-coverage review must document every untranslated visible source block")
+    elif sample.get("coverageStatus"):
+        raise ValueError("Unknown preview coverage status")
+
+    parts = sample.get("studyParts", [])
+    if parts:
+        expected = [
+            next((b["id"] for sub in p["subsections"] for b in sub["blocks"] if b["id"] in ids), None)
+            for p in source["parts"]
+        ]
+        expected = [i for i in expected if i is not None]
+        if [p["start"] for p in parts] != expected:
+            raise ValueError("Study sections must match the actual selected source-part boundaries")
+        slugs = [p["id"] for p in parts]
+        if len(set(slugs)) != len(slugs) or any(not re.fullmatch(r"[a-z0-9-]+", slug) for slug in slugs):
+            raise ValueError("Study section IDs must be unique URL-safe slugs")
+        if any(not p.get("en") or not TELUGU.search(p.get("te", "")) for p in parts):
+            raise ValueError("Study section titles must exist in both languages")
     for b in ordered:
         group = b.get("questionGroup")
         if isinstance(group, dict):
@@ -161,6 +191,13 @@ a:focus-visible{outline:3px solid #805a20;outline-offset:3px}
 .table-scroll{overflow:auto;margin:1rem 0} table{width:100%;border-collapse:collapse}
 th,td{border:1px solid #e7d9ca;padding:.65rem;text-align:start;vertical-align:top}th{background:#eee2d4}
 :lang(te){word-break:normal;line-height:1.85}
+.section-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
+.section-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .7rem;border:1px solid #ddcbb9;background:#fffdf9;border-radius:8px;text-decoration:none;color:#503720}
+.study-part{margin:0 0 1.25rem;scroll-margin-top:1rem;min-width:0}
+.study-part>h2{border-bottom:1px solid #e7d9ca;padding-bottom:.5rem;margin:0 0 1rem}
+.source-paragraph{white-space:pre-line}
+.table-scroll{max-width:100%}
+
 """
 
 
@@ -177,6 +214,12 @@ def render_preview(sample, blocks, visible_total, language):
         f"This is a limited translation preview, not the complete day. {count} of {visible_total} visible source blocks are included."
     )
     excluded = len(sample.get("excludedSourceBlocks", {}))
+    if sample.get("coverageStatus") == "all-study-blocks-translated-for-review":
+        notice = (
+            f"ఇది విద్యా విషయాల అనువాద సమీక్ష నమూనా. ప్రచురణకు ఇంకా ఆమోదించబడలేదు. మూల పాఠంలోని {visible_total} అంశాల్లో {count} అంశాలు ఇక్కడ ఉన్నాయి."
+            if te else
+            f"Academic translation review preview — not approved for publication. {count} of {visible_total} visible source blocks are included."
+        )
     if excluded:
         notice += (
             f" మూలపాఠంలోని {excluded} ఆధార / ప్రక్రియా పాఠ్య భాగాలు సమీక్ష కోసం మినహాయించబడ్డాయి."
@@ -188,7 +231,20 @@ def render_preview(sample, blocks, visible_total, language):
         + (' aria-current="page"' if lang == language else '')
         + f'>{text}</a>' for lang, text in (("en", "English"), ("te", "తెలుగు"))
     )
-    body = render_source_blocks(blocks, {"reading": True})
+    parts = sample.get("studyParts", [])
+    if parts:
+        positions = {b["id"]: i for i, b in enumerate(blocks)}
+        toc = '<nav class="section-nav" aria-label="' + ("పాఠ్య విభాగాలు" if te else "Study sections") + '">' + "".join(
+            f'<a href="#{esc(p["id"])}">{esc(p[language])}</a>' for p in parts) + "</nav>"
+        chunks = []
+        for i, part in enumerate(parts):
+            start = positions[part["start"]]
+            end = positions[parts[i+1]["start"]] if i+1 < len(parts) else len(blocks)
+            content = render_source_blocks(blocks[start:end], {"reading": True})
+            chunks.append(f'<section class="panel study-part reading-normalized" id="{esc(part["id"])}"><h2>{esc(part[language])}</h2>{content}</section>')
+        body = toc + "".join(chunks)
+    else:
+        body = f'<article class="panel reading-normalized">{render_source_blocks(blocks, {"reading": True})}</article>' 
     return f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -199,7 +255,7 @@ def render_preview(sample, blocks, visible_total, language):
 <div class="toolbar"><span>{esc(name)} · {"రోజు" if te else "Day"} {day:02d}</span>
 <nav class="languages" aria-label="{label}">{links}</nav></div>
 <h1>{esc(title)}</h1><p class="notice">{esc(notice)}</p>
-<article class="panel reading-normalized">{body}</article></main></body></html>
+{body}</main></body></html>
 '''
 
 
