@@ -1089,7 +1089,7 @@
                 ],
                 [
                   "Exam Importance",
-                  "Frequently asked"
+                  "Key revision concept"
                 ]
               ],
               "merges": []
@@ -1708,7 +1708,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Coverage Audit (Part 1)"
+              "text": "Coverage Audit (Part 1)",
+              "studentFacing": false
             },
             {
               "id": "d1-b104",
@@ -1765,7 +1766,8 @@
                   "✅"
                 ]
               ],
-              "merges": []
+              "merges": [],
+              "studentFacing": false
             }
           ]
         }
@@ -1819,7 +1821,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Development follows certain universal principles. These are among the most frequently asked DyEO, DSC, TET, SET, and UGC-NET areas."
+              "text": "Development follows general principles. The following concepts are useful for DyEO, DSC, TET, SET and UGC-NET preparation."
             },
             {
               "id": "d1-b110",
@@ -2483,7 +2485,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "\\(f(x)=\\text{Cognitive Development Across Age Stages}\\)"
+              "text": "\\(f(x)=\\text{Cognitive Development Across Age Stages}\\)",
+              "studentFacing": false
             },
             {
               "id": "d1-b152",
@@ -4620,7 +4623,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Frequently Asked PYQs"
+              "text": "Exam-oriented recall questions (not verified previous-year questions)"
             },
             {
               "id": "d1-b277",
@@ -4784,20 +4787,7 @@
                 "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d1-b285",
-                  "d1-b286",
-                  "d1-b288",
-                  "d1-b289",
-                  "d1-b290",
-                  "d1-b291",
-                  "d1-b292",
-                  "d1-b293",
-                  "d1-b294",
-                  "d1-b295",
-                  "d1-b296",
-                  "d1-b297",
-                  "d1-b298",
-                  "d1-b300",
-                  "d1-b301"
+                  "d1-b286"
                 ]
               }
             },
@@ -4837,8 +4827,8 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Examiner Favourite Areas",
-              "readingRole": "explanation"
+              "text": "Key topics for examination revision",
+              "readingRole": "heading"
             },
             {
               "id": "d1-b289",
@@ -4857,8 +4847,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b290",
@@ -4877,8 +4866,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b291",
@@ -4897,8 +4885,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b292",
@@ -4917,8 +4904,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b293",
@@ -4937,8 +4923,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b294",
@@ -4957,8 +4942,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b295",
@@ -4977,8 +4961,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b296",
@@ -4997,8 +4980,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b297",
@@ -5017,8 +4999,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b298",
@@ -5037,8 +5018,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b299",
@@ -5063,7 +5043,7 @@
               ],
               "type": "paragraph",
               "text": "Coverage Audit (Part 2)",
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b301",
@@ -5139,7 +5119,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "studentFacing": false
             }
           ]
         }
@@ -5193,7 +5173,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "These are among the most frequently tested DyEO, DSC, TET, SET, and UGC-NET confusion areas."
+              "text": "These distinctions are useful for DyEO, DSC, TET, SET and UGC-NET preparation."
             },
             {
               "id": "d1-b307",
@@ -5268,7 +5248,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Examiner Favourite Areas"
+              "text": "Key revision topics"
             },
             {
               "id": "d1-b310",
@@ -5294,7 +5274,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Frequently Asked Statements"
+              "text": "Key statements for revision"
             },
             {
               "id": "d1-b312",
@@ -5396,7 +5376,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Examiner frequently asks:"
+              "text": "Important concepts to review:"
             },
             {
               "id": "d1-b320",
@@ -5503,7 +5483,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Most Asked Areas:"
+              "text": "Suggested revision priorities (not measured exam probabilities)"
             },
             {
               "id": "d1-b327",
@@ -5519,7 +5499,7 @@
               "rows": [
                 [
                   "Topic",
-                  "Probability"
+                  "Suggested revision priority"
                 ],
                 [
                   "Stages of Cognitive Development",
@@ -5583,7 +5563,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Most Asked Areas:"
+              "text": "Suggested revision priorities (not measured exam probabilities)"
             },
             {
               "id": "d1-b331",
@@ -5599,7 +5579,7 @@
               "rows": [
                 [
                   "Topic",
-                  "Probability"
+                  "Suggested revision priority"
                 ],
                 [
                   "ZPD",
@@ -5655,7 +5635,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Most Asked Areas:"
+              "text": "Suggested revision priorities (not measured exam probabilities)"
             },
             {
               "id": "d1-b335",
@@ -5671,7 +5651,7 @@
               "rows": [
                 [
                   "Topic",
-                  "Probability"
+                  "Suggested revision priority"
                 ],
                 [
                   "Trust vs Mistrust",
@@ -5727,7 +5707,7 @@
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Most Asked Areas:"
+              "text": "Suggested revision priorities (not measured exam probabilities)"
             },
             {
               "id": "d1-b339",
@@ -5743,7 +5723,7 @@
               "rows": [
                 [
                   "Topic",
-                  "Probability"
+                  "Suggested revision priority"
                 ],
                 [
                   "Pre-Conventional Level",
@@ -5998,7 +5978,7 @@
                 "mcq-practice"
               ],
               "type": "listItem",
-              "text": "Growth continues throughout life.",
+              "text": "Increase in physical height typically continues throughout life.",
               "list": {
                 "listId": "18-0",
                 "level": 0,
@@ -6093,7 +6073,7 @@
                 "mcq-practice"
               ],
               "type": "listItem",
-              "text": "Piaget emphasized social interaction.",
+              "text": "Piaget regarded social interaction as the sole driving force of cognitive development.",
               "list": {
                 "listId": "19-0",
                 "level": 0,
@@ -6112,7 +6092,7 @@
                 "mcq-practice"
               ],
               "type": "listItem",
-              "text": "Vygotsky emphasized social interaction.",
+              "text": "Vygotsky gave central importance to social interaction in cognitive development.",
               "list": {
                 "listId": "19-0",
                 "level": 0,
@@ -6720,8 +6700,7 @@
                   "d1-b409",
                   "d1-b410",
                   "d1-b411",
-                  "d1-b412",
-                  "d1-b414"
+                  "d1-b412"
                 ]
               }
             },
@@ -6778,7 +6757,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Vygotsky emphasized social interaction.",
+              "text": "In Vygotsky’s theory, language acquired through social interaction helps children organize thinking and guide their own activity.",
               "readingRole": "explanation"
             },
             {
@@ -6860,7 +6839,7 @@
               ],
               "type": "paragraph",
               "text": "Match-the-Following Traps",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b415",
@@ -6886,74 +6865,7 @@
                   "d1-b419",
                   "d1-b420",
                   "d1-b421",
-                  "d1-b422",
-                  "d1-b424",
-                  "d1-b425",
-                  "d1-b427",
-                  "d1-b428",
-                  "d1-b429",
-                  "d1-b431",
-                  "d1-b432",
-                  "d1-b434",
-                  "d1-b435",
-                  "d1-b437",
-                  "d1-b438",
-                  "d1-b440",
-                  "d1-b441",
-                  "d1-b443",
-                  "d1-b444",
-                  "d1-b446",
-                  "d1-b447",
-                  "d1-b449",
-                  "d1-b450",
-                  "d1-b451",
-                  "d1-b452",
-                  "d1-b453",
-                  "d1-b455",
-                  "d1-b456",
-                  "d1-b457",
-                  "d1-b458",
-                  "d1-b459",
-                  "d1-b460",
-                  "d1-b462",
-                  "d1-b463",
-                  "d1-b464",
-                  "d1-b465",
-                  "d1-b466",
-                  "d1-b467",
-                  "d1-b469",
-                  "d1-b470",
-                  "d1-b471",
-                  "d1-b472",
-                  "d1-b473",
-                  "d1-b474",
-                  "d1-b475",
-                  "d1-b476",
-                  "d1-b478",
-                  "d1-b479",
-                  "d1-b480",
-                  "d1-b481",
-                  "d1-b482",
-                  "d1-b483",
-                  "d1-b484",
-                  "d1-b485",
-                  "d1-b486",
-                  "d1-b487",
-                  "d1-b488",
-                  "d1-b489",
-                  "d1-b490",
-                  "d1-b491",
-                  "d1-b492",
-                  "d1-b493",
-                  "d1-b494",
-                  "d1-b495",
-                  "d1-b496",
-                  "d1-b497",
-                  "d1-b498",
-                  "d1-b500",
-                  "d1-b501",
-                  "d1-b502",
-                  "d1-b503"
+                  "d1-b422"
                 ]
               }
             },
@@ -7104,7 +7016,7 @@
               ],
               "type": "paragraph",
               "text": "Set 2",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b425",
@@ -7143,8 +7055,7 @@
                   "Development Definition"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b426",
@@ -7169,7 +7080,7 @@
               ],
               "type": "paragraph",
               "text": "Concept Interlinking",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b428",
@@ -7183,7 +7094,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Psychology",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b429",
@@ -7222,8 +7133,7 @@
                   "Developmental Psychology"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b430",
@@ -7248,7 +7158,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Philosophy",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b432",
@@ -7283,8 +7193,7 @@
                   "Man-making education"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b433",
@@ -7309,7 +7218,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Sociology",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b435",
@@ -7344,8 +7253,7 @@
                   "Moral development"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b436",
@@ -7370,7 +7278,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Curriculum",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b438",
@@ -7405,8 +7313,7 @@
                   "Ethics education"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b439",
@@ -7431,7 +7338,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Assessment",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b441",
@@ -7466,8 +7373,7 @@
                   "Social-emotional assessment"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b442",
@@ -7492,7 +7398,7 @@
               ],
               "type": "paragraph",
               "text": "Development & Educational Administration (DyEO Link)",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b444",
@@ -7531,8 +7437,7 @@
                   "Developmental principles"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b445",
@@ -7557,7 +7462,7 @@
               ],
               "type": "paragraph",
               "text": "One-Page Revision Table",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b447",
@@ -7632,8 +7537,7 @@
                   "Systems"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b448",
@@ -7658,7 +7562,7 @@
               ],
               "type": "paragraph",
               "text": "Ultimate Memory Tricks",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b450",
@@ -7672,7 +7576,7 @@
               ],
               "type": "paragraph",
               "text": "Piaget Stages",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b451",
@@ -7685,8 +7589,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Trick",
-              "readingRole": "explanation"
+              "text": "Trick"
             },
             {
               "id": "d1-b452",
@@ -7699,8 +7602,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "\"Some People Can Fly\"",
-              "readingRole": "explanation"
+              "text": "\"Some People Can Fly\""
             },
             {
               "id": "d1-b453",
@@ -7735,8 +7637,7 @@
                   "Formal Operational"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b454",
@@ -7761,7 +7662,7 @@
               ],
               "type": "paragraph",
               "text": "Erikson School-Age Stage",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b456",
@@ -7774,8 +7675,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Trick",
-              "readingRole": "explanation"
+              "text": "Trick"
             },
             {
               "id": "d1-b457",
@@ -7788,8 +7688,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "\"Industry builds Skills\"",
-              "readingRole": "explanation"
+              "text": "\"Industry builds Skills\""
             },
             {
               "id": "d1-b458",
@@ -7802,8 +7701,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Industry vs Inferiority",
-              "readingRole": "explanation"
+              "text": "Industry vs Inferiority"
             },
             {
               "id": "d1-b459",
@@ -7816,8 +7714,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Age: 6–12 years",
-              "readingRole": "explanation"
+              "text": "Age: 6–12 years"
             },
             {
               "id": "d1-b460",
@@ -7830,8 +7727,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Outcome: Competence",
-              "readingRole": "explanation"
+              "text": "Outcome: Competence"
             },
             {
               "id": "d1-b461",
@@ -7856,7 +7752,7 @@
               ],
               "type": "paragraph",
               "text": "Kohlberg Levels",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b463",
@@ -7869,8 +7765,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Trick",
-              "readingRole": "explanation"
+              "text": "Trick"
             },
             {
               "id": "d1-b464",
@@ -7883,8 +7778,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "\"PCP\"",
-              "readingRole": "explanation"
+              "text": "\"PCP\""
             },
             {
               "id": "d1-b465",
@@ -7897,8 +7791,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "P = Pre-Conventional",
-              "readingRole": "explanation"
+              "text": "P = Pre-Conventional"
             },
             {
               "id": "d1-b466",
@@ -7911,8 +7804,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "C = Conventional",
-              "readingRole": "explanation"
+              "text": "C = Conventional"
             },
             {
               "id": "d1-b467",
@@ -7925,8 +7817,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "P = Post-Conventional",
-              "readingRole": "explanation"
+              "text": "P = Post-Conventional"
             },
             {
               "id": "d1-b468",
@@ -7951,7 +7842,7 @@
               ],
               "type": "paragraph",
               "text": "Bronfenbrenner Systems",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b470",
@@ -7964,8 +7855,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Trick",
-              "readingRole": "explanation"
+              "text": "Trick"
             },
             {
               "id": "d1-b471",
@@ -7978,8 +7868,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "\"My Many Environments Make Change\"",
-              "readingRole": "explanation"
+              "text": "\"My Many Environments Make Change\""
             },
             {
               "id": "d1-b472",
@@ -7992,8 +7881,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "M = Microsystem",
-              "readingRole": "explanation"
+              "text": "M = Microsystem"
             },
             {
               "id": "d1-b473",
@@ -8006,8 +7894,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "M = Mesosystem",
-              "readingRole": "explanation"
+              "text": "M = Mesosystem"
             },
             {
               "id": "d1-b474",
@@ -8020,8 +7907,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "E = Exosystem",
-              "readingRole": "explanation"
+              "text": "E = Exosystem"
             },
             {
               "id": "d1-b475",
@@ -8034,8 +7920,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "M = Macrosystem",
-              "readingRole": "explanation"
+              "text": "M = Macrosystem"
             },
             {
               "id": "d1-b476",
@@ -8048,8 +7933,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "C = Chronosystem",
-              "readingRole": "explanation"
+              "text": "C = Chronosystem"
             },
             {
               "id": "d1-b477",
@@ -8074,7 +7958,7 @@
               ],
               "type": "paragraph",
               "text": "High-Yield Revision Sheet (2-Minute Recall)",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b479",
@@ -8093,8 +7977,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b480",
@@ -8113,8 +7996,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b481",
@@ -8133,8 +8015,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b482",
@@ -8153,8 +8034,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b483",
@@ -8173,8 +8053,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b484",
@@ -8193,8 +8072,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b485",
@@ -8213,8 +8091,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b486",
@@ -8233,8 +8110,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b487",
@@ -8253,8 +8129,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b488",
@@ -8273,8 +8148,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b489",
@@ -8293,8 +8167,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 11
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b490",
@@ -8313,8 +8186,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 12
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b491",
@@ -8333,8 +8205,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 13
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b492",
@@ -8353,8 +8224,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 14
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b493",
@@ -8373,8 +8243,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 15
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b494",
@@ -8393,8 +8262,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 16
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b495",
@@ -8413,8 +8281,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 17
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b496",
@@ -8433,8 +8300,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 18
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b497",
@@ -8453,8 +8319,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 19
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b498",
@@ -8473,8 +8338,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 20
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b499",
@@ -8499,7 +8363,7 @@
               ],
               "type": "paragraph",
               "text": "Coverage Audit (Part 3)",
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b501",
@@ -8547,7 +8411,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b502",
@@ -8561,7 +8425,7 @@
               ],
               "type": "paragraph",
               "text": "Day Topic Coverage Audit",
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b503",
@@ -8637,7 +8501,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "studentFacing": false
             }
           ]
         }
@@ -8791,7 +8655,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Explanation: This is one of the most frequently asked DyEO and TET questions.",
+              "text": "Explanation: this definition emphasizes the orderly progression of developmental changes rather than physical increase alone.",
               "readingRole": "explanation"
             },
             {
@@ -9691,7 +9555,7 @@
                   "Broad scope"
                 ],
                 [
-                  "Stops after maturity",
+                  "Increase in height generally ends after skeletal maturity",
                   "Lifelong process"
                 ]
               ],
@@ -12080,11 +11944,7 @@
                 "sourceBlockRefs": [
                   "d1-b715",
                   "d1-b716",
-                  "d1-b717",
-                  "d1-b719",
-                  "d1-b720",
-                  "d1-b721",
-                  "d1-b723"
+                  "d1-b717"
                 ]
               }
             },
@@ -12139,7 +11999,7 @@
               ],
               "type": "paragraph",
               "text": "Mini Revision Drill",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b720",
@@ -12153,7 +12013,7 @@
               ],
               "type": "paragraph",
               "text": "One-Word Recall",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b721",
@@ -12212,8 +12072,7 @@
                   "Lifelong"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d1-b722",
@@ -12238,7 +12097,7 @@
               ],
               "type": "paragraph",
               "text": "Coverage Audit (Part 4)",
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b724",
@@ -12277,7 +12136,8 @@
                   "✅ Covered"
                 ]
               ],
-              "merges": []
+              "merges": [],
+              "studentFacing": false
             },
             {
               "id": "d1-b725",
@@ -12290,7 +12150,8 @@
                 "practice-recall"
               ],
               "type": "paragraph",
-              "text": "Day Topic Coverage Audit"
+              "text": "Day Topic Coverage Audit",
+              "studentFacing": false
             },
             {
               "id": "d1-b726",
@@ -12365,7 +12226,8 @@
                   "✅"
                 ]
               ],
-              "merges": []
+              "merges": [],
+              "studentFacing": false
             }
           ]
         }
@@ -12669,7 +12531,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "This is one of the most frequently asked textbook definitions.",
+              "text": "This definition emphasizes the systematic progression of developmental changes rather than physical increase alone.",
               "readingRole": "explanation"
             },
             {
@@ -12913,7 +12775,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Concrete Operational",
+              "text": "Answer: C) Concrete Operational\nExplanation: Children typically gain logical reasoning about concrete objects at this stage; earlier stages are less logical and the formal stage supports abstract reasoning.",
               "readingRole": "answer"
             },
             {
@@ -13020,7 +12882,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Concrete Operational",
+              "text": "Answer: C) Concrete Operational\nExplanation: Conservation means recognizing that quantity remains unchanged despite a change in appearance; this is a hallmark of concrete operations.",
               "readingRole": "answer"
             },
             {
@@ -13127,7 +12989,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Vygotsky",
+              "text": "Answer: C) Vygotsky\nExplanation: ZPD is Vygotsky’s concept of the gap between independent performance and what a learner can achieve with guidance.",
               "readingRole": "answer"
             },
             {
@@ -13234,7 +13096,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: B) Temporary support",
+              "text": "Answer: B) Temporary support\nExplanation: Scaffolding is adjustable learning support gradually withdrawn as competence increases, not punishment, reinforcement alone, or assessment.",
               "readingRole": "answer"
             },
             {
@@ -13341,7 +13203,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Identity vs Role Confusion",
+              "text": "Answer: C) Identity vs Role Confusion\nExplanation: Erikson associated adolescence with forming a coherent sense of identity; trust, industry and integrity are associated with other life stages.",
               "readingRole": "answer"
             },
             {
@@ -13448,7 +13310,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: B) Conventional",
+              "text": "Answer: B) Conventional\nExplanation: Law and order centers on maintaining society’s rules, a feature of conventional moral reasoning.",
               "readingRole": "answer"
             },
             {
@@ -13555,7 +13417,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: B) Chomsky",
+              "text": "Answer: B) Chomsky\nExplanation: Chomsky proposed an innate capacity for language acquisition; the other scholars are associated with different theoretical approaches.",
               "readingRole": "answer"
             },
             {
@@ -13662,7 +13524,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) General to Specific",
+              "text": "Answer: C) General to Specific\nExplanation: In this developmental principle, broad and less differentiated responses generally precede more specific, coordinated skills.",
               "readingRole": "answer"
             },
             {
@@ -13769,7 +13631,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: A) Havighurst",
+              "text": "Answer: A) Havighurst\nExplanation: Havighurst identified developmental tasks associated with particular life periods.",
               "readingRole": "answer"
             },
             {
@@ -13876,7 +13738,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Microsystem",
+              "text": "Answer: C) Microsystem\nExplanation: The microsystem comprises settings in which the child directly participates; broader social and cultural systems influence it indirectly.",
               "readingRole": "answer"
             },
             {
@@ -13983,7 +13845,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: B) State of readiness",
+              "text": "Answer: B) State of readiness\nExplanation: Maturity describes an attained state of readiness; maturation denotes the process leading toward it.",
               "readingRole": "answer"
             },
             {
@@ -14008,7 +13870,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "15. Which scholar emphasized social interaction in development?",
+              "text": "15. Whose sociocultural theory gives central importance to social interaction in cognitive development?",
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
@@ -14090,7 +13952,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C) Vygotsky",
+              "text": "Answer: C) Vygotsky\nExplanation: Vygotsky’s sociocultural theory places language, culture and guided social interaction at the center of cognitive development.",
               "readingRole": "answer"
             },
             {
@@ -14376,7 +14238,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: C"
+              "text": "A) Both true\nB) Both false\nC) 1 true, 2 false\nD) 1 false, 2 true\nAnswer: C"
             },
             {
               "id": "d1-b861",
@@ -14492,7 +14354,7 @@
                 "mock-test"
               ],
               "type": "heading",
-              "text": "A) Both True",
+              "text": "A) Both true and R explains A",
               "readingRole": "subheading"
             },
             {
@@ -14506,7 +14368,7 @@
                 "mock-test"
               ],
               "type": "heading",
-              "text": "B) Both False",
+              "text": "B) Both true but R does not explain A",
               "readingRole": "subheading"
             },
             {
@@ -14624,7 +14486,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Vygotsky emphasized social interaction and language."
+              "text": "Vygotsky explained that children use socially acquired language to organize thinking and guide problem solving."
             },
             {
               "id": "d1-b880",
@@ -14637,7 +14499,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Answer: A"
+              "text": "A) Both true and R explains A\nB) Both true but R does not explain A\nC) A true, R false\nD) A false, R true\nAnswer: A"
             },
             {
               "id": "d1-b881",
@@ -15240,7 +15102,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section C: Frequently Asked Areas (With Answers)"
+              "text": "Section C: Key revision topics (with answers)"
             },
             {
               "id": "d1-b915",
@@ -15323,7 +15185,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section D: High Probability Questions (With Model Answers)"
+              "text": "Section D: Exam-oriented questions (with model answers)"
             },
             {
               "id": "d1-b918",
@@ -15391,7 +15253,7 @@
                   "Broad scope"
                 ],
                 [
-                  "Stops after maturity",
+                  "Increase in height generally ends after skeletal maturity",
                   "Lifelong"
                 ]
               ],
@@ -15717,44 +15579,7 @@
                   "d1-b942",
                   "d1-b943",
                   "d1-b944",
-                  "d1-b945",
-                  "d1-b947",
-                  "d1-b948",
-                  "d1-b949",
-                  "d1-b950",
-                  "d1-b951",
-                  "d1-b952",
-                  "d1-b954",
-                  "d1-b955",
-                  "d1-b956",
-                  "d1-b957",
-                  "d1-b958",
-                  "d1-b959",
-                  "d1-b960",
-                  "d1-b961",
-                  "d1-b962",
-                  "d1-b963",
-                  "d1-b964",
-                  "d1-b966",
-                  "d1-b967",
-                  "d1-b968",
-                  "d1-b969",
-                  "d1-b970",
-                  "d1-b971",
-                  "d1-b972",
-                  "d1-b973",
-                  "d1-b975",
-                  "d1-b976",
-                  "d1-b977",
-                  "d1-b978",
-                  "d1-b979",
-                  "d1-b980",
-                  "d1-b981",
-                  "d1-b982",
-                  "d1-b983",
-                  "d1-b984",
-                  "d1-b985",
-                  "d1-b987"
+                  "d1-b945"
                 ]
               }
             },
@@ -15883,7 +15708,7 @@
               ],
               "type": "paragraph",
               "text": "Section E: 24-Hour Revision Checklist",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b948",
@@ -15897,7 +15722,7 @@
               ],
               "type": "paragraph",
               "text": "Definitions",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b949",
@@ -15916,8 +15741,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b950",
@@ -15936,8 +15760,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b951",
@@ -15956,8 +15779,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b952",
@@ -15976,8 +15798,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b953",
@@ -16002,7 +15823,7 @@
               ],
               "type": "paragraph",
               "text": "Scholars",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b955",
@@ -16021,8 +15842,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b956",
@@ -16041,8 +15861,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b957",
@@ -16061,8 +15880,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b958",
@@ -16081,8 +15899,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b959",
@@ -16101,8 +15918,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b960",
@@ -16121,8 +15937,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b961",
@@ -16141,8 +15956,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b962",
@@ -16161,8 +15975,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b963",
@@ -16181,8 +15994,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b964",
@@ -16201,8 +16013,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b965",
@@ -16227,7 +16038,7 @@
               ],
               "type": "paragraph",
               "text": "Theories",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b967",
@@ -16246,8 +16057,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b968",
@@ -16266,8 +16076,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b969",
@@ -16286,8 +16095,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b970",
@@ -16306,8 +16114,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b971",
@@ -16326,8 +16133,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b972",
@@ -16346,8 +16152,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b973",
@@ -16366,8 +16171,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b974",
@@ -16392,7 +16196,7 @@
               ],
               "type": "paragraph",
               "text": "Must-Memorize Keywords",
-              "readingRole": "explanation"
+              "readingRole": "heading"
             },
             {
               "id": "d1-b976",
@@ -16411,8 +16215,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b977",
@@ -16431,8 +16234,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b978",
@@ -16451,8 +16253,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b979",
@@ -16471,8 +16272,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b980",
@@ -16491,8 +16291,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b981",
@@ -16511,8 +16310,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b982",
@@ -16531,8 +16329,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b983",
@@ -16551,8 +16348,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b984",
@@ -16571,8 +16367,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b985",
@@ -16591,8 +16386,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d1-b986",
@@ -16617,7 +16411,7 @@
               ],
               "type": "paragraph",
               "text": "DAY COMPLETION AUDIT",
-              "readingRole": "explanation"
+              "studentFacing": false
             },
             {
               "id": "d1-b988",
@@ -16660,7 +16454,8 @@
                   "Covered ✅"
                 ]
               ],
-              "merges": []
+              "merges": [],
+              "studentFacing": false
             },
             {
               "id": "d1-b989",
@@ -16673,7 +16468,8 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Day Topic Coverage Audit"
+              "text": "Day Topic Coverage Audit",
+              "studentFacing": false
             },
             {
               "id": "d1-b990",
@@ -16760,7 +16556,8 @@
                   "✅"
                 ]
               ],
-              "merges": []
+              "merges": [],
+              "studentFacing": false
             },
             {
               "id": "d1-b992",
@@ -16773,7 +16570,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Day 1 Ultra-High Yield Scholars to Revise Before Sleep"
+              "text": "Scholars to revise"
             },
             {
               "id": "d1-b993",

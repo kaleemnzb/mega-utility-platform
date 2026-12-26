@@ -96,5 +96,8 @@
   "publicationStatus": "active",
   "mapsPath": "maps/",
   "contentProtection": true,
-  "contentSchemaVersion": "2.0"
+  "contentSchemaVersion": "2.0",
+  "extensions": {
+    "academicTeluguPilot": true
+  }
 }
