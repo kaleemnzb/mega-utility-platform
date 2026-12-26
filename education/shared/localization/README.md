@@ -20,23 +20,31 @@ On Windows use an absolute directory outside the checkout, for example
 Both languages contain exactly the same selected block ranges, including
 comparison tables and an original practice question for each programme.
 
-Current offline pilot coverage (not complete days):
+Current offline pilot coverage (not publication-ready):
 
-- DyEO: 231 of 839 visible source blocks. The foundation and substantive
-  detailed-theory notes cover growth, development, maturation, maturity,
-  Piaget, Vygotsky, Erikson, Kohlberg, Havighurst, Bronfenbrenner, language
-  and aesthetic development.
-- Telangana: 215 of 891 visible source blocks. The outline and first six
-  textbook topics cover name origin, geography and historical identity,
-  the Deccan, archaeology, Stone Age and megalithic cultures.
+- DyEO: 408 of 839 visible source blocks. Foundation and substantive
+  detailed-theory notes, plus complete Part 4 practice set: 15 PYQ-style
+  questions, 15 analytical questions, 15 fill-in-the-blanks, 10 active recall
+  questions and a revision drill. Remaining exam-intelligence and master-test
+  material still needs translation.
+- Telangana: 867 of 891 visible source blocks. All ten textbook topics,
+  advanced notes, 28 question-answer revision items, 20 high-yield MCQs
+  with option explanations, five self-assessment questions and all
+  educational revision content. The remaining 24 exact source IDs are
+  documented in the manifest as reference/image/merchant fragments,
+  a standalone artifact numeral and source-production commentary. The
+  original English, Telugu and Urdu/Persian terms in the multilingual
+  glossary are preserved exactly. Telugu explanations are required.
+  This is not an independently reviewed or publication-approved exclusion
+  decision; the source references need to be retained as appropriate
+  reference provenance rather than loose study text.
 
-Source clean-up candidates (excluded from this partial preview, not
-removed from English source): DyEO internal coverage audit (b103–104),
-non-educational dummy formula (b151), and the remaining question/audit
-area after b274 awaiting review; Telangana bare reference fragments
-(b166–167, b181–182, b193–194, b253–254, b273). Preserve appropriate
-reference provenance when reviewing source content for publication. These
-are exclusions from a preview, not approval to drop source content.
+DyEO source-cleanup candidates (not removed from English source): internal
+coverage audit b103–104, dummy formula b151, remaining question/audit area
+after b274, practice-set audit blocks that are included in the current
+preview because of source group boundaries. Review these before publishing;
+do not silently remove educational content.
+
 A notice explicitly identifies the partial coverage.
 
 Run the validation tests:
@@ -93,7 +101,7 @@ partial question groups, changed numeric tokens, changed explicit option or
 answer letters, empty translation strings and changed table dimensions.
 Structural metadata remains unchanged; English character-offset emphasis is
 removed from localized blocks rather than applied to the wrong characters.
-The checks cannot guarantee semantic accuracy. A human academic terminology
+The checks cannot guarantee semantic accuracy. A documented exclusion must refer to an existing visible, unselected source block with a reason; a test enumerates every missing Telangana block. A human academic terminology
 review is still needed. Formula segments, illustration/caption localization,
 and all complete-day UI and metadata are not yet supported.
 
