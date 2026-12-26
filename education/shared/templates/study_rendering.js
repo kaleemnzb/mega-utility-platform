@@ -11,10 +11,8 @@ function studyText(parent,tag,block){
  const node=document.createElement(tag);
  if(role)node.className="study-"+role;
  node.dataset.sourceBlock=block.id;
- if(role==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^(?:in)?correct\s*[–—:-]\s*\S/i.test(block.text||"")){
-  const feedback=block.text.replace(/^(?:in)?correct\s*[–—:-]\s*/i,"");
-  const explanation=feedback.replace(new RegExp("^answer\\s*[:：]\\s*"+block.answerLabel+"\\s*","i"),"");
-  node.append("Correct answer: "+block.answerLabel+". "+explanation);
+ if(role==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^correct\s*[–—:-]\s*\S/i.test(block.text||"")){
+  node.append("Correct answer: "+block.answerLabel+". "+block.text.replace(/^correct\s*[–—:-]\s*/i,""));
   parent.appendChild(node);
   return node;
  }

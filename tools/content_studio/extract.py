@@ -560,6 +560,22 @@ def classify_remnants(items, warnings, preliminary=None, link_targets=None):
                     and text[i + 1].lower().removeprefix("www.") == host):
                 flag(i + 1, "source website label adjoining verified image result", True)
 
+    # Drop bare linked result labels only when the relationship itself proves
+    # they are link labels. Do not confuse source code (e.g. Enrollment.Marks)
+    # or an isolated numerical calculation with a web address/counter.
+    for i, value in enumerate(text):
+        target = link_targets.get(items[i]["source"].get("elementIndex"), "")
+        host = linked_host(target)
+        if host and (value.lower().removeprefix("www.") == host
+                     or (value == target and re.fullmatch(r"https?://\S+", value))):
+            flag(i, "standalone linked website label", True)
+        if re.fullmatch(r"\d{1,2}", value) and i > 0:
+            prior = [flags.get(j, (False, "")) for j in range(max(0, i-3), i)]
+            if any(hide and reason in {"verified inline image-search result title",
+                                       "source website label adjoining verified image result",
+                                       "standalone linked website label"} for hide, reason in prior):
+                flag(i, "result counter in verified image-link cluster", True)
+
     # A short site label repeated next to a social result is a useful local
     # signal elsewhere in the same document, but only inside a media cluster.
     labels = set()

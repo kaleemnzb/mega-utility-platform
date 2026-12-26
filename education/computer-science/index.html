@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" data-programme="computer-science">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Science preparation organized around its own technical syllabus and learning sequence.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#493326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Computer Science Dashboard | GyanGem">
+<meta property="og:description" content="Computer Science preparation organized around its own technical syllabus and learning sequence.">
+<meta property="og:url" content="https://www.gyangem.com/education/computer-science/">
+<link rel="canonical" href="https://www.gyangem.com/education/computer-science/">
+<title>Computer Science Dashboard | GyanGem</title>
+<style>
+:root{--coffee:#8b5e3c;--coffee-dark:#6f472d;--ink:#382a21;--muted:#76685e;--line:#e7d9ca;--paper:#faf6f0;--green:#eef4e9;--green-line:#dce7d4;--white:#fffdf9;--shadow:0 10px 30px rgba(73,51,38,.07);--education-body-size:18px;--education-body-line:1.72;--education-table-size:16px;--education-table-line:1.55;--education-compact-body-size:16px;--education-compact-body-line:1.75;--education-compact-table-size:15px;--education-compact-table-line:1.55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#f2e3d2 0,transparent 38%),var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #c38c5c;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ead6bd,#fff5e7);font-size:23px}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:-.6px;color:#493326;line-height:1.1}
+.brand-name span{color:#b57a48}
+.brand-tag{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.header-links{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:750}
+.header-links a{text-decoration:none;color:#665345}
+.header-links a:hover{color:var(--coffee)}
+.page-intro{padding:30px 0 21px}
+.eyebrow{display:inline-block;padding:5px 10px;border:1px solid #e7d8c7;border-radius:99px;background:rgba(255,253,249,.8);color:var(--coffee);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+h1{margin:11px 0 6px;color:#493326;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.2px}
+.page-intro p{margin:0;color:var(--muted);font-size:14px}
+.program-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 11px;border-radius:99px;background:#f1e5d7;color:#6f472d;font-size:11px;font-weight:800}
+.program-badge span{display:inline-grid;place-items:center;width:7px;height:7px;border-radius:50%;background:#78916d}
+.dashboard{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start;padding-bottom:44px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.days-panel{padding:15px;position:sticky;top:88px}
+.panel-title{margin:0 0 11px;color:#493326;font-size:15px}
+.days-list{display:grid;gap:7px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px}
+.day-button,.section-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.day-button{padding:9px 11px;font-size:12px;font-weight:750;text-decoration:none}
+.day-button:focus-visible,.section-button:focus-visible{outline:2px solid var(--coffee);outline-offset:2px}
+.day-button:hover,.section-button:hover{background:#eee0d0;transform:translateY(-1px)}
+.day-button[aria-current="page"],.day-button[aria-pressed="true"],.section-button[aria-pressed="true"]{background:var(--coffee);color:#fff;border-color:var(--coffee-dark)}
+.content-column{min-width:0}
+.current-day{padding:17px 19px;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
+.current-day small{display:block;color:#ead9c7;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.current-day h2{margin:4px 0 0;font-size:21px;line-height:1.25}
+.current-day p{margin:5px 0 0;color:#efdfcf;font-size:12px}
+.study-panel{padding:18px;border-radius:0 0 19px 19px}
+.study-panel h3{margin:0 0 11px;color:#493326;font-size:15px}
+.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.section-button{min-height:43px;padding:9px 11px;background:#f2e7da;color:#5d422f;border-color:#ead9c5;font-size:12px;font-weight:750}
+.reading-panel{margin-top:17px;min-height:245px;padding:21px;border:1px solid var(--green-line);border-radius:15px;background:linear-gradient(140deg,#f0f5eb,#e9f1e3);color:#34402f}
+.reading-kicker{margin:0 0 4px;color:#526347;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.reading-panel h3{margin:0 0 13px;color:#34402f;font-size:20px}
+.reading-body{max-width:78ch;color:#485542;font-size:var(--education-compact-body-size);line-height:var(--education-compact-body-line)}
+.reading-body p{margin:0 0 12px}
+.reading-body ul,.reading-body ol{padding-left:22px}
+.reading-body li{margin:5px 0}
+.reading-body h4,.reading-body h5,.reading-body h6{color:#34402f;line-height:1.35}
+.reading-body h4{margin:20px 0 9px;font-size:16px}
+.reading-body h5{margin:16px 0 7px;font-size:14px}
+.reading-body h6{margin:13px 0 6px;font-size:13px}
+.question-item{margin:13px 0;padding:14px 16px;border:1px solid #d7e2cf;border-radius:12px;background:rgba(255,255,255,.48)}
+.question-item p:last-child{margin-bottom:0}
+.source-list{margin:3px 0;padding-left:23px}
+.source-table-wrap{max-width:100%;overflow:auto;margin:12px 0 17px;border:1px solid #d5e0cd;border-radius:10px;background:rgba(255,255,255,.65)}
+.source-table{width:100%;border-collapse:collapse;font-size:var(--education-compact-table-size);line-height:var(--education-compact-table-line)}
+.source-table th,.source-table td{padding:9px 11px;border-bottom:1px solid #dbe5d4;border-right:1px solid #dbe5d4;text-align:left;vertical-align:top}
+.source-table th{background:#e4eddd;color:#34402f;font-weight:800}
+.source-table tr:last-child td{border-bottom:0}
+.source-table th:last-child,.source-table td:last-child{border-right:0}
+.current-day .day-page-link{display:inline-flex;margin-top:9px;padding:7px 11px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.current-day .day-page-link:hover{background:rgba(255,255,255,.2)}
+.current-day .day-page-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.day-page-link[hidden]{display:none}
+/* The syllabus is on the light programme introduction, not the dark day header. */
+.syllabus-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin-top:9px;padding:9px 13px;border:1px solid var(--coffee);border-radius:9px;background:#f1e5d7;color:#6f472d;text-decoration:none;font-size:13px;font-weight:800}
+.syllabus-link:hover{background:#e6d4c1;text-decoration:underline}
+.syllabus-link:focus-visible{outline:2px solid var(--coffee-dark);outline-offset:3px}
+.empty-state{padding:14px 15px;border:1px dashed #b9c8ae;border-radius:11px;background:rgba(255,255,255,.45);color:#63715a;font-size:13px}
+.error-state{color:#785a46}
+.site-footer{border-top:1px solid var(--line);background:rgba(255,253,249,.78);padding:17px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.dashboard{grid-template-columns:1fr}.days-panel{position:static}.days-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:220px}.day-button{text-align:center;padding:8px 5px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:min(100% - 24px,560px)}.header-inner{min-height:62px}.brand-tag{display:none}.brand-name{font-size:19px}.header-links{gap:10px;font-size:11px}.page-intro{padding:22px 0 17px}.days-panel,.study-panel{padding:13px}.days-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day-button{font-size:11px}.current-day{padding:15px}.current-day h2{font-size:19px}.section-button{font-size:11px;padding:8px}.reading-panel{padding:16px;min-height:210px}.reading-panel h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+ .key-term{font-weight:750;color:#493326}.concept-highlight{padding:0 .16em;border-radius:.2em;background:#f4e4c6;color:#493326;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reading-normalized {overflow-wrap:anywhere;line-height:1.62}
+.reading-normalized p {margin:0 0 .78em;font-weight:400}
+.reading-normalized .source-list {padding-left:1.55em;margin:.4em 0 1em;line-height:1.55}
+.reading-normalized .source-list li {padding:0;margin:.24em 0;font-weight:400}
+.reading-normalized .source-list.literal {list-style:none;padding-left:0}
+.reading-normalized .literal li {padding-left:1.65em;text-indent:-1.65em}
+.reading-normalized .study-heading {font-size:1.2em;margin:1.25em 0 .48em;color:#3d3024;line-height:1.35}
+.reading-normalized .study-subheading {font-size:1.07em;margin:1em 0 .4em;color:#374c30;line-height:1.4}
+.reading-normalized .study-prompt {font-weight:650;color:#30271f;margin-bottom:.65em}
+.reading-normalized .study-option {padding-left:1.6em;text-indent:-1.35em;margin:.28em 0}
+.reading-normalized .study-answer {border-left:3px solid #578051;padding:.46em .75em;background:#e4efdf;color:#244723;margin:.85em 0 .65em}
+.reading-normalized .study-explanation {margin:.45em 0;color:#40513a}
+.reading-normalized .source-table-wrap,.reading-normalized .table-scroll {overflow-wrap:normal}
+.reading-body.reading-normalized {font-size:clamp(15px,1.1vw,17px);min-width:0}
+.reading-body.reading-normalized h4 {font-size:1.35em;color:#493326}
+@media(max-width:580px){
+ .reading-normalized .question,.reading-normalized .question-item {padding:12px}
+ .reading-normalized .source-list {padding-left:1.3em}
+ .reading-normalized .source-list.literal {padding-left:0}
+}
+
+/* Native formula markup: readable, scalable and offline. */
+math { font-size: 1.06em; }
+math[display="block"] { display: block; max-width: 100%; overflow-x: auto; margin: .45em 0; }
+
+.study-illustration{margin:1.0em 0 1.5em;padding:14px;border:1px solid #c9dace;border-radius:12px;background:#fff;color:#183c32;text-align:center;overflow:hidden}
+.study-illustration img{display:block;max-width:100%;width:auto;max-height:460px;height:auto;margin:0 auto}
+.study-illustration figcaption{font-size:.9em;line-height:1.4;margin-top:.6em;color:#294d41}
+.study-illustration figcaption span{display:block;font-size:.8em;color:#527f70;margin-top:.3em}
+.day-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+</style>
+
+<link rel="stylesheet" href="/ads/ads.css">
+<script src="/ads/ads-config.js" defer></script>
+<script src="/ads/ads.js" defer></script>
+<link rel="stylesheet" href="/assets/site-brand.css">
+<style id="gg-content-protection-css">
+body, body * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+body :is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+</style>
+<script id="gg-content-protection-js">
+(function () {
+    "use strict";
+    function protect(event) {
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest("input, textarea, select") || target.isContentEditable)) return;
+        event.preventDefault();
+    }
+    for (const type of ["contextmenu", "selectstart", "copy"]) {
+        document.addEventListener(type, protect, {capture: true});
+    }
+})();
+</script>
+<link rel="stylesheet" href="/education/shared/assets/study-navigation.css">
+<script src="/education/shared/assets/study-navigation.js" defer></script>
+</head>
+<body data-gg-ads-eligible="true">
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="../../index.html" aria-label="GyanGem home">
+   <span class="brand-mark" aria-hidden="true">🎓</span>
+   <span><span class="brand-name">GyanGem<span>.com</span></span><span class="brand-tag">Learn with clarity. Work with smart tools.</span></span>
+  </a>
+  <nav class="header-links" aria-label="Main navigation">
+   <a href="../../index.html">Home</a><a href="../../utility-tools.html">Utility Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="page-intro" aria-labelledby="pageTitle">
+  <span class="eyebrow">Study programme</span>
+  <h1 id="pageTitle">Computer Science</h1>
+  <p>Computer Science preparation organized around its own technical syllabus and learning sequence.</p>
+  <span class="program-badge"><span aria-hidden="true"></span> 60-Day Learning Programme</span>
+ <p><a class="syllabus-link" href="syllabus/">View the 60-day syllabus</a></p>
+ </section><div class="gg-ad-slot" data-gg-ad-slot="dyeo-intro" role="complementary" aria-label="Advertisement" hidden></div>
+ <div class="gg-study-toolbar"><button type="button" id="gg-sidebar-toggle" class="gg-sidebar-toggle" aria-controls="gg-days-panel" aria-expanded="true" hidden>Hide study days</button></div>
+ <section class="dashboard gg-sidebar-enabled" aria-label="Computer Science study dashboard">
+  <aside id="gg-days-panel" class="panel days-panel" aria-labelledby="daysTitle">
+   <h2 class="panel-title" id="daysTitle">Study days</h2>
+   <div class="days-list" id="daysList">
+    <a class="day-button" data-day="1" href="/education/computer-science/day-01/" aria-label="Day 01 — Computer Fundamentals and Evolution" aria-current="page"><span class="gg-day-number">Day 01</span><span class="gg-day-topic">Computer Fundamentals and Evolution</span></a>
+    <a class="day-button" data-day="2" href="/education/computer-science/day-02/" aria-label="Day 02 — Number Systems and Data Representation"><span class="gg-day-number">Day 02</span><span class="gg-day-topic">Number Systems and Data Representation</span></a>
+    <a class="day-button" data-day="3" href="/education/computer-science/day-03/" aria-label="Day 03 — Programming Fundamentals and Algorithms"><span class="gg-day-number">Day 03</span><span class="gg-day-topic">Programming Fundamentals and Algorithms</span></a>
+    <a class="day-button" data-day="4" href="/education/computer-science/day-04/" aria-label="Day 04 — C Programming – Language Fundamentals"><span class="gg-day-number">Day 04</span><span class="gg-day-topic">C Programming – Language Fundamentals</span></a>
+    <a class="day-button" data-day="5" href="/education/computer-science/day-05/" aria-label="Day 05 — C Programming – Input, Output and Control Statements"><span class="gg-day-number">Day 05</span><span class="gg-day-topic">C Programming – Input, Output and Control Statements</span></a>
+    <a class="day-button" data-day="6" href="/education/computer-science/day-06/" aria-label="Day 06 — C Programming – Arrays and Strings"><span class="gg-day-number">Day 06</span><span class="gg-day-topic">C Programming – Arrays and Strings</span></a>
+    <a class="day-button" data-day="7" href="/education/computer-science/day-07/" aria-label="Day 07 — C Programming – Functions and Recursion"><span class="gg-day-number">Day 07</span><span class="gg-day-topic">C Programming – Functions and Recursion</span></a>
+    <a class="day-button" data-day="8" href="/education/computer-science/day-08/" aria-label="Day 08 — C Programming – Pointers and Dynamic Memory"><span class="gg-day-number">Day 08</span><span class="gg-day-topic">C Programming – Pointers and Dynamic Memory</span></a>
+    <a class="day-button" data-day="9" href="/education/computer-science/day-09/" aria-label="Day 09 — C Programming – Structures, Unions and Files"><span class="gg-day-number">Day 09</span><span class="gg-day-topic">C Programming – Structures, Unions and Files</span></a>
+    <a class="day-button" data-day="10" href="/education/computer-science/day-10/" aria-label="Day 10 — C Programming Laboratory and Problem Solving"><span class="gg-day-number">Day 10</span><span class="gg-day-topic">C Programming Laboratory and Problem Solving</span></a>
+    <a class="day-button" data-day="11" href="/education/computer-science/day-11/" aria-label="Day 11 — Discrete Mathematics – Sets, Relations and Functions"><span class="gg-day-number">Day 11</span><span class="gg-day-topic">Discrete Mathematics – Sets, Relations and Functions</span></a>
+    <a class="day-button" data-day="12" href="/education/computer-science/day-12/" aria-label="Day 12 — Mathematical Logic and Algebraic Structures"><span class="gg-day-number">Day 12</span><span class="gg-day-topic">Mathematical Logic and Algebraic Structures</span></a>
+    <a class="day-button" data-day="13" href="/education/computer-science/day-13/" aria-label="Day 13 — Combinatorics, Probability and Statistics"><span class="gg-day-number">Day 13</span><span class="gg-day-topic">Combinatorics, Probability and Statistics</span></a>
+    <a class="day-button" data-day="14" href="/education/computer-science/day-14/" aria-label="Day 14 — Graph Theory and Trees"><span class="gg-day-number">Day 14</span><span class="gg-day-topic">Graph Theory and Trees</span></a>
+    <a class="day-button" data-day="15" href="/education/computer-science/day-15/" aria-label="Day 15 — Data Structures – Introduction, Arrays and Linked Lists"><span class="gg-day-number">Day 15</span><span class="gg-day-topic">Data Structures – Introduction, Arrays and Linked Lists</span></a>
+    <a class="day-button" data-day="16" href="/education/computer-science/day-16/" aria-label="Day 16 — Stacks and Queues"><span class="gg-day-number">Day 16</span><span class="gg-day-topic">Stacks and Queues</span></a>
+    <a class="day-button" data-day="17" href="/education/computer-science/day-17/" aria-label="Day 17 — Trees and Advanced Tree Structures"><span class="gg-day-number">Day 17</span><span class="gg-day-topic">Trees and Advanced Tree Structures</span></a>
+    <a class="day-button" data-day="18" href="/education/computer-science/day-18/" aria-label="Day 18 — Graph Data Structures, Hashing, Searching and Sorting"><span class="gg-day-number">Day 18</span><span class="gg-day-topic">Graph Data Structures, Hashing, Searching and Sorting</span></a>
+    <a class="day-button" data-day="19" href="/education/computer-science/day-19/" aria-label="Day 19 — Data Structures Laboratory"><span class="gg-day-number">Day 19</span><span class="gg-day-topic">Data Structures Laboratory</span></a>
+    <a class="day-button" data-day="20" href="/education/computer-science/day-20/" aria-label="Day 20 — Design and Analysis of Algorithms"><span class="gg-day-number">Day 20</span><span class="gg-day-topic">Design and Analysis of Algorithms</span></a>
+    <a class="day-button" data-day="21" href="/education/computer-science/day-21/" aria-label="Day 21 — Database Management Systems – Fundamentals"><span class="gg-day-number">Day 21</span><span class="gg-day-topic">Database Management Systems – Fundamentals</span></a>
+    <a class="day-button" data-day="22" href="/education/computer-science/day-22/" aria-label="Day 22 — Database Design and Relational Model"><span class="gg-day-number">Day 22</span><span class="gg-day-topic">Database Design and Relational Model</span></a>
+    <a class="day-button" data-day="23" href="/education/computer-science/day-23/" aria-label="Day 23 — Relational Algebra, SQL and Database Programming"><span class="gg-day-number">Day 23</span><span class="gg-day-topic">Relational Algebra, SQL and Database Programming</span></a>
+    <a class="day-button" data-day="24" href="/education/computer-science/day-24/" aria-label="Day 24 — Database Normalization and Transactions"><span class="gg-day-number">Day 24</span><span class="gg-day-topic">Database Normalization and Transactions</span></a>
+    <a class="day-button" data-day="25" href="/education/computer-science/day-25/" aria-label="Day 25 — Advanced DBMS and Database Laboratory"><span class="gg-day-number">Day 25</span><span class="gg-day-topic">Advanced DBMS and Database Laboratory</span></a>
+    <a class="day-button" data-day="26" href="/education/computer-science/day-26/" aria-label="Day 26 — Operating Systems – Fundamentals and Processes"><span class="gg-day-number">Day 26</span><span class="gg-day-topic">Operating Systems – Fundamentals and Processes</span></a>
+    <a class="day-button" data-day="27" href="/education/computer-science/day-27/" aria-label="Day 27 — Operating Systems – Synchronization and Deadlocks"><span class="gg-day-number">Day 27</span><span class="gg-day-topic">Operating Systems – Synchronization and Deadlocks</span></a>
+    <a class="day-button" data-day="28" href="/education/computer-science/day-28/" aria-label="Day 28 — Operating Systems – Memory and File Management"><span class="gg-day-number">Day 28</span><span class="gg-day-topic">Operating Systems – Memory and File Management</span></a>
+    <a class="day-button" data-day="29" href="/education/computer-science/day-29/" aria-label="Day 29 — Computer Organization and Architecture"><span class="gg-day-number">Day 29</span><span class="gg-day-topic">Computer Organization and Architecture</span></a>
+    <a class="day-button" data-day="30" href="/education/computer-science/day-30/" aria-label="Day 30 — Digital Logic and Computer Hardware"><span class="gg-day-number">Day 30</span><span class="gg-day-topic">Digital Logic and Computer Hardware</span></a>
+    <a class="day-button" data-day="31" href="/education/computer-science/day-31/" aria-label="Day 31 — C++ Programming and Object-Oriented Programming"><span class="gg-day-number">Day 31</span><span class="gg-day-topic">C++ Programming and Object-Oriented Programming</span></a>
+    <a class="day-button" data-day="32" href="/education/computer-science/day-32/" aria-label="Day 32 — C++ – Inheritance and Polymorphism"><span class="gg-day-number">Day 32</span><span class="gg-day-topic">C++ – Inheritance and Polymorphism</span></a>
+    <a class="day-button" data-day="33" href="/education/computer-science/day-33/" aria-label="Day 33 — Java Programming – Fundamentals"><span class="gg-day-number">Day 33</span><span class="gg-day-topic">Java Programming – Fundamentals</span></a>
+    <a class="day-button" data-day="34" href="/education/computer-science/day-34/" aria-label="Day 34 — Java – Object-Oriented Programming"><span class="gg-day-number">Day 34</span><span class="gg-day-topic">Java – Object-Oriented Programming</span></a>
+    <a class="day-button" data-day="35" href="/education/computer-science/day-35/" aria-label="Day 35 — Java – Exception Handling, Multithreading and Collections"><span class="gg-day-number">Day 35</span><span class="gg-day-topic">Java – Exception Handling, Multithreading and Collections</span></a>
+    <a class="day-button" data-day="36" href="/education/computer-science/day-36/" aria-label="Day 36 — Java – File Handling, GUI and Database Connectivity"><span class="gg-day-number">Day 36</span><span class="gg-day-topic">Java – File Handling, GUI and Database Connectivity</span></a>
+    <a class="day-button" data-day="37" href="/education/computer-science/day-37/" aria-label="Day 37 — Java Programming Laboratory"><span class="gg-day-number">Day 37</span><span class="gg-day-topic">Java Programming Laboratory</span></a>
+    <a class="day-button" data-day="38" href="/education/computer-science/day-38/" aria-label="Day 38 — Python Programming – Fundamentals"><span class="gg-day-number">Day 38</span><span class="gg-day-topic">Python Programming – Fundamentals</span></a>
+    <a class="day-button" data-day="39" href="/education/computer-science/day-39/" aria-label="Day 39 — Python – Functions, Modules and OOP"><span class="gg-day-number">Day 39</span><span class="gg-day-topic">Python – Functions, Modules and OOP</span></a>
+    <a class="day-button" data-day="40" href="/education/computer-science/day-40/" aria-label="Day 40 — Python – File Handling, GUI and Scientific Libraries"><span class="gg-day-number">Day 40</span><span class="gg-day-topic">Python – File Handling, GUI and Scientific Libraries</span></a>
+    <a class="day-button" data-day="41" href="/education/computer-science/day-41/" aria-label="Day 41 — Computer Networks – Fundamentals"><span class="gg-day-number">Day 41</span><span class="gg-day-topic">Computer Networks – Fundamentals</span></a>
+    <a class="day-button" data-day="42" href="/education/computer-science/day-42/" aria-label="Day 42 — Computer Networks – Data Link and Network Layers"><span class="gg-day-number">Day 42</span><span class="gg-day-topic">Computer Networks – Data Link and Network Layers</span></a>
+    <a class="day-button" data-day="43" href="/education/computer-science/day-43/" aria-label="Day 43 — Computer Networks – Transport, Application and Security"><span class="gg-day-number">Day 43</span><span class="gg-day-topic">Computer Networks – Transport, Application and Security</span></a>
+    <a class="day-button" data-day="44" href="/education/computer-science/day-44/" aria-label="Day 44 — Web Technologies – HTML and CSS"><span class="gg-day-number">Day 44</span><span class="gg-day-topic">Web Technologies – HTML and CSS</span></a>
+    <a class="day-button" data-day="45" href="/education/computer-science/day-45/" aria-label="Day 45 — Web Technologies – JavaScript and Advanced Web Development"><span class="gg-day-number">Day 45</span><span class="gg-day-topic">Web Technologies – JavaScript and Advanced Web Development</span></a>
+    <a class="day-button" data-day="46" href="/education/computer-science/day-46/" aria-label="Day 46 — Software Engineering – Fundamentals and Development Models"><span class="gg-day-number">Day 46</span><span class="gg-day-topic">Software Engineering – Fundamentals and Development Models</span></a>
+    <a class="day-button" data-day="47" href="/education/computer-science/day-47/" aria-label="Day 47 — Software Engineering – Design, Testing and Project Management"><span class="gg-day-number">Day 47</span><span class="gg-day-topic">Software Engineering – Design, Testing and Project Management</span></a>
+    <a class="day-button" data-day="48" href="/education/computer-science/day-48/" aria-label="Day 48 — Artificial Intelligence – Fundamentals and Search"><span class="gg-day-number">Day 48</span><span class="gg-day-topic">Artificial Intelligence – Fundamentals and Search</span></a>
+    <a class="day-button" data-day="49" href="/education/computer-science/day-49/" aria-label="Day 49 — Artificial Intelligence – Knowledge Representation and Reasoning"><span class="gg-day-number">Day 49</span><span class="gg-day-topic">Artificial Intelligence – Knowledge Representation and Reasoning</span></a>
+    <a class="day-button" data-day="50" href="/education/computer-science/day-50/" aria-label="Day 50 — Principles of Programming Languages and Theory of Computation"><span class="gg-day-number">Day 50</span><span class="gg-day-topic">Principles of Programming Languages and Theory of Computation</span></a>
+    <a class="day-button" data-day="51" href="/education/computer-science/day-51/" aria-label="Day 51 — Machine Learning – Fundamentals and Supervised Learning"><span class="gg-day-number">Day 51</span><span class="gg-day-topic">Machine Learning – Fundamentals and Supervised Learning</span></a>
+    <a class="day-button" data-day="52" href="/education/computer-science/day-52/" aria-label="Day 52 — Machine Learning – Unsupervised Learning and Deep Learning"><span class="gg-day-number">Day 52</span><span class="gg-day-topic">Machine Learning – Unsupervised Learning and Deep Learning</span></a>
+    <a class="day-button" data-day="53" href="/education/computer-science/day-53/" aria-label="Day 53 — Data Science and Statistical Computing; Machine Learning Classification"><span class="gg-day-number">Day 53</span><span class="gg-day-topic">Data Science and Statistical Computing; Machine Learning Classification</span></a>
+    <a class="day-button" data-day="54" href="/education/computer-science/day-54/" aria-label="Day 54 — Data Mining and Data Warehousing"><span class="gg-day-number">Day 54</span><span class="gg-day-topic">Data Mining and Data Warehousing</span></a>
+    <a class="day-button" data-day="55" href="/education/computer-science/day-55/" aria-label="Day 55 — Computer Graphics and Digital Image Processing"><span class="gg-day-number">Day 55</span><span class="gg-day-topic">Computer Graphics and Digital Image Processing</span></a>
+    <a class="day-button" data-day="56" href="/education/computer-science/day-56/" aria-label="Day 56 — Distributed Systems and Cloud Computing"><span class="gg-day-number">Day 56</span><span class="gg-day-topic">Distributed Systems and Cloud Computing</span></a>
+    <a class="day-button" data-day="57" href="/education/computer-science/day-57/" aria-label="Day 57 — Cybersecurity and Information Security"><span class="gg-day-number">Day 57</span><span class="gg-day-topic">Cybersecurity and Information Security</span></a>
+    <a class="day-button" data-day="58" href="/education/computer-science/day-58/" aria-label="Day 58 — Cryptography and Cyber Laws"><span class="gg-day-number">Day 58</span><span class="gg-day-topic">Cryptography and Cyber Laws</span></a>
+    <a class="day-button" data-day="59" href="/education/computer-science/day-59/" aria-label="Day 59 — Emerging Technologies in Computer Science"><span class="gg-day-number">Day 59</span><span class="gg-day-topic">Emerging Technologies in Computer Science</span></a>
+    <a class="day-button" data-day="60" href="/education/computer-science/day-60/" aria-label="Day 60 — Integrated Revision, Practical Consolidation and Examination Preparation"><span class="gg-day-number">Day 60</span><span class="gg-day-topic">Integrated Revision, Practical Consolidation and Examination Preparation</span></a>
+   </div>
+  </aside>
+  <div class="content-column">
+   <section class="panel" aria-labelledby="currentTopic">
+    <div class="current-day">
+     <small id="dayEyebrow">Day 01 · 60-Day Learning Programme</small>
+     <h2 id="currentTopic">Day 01</h2>
+     <p id="daySummary">Select a study section below to begin.</p>
+     <a class="day-page-link" id="dayPageLink" hidden>Open the full Day 01 study page</a>
+    </div>
+    <div class="study-panel">
+     <h3>Study sections</h3>
+     <div class="section-grid" id="sectionList" role="group" aria-label="Study sections"></div>
+     <section class="reading-panel" aria-live="polite" aria-labelledby="readingTitle">
+      <p class="reading-kicker" id="readingKicker">Day 01</p>
+      <h3 id="readingTitle">Master Notes</h3>
+      <div class="reading-body" id="readingBody"><div class="empty-state">Choose a day and section. Notes will appear here when the approved study content is added.</div></div>
+     </section>
+    </div>
+   </section>
+  </div>
+ </section>
+<div class="gg-ad-slot" data-gg-ad-slot="dyeo-after-navigation" role="complementary" aria-label="Advertisement" hidden></div></main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> GyanGem.com</span><span>Computer Science dashboard</span><span><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/disclaimer.html">Disclaimer</a></span><span><strong>Connect:</strong> <a href="/#contact">Follow GyanGem</a></span></div></footer>
+<script>
+(function(){
+ "use strict";
+ const {sections,published,dayCount,programmeName,firstDay,dashboardPath}={"sections": [{"id": "master-notes", "label": "Master Notes"}, {"id": "pyqs", "label": "PYQs"}, {"id": "analytical-questions", "label": "Analytical Questions"}, {"id": "mcq-practice", "label": "MCQ Practice"}, {"id": "revision-points", "label": "Revision Points"}, {"id": "mock-test", "label": "Mock Test"}, {"id": "practice-recall", "label": "Practice & Recall"}], "published": {"1": {"path": "/education/computer-science/content/day-01.json", "integrity": "sha256-NAxZM/YTClozPy+eBeiCak3+mQScZsbORaKs/mhd0PM=", "route": "day-01/", "title": "Computer Fundamentals and Evolution"}, "2": {"path": "/education/computer-science/content/day-02.json", "integrity": "sha256-MmnB2jKJW+/DwSkBx7Bb5zo+T0htjlDAmcDsgbVVmXU=", "route": "day-02/", "title": "Number Systems and Data Representation"}, "3": {"path": "/education/computer-science/content/day-03.json", "integrity": "sha256-MmhlERhZZqSr0IKvi/raZ8TvNBG8zv8MKGu1uasWGvQ=", "route": "day-03/", "title": "Programming Fundamentals and Algorithms"}, "4": {"path": "/education/computer-science/content/day-04.json", "integrity": "sha256-9WFEZbRC43zJNgOs+eEgMyaPDg9BDiHVsf6J3ulK+EA=", "route": "day-04/", "title": "C Programming – Language Fundamentals"}, "5": {"path": "/education/computer-science/content/day-05.json", "integrity": "sha256-0kbNH2wZFSnrsHH2PMdSUyA+aDNzg2gY1iEj3ryFMlw=", "route": "day-05/", "title": "C Programming – Input, Output and Control Statements"}, "6": {"path": "/education/computer-science/content/day-06.json", "integrity": "sha256-B7MKT8oMgaiByF6MpBVi7AHfUb4nTdSt64xTzeVWYXY=", "route": "day-06/", "title": "C Programming – Arrays and Strings"}, "7": {"path": "/education/computer-science/content/day-07.json", "integrity": "sha256-S1FmNraYIc8K14beXwyENKP+3fWefJ6aTZjuEyW1dhY=", "route": "day-07/", "title": "C Programming – Functions and Recursion"}, "8": {"path": "/education/computer-science/content/day-08.json", "integrity": "sha256-mIIUCw8VHfjNIijXxwFsFW1Pm9GZAUgPCI/GLu+j36g=", "route": "day-08/", "title": "C Programming – Pointers and Dynamic Memory"}, "9": {"path": "/education/computer-science/content/day-09.json", "integrity": "sha256-5TrvdB4T2LVfic5rLuVJXaI7HLPeGXhUWheEKMWozdw=", "route": "day-09/", "title": "C Programming – Structures, Unions and Files"}, "10": {"path": "/education/computer-science/content/day-10.json", "integrity": "sha256-zUbV+vN7s/Qt9G6M0hiGWBKdP11yv5TZgX7N/lgT3To=", "route": "day-10/", "title": "C Programming Laboratory and Problem Solving"}, "11": {"path": "/education/computer-science/content/day-11.json", "integrity": "sha256-ucEsTIgarbdvekpVmItZ03BxuDzD9YBmwD0XBEM98P4=", "route": "day-11/", "title": "Discrete Mathematics – Sets, Relations and Functions"}, "12": {"path": "/education/computer-science/content/day-12.json", "integrity": "sha256-1gyoP5nD+luEGxq62oWJmN7OTqnpZarIXmCgnlk/02c=", "route": "day-12/", "title": "Mathematical Logic and Algebraic Structures"}, "13": {"path": "/education/computer-science/content/day-13.json", "integrity": "sha256-kWQFQIJVMPnnxl382mDUMKZPV22QoCjxJsHadhR50pM=", "route": "day-13/", "title": "Combinatorics, Probability and Statistics"}, "14": {"path": "/education/computer-science/content/day-14.json", "integrity": "sha256-s48R1IxlLMcgrboOqCaPhhgLctom1t6X4QKzPQzXfik=", "route": "day-14/", "title": "Graph Theory and Trees"}, "15": {"path": "/education/computer-science/content/day-15.json", "integrity": "sha256-MPdl0bStLea33/yFm/Avwzy4MnXcSN7lYUiSLK4j6Dc=", "route": "day-15/", "title": "Data Structures – Introduction, Arrays and Linked Lists"}, "16": {"path": "/education/computer-science/content/day-16.json", "integrity": "sha256-vbUJIy4vRMYzGGieu3UOrjbnCtQRR5AXfSDZhK19gzc=", "route": "day-16/", "title": "Stacks and Queues"}, "17": {"path": "/education/computer-science/content/day-17.json", "integrity": "sha256-kvEJ13hUoC2ie2CMhcCjDgPDTmw+gV9Fa5lTU/aCH+w=", "route": "day-17/", "title": "Trees and Advanced Tree Structures"}, "18": {"path": "/education/computer-science/content/day-18.json", "integrity": "sha256-1FK2JN+ncM9lbsMbAP2jOzZX+q/mUT/Pny0FDUhBr1Y=", "route": "day-18/", "title": "Graph Data Structures, Hashing, Searching and Sorting"}, "19": {"path": "/education/computer-science/content/day-19.json", "integrity": "sha256-HedANtRHAcYvjKIvw9HRD9yuobdC9ha2FO5ltHAE0mM=", "route": "day-19/", "title": "Data Structures Laboratory"}, "20": {"path": "/education/computer-science/content/day-20.json", "integrity": "sha256-+pSveifVui+/bT14OQnBvNwOYLTbglcd7Tmr+LrGIDw=", "route": "day-20/", "title": "Design and Analysis of Algorithms"}, "21": {"path": "/education/computer-science/content/day-21.json", "integrity": "sha256-hk328ji7WapeYqhnYwisU6hMvpNlytnkoUh7UAlcIBw=", "route": "day-21/", "title": "Database Management Systems – Fundamentals"}, "22": {"path": "/education/computer-science/content/day-22.json", "integrity": "sha256-nVwr4KyiW6CnErF/lZGvCPAP0B0ixvAesGmt+j40JsM=", "route": "day-22/", "title": "Database Design and Relational Model"}, "23": {"path": "/education/computer-science/content/day-23.json", "integrity": "sha256-mMq2n9ZqWJkiVMpvVbU8GHmwwg+aPRM+d1sQaDGu/wI=", "route": "day-23/", "title": "Relational Algebra, SQL and Database Programming"}, "24": {"path": "/education/computer-science/content/day-24.json", "integrity": "sha256-yVFuU6N0DqGplRO1Yb89s0EpiyJ9la0wsUicCQ/FPUg=", "route": "day-24/", "title": "Database Normalization and Transactions"}, "25": {"path": "/education/computer-science/content/day-25.json", "integrity": "sha256-0y2LKkiv/XkLOmgkXmUqbx45AohVxvu++pbyoMTcub8=", "route": "day-25/", "title": "Advanced DBMS and Database Laboratory"}, "26": {"path": "/education/computer-science/content/day-26.json", "integrity": "sha256-X2CoYSI4FUA61mPlqErnsmuqRU/D7lCUpLY+7qVP2g4=", "route": "day-26/", "title": "Operating Systems – Fundamentals and Processes"}, "27": {"path": "/education/computer-science/content/day-27.json", "integrity": "sha256-HmGjlYP4+JrS/5Q1oPxQx/BzSAiYPD8z4GxyQXB0Irg=", "route": "day-27/", "title": "Operating Systems – Synchronization and Deadlocks"}, "28": {"path": "/education/computer-science/content/day-28.json", "integrity": "sha256-67vhM/Xbay7e8gVKk8ZNuo0NPKRCiIJloHqVxnZuhRY=", "route": "day-28/", "title": "Operating Systems – Memory and File Management"}, "29": {"path": "/education/computer-science/content/day-29.json", "integrity": "sha256-aMuhdZvSFOsuxpXRQYRFrgc7Yht55R+CoQedYHLgieE=", "route": "day-29/", "title": "Computer Organization and Architecture"}, "30": {"path": "/education/computer-science/content/day-30.json", "integrity": "sha256-NSN4g7Op5sm8TZyGJTIuQancQbrofccU4+BPZCu+ZTg=", "route": "day-30/", "title": "Digital Logic and Computer Hardware"}, "31": {"path": "/education/computer-science/content/day-31.json", "integrity": "sha256-dzbmiMERjpsJCi3aXepcLLlOzEfLkkPbuRUdUqfPpBw=", "route": "day-31/", "title": "C++ Programming and Object-Oriented Programming"}, "32": {"path": "/education/computer-science/content/day-32.json", "integrity": "sha256-zgFRfCYECEyG0rA3ywVrhkLCMs1U9b8P1rOWB1gEans=", "route": "day-32/", "title": "C++ – Inheritance and Polymorphism"}, "33": {"path": "/education/computer-science/content/day-33.json", "integrity": "sha256-karDZ01staeYq+F3y5Bd+y356ieMU/uBb3U/vMzL2aU=", "route": "day-33/", "title": "Java Programming – Fundamentals"}, "34": {"path": "/education/computer-science/content/day-34.json", "integrity": "sha256-MD6pwAzKm6rl/m9CSpPIy6asoRRn9uPWkIfI7/aNHJc=", "route": "day-34/", "title": "Java – Object-Oriented Programming"}, "35": {"path": "/education/computer-science/content/day-35.json", "integrity": "sha256-QzQqhASlm/II12U4MQcwXFNT/PmM5NKsu9MsgigPUy8=", "route": "day-35/", "title": "Java – Exception Handling, Multithreading and Collections"}, "36": {"path": "/education/computer-science/content/day-36.json", "integrity": "sha256-FqDtNGlXX52SbQ75HcmZlDcZ76aEBDZgN2dMjym7ows=", "route": "day-36/", "title": "Java – File Handling, GUI and Database Connectivity"}, "37": {"path": "/education/computer-science/content/day-37.json", "integrity": "sha256-Jb4vGeLxkmf3PfjDi37HNVpm17i/RvrAwsJTWOu7s68=", "route": "day-37/", "title": "Java Programming Laboratory"}, "38": {"path": "/education/computer-science/content/day-38.json", "integrity": "sha256-UuJnHbDaccW15RoGwKfgQRsPVSYeQgcKrbwBDMphe+I=", "route": "day-38/", "title": "Python Programming – Fundamentals"}, "39": {"path": "/education/computer-science/content/day-39.json", "integrity": "sha256-8M2pu31mtQWXUeW68SfYXobboVGuV1h3H3V0RXmPCOM=", "route": "day-39/", "title": "Python – Functions, Modules and OOP"}, "40": {"path": "/education/computer-science/content/day-40.json", "integrity": "sha256-HjZ/+GuOW1KvILsEx789I/oL2bovzMDpHjyIkqAYKvw=", "route": "day-40/", "title": "Python – File Handling, GUI and Scientific Libraries"}, "41": {"path": "/education/computer-science/content/day-41.json", "integrity": "sha256-ifp5mDbBpWNyjXN2gciBksF0zB1Mot3iwsofsBTxaeg=", "route": "day-41/", "title": "Computer Networks – Fundamentals"}, "42": {"path": "/education/computer-science/content/day-42.json", "integrity": "sha256-NGHmzIjOOB2ssPE2FZYf0BaioG2Lc9tThLiDhjEL1gE=", "route": "day-42/", "title": "Computer Networks – Data Link and Network Layers"}, "43": {"path": "/education/computer-science/content/day-43.json", "integrity": "sha256-JsDyIdfbGLx0dSwXIXS4KSw9mAQ7n4O40isxtnQOre0=", "route": "day-43/", "title": "Computer Networks – Transport, Application and Security"}, "44": {"path": "/education/computer-science/content/day-44.json", "integrity": "sha256-9UfJAE6AKr8GSggBttlCOHhQ5kOEXg+MOIgDVkTJqgY=", "route": "day-44/", "title": "Web Technologies – HTML and CSS"}, "45": {"path": "/education/computer-science/content/day-45.json", "integrity": "sha256-YTVKhpDn+6kjas95EYHm3Th/yGx5w9BowIWBh1ccfz0=", "route": "day-45/", "title": "Web Technologies – JavaScript and Advanced Web Development"}, "46": {"path": "/education/computer-science/content/day-46.json", "integrity": "sha256-PA9d6d4F315GHRejWLnXQycmc0TCIF5Zbkc99Y3bf3Y=", "route": "day-46/", "title": "Software Engineering – Fundamentals and Development Models"}, "47": {"path": "/education/computer-science/content/day-47.json", "integrity": "sha256-E7+XFGbWaIOb6fB7++dmHmgWSoRFLfjs7FRUszXLJos=", "route": "day-47/", "title": "Software Engineering – Design, Testing and Project Management"}, "48": {"path": "/education/computer-science/content/day-48.json", "integrity": "sha256-nPikMl8Y1nWKwWQEqjcNIBtO2VUBVvNP3PPZrbLEIoE=", "route": "day-48/", "title": "Artificial Intelligence – Fundamentals and Search"}, "49": {"path": "/education/computer-science/content/day-49.json", "integrity": "sha256-bgB+VIJgMbdoprmP1K27nw5MKfZjkIiR3COzUot4uto=", "route": "day-49/", "title": "Artificial Intelligence – Knowledge Representation and Reasoning"}, "50": {"path": "/education/computer-science/content/day-50.json", "integrity": "sha256-2RaObJEK7+wnZjkCNpk8Sok3ofMHtAsWL+XZL4/MhuY=", "route": "day-50/", "title": "Principles of Programming Languages and Theory of Computation"}, "51": {"path": "/education/computer-science/content/day-51.json", "integrity": "sha256-BQpPF0lutLiI3pDNJ6jJMRgLUkLe8rbm5PTMv0SVAmU=", "route": "day-51/", "title": "Machine Learning – Fundamentals and Supervised Learning"}, "52": {"path": "/education/computer-science/content/day-52.json", "integrity": "sha256-JXNpNzjTEAVXIlkVMjGCBHdIT4k+nZsN1jJ9LhB3mIo=", "route": "day-52/", "title": "Machine Learning – Unsupervised Learning and Deep Learning"}, "53": {"path": "/education/computer-science/content/day-53.json", "integrity": "sha256-X0B+1WqUwzMLEKu0o987wPlMtrc20ME35g0MznYf7ic=", "route": "day-53/", "title": "Data Science and Statistical Computing; Machine Learning Classification"}, "54": {"path": "/education/computer-science/content/day-54.json", "integrity": "sha256-/dkZZsok1CBni2ygvNqIteLKL8PwK0F4vtvlqw7W1uA=", "route": "day-54/", "title": "Data Mining and Data Warehousing"}, "55": {"path": "/education/computer-science/content/day-55.json", "integrity": "sha256-i/4NxNqlgidz5bABBmC1dhk4ejKVdAlW3YSO48j7fnY=", "route": "day-55/", "title": "Computer Graphics and Digital Image Processing"}, "56": {"path": "/education/computer-science/content/day-56.json", "integrity": "sha256-l2EbOL1XWvZAye+XwaLFbqsioM9oP+WK+hFMTDyK47U=", "route": "day-56/", "title": "Distributed Systems and Cloud Computing"}, "57": {"path": "/education/computer-science/content/day-57.json", "integrity": "sha256-xN2/r2r9mR3n5DiNmHhcbe4OH8mtOIYMhg4XlPYFGPw=", "route": "day-57/", "title": "Cybersecurity and Information Security"}, "58": {"path": "/education/computer-science/content/day-58.json", "integrity": "sha256-RfGWe9MJrvXWWXTBCvt5hwwUCltBpvMuvDyai0pKNyk=", "route": "day-58/", "title": "Cryptography and Cyber Laws"}, "59": {"path": "/education/computer-science/content/day-59.json", "integrity": "sha256-dE+1iWYaKgmEr006phsp4NLcLUIhePcj0Jxuvto2ylU=", "route": "day-59/", "title": "Emerging Technologies in Computer Science"}, "60": {"path": "/education/computer-science/content/day-60.json", "integrity": "sha256-EFkJL0yeTZ0elsU3L/GprAyXvve1iR0FH3GMgpQ4zfs=", "route": "day-60/", "title": "Integrated Revision, Practical Consolidation and Examination Preparation"}}, "dayCount": 60, "programmeName": "Computer Science", "firstDay": 1, "dashboardPath": "/education/computer-science/"};
+ const daysList=document.getElementById("daysList");
+ const sectionList=document.getElementById("sectionList");
+ const topic=document.getElementById("currentTopic");
+ const dayEyebrow=document.getElementById("dayEyebrow");
+ const daySummary=document.getElementById("daySummary");
+ const readingKicker=document.getElementById("readingKicker");
+ const readingTitle=document.getElementById("readingTitle");
+ const readingBody=document.getElementById("readingBody");
+ const dayPageLink=document.getElementById("dayPageLink");
+ let selectedDay=firstDay;
+ let selectedSection=sections[0].id;
+ let dayData=null;
+ // null means loading/unavailable; an array means a successfully projected day.
+ let visibleSections=null;
+ const dayButtons=[];
+ const sectionButtons=[];
+
+ function emptyState(message, isError){
+  const box=document.createElement("div");
+  box.className="empty-state"+(isError?" error-state":"");
+  box.textContent=message;
+  return box;
+ }
+ function addText(parent,tag,text,className){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=text;
+  parent.appendChild(node);
+  return node;
+ }
+ function addEmphasizedText(parent,tag,text){
+  const node=document.createElement(tag);
+  const value=String(text??"");
+  const presentation=dayData&&dayData.presentation?dayData.presentation:{};
+  const kinds=new Map();
+  (presentation.highlightTerms||[]).forEach(term=>kinds.set(term.toLocaleLowerCase(),"mark"));
+  (presentation.boldTerms||[]).forEach(term=>{if(!kinds.has(term.toLocaleLowerCase()))kinds.set(term.toLocaleLowerCase(),"strong")});
+  const terms=[...kinds.keys()].sort((a,b)=>b.length-a.length);
+  if(!terms.length){node.textContent=value;parent.appendChild(node);return node}
+  const lower=value.toLocaleLowerCase();
+  const isWord=char=>!!char&&/[A-Za-z0-9]/.test(char);
+  let cursor=0;
+  while(cursor<value.length){
+   let best=null;
+   for(const term of terms){
+    let start=lower.indexOf(term,cursor);
+    while(start>=0){
+     const end=start+term.length;
+     if(!isWord(value[start-1])&&!isWord(value[end])){
+      if(!best||start<best.start||(start===best.start&&term.length>best.term.length))best={start,end,term};
+      break;
+     }
+     start=lower.indexOf(term,start+1);
+    }
+   }
+   if(!best)break;
+   node.appendChild(document.createTextNode(value.slice(cursor,best.start)));
+   const tagName=kinds.get(best.term);
+   const emphasis=document.createElement(tagName);
+   emphasis.className=tagName==="mark"?"concept-highlight":"key-term";
+   emphasis.textContent=value.slice(best.start,best.end);
+   node.appendChild(emphasis);cursor=best.end;
+  }
+  node.appendChild(document.createTextNode(value.slice(cursor)));
+  parent.appendChild(node);return node;
+ }
+ function collectBlocks(){
+  const byId=new Map();
+  if(!dayData||!Array.isArray(dayData.parts))return byId;
+  dayData.parts.forEach(part=>(part.subsections||[]).forEach(sub=>(sub.blocks||[]).forEach(block=>byId.set(block.id,{block,part,sub}))));
+  return byId;
+ }
+
+ let readingProjection=null;
+/* Study reading aid: preserve the source's own assertion–reason answer codes.
+   Do not repeat the codes per question or assume a universal A/B/C/D mapping. */
+(function () {
+    "use strict";
+
+    if (globalThis.GyanGemAssertionRules) return;
+
+    const RULE_BOX = "gg-assertion-rules";
+    const statement = /^\s*(?:(?:question\s*\d+|q\s*\d+|\d+)[.):–—-]?\s*)?assertion\s*(?:\(\s*A\s*\))?\s*[:–—-]/i;
+    const reason = /^\s*(?:(?:question\s*\d+|q\s*\d+|\d+)[.):–—-]?\s*)?reason\s*(?:\(\s*R\s*\))?\s*[:–—-]/i;
+    const answer = /^\s*(?:correct\s+)?answer\s*[:–—-]/i;
+    const direction = /^(?:(?:for (?:questions?\b[^\n]{0,55}|these questions|the questions below)[, ]+)?(?:use|apply|select|choose)\s+(?:the\s+|this\s+|these\s+|one\s+)?[^?\n]{0,75}\b(?:options?|codes?)\b[^?\n]{0,55}[:.]?\s*|directions?\s*[:–—-]\s*[^?\n]{0,100}\b(?:options?|codes?)\b[^?\n]{0,40})$/i;
+    const heading = /^(?:(?:section\s+[a-z0-9]+|\d+|[ivx]+|[a-z])\s*[.):–—-]\s*)?assertion\s*[-–—/]\s*reason(?:\s+(?:questions?|traps?|mcqs?|type questions?|with answers))?\s*[:.]?$/i;
+    const choice = /^\s*(?:\(([A-D])\)|([A-D])\s*[.:)–—-])\s*(.+?)\s*$/i;
+
+    function lines(node) {
+        const items = ["UL", "OL"].includes(node.tagName) ? Array.from(node.children) : [node];
+        return items.flatMap(item => item.textContent.trim().split(/\r?\n/).map(t => t.trim()).filter(Boolean));
+    }
+
+    // Atomic source blocks. Never descend into tables, navigation, ads,
+    // or an already-highlighted box; only the educational reading containers.
+    function readingUnits(root) {
+        const units = [];
+        function visit(parent) {
+            for (const node of parent.children) {
+                if (node.classList.contains(RULE_BOX)) {
+                    units.push({node, text: [], barrier: true});
+                } else if (/^(P|H[2-6]|UL|OL)$/.test(node.tagName)) {
+                    if (node.textContent.trim()) units.push({node, text: lines(node)});
+                } else if (node.classList.contains("question") ||
+                           node.classList.contains("question-item") ||
+                           node.classList.contains("source-part") ||
+                           node.classList.contains("source-subsection")) {
+                    visit(node);
+                } else if (node.classList.contains("source-table-wrap") ||
+                           node.classList.contains("table-scroll")) {
+                    units.push({node, text: [], barrier: true, assertionTable: isAssertionTable(Array.from(node.querySelector("tr")?.children || []).map(cell => cell.textContent))});
+                }
+            }
+        }
+        visit(root);
+        return units;
+    }
+
+    // Accept only an entire explicit four-choice truth/explanation legend.
+    // Letter meanings deliberately come from the existing source; variants
+    // such as "D. Both are false" must be retained unchanged.
+    function isLegend(rows) {
+        if (rows.length !== 4) return false;
+        const matches = rows.map(row => choice.exec(row));
+        if (matches.some(m => !m)) return false;
+        if (matches.map(m => (m[1] || m[2]).toUpperCase()).join("") !== "ABCD") return false;
+        const descriptions = matches.map(m => m[3]);
+        return descriptions.every(t => /\b(?:true|false|correct|incorrect)\b/i.test(t)) &&
+            descriptions.some(t => /\b(?:assertion|reason|A|R)\b/i.test(t)) &&
+            descriptions.some(t => /\b(?:both|assertion|reason)\b/i.test(t));
+    }
+
+    function isAssertionTable(headers) {
+        return headers.some(t => /^\s*assertion(?:\s*\(A\))?\s*$/i.test(t)) &&
+               headers.some(t => /^\s*reason(?:\s*\(R\))?\s*$/i.test(t));
+    }
+
+    function followingAssertionQuestion(units, start) {
+        let hasAssertion = false;
+        for (let i = start; i < Math.min(start + 5, units.length); i++) {
+            const unit = units[i];
+            if (unit.barrier) return unit.assertionTable && i === start ? i : -1;
+            for (const line of unit.text) {
+                if (answer.test(line) || /^\s*explanation\s*:/i.test(line)) return -1;
+                if (statement.test(line)) hasAssertion = true;
+                if (hasAssertion && reason.test(line)) return start;
+            }
+        }
+        return -1;
+    }
+
+    // Shared by the source-data projection and the rendered DOM. Both use
+    // the same strict detection; neither guesses an answer code.
+    function findAssertionRuleRuns(units) {
+        const runs = [];
+        for (let i = 0; i < units.length; i++) {
+            const first = units[i];
+            if (first.barrier) continue;
+            // The introduction may be a separate paragraph or the first line
+            // of a multiline source paragraph with its four codes.
+            const introHere = direction.test(first.text[0] || "");
+            const previousIsHeading = i > 0 && !units[i - 1].barrier &&
+                heading.test(units[i - 1].text.join(" "));
+            if (!introHere && !previousIsHeading) continue;
+            let rows = introHere ? first.text.slice(1) : first.text.slice();
+            let end = i;
+            while (rows.length < 4 && end + 1 < units.length && end - i < 4) {
+                const next = units[end + 1];
+                if (next.barrier || !next.text.length || !choice.test(next.text[0])) break;
+                rows = rows.concat(next.text);
+                end++;
+            }
+            const following = followingAssertionQuestion(units, end + 1);
+            if (!isLegend(rows) || following < 0) continue;
+            runs.push({start:i,end,following,introHere,headingIndex:previousIsHeading ? i-1 : -1});
+            i=end;
+        }
+        return runs;
+    }
+
+    function highlightAssertionRules(root) {
+        const units = readingUnits(root);
+        let boxes = 0;
+        for (const run of findAssertionRuleRuns(units)) {
+            const {start:i,end,introHere}=run;
+            const nodes = units.slice(i, end + 1).map(unit => unit.node);
+            const parent = nodes[0].parentElement;
+            if (!parent) continue;
+            // A source list or paragraph is moved only in its entirety, and
+            // only when the source nodes are consecutive siblings. Nothing
+            // else is hidden, copied, reordered, or removed.
+            if (!nodes.every((node, index) => node.parentElement === parent &&
+                (!index || nodes[index - 1].nextElementSibling === node))) continue;
+
+            const box = document.createElement("aside");
+            box.className = RULE_BOX;
+            box.setAttribute("aria-label", "Assertion–Reason answer codes");
+            const inQuestion = parent.classList.contains("question") || parent.classList.contains("question-item");
+            if (inQuestion && !nodes[nodes.length - 1].nextElementSibling && parent.parentElement) {
+                // The importer sometimes attached the shared directions to
+                // the tail of the previous question. Lift the whole tail out,
+                // so the directions are a separate box before the next card.
+                const previous = nodes[0].previousElementSibling;
+                const sectionHeading = previous && heading.test(previous.textContent.trim()) ? previous : null;
+                const destination = parent.parentElement;
+                const anchor = parent.nextElementSibling;
+                if (sectionHeading) {
+                    sectionHeading.classList.add("gg-assertion-set-heading");
+                    destination.insertBefore(sectionHeading, anchor);
+                }
+                destination.insertBefore(box, anchor);
+            } else {
+                parent.insertBefore(box, nodes[0]);
+            }
+            if (introHere) nodes[0].classList.add("gg-assertion-rules-intro");
+            for (const node of nodes) box.appendChild(node);
+            if (inQuestion && !parent.children.length) parent.remove();
+            boxes++;
+        }
+        return boxes;
+    }
+
+    const api = {highlightAssertionRules, findAssertionRuleRuns, isAssertionTable};
+    if (typeof module === "object" && module.exports) module.exports = api;
+    globalThis.GyanGemAssertionRules = api;
+    if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+    const dashboardReading = document.getElementById("readingBody");
+    if (dashboardReading) {
+        // Also supports existing dashboards loading the asset through the
+        // shared navigation script. A rebuilt dashboard calls the aid directly.
+        const update = () => highlightAssertionRules(dashboardReading);
+        update();
+        new MutationObserver(update).observe(dashboardReading, {childList:true});
+    } else {
+        for (const part of document.querySelectorAll(".source-part")) highlightAssertionRules(part);
+    }
+})();
+
+// Read-only study-tab projection. Source JSON and approval hashes stay intact.
+function assessmentHeading(text){
+ return /^(?:\d+[.)]\s*)?(?:(?:day \d+\s*[–—:-]\s*|final day \d+\s+)?(?:final (?:examination )?)?self[- ]assessment|test your understanding|(?:quick |day \d+ )?knowledge (?:test|check))$/i.test((text||"").trim());
+}
+// Match complete, recognizable study-section labels, never topic keywords in prose.
+function studySection(text) {
+ const label=(text||"").trim().replace(/[:.]+$/,"")
+  .replace(/^(?:section\s+[a-z0-9]+\s*[:–—.-]\s*|(?:\d+|[ivx]+|[a-z])\s*[.)]\s*)/i,"")
+  .replace(/^\d+\s+(?=[a-z])/i,"");
+ if(!label||label.length>115||/[?\n·]/.test(label))return null;
+ if(/^(?:concept(?:ual)?\s+(?:interlinking|linking|connections|integration|interconnections)|interlinking with other (?:dyeo syllabus |educational |education )?areas|educational and dyeo applications|essential frameworks and models|important scholars and their contributions|high[- ]probability examination traps|common examination traps|(?:\d+\s+)?high[- ]yield scholar[–—-]concept associations|confusion traps|examiners?[’']?[- ]favou?rite (?:areas|models)|(?:(?:part\s+\d+|day\s+\d+)\s*[:–—-]?\s*|final\s+|supplementary\s+)*(?:(?:day topic\s+)?coverage (?:audit|check)|(?:scholar completeness|scholar|completion) audit)|(?:part\s+\d+\s+)?completion check|(?:important |recommended )?source (?:references|and accuracy notes)|sources and further reading)(?:\b|$)/i.test(label))return "master-notes";
+ if(/^(?:(?:one[- ]page|high[- ]yield|final|master|comprehensive|consolidated|quick|rapid|last[- ]minute|ultimate|24[- ]hour|(?:\d+[- ]minute))\s+)*(?:(?:(?:rapid\s+)?revision(?:\s+(?:table|sheet|notes|points|list|summary|checklist|capsule|chart|map|bullets|bullet points)|(?=$|\s*\())|frequently asked areas(?: with answers)?|quick revision formula|one[- ]page memory sheet|(?:final\s+)?supplementary recall table)|(?:master\s+)?bullet points|revision checklist)(?:\b|$)/i.test(label))return "revision-points";
+ if(/^(?:(?:ultimate|quick|final|high[- ]yield)\s+)?(?:memory (?:tricks|links|map|aids)|mnemonics|(?:active[- ]?)?recall (?:questions|drill|practice)|fill[- ]in[- ]the[- ]blanks|frequently asked questions|self[- ]assessment(?: checklist| questions| test)?)(?:\b|$)/i.test(label))return "practice-recall";
+ if(/^(?:analytical|descriptive|high[- ]probability(?: examination)?)\s+questions(?:\b|$)/i.test(label))return "analytical-questions";
+ // "PYQ-style" is practice, not authenticated previous-year questions.
+ if(/^(?:pyq[- ]style\s+(?:mcqs?|multiple[- ]choice questions|questions)|(?:(?:exactly|high[- ]yield|high[- ]quality|master(?:[- ]level)?|practice|statement[- ]based|assertion[- –—]reason|match[- ]the[- ]following|\d+)\s+)*(?:mcqs?|multiple[- ]choice questions)|statement[- ]based\s+(?:questions|(?:mcq\s+)?traps)|assertion[- –—]reason\s+(?:questions|traps|mcqs?)|match[- ]the[- ]following\s+(?:questions|traps|mcqs?))(?:\b|$)/i.test(label))return "mcq-practice";
+ if(/^(?:dyeo\s+)?(?:master|mock)\s+test(?:\s*[:–—-]\s*\d+\s+mcqs?)?$/i.test(label))return "mock-test";
+ return null;
+}
+
+function projectStudyDay(data) {
+ const tabIds=Object.keys(data.tabs||{});
+ const original=new Map();
+ for(const [tab,section] of Object.entries(data.tabs||{})){
+  for(const ref of section.blockRefs||[]){
+   if(!original.has(ref))original.set(ref,new Set());
+   original.get(ref).add(tab);
+  }
+ }
+ const standard=["master-notes","pyqs","analytical-questions","mcq-practice","revision-points","mock-test","practice-recall"];
+ const enabled=standard.every(tab=>tabIds.includes(tab));
+ const blocks=[], context=new Map(), boundary=new Map(), byId=new Map(), foundationDefaults=new Set(), falseGroups=new Set();
+ // Recognize a mislabeled question anchor only when it is a clear non-MCQ
+ // learning-section title with a missing/absent answer and no answer-role
+ // children. Keep its source group metadata, but render those notes normally.
+ for(const part of data.parts||[])for(const sub of part.subsections||[])for(const b of sub.blocks||[])byId.set(b.id,b);
+ if(enabled)for(const b of byId.values()){
+  const g=b.questionGroup,section=studySection(b.text);
+  if(g?.questionType==="mcq"&&g.answerStatus==="missing"&&["master-notes","revision-points","practice-recall"].includes(section)){
+   const children=(g.sourceBlockRefs||[]).map(ref=>byId.get(ref)).filter(Boolean);
+   if(children.some(x=>x.type==="table")&&!children.some(x=>x.readingRole==="answer"))falseGroups.add(b.id);
+  }
+ }
+ for(const part of data.parts||[]){
+  const title=part.title||"";
+  const mock=/\b(?:master|mock)\s+test\b/i.test(title);
+  const foundation=/\b(?:foundation notes|detailed explanation|comprehensive textbook learning)\b/i.test(title);
+  // Mixed part titles are not section boundaries. A clearly named revision
+  // part starts in revision; actual later question headings can override it.
+  let current=enabled?(mock?"mock-test":foundation?"master-notes":/\bpart\s+\d+\s*[:–—-]\s*(?:final\s+)?(?:consolidated\s+)?revision\b/i.test(title)?"revision-points":null):null;
+  let explicit=false;
+  for(const sub of part.subsections||[]){
+   for(const block of sub.blocks||[]){
+    blocks.push(block);byId.set(block.id,block);
+    if(!original.has(block.id)||block.studentFacing===false)continue;
+    let section=enabled&&(!block.questionGroup||falseGroups.has(block.id))&&(!["option","answer","prompt"].includes(block.readingRole)||falseGroups.has(block.id))
+      &&["heading","paragraph"].includes(block.type)?studySection(block.text):null;
+    // A complete source question or an explicit option must never be parsed as a heading.
+    if(section && block.type!=="heading"&&!["heading","subheading"].includes(block.readingRole)&& /^(?:[a-d][.)]\s+)(?!exactly\s+\d+\s+|\d+\s+|high[- ]yield\s+|analytical\s+|descriptive\s+|active[- ]recall\s+|fill[- ]in)/i.test((block.text||"").trim()))section=null;
+    // In a textbook part, explicitly numbered topic headings reset a
+    // prior exercise/revision subsection to the underlying lesson.
+    if(!section&&enabled&&foundation&&current!=="master-notes"&&
+       !block.questionGroup&&["heading","subheading"].includes(block.readingRole)&&
+       /^\d+(?:\.\d+)*[.)]?\s+\D/.test((block.text||"").trim()))section="master-notes";
+    if(section){
+     if(mock&&["mcq-practice","analytical-questions"].includes(section))section="mock-test";
+     current=section;explicit=true;boundary.set(block.id,section);
+    }
+    context.set(block.id,current);
+    if(foundation&&!explicit&&current==="master-notes")foundationDefaults.add(block.id);
+   }
+  }
+ }
+ // A heading saying only "PYQ-style questions" can describe short-answer
+ // revision rather than multiple-choice practice. Move the complete section
+ // only when the approved contents have question anchors and no choice evidence.
+ for(let i=0;i<blocks.length;i++){
+  const heading=blocks[i];
+  if(boundary.get(heading.id)!=="mcq-practice"||
+     !/\bpyq[- ]style questions\b/i.test(heading.text||""))continue;
+  const range=[heading];
+  for(let j=i+1;j<blocks.length&&!boundary.has(blocks[j].id)&&
+      (context.get(blocks[j].id)==="mcq-practice"||blocks[j].type==="sourceSpacing"||blocks[j].studentFacing===false);j++)range.push(blocks[j]);
+  const questions=range.filter(b=>b.questionGroup);
+  if(questions.length&&questions.every(b=>b.questionGroup.questionType==="question")&&
+     !range.some(b=>b.readingRole==="option"||/^\s*[A-D][.):]\s+/m.test(b.text||""))){
+   boundary.set(heading.id,"practice-recall");
+   for(const b of range)context.set(b.id,"practice-recall");
+  }
+ }
+ const assignments=new Map(), groupRefs=new Map(), detached=new Set(), owned=new Set();
+ if(!enabled){
+  for(const block of blocks)if(block.questionGroup)groupRefs.set(block.id,(block.questionGroup.sourceBlockRefs||[block.id]).filter(ref=>byId.get(ref)?.studentFacing!==false));
+  return {falseGroups,tabs:Object.fromEntries(tabIds.map(tab=>[tab,(data.tabs[tab].blockRefs||[]).filter(ref=>byId.get(ref)?.studentFacing!==false)])),groupRefs,detached,boundary};
+ }
+ for(const block of blocks){
+  if(!original.has(block.id)||block.studentFacing===false)continue;
+  let tabs=new Set(original.get(block.id));
+  const section=context.get(block.id);
+  // Keep authenticated PYQs and custom tabs unchanged. Only a clear source
+  // heading can reclassify loosely assigned surrounding learning material.
+  if(enabled&&section&&!tabs.has("pyqs")&&
+     !(foundationDefaults.has(block.id)&&!tabs.has("mcq-practice"))&&
+     // A practice heading must not drag unrelated later master notes into
+     // MCQ Practice merely because the importer grouped them nearby.
+     !(section==="mcq-practice"&&tabs.has("master-notes")&&!boundary.has(block.id)&&!block.questionGroup)){
+   tabs=new Set([...tabs].filter(tab=>!standard.includes(tab)));
+   tabs.add(section);
+  }
+  assignments.set(block.id,tabs);
+ }
+ // An actual MCQ assessment belongs with its heading and short quiz
+ // instructions, not with the preceding revision topic. Require a nearby
+ // confirmed MCQ; never classify a short-answer self-assessment as an MCQ.
+ for(let i=0;i<blocks.length;i++){
+  const heading=blocks[i];
+  if(!assignments.has(heading.id)||!assessmentHeading(heading.text)||heading.questionGroup)continue;
+  const intro=[heading];
+  for(let j=i+1;j<Math.min(i+9,blocks.length);j++){
+   const next=blocks[j];
+   if(next.type==="sourceSpacing"||next.studentFacing===false)continue;
+   if(!assignments.has(next.id))break;
+   if(next.questionGroup){
+    if(next.questionGroup.questionType==="mcq"&&!assignments.get(next.id).has("mock-test")&&!assignments.get(next.id).has("pyqs")){
+     for(const item of intro){
+      const keep=[...assignments.get(item.id)].filter(tab=>tab==="pyqs"||!standard.includes(tab));
+      assignments.set(item.id,new Set(["mcq-practice",...keep]));
+     }
+    }
+    break;
+   }
+   if(next.questionGroup||!(assessmentHeading(next.text)||/^(?:\d+ questions?|test your (?:day \d+ preparation|recall without referring to the notes\.?)|attempt without looking at the notes\. select one answer per question\.?)$/i.test((next.text||"").trim())))break;
+   intro.push(next);
+  }
+ }
+ for(const block of blocks){
+  const group=block.questionGroup;
+  if(!group||!assignments.has(block.id))continue;
+  if(falseGroups.has(block.id)){
+   for(const ref of group.sourceBlockRefs||[])detached.add(ref);
+   continue;
+  }
+  const refs=[];let pastBoundary=false;
+  for(const ref of group.sourceBlockRefs||[block.id]){
+   if(ref!==block.id&&boundary.has(ref)){
+    // Never cut off an unresolved MCQ before its options/explicit answer.
+    const prefix=refs.map(id=>byId.get(id));
+    const hasOptions=prefix.some(b=>b.readingRole==="option");
+    const hasAnswer=prefix.some(b=>b.readingRole==="answer");
+    if(group.questionType!=="mcq"||((hasOptions||hasAnswer)&&
+       (group.answerStatus!=="explicit"||hasAnswer)))pastBoundary=true;
+   }
+   if(pastBoundary){detached.add(ref);continue;}
+   if(assignments.has(ref))refs.push(ref);
+  }
+  // The anchor must remain a member, and no approved visible child is dropped.
+  if(!refs.includes(block.id))refs.unshift(block.id);
+  groupRefs.set(block.id,refs);
+  const tabs=new Set(assignments.get(block.id));
+  if(enabled&&group.questionType==="mcq"&& !tabs.has("mock-test")&&!tabs.has("pyqs")){
+   for(const tab of standard)tabs.delete(tab);
+   tabs.add("mcq-practice");
+  }
+  for(const ref of refs){
+   if(owned.has(ref))continue;
+   owned.add(ref);
+   const old=assignments.get(ref);
+   // Preserve explicit previous-year/custom cross-references where present.
+   const keep=[...old].filter(tab=>tab==="pyqs"||!standard.includes(tab));
+   assignments.set(ref,new Set([...tabs,...keep]));
+  }
+ }
+ // Where a day has no ordinary MCQ group in MCQ Practice, expose the verified
+ // MCQs from its mock test as practice as well, without moving the mock test.
+ if(enabled&&!blocks.some(b=>b.questionGroup?.questionType==="mcq"&&assignments.get(b.id)?.has("mcq-practice"))){
+  for(const b of blocks){
+   if(b.questionGroup?.questionType==="mcq"&&assignments.get(b.id)?.has("mock-test")){
+    for(const ref of groupRefs.get(b.id)||[])assignments.get(ref).add("mcq-practice");
+   }
+  }
+ }
+ // Keep an explicit shared answer-code legend with the immediately
+ // following assertion–reason question set (including question tables).
+ // This fixes sources where the heading/questions were assigned to MCQ
+ // Practice but the directions remained in Master Notes.
+ if(globalThis.GyanGemAssertionRules){
+  const rules=globalThis.GyanGemAssertionRules;
+  for(const part of data.parts||[]){
+   const units=(part.subsections||[]).flatMap(sub=>sub.blocks||[])
+    .filter(b=>assignments.has(b.id)&&b.type!=="sourceSpacing"&&b.readingRole!=="repeat")
+    .map(b=>({
+     id:b.id,text:(b.text||"").trim().split(/\r?\n/).map(t=>t.trim()).filter(Boolean),
+     barrier:b.type==="table",assertionTable:b.type==="table"&&rules.isAssertionTable(b.rows?.[0]||[])
+    }));
+   for(const run of rules.findAssertionRuleRuns(units)){
+    const target=assignments.get(units[run.following].id);
+    if(!target?.size)continue;
+    const start=run.headingIndex>=0?run.headingIndex:run.start;
+    for(const unit of units.slice(start,run.end+1)){
+     const old=assignments.get(unit.id);
+     if(!old)continue;
+     const keep=[...old].filter(tab=>tab==="pyqs"||!standard.includes(tab));
+     assignments.set(unit.id,new Set([...target,...keep]));
+    }
+   }
+  }
+ }
+ const tabs=Object.fromEntries(tabIds.map(tab=>[tab,[]]));
+ for(const block of blocks){
+  for(const tab of assignments.get(block.id)||[])tabs[tab]?.push(block.id);
+ }
+ // A detached block is still ordinary approved study content, not part of
+ // the preceding question's answer/explanation styling.
+ return {tabs,groupRefs,detached,boundary,falseGroups};
+}
+
+
+// Availability is determined from what students can actually read after
+// projection, not from the raw tab mappings or fixed programme-specific rules.
+// Keep the original tabs, references and every approved source block intact.
+function availableStudySections(data,projection,configuredSections){
+ const blocks=new Map();
+ for(const part of data.parts||[])for(const sub of part.subsections||[])
+  for(const b of sub.blocks||[])blocks.set(b.id,b);
+ const readable=ref=>{
+  const b=blocks.get(ref);
+  if(!b||b.studentFacing===false||b.type==="sourceSpacing"||b.readingRole==="repeat")return false;
+  if(b.type==="table")return (b.rows||[]).some(row=>row.some(cell=>String(cell??"").trim()!==""));
+  // For possible future structured content, be conservative: keep a populated
+  // approved block visible rather than hiding a section we do not understand.
+  if(!["paragraph","heading","listItem"].includes(b.type))return true;
+  return String(b.text??"").trim()!=="";
+ };
+ return configuredSections.filter(section=>(projection.tabs[section.id]||[]).some(readable)).map(section=>section.id);
+}
+
+// DOM rendering of the read-only study projection.
+function studyText(parent,tag,block){
+ if(!dayData.presentation?.reading){
+  const node=addEmphasizedText(parent,tag,block.text||"");
+  node.dataset.sourceBlock=block.id;
+  return node;
+ }
+ const role=block.readingRole;
+ if(role==="repeat")return;
+ if(role==="heading"&&tag!=="li")tag="h5";
+ const node=document.createElement(tag);
+ if(role)node.className="study-"+role;
+ node.dataset.sourceBlock=block.id;
+ if(role==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^correct\s*[–—:-]\s*\S/i.test(block.text||"")){
+  node.append("Correct answer: "+block.answerLabel+". "+block.text.replace(/^correct\s*[–—:-]\s*/i,""));
+  parent.appendChild(node);
+  return node;
+ }
+ if(role==="option"&&/^[A-H]$/.test(block.optionLabel||""))node.append(block.optionLabel+". ");
+ // Python offsets count Unicode code points, not UTF-16 code units.
+ const text=Array.from(block.text||"");
+ let cursor=0;
+ for(const [start,end,kind] of block.emphasis||[]){
+  if(!["strong","mark"].includes(kind)||start<cursor||end<=start||end>text.length)continue;
+  node.append(text.slice(cursor,start).join(""));
+  addText(node,kind,text.slice(start,end).join(""));
+  cursor=end;
+ }
+ node.append(text.slice(cursor).join(""));
+ parent.appendChild(node);
+ return node;
+}
+
+function applySourceListMetadata(list,block){
+ const meta=block.list||{};
+ list.className=meta.literal?"source-list literal":"source-list";
+ if(list.tagName==="OL"){
+  const start=meta.ordinal??meta.start;
+  if(Number.isInteger(start)&&start>=0)list.setAttribute("start",String(start));
+  const type={decimal:"1",upperRoman:"I",lowerRoman:"i",upperLetter:"A",lowerLetter:"a"}[meta.format];
+  if(type)list.setAttribute("type",type);
+ }
+}
+
+function compatibleList(first,next){
+ const a=first.list||{},b=next?.list||{};
+ return next?.type==="listItem"&&!next.questionGroup&&a.listId!==undefined&&
+  a.listId===b.listId&&a.format===b.format&&a.level===b.level&&!!a.literal===!!b.literal;
+}
+
+function renderStudyList(parent,blocks){
+ const block=blocks[0];
+ const list=document.createElement(block.list&&block.list.format!=="bullet"?"ol":"ul");
+ applySourceListMetadata(list,block);
+ if(block.questionType)list.dataset.questionType=block.questionType;
+ for(const item of blocks){
+  const li=studyText(list,"li",item);
+  if(!li)continue;
+  // Retain the source ordinal on every item, including restarts and gaps.
+  // One native list per contiguous Word list also prevents repeated "1.".
+  const ordinal=item.list?.ordinal??item.list?.start;
+  if(list.tagName==="OL"&&Number.isInteger(ordinal)&&ordinal>=0)li.setAttribute("value",String(ordinal));
+  if(item.list?.level)li.style.marginLeft=(item.list.level*18)+"px";
+ }
+ if(list.childNodes.length)parent.appendChild(list);
+}
+
+function renderSourceBlock(parent,block){
+ if(block.studentFacing===false||block.type==="sourceSpacing"||block.readingRole==="repeat")return;
+ if(block.type==="heading"){
+  studyText(parent,"h6",block);return;
+ }
+ if(block.type==="paragraph"){
+  const p=studyText(parent,"p",block);
+  if(p)p.style.whiteSpace="pre-wrap";
+  return;
+ }
+ if(block.type==="listItem"){
+  renderStudyList(parent,[block]);return;
+ }
+ if(block.type==="table"){
+  const wrap=document.createElement("div");wrap.className="source-table-wrap";
+  wrap.dataset.sourceBlock=block.id;
+  const table=document.createElement("table");table.className="source-table";
+  const body=document.createElement("tbody");
+  (block.rows||[]).forEach((row,rowIndex)=>{
+   const tr=document.createElement("tr");
+   row.forEach(cell=>{
+    const td=document.createElement(rowIndex===0?"th":"td");
+    if(rowIndex===0)td.scope="col";
+    td.style.whiteSpace="pre-wrap";addEmphasizedText(td,"span",cell||"");tr.appendChild(td);
+   });
+   body.appendChild(tr);
+  });
+  table.appendChild(body);wrap.appendChild(table);parent.appendChild(wrap);
+ }
+}
+
+function renderQuestionChildren(parent,blocks) {
+ for(let i=0;i<blocks.length;i++){
+  const block=blocks[i];
+  if(block.type==="listItem"){
+   const items=[block];
+   while(compatibleList(block,blocks[i+1]))items.push(blocks[++i]);
+   renderStudyList(parent,items);
+  }else renderSourceBlock(parent,block);
+ }
+}
+
+function renderDayBlocks(parent,refs,byId){
+ const used=new Set(),selected=new Set(refs);
+ let lastPart=null,lastSub=null;
+ const presentationBlock=block=>{
+  if(!readingProjection?.detached.has(block.id)||block.readingRole==="repeat")return block;
+  if(readingProjection.falseGroups.has(block.id))block={...block,questionGroup:undefined,readingRole:"heading"};
+  const section=readingProjection.boundary.get(block.id);
+  if(section)return {...block,readingRole:"heading"};
+  // Detached notes in a non-question section should not appear as the
+  // preceding question's explanation. Preserve roles in question sections.
+  if(["master-notes","revision-points","practice-recall"].includes(selectedSection)&&["explanation","option"].includes(block.readingRole))
+   return {...block,readingRole:undefined};
+  return block;
+ };
+ for(let i=0;i<refs.length;i++){
+  const ref=refs[i],found=byId.get(ref);
+  if(used.has(ref)||!found||found.block.studentFacing===false)continue;
+  const {part,sub}=found,block=presentationBlock(found.block);
+  if(part.id!==lastPart){addText(parent,"h4",part.title);lastPart=part.id;lastSub=null;}
+  if(sub.id!==lastSub&&sub.number){addText(parent,"h5",sub.title||("Part "+sub.number));lastSub=sub.id;}
+  if(block.questionGroup&&typeof block.questionGroup==="object"){
+   const article=document.createElement("article");article.className="question-item";article.dataset.questionType=block.questionGroup.questionType||"question";
+   const children=[];
+   for(const childRef of readingProjection?.groupRefs.get(ref)||block.questionGroup.sourceBlockRefs||[ref]){
+    const child=byId.get(childRef)?.block;
+    if(!child||!selected.has(childRef)||used.has(childRef)||child.studentFacing===false)continue;
+    used.add(childRef);children.push(child);
+   }
+   renderQuestionChildren(article,children);
+   if(article.childNodes.length)parent.appendChild(article);
+   continue;
+  }
+  used.add(ref);
+  if(block.type==="listItem"){
+   const items=[block];
+   while(i+1<refs.length){
+    const next=byId.get(refs[i+1]);
+    if(!next||used.has(next.block.id)||next.part.id!==part.id||next.sub.id!==sub.id||
+       !compatibleList(block,next.block))break;
+    i++;used.add(next.block.id);items.push(presentationBlock(next.block));
+   }
+   renderStudyList(parent,items);
+  }else renderSourceBlock(parent,block);
+ }
+}
+
+// Native MathML generated at the private content-preparation stage. Reject
+// foreign elements and attributes; never interpret arbitrary source HTML.
+const ggMathNS="http://www.w3.org/1998/Math/MathML";
+const ggMathTags=new Set("math semantics annotation mrow mi mn mo mtext mspace mfrac msqrt mroot msub msup msubsup munder mover munderover mtable mtr mtd mstyle menclose mphantom mpadded".split(" "));
+const ggMathAttrs=new Set("display encoding stretchy notation scriptlevel displaystyle mathvariant lspace rspace fence rowspacing columnalign columnspacing separator width accent linethickness height depth voffset columnspan rowspan".split(" "));
+function studyMath(node){
+ const formulas=dayData.presentation?.mathML;
+ if(!formulas)return node;
+ const matches=Array.from(node.textContent.matchAll(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g)).reverse();
+ for(const match of matches){
+  if(!Object.prototype.hasOwnProperty.call(formulas,match[0]))continue;
+  const markup=formulas[match[0]];
+  if(typeof markup!=="string"||/<[!?]/.test(markup))continue;
+  const parsed=new DOMParser().parseFromString(markup,"application/xml"),math=parsed.documentElement;
+  if(math.localName!=="math"||math.namespaceURI!==ggMathNS)continue;
+  if([math,...math.querySelectorAll("*")].some(el=>el.namespaceURI!==ggMathNS||!ggMathTags.has(el.localName)||[...el.attributes].some(a=>a.name!=="xmlns"&&!ggMathAttrs.has(a.name))))continue;
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("math")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let pos=0,start=null,end=null,t;
+  while(t=walker.nextNode()){
+   const next=pos+t.length;
+   if(!start&&match.index>=pos&&match.index<next)start=[t,match.index-pos];
+   if(start&&match.index+match[0].length<=next){end=[t,match.index+match[0].length-pos];break;}
+   pos=next;
+  }
+  if(start&&end){const range=document.createRange();range.setStart(...start);range.setEnd(...end);range.deleteContents();range.insertNode(document.importNode(math,true));}
+ }
+ return node;
+}
+function studyIllustration(parent,block){
+ const item=dayData.presentation?.illustrations?.[block.id];
+ if(!item||!/^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+={0,2}$/.test(item.data||""))return;
+ const fig=document.createElement("figure");fig.className="study-illustration";
+ const img=document.createElement("img");img.src=item.data;img.alt=item.caption||"";img.loading="lazy";
+ const caption=document.createElement("figcaption");caption.textContent=(item.caption||"")+" — Original GyanGem diagram";
+ fig.append(img,caption);parent.appendChild(fig);
+}
+// Decorate the shared renderer rather than maintaining a second renderer.
+const ggOriginalStudyText=studyText;
+studyText=function(parent,tag,block){
+ if(block.readingRole==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^(?:in)?correct\s*[–—:-]\s*\S/i.test(block.text||"")){
+  const feedback=block.text.replace(/^(?:in)?correct\s*[–—:-]\s*/i,"");
+  const explanation=feedback.replace(new RegExp("^answer\\s*[:：]\\s*"+block.answerLabel+"\\s*","i"),"");
+  block={...block,text:"Correct answer: "+block.answerLabel+". "+explanation,answerLabel:undefined,emphasis:[]};
+ }
+ const node=ggOriginalStudyText(parent,tag,block);
+ if(node)studyMath(node);
+ return node;
+};
+const ggOriginalSourceBlock=renderSourceBlock;
+renderSourceBlock=function(parent,block){
+ ggOriginalSourceBlock(parent,block);
+ if(block.studentFacing===false||block.readingRole==="repeat")return;
+ if(block.type==="table"){
+  const table=parent.lastElementChild;
+  if(table&&table.dataset.sourceBlock===block.id)for(const cell of table.querySelectorAll("th,td"))studyMath(cell);
+ }
+ if(block.type==="heading"||block.type==="paragraph")studyIllustration(parent,block);
+};
+ function renderReading(){
+  const section=dayData&&dayData.tabs&&dayData.tabs[selectedSection];
+  readingKicker.textContent="Day "+String(selectedDay).padStart(2,"0")+" · "+(dayData&&dayData.title?dayData.title:programmeName);
+  readingTitle.textContent=section&&section.title?section.title:sections.find(item=>item.id===selectedSection).label;
+  readingBody.classList.toggle("reading-normalized",!!dayData?.presentation?.reading);readingBody.replaceChildren();
+  if(!dayData){
+   readingBody.appendChild(emptyState(pendingDay===selectedDay?"Loading this day’s study content…":"Study content is unavailable. Choose a study day to try again."));
+   return;
+  }
+  if(visibleSections?.length===0){
+   readingTitle.textContent="Study material";
+   readingBody.appendChild(emptyState("No study sections are available for this day. Open the full study page to review the source material."));
+   return;
+  }
+  if(!section){
+   readingBody.appendChild(emptyState("This study section is not available for the selected day."));
+   return;
+  }
+  const refs=readingProjection?.tabs[selectedSection]||[];
+  if(refs.length){renderDayBlocks(readingBody,refs,collectBlocks());globalThis.GyanGemAssertionRules.highlightAssertionRules(readingBody);}
+  if(!refs.length){
+   readingBody.appendChild(emptyState("This section does not have content yet."));
+  }
+ }
+ function setActiveButtons(){
+  dayButtons.forEach(link=>{
+   if(Number(link.dataset.day)===selectedDay)link.setAttribute("aria-current","page");
+   else link.removeAttribute("aria-current");
+  });
+  sectionButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section===selectedSection)));
+ }
+ function renderSectionButtons(){
+  sectionList.replaceChildren();
+  sectionButtons.length=0;
+  sections.filter(item=>visibleSections?.includes(item.id)).forEach(item=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="section-button";
+   button.dataset.section=item.id;
+   button.setAttribute("aria-pressed","false");
+   button.textContent=item.label;
+   button.addEventListener("click",()=>{
+    navigateStudy(selectedDay,item.id);
+   });
+   sectionList.appendChild(button);
+   sectionButtons.push(button);
+  });
+ }
+
+ async function loadDay(day){
+  const entry=published[day];
+  if(!entry)return;
+  const sequence=++loadSequence;
+  selectedDay=day;
+  pendingDay=day;
+  dayData=null;
+  readingProjection=null;
+  visibleSections=null;
+  renderSectionButtons();
+  const label="Day "+String(day).padStart(2,"0");
+  dayPageLink.href=entry.route;
+  dayPageLink.textContent="Open the full "+label+" study page";
+  dayPageLink.hidden=false;
+  dayEyebrow.textContent=label+" · "+dayCount+"-Day Learning Programme";
+  topic.textContent=entry.title||label;
+  daySummary.textContent="Choose one of the study sections below.";
+  setActiveButtons();
+  renderReading();
+  try{
+   const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
+   if(!response.ok)throw new Error("Request failed");
+   const data=await response.json();
+   if(sequence!==loadSequence||selectedDay!==day)return;
+   dayData=data;
+   readingProjection=projectStudyDay(data);
+   visibleSections=availableStudySections(data,readingProjection,sections);
+   renderSectionButtons();
+   topic.textContent=data.title||label;
+   if(data.summary)daySummary.textContent=data.summary;
+   // An old deep link or a day switch may request an empty section.
+   // Replace the current entry (not push another entry) with actual content.
+   const section=resolveVisibleSection(selectedSection);
+   if(section!==selectedSection){
+    navigateStudy(day,section,"replace",studyNavigation.read().explicit);
+   }else{
+    setActiveButtons();
+    renderReading();
+   }
+  }catch(error){
+   if(sequence===loadSequence&&selectedDay===day)readingBody.replaceChildren(emptyState("Could not load this day's content. Please try again later.",true));
+  }finally{
+   if(sequence===loadSequence)pendingDay=null;
+  }
+ }
+
+// Shared dashboard navigation. The canonical, static day pages stay separate;
+// a dashboard URL encodes the reading state so refreshes and shares restore it
+// without redirecting or refreshing any advertising slots.
+function createStudyNavigation(browser, published, sections, firstDay, dashboardPath) {
+ const sectionIds=new Set(sections.map(item=>item.id));
+ const firstSection=sections[0].id;
+ const isDay=day=>Number.isSafeInteger(day)&&Object.prototype.hasOwnProperty.call(published,day);
+ const isSection=section=>sectionIds.has(section);
+ function read(){
+  const url=new URL(browser.location.href);
+  const dayParam=url.searchParams.get("day");
+  const sectionParam=url.searchParams.get("section");
+  const parsed=dayParam!==null&&/^\d+$/.test(dayParam)?Number(dayParam):NaN;
+  return {day:isDay(parsed)?parsed:firstDay,
+          section:isSection(sectionParam)?sectionParam:firstSection,
+          explicit:url.searchParams.has("day")||url.searchParams.has("section")};
+ }
+ function write(day,section,mode,explicit=true){
+  if(!isDay(day)||!isSection(section)||!["push","replace"].includes(mode))return false;
+  const url=new URL(browser.location.href);
+  // Canonical dashboard path also normalizes a legacy /index.html address.
+  // Preserve unrelated parameters (e.g. campaign attribution) and fragments.
+  url.pathname=dashboardPath;
+  if(explicit){
+   url.searchParams.set("day",String(day));
+   url.searchParams.set("section",section);
+  }else{
+   url.searchParams.delete("day");
+   url.searchParams.delete("section");
+  }
+  if(url.href===browser.location.href)return true;
+  try{
+   // Merge existing state; do not discard state owned by other site features.
+   const previous=browser.history.state;
+   const state={...(previous&&typeof previous==="object"?previous:{}),ggStudy:{day,section}};
+   browser.history[mode+"State"](state,"",url.href);
+   return true;
+  }catch(error){
+   // Browser restrictions must never stop the existing local reading controls.
+   return false;
+  }
+ }
+ return {read,write,isDay,isSection};
+}
+
+const studyNavigation=createStudyNavigation(window,published,sections,firstDay,dashboardPath);
+const dashboardTitle=document.title;
+let pendingDay=null;
+let loadSequence=0;
+
+function revealCurrentStudyDay(day){
+ const link=dayButtons.find(item=>Number(item.dataset.day)===day);
+ if(!link||!daysList.clientHeight)return;
+ // Scroll only the sidebar, not the entire reading page or keyboard focus.
+ const panel=daysList.getBoundingClientRect(),item=link.getBoundingClientRect();
+ if(item.top<panel.top)daysList.scrollTop+=item.top-panel.top;
+ else if(item.bottom>panel.bottom)daysList.scrollTop+=item.bottom-panel.bottom;
+}
+
+function resolveVisibleSection(section){
+ // Prefer Master Notes when present; future custom programmes fall back to
+ // their first configured populated section. Do not guess while loading.
+ if(!visibleSections?.length||visibleSections.includes(section))return section;
+ return visibleSections.includes("master-notes")?"master-notes":visibleSections[0];
+}
+
+function navigateStudy(day,section,mode="push",explicit=true){
+ if(!studyNavigation.isDay(day)||!studyNavigation.isSection(section))return;
+ const dayChanged=day!==selectedDay;
+ if(!dayChanged&&dayData){
+  const resolved=resolveVisibleSection(section);
+  // Back/forward to an obsolete empty-section URL must resolve without
+  // creating an extra browser-history entry.
+  if(resolved!==section&&mode==="none")mode="replace";
+  section=resolved;
+ }
+ const changed=dayChanged||section!==selectedSection;
+ if(mode!=="none"){
+  // Clicking an already-selected control can make the selection shareable
+  // but must not create a redundant history entry.
+  studyNavigation.write(day,section,mode==="push"&&!changed?"replace":mode,explicit);
+ }
+ selectedSection=section;
+ if(explicit){
+  const label="Day "+String(day).padStart(2,"0");
+  const title=published[day].title;
+  const sectionLabel=sections.find(item=>item.id===section).label;
+  document.title=label+(title?": "+title:"")+" — "+sectionLabel+" | "+dashboardTitle;
+ }else{
+  document.title=dashboardTitle;
+ }
+ if(dayChanged||(!dayData&&pendingDay!==day)){
+  loadDay(day);
+ }else{
+  setActiveButtons();
+  renderReading();
+ }
+ if(dayChanged||mode!=="push")revealCurrentStudyDay(day);
+}
+
+function restoreStudy(mode){
+ const route=studyNavigation.read();
+ navigateStudy(route.day,route.section,mode,route.explicit);
+}
+
+// Published days have real, server-rendered hrefs to canonical study pages.
+// Intercept only ordinary same-tab activation to retain the dashboard;
+// modified clicks, context menus and no-JS navigation keep native link behavior.
+for(const link of daysList.querySelectorAll("a[data-day]")){
+ dayButtons.push(link);
+ link.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const day=Number(link.dataset.day);
+  if(!studyNavigation.isDay(day))return;
+  event.preventDefault();
+  navigateStudy(day,selectedSection);
+ });
+}
+renderSectionButtons();
+window.addEventListener("popstate",()=>restoreStudy("none"));
+document.getElementById("year").textContent=new Date().getFullYear();
+restoreStudy("replace");
+
+})();
+</script>
+<button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>
+</body>
+</html>

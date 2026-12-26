@@ -175,9 +175,18 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("study-assertion-rules.js", original)
 
     def test_planned_programmes(self):
-        for folder in ("hindi-sahitya", "computer-science"):
+        for folder in ("hindi-sahitya",):
             with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, "active"):
                 render_dashboard(programme(folder), EDUCATION.parent)
+
+    def test_computer_science_publication(self):
+        config = programme("computer-science")
+        self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 61)))
+        page = render_dashboard(config, EDUCATION.parent)
+        self.assertEqual(page.encode(), (EDUCATION / "computer-science/index.html").read_bytes())
+        check_links(self, page, config)
+        self.assertIn("function studyMath(", page)
+        self.assertIn("function studyIllustration(", page)
 
     def test_future_subject_and_publication_gate(self):
         with tempfile.TemporaryDirectory() as directory:
