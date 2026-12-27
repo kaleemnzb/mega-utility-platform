@@ -8,7 +8,7 @@ from preview import EDUCATION, HERE, git_blob_sha, load_preview, visible, PROGRA
 NAMES = {"dyeo":"dyeo", "telangana-history-geography":"telangana"}
 
 
-def next_batch(programme, day, max_chars=8000, education=EDUCATION):
+def next_batch(programme, day, max_chars=8000, education=EDUCATION, manifest=None):
     path = education / programme / f"content/day-{day:02d}.json"
     raw = path.read_bytes()
     source = json.loads(raw)
@@ -19,8 +19,9 @@ def next_batch(programme, day, max_chars=8000, education=EDUCATION):
     translated = set()
     exclusions = set()
     draft = HERE / "drafts" / f"{NAMES[programme]}-day-{day:02d}.json"
-    if draft.exists():
+    if manifest is None and draft.exists():
         manifest = json.loads(draft.read_bytes())
+    if manifest is not None and manifest.get("blocks"):
         versions, _ = load_preview(manifest, education)
         if manifest.get("publicationStatus") != "draft":
             raise ValueError("Draft inventory must not be publishable")

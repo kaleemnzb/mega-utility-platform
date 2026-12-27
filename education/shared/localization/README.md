@@ -177,3 +177,56 @@ facts and question answers, then move the full manifest to `samples/` and
 explicitly enable its review day. Publish only after approval. Repeat across
 the remaining 113 days. No incomplete language fallback should ever be linked.
 
+
+## Resumable bulk Telugu translation (local Gemini API)
+
+Run `Start-Telugu-Translation.cmd` on Windows (Python 3 required), or use
+the command line below from this directory. Existing Day 2 drafts are used
+as starting checkpoints. Day 1 is never retranslated.
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+   Check your project's [quota](https://aistudio.google.com/rate-limit?timeRange=last-28-days)
+   and [pricing](https://ai.google.dev/gemini-api/docs/pricing). The default
+   model is Gemini 3.1 Flash-Lite. A free tier may be available; quota varies
+   and free-tier submitted content may be used to improve Google products.
+   The tool does not enable billing or guarantee free usage.
+2. Select the programme, day range and request cap; start with one request.
+   Only type YES if you authorize sending visible study text to Gemini.
+   Enter the key in the hidden local prompt (or set `GEMINI_API_KEY` locally).
+   Never paste the key into chat, commit it, or include it in a draft archive.
+3. Validated batches are saved atomically under
+   `%USERPROFILE%/GyanGem-Telugu-Work`. Relaunch with the same directory to
+   resume; only still-untranslated study blocks are sent. Choose a larger
+   request cap after checking the first output. A quota/error or invalid
+   result stops the run; retry with a smaller batch if necessary, or review
+   the flagged group. No automatic retries or duplicate billing attempts.
+4. Share the reviewed JSON drafts (not credentials) for integration.
+   Exact block coverage, numbers, option/answer letters, question grouping,
+   table shape and source hashes are checked. The checker cannot prove
+   semantic accuracy or factual correctness. Review Telugu terminology,
+   original source quality and academic claims, including any recorded
+   candidate exclusions and review flags, before publication. Neither
+   the English source, locale configuration, sitemap nor live pages
+   are modified by this tool.
+
+Dry run (no key required, no network calls, no writes):
+
+```sh
+python bulk_translate.py --programme both --start-day 2 --end-day 3
+```
+
+Explicit local API run (one request, prompts for key if unset):
+
+```sh
+python bulk_translate.py --programme dyeo --start-day 2 --end-day 2 --run --max-requests 1
+```
+
+For longer runs select a larger `--max-requests` and day range; use
+`--programme both --end-day 70` to cover both programmes (Telangana stops
+at day 45). `--max-chars`, `--max-output-tokens`, `--delay` and `--work-dir`
+are adjustable. Indivisible question groups are never split. Source changes
+invalidate a checkpoint instead of silently mismatching translations.
+Request limits are per invocation, not a spending guarantee. Token usage
+and an indicative paid-tier price for the default model are shown after
+each API response. All API tests are offline simulations; the first real
+one-request pilot is required to check live Gemini behavior and quality.
