@@ -260,7 +260,7 @@ body :is([contenteditable=""], [contenteditable="true"], [contenteditable="plain
      <p id="daySummary">Select a study section below to begin.</p>
      <a class="day-page-link" id="dayPageLink" hidden>Open the full Day 01 study page</a>
     </div>
-    <div class="study-panel"><nav class="gg-language-toolbar" id="gg-dashboard-language" aria-label="Language"><span>Language · Day 01</span><div class="gg-language-options"><a href="/education/dyeo/day-01/" data-gg-language-page="/education/dyeo/day-01/" lang="en" hreflang="en" aria-current="page">English</a><a href="/education/dyeo/day-01/te/" data-gg-language-page="/education/dyeo/day-01/te/" lang="te" hreflang="te">తెలుగు</a></div></nav>
+    <div class="study-panel"><nav class="gg-language-toolbar" id="gg-dashboard-language" data-gg-language-days="1" data-gg-programme-path="/education/dyeo/" aria-label="Language"><span data-gg-language-day>Language · Day 01</span><div class="gg-language-options"><a href="/education/dyeo/day-01/" data-gg-language-page="/education/dyeo/day-01/" lang="en" hreflang="en" aria-current="page">English</a><a href="/education/dyeo/day-01/te/" data-gg-language-page="/education/dyeo/day-01/te/" lang="te" hreflang="te">తెలుగు</a></div></nav>
      <h3>Study sections</h3>
      <div class="section-grid" id="sectionList" role="group" aria-label="Study sections"></div>
      <section class="reading-panel" aria-live="polite" aria-labelledby="readingTitle">
@@ -934,12 +934,17 @@ function renderDayBlocks(parent,refs,byId){
  function setActiveButtons(){
   const languageBar=document.getElementById("gg-dashboard-language");
   if(languageBar){
-   languageBar.hidden=selectedDay!==1;
-   if(selectedDay===1){
+   const available=languageBar.dataset.ggLanguageDays.split(",").map(Number).includes(selectedDay);
+   languageBar.hidden=!available;
+   if(available){
+    const number=String(selectedDay).padStart(2,"0");
+    languageBar.querySelector("[data-gg-language-day]").textContent="Language · Day "+number;
+    const route=languageBar.dataset.ggProgrammePath+"day-"+number+"/";
     const refs=new Set(readingProjection?.tabs[selectedSection]||[]);
     const part=dayData?.parts?.find(p=>p.subsections.some(s=>s.blocks.some(b=>refs.has(b.id))));
     const anchor=part ? "#part-"+encodeURIComponent(part.number) : "";
     languageBar.querySelectorAll("a[data-gg-language-page]").forEach(a=>{
+     a.dataset.ggLanguagePage=route+(a.lang==="te"?"te/":"");
      a.href=a.dataset.ggLanguagePage+anchor;
     });
    }

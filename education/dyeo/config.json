@@ -124,6 +124,11 @@
   "enhancedNavigation": true,
   "syllabusPath": "syllabus/",
   "extensions": {
-    "academicTeluguPilot": true
+    "academicTelugu": {
+      "publishedDays": [
+        1
+      ],
+      "reviewDays": []
+    }
   }
 }

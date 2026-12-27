@@ -1,12 +1,17 @@
-# Academic Telugu pilot — Day 1 website trial
+# Academic Telugu localization — approved Day 1 and staged expansion
 
-The two Day 1 language pairs have been prepared for a controlled public-site
-review. English URLs, dashboard navigation, other days/programmes, existing
-advertising and the sitemap are retained. Only Day 1 is enabled via the two
-programme configs. Telugu test routes are `day-01/te/`, explicitly labelled as
-under review, noindex/follow, and have no ad scripts. Indexable Telugu pages
-and reciprocal head-level hreflang will be enabled only after academic
-and live mobile/desktop approval. English remains indexable.
+After the owner's live review, both Day 1 Telugu pages are approved for
+search eligibility. English and Telugu use independent self-canonical URLs,
+reciprocal en/te head-level hreflang, and the Telugu URLs are included in the
+existing sitemap. English URLs, structured data, other programmes/days and
+existing English ads are retained. Telugu ads remain off pending localized
+affiliate/advertising review.
+
+Each programme now specifies extension `academicTelugu.publishedDays`
+(approved, indexable) and `academicTelugu.reviewDays` (complete but noindex,
+not in sitemap). A language switch is offered only for these explicit days.
+Live generation fails if a configured manifest is missing, stale, incomplete,
+or not explicitly approved for indexing. Drafts are not lesson routes.
 
 ## Generate and test
 
@@ -14,6 +19,7 @@ From the repository root:
 
 ```sh
 python education/shared/localization/render_live_pilot.py
+python education/shared/localization/render_live_pilot.py --check
 python education/shared/localization/preview.py --out /tmp/gyangem-telugu-preview
 python -m unittest discover -s education/shared/localization -p 'test_*.py'
 node --test education/shared/localization/test_preview_navigation.cjs education/shared/localization/test_live_navigation.cjs
@@ -24,7 +30,7 @@ Rebuild the two English Day 1 pages and dashboards using the normal
 `education/shared/python/render_day.py` and `render_dashboard.py`
 commands (use a fresh dashboard output path and replace the approved
 generated file). The English reading dashboard's selector appears only
-when Day 1 is selected. The full study pages contain the sticky bilingual
+only when a configured Telugu-enabled day is selected. The full study pages contain the sticky bilingual
 selector, equivalent part anchors, and the existing production floating
 Top control (500-pixel threshold). The dashboard switch opens the matching
 full-day language page at the first source part for the selected study tab.
@@ -41,10 +47,10 @@ The static language links still work without JavaScript.
   English Day 1 and Telugu use the updated same-day source. Dashboard fetch
   integrity hashes are regenerated. Other days retain their exact HTML.
 - Targeted known source problems were corrected in both languages. This
-  remains a review pilot, not a certification of every academic claim.
-- The two test pages are deliberately absent from the sitemap and have a
-  separate self-canonical locale URL. No reciprocal head-level hreflang
-  points to a non-indexable test page.
+  does not constitute certification of every academic claim.
+- Only the two approved Day 1 Telugu routes are indexed-eligible. Actual
+  Google indexing depends on crawling and indexing decisions. Review-only
+  days are excluded from sitemap and reciprocal head-level hreflang.
 
 ## Translation approach
 
@@ -68,6 +74,11 @@ Academic glossary (exam-aligned terms; subject review still required):
 | Qualitative change | గుణాత్మక మార్పు |
 | Holistic development | సమగ్ర వికాసం |
 | Individual differences | వ్యక్తిగత భేదాలు |
+| Aptitude | సహజ సామర్థ్యం |
+| Intelligence | ప్రజ్ఞ / బుద్ధి సామర్థ్యం |
+| Intelligence quotient | ప్రజ్ఞా లబ్ధి (IQ) |
+| Heredity | అనువంశికత / వంశపారంపర్యత |
+| Environment | పర్యావరణం / పరిసరాలు |
 | Educational implications | విద్యాపరమైన ప్రాముఖ్యత |
 | Geographical region | భౌగోళిక ప్రాంతం |
 | Deccan Plateau | దక్కన్ పీఠభూమి |
@@ -141,9 +152,28 @@ verification):
 - Telangana State Portal, [State profile](https://www.telangana.gov.in/about/state-profile/)
 - Karimnagar district government, [Archaeology & museums](https://karimnagar.telangana.gov.in/archaeology-museums/)
 
-## Next gate
+## Day 2 draft progress and next gate
 
-Review the live trial on mobile and desktop, complete subject-level semantic
-review, then lift Telugu noindex, enable reciprocal head-level hreflang and
-add the locale URLs to the sitemap. Expand in reviewed batches across the
-remaining 113 days; no incomplete language fallback should ever be linked.
+Both initial drafts are source-hash pinned in `drafts/`:
+DyEO 158/1,434 visible blocks (foundation notes and overview; three source
+housekeeping exclusions are candidates only), Telangana 15/1,271 (overview).
+They are validated as **partial drafts**, not enabled or linked as student
+lessons. DyEO source flags include unverified definition attributions,
+unsupported exam-frequency claims, misleading genetic determinism and
+symbolic development formulas that must not be presented as quantitative
+equations. Synchronize corrections in English and Telugu after review.
+
+Extract next source-bound batches into a scratch directory, preserving
+question-group boundaries:
+
+```sh
+python education/shared/localization/translation_batches.py --programme dyeo --day 2 --out /tmp/dyeo-next.json
+python education/shared/localization/translation_batches.py --programme telangana-history-geography --day 2 --out /tmp/telangana-next.json
+```
+
+Use the official Telugu [TGTET November 2026 Paper I terminology reference](https://tgtet.aptonline.in/TGTET-In-service-II/Documents/InitialKeys/Paper%20I%20Telugu%2022nd%20November%202026%20Shift2.pdf#page=6) for the distinction between aptitude, interest and IQ.
+Complete all visible blocks, resolve educational exclusions, verify source
+facts and question answers, then move the full manifest to `samples/` and
+explicitly enable its review day. Publish only after approval. Repeat across
+the remaining 113 days. No incomplete language fallback should ever be linked.
+

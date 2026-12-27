@@ -1,4 +1,5 @@
 """Regression checks for the website-only Day 1 trial."""
+import copy
 import json
 import sys
 import unittest
@@ -7,7 +8,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from preview import HERE, EDUCATION, load_preview, visible
-from render_live_pilot import render_live
+from render_live_pilot import render_live, configured_manifests, sitemap_bytes
+from gyangem_education.language_pilot import enabled, enabled_days, indexable, telugu_adjacent
 from gyangem_education.day_v2 import render_day
 from render_dashboard import render_dashboard
 
@@ -42,14 +44,16 @@ class LivePilotTests(unittest.TestCase):
             self.assertEqual(render_live(sample), te)
             base = config["baseUrl"] + "day-01/"
             self.assertIn(base, sitemap)
-            self.assertNotIn(base + "te/", sitemap)
+            self.assertIn(base + "te/", sitemap)
             ids = []
             for lang, html, url in (("en", en, base), ("te", te, base + "te/")):
                 h = Page(html)
                 self.assertEqual(h.elements("html")[0]["lang"], lang)
                 self.assertEqual(h.elements("link", rel="canonical")[0]["href"], url)
                 self.assertEqual(h.elements("meta", name="robots")[0]["content"],
-                                 "noindex,follow" if lang == "te" else "index,follow,max-image-preview:large")
+                                 "index,follow,max-image-preview:large")
+                self.assertEqual({a["hreflang"]: a["href"] for a in h.elements("link", rel="alternate")},
+                                 {"en": base, "te": base + "te/"})
                 self.assertEqual(len(h.elements("button", id="gg-back-to-top")), 1)
                 self.assertIn("study-navigation.js", html)
                 self.assertIn("study-language.js", html)
@@ -74,7 +78,8 @@ class LivePilotTests(unittest.TestCase):
             dashboard = (programme / "index.html").read_text()
             self.assertEqual(dashboard, render_dashboard(config, EDUCATION.parent))
             self.assertIn('id="gg-dashboard-language"', dashboard)
-            self.assertIn("languageBar.hidden=selectedDay!==1", dashboard)
+            self.assertIn("languageBar.hidden=!available", dashboard)
+            self.assertIn('data-gg-language-days="1"', dashboard)
             for day in config["navigation"]["publishedDays"]:
                 if day == 1:
                     continue
@@ -89,9 +94,52 @@ class LivePilotTests(unittest.TestCase):
             source = json.loads((programme / "content/day-01.json").read_bytes())
             with self.assertRaises(ValueError):
                 render_day(source, config, locale="te")
+            unapproved = copy.deepcopy(sample)
+            unapproved.pop("publicationStatus", None)
+            with self.assertRaisesRegex(ValueError, "explicit approval"):
+                render_live(unapproved)
             sample["sourceBlob"] = "0" * 40
             with self.assertRaises(ValueError):
                 render_live(sample)
+
+    def test_future_days_are_opt_in_and_review_pages_are_not_indexable(self):
+        for sample, programme, config in self.samples():
+            changed = copy.deepcopy(config)
+            changed["extensions"]["academicTelugu"] = {"publishedDays":[1], "reviewDays":[3]}
+            self.assertEqual(enabled_days(changed), (1, 3))
+            self.assertFalse(enabled(changed, 2))
+            self.assertTrue(enabled(changed, 3))
+            self.assertFalse(indexable(changed, 3))
+            self.assertTrue(indexable(changed, 1))
+            english = json.loads((programme / "content/day-03.json").read_bytes())
+            self.assertNotIn('hreflang="te"', render_day(english, changed).split("</head>", 1)[0])
+            english["title"] = "తెలుగు శీర్షిక"
+            trial = render_day(english, changed, locale="te")
+            self.assertIn('content="noindex,follow"', trial)
+            self.assertIn(config["baseUrl"]+"day-03/te/", trial)
+            self.assertIn("రోజు 04 (English)", trial)
+            # Adjacent explicitly enabled locales keep Telugu; never guess a URL.
+            changed["extensions"]["academicTelugu"]["publishedDays"].append(2)
+            self.assertIn(config["baseUrl"]+"day-02/te/", telugu_adjacent(changed, 1, config["baseUrl"]))
+            changed["extensions"]["academicTelugu"]["reviewDays"].append(2)
+            with self.assertRaises(ValueError):
+                enabled_days(changed)
+
+    def test_sitemap_idempotent_and_exact_enabled_routes(self):
+        manifests, configs = configured_manifests()
+        self.assertEqual(set(manifests), {("dyeo",1), ("telangana-history-geography",1)})
+        current = (EDUCATION.parent/"sitemap.xml").read_bytes()
+        self.assertEqual(sitemap_bytes(current, configs), current)
+        locations = [n.text for n in ET.fromstring(current).findall(".//{*}loc")]
+        self.assertEqual(len(set(locations)),len(locations))
+        self.assertEqual({u for u in locations if u.endswith("/te/")},
+                         {c["baseUrl"]+"day-01/te/" for c in configs.values()})
+        disabled = copy.deepcopy(configs)
+        for cfg in disabled.values():
+            cfg["extensions"]["academicTelugu"] = {"publishedDays": [], "reviewDays": [1]}
+        review = sitemap_bytes(current, disabled)
+        self.assertEqual([n.text for n in ET.fromstring(review).findall(".//{*}loc")],
+                         [u for u in locations if not u.endswith("/te/")])
 
     def test_reviewed_source_changes_are_synchronized(self):
         for sample, programme, _ in self.samples():

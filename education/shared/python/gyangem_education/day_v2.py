@@ -62,9 +62,10 @@ def render_day(data, config, root_url=None, *, locale=None):
         root_url = "https://" + urlsplit(base).netloc
     canonical = base + nav["dayRoutePattern"].format(day=day)
     pilot = language_pilot.enabled(config, day)
+    indexed = language_pilot.indexable(config, day)
     te = locale == "te"
     if locale is not None and (not te or not pilot or not re.search(r"[\u0c00-\u0c7f]", data.get("title", ""))):
-        raise ValueError("Only explicitly enabled Telugu Day 1 material can be rendered")
+        raise ValueError("Only explicitly enabled Telugu material can be rendered")
     english_canonical = canonical
     if te:
         canonical += "te/"
@@ -85,9 +86,11 @@ def render_day(data, config, root_url=None, *, locale=None):
         description = f"{name} పరీక్షా సన్నద్ధత: రోజు {day:02d}. {title}. అధ్యయనాంశాలు, అభ్యాస ప్రశ్నలు, పునశ్చరణ."
         seo_schema = language_pilot.telugu_schema(data, config, base, canonical, description)
     metadata = render_document_metadata(meta_title, description, canonical)
-    if te:
+    if te and not indexed:
         metadata = metadata.replace("index,follow,max-image-preview:large", "noindex,follow")
-    language_bar = language_pilot.toolbar(english_canonical, "te" if te else "en") if pilot else ""
+    if indexed:
+        metadata += "\n" + language_pilot.alternates(english_canonical).rstrip("\n")
+    language_bar = language_pilot.toolbar(english_canonical, "te" if te else "en", day=day) if pilot else ""
     language_head = language_pilot.CSS + language_pilot.JS if pilot else ""
     # Keep the existing English renderer output byte-for-byte for other days.
     home_label = "ముఖపుట" if te else "Home"
@@ -99,7 +102,7 @@ def render_day(data, config, root_url=None, *, locale=None):
     day_label = f"రోజు {day:02d}" if te else f"Day {day:02d}"
     intro = f"{name} {count} రోజుల పరీక్షా సన్నద్ధత కార్యక్రమంలో {day:02d}వ రోజు." if te else f"Day {day:02d} of the {count}-day {full_name} preparation programme."
     contents_label = f"రోజు {day:02d} అధ్యయనాంశాలు" if te else f"Day {day:02d} contents"
-    notice = ('<p class="gg-language-pilot-notice">తెలుగు అనువాద సమీక్ష పాఠం. ఇతర రోజుల పాఠాలు ప్రస్తుతం ఆంగ్లంలో అందుబాటులో ఉన్నాయి.</p>' if te else "")
+    notice = ('<p class="gg-language-pilot-notice">తెలుగు అనువాద సమీక్ష పాఠం. ఇతర రోజుల పాఠాలు ప్రస్తుతం ఆంగ్లంలో అందుబాటులో ఉన్నాయి.</p>' if te and not indexed else "")
     intro_ad = "" if te else _AD_SLOT.format(name="study-intro")
     ad_head = "" if te else '<link rel="stylesheet" href="/ads/ads.css">\n<script src="/ads/ads-config.js" defer></script>\n<script src="/ads/ads.js" defer></script>\n'
     footer_return = f"{name} అధ్యయన కార్యక్రమానికి తిరిగి వెళ్లండి" if te else f"Return to the {name} programme"
@@ -108,7 +111,7 @@ def render_day(data, config, root_url=None, *, locale=None):
         top_button = top_button.replace('aria-label="Go to top"', 'aria-label="పాఠం ప్రారంభానికి వెళ్లండి"').replace("> Top</button>", "> పైకి</button>")
     adjacent = adjacent_day_navigation(config, day)
     if te:
-        adjacent = adjacent.replace('href="../', f'href="{esc(base)}').replace('aria-label="Adjacent study days"', 'aria-label="ఇతర అధ్యయన రోజులు"').replace("Next day: Day 02", "రోజు 02 (English)")
+        adjacent = language_pilot.telugu_adjacent(config, day, base)
     normalized = presentation.get("reading")
     part_class = "source-part reading-normalized" if normalized else "source-part"
     blocks_by_sub = {sub["id"]: sub.get("blocks", []) for part in data.get("parts", []) for sub in part.get("subsections", [])}
