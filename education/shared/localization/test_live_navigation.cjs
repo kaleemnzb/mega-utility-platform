@@ -31,8 +31,9 @@ for (const programme of ["dyeo", "telangana-history-geography"]) {
     test(programme + ": dashboard day visibility and section context", () => {
         const page=fs.readFileSync(path.join(base,programme,"index.html"),"utf8");
         const code=page.match(/const languageBar=document\.getElementById\("gg-dashboard-language"\);[\s\S]*?(?=\s*dayButtons\.forEach)/)[0];
-        const anchors=[route,route+"te/"].map(url=>({dataset:{ggLanguagePage:url}, href:url}));
-        const nav={hidden:false,querySelectorAll:()=>anchors};
+        const anchors=[route,route+"te/"].map((url,i)=>({lang:i===0?"en":"te",dataset:{ggLanguagePage:url}, href:url}));
+        const label={textContent:""};
+        const nav={hidden:false,dataset:{ggLanguageDays:"1,3",ggProgrammePath:"/education/"+programme+"/"},querySelectorAll:()=>anchors,querySelector:()=>label};
         const sandbox={document:{getElementById:()=>nav},selectedDay:1,selectedSection:"mcq-practice",
             readingProjection:{tabs:{"mcq-practice":["q"]}},
             dayData:{parts:[{number:1,subsections:[{blocks:[{id:"intro"}]}]},{number:3,subsections:[{blocks:[{id:"q"}]}]}]}};
@@ -40,6 +41,10 @@ for (const programme of ["dyeo", "telangana-history-geography"]) {
         assert.equal(nav.hidden,false);
         assert.deepEqual(anchors.map(a=>a.href),[route+"#part-3",route+"te/#part-3"]);
         sandbox.selectedDay=2;vm.runInNewContext("(()=>{"+code+"})()",sandbox);assert.equal(nav.hidden,true);
+        sandbox.selectedDay=3;vm.runInNewContext("(()=>{"+code+"})()",sandbox);assert.equal(nav.hidden,false);
+        assert.equal(anchors[0].href,route.replace("day-01","day-03")+"#part-3");
+        assert.equal(anchors[1].href,route.replace("day-01","day-03")+"te/#part-3");
+        assert.equal(label.textContent,"Language · Day 03");
         sandbox.selectedDay=1;sandbox.dayData=null;vm.runInNewContext("(()=>{"+code+"})()",sandbox);
         assert.equal(nav.hidden,false);
         assert.deepEqual(anchors.map(a=>a.href),[route,route+"te/"]);

@@ -98,6 +98,11 @@
   "contentProtection": true,
   "contentSchemaVersion": "2.0",
   "extensions": {
-    "academicTeluguPilot": true
+    "academicTelugu": {
+      "publishedDays": [
+        1
+      ],
+      "reviewDays": []
+    }
   }
 }

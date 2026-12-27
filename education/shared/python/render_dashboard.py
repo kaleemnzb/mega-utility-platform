@@ -294,10 +294,10 @@ def render_dashboard(config, root):
     controls = reading_controls(controls, rich).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
-    if language_pilot.enabled(config):
+    if language_pilot.enabled_days(config):
         before = before.replace("</head>", language_pilot.CSS + "</head>", 1)
         before = before.replace('<div class="study-panel">',
-                                '<div class="study-panel">' + language_pilot.toolbar(base + "day-01/", dashboard=True), 1)
+                                '<div class="study-panel">' + language_pilot.toolbar(base + nav["dayRoutePattern"].format(day=first), day=first, dashboard_config=config), 1)
         controls = controls.replace("function setActiveButtons(){",
                                     "function setActiveButtons(){" + language_pilot.DASHBOARD_UPDATE, 1)
     load_day = _LOAD_DAY
