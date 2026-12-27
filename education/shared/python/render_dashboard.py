@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from gyangem_education import language_pilot
 from gyangem_education.seo import replace_dashboard_metadata
 from gyangem_education.day_v2 import validate_configured_day
 from gyangem_education.html_rendering import content_protection_head, esc, reading_css
@@ -293,6 +294,12 @@ def render_dashboard(config, root):
     controls = reading_controls(controls, rich).replace('let selectedDay=1;', 'let selectedDay=firstDay;').replace(
         'let selectedSection="master-notes";', 'let selectedSection=sections[0].id;').replace(
         '"DyEO Preparation"', 'programmeName')
+    if language_pilot.enabled(config):
+        before = before.replace("</head>", language_pilot.CSS + "</head>", 1)
+        before = before.replace('<div class="study-panel">',
+                                '<div class="study-panel">' + language_pilot.toolbar(base + "day-01/", dashboard=True), 1)
+        controls = controls.replace("function setActiveButtons(){",
+                                    "function setActiveButtons(){" + language_pilot.DASHBOARD_UPDATE, 1)
     load_day = _LOAD_DAY
     if enhanced_navigation(config):
         closing = closing.replace("</body>", back_to_top_button(config) + "</body>", 1)

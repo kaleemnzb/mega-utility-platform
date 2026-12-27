@@ -122,5 +122,8 @@
   "contentSchemaVersion": "2.0",
   "contentProtection": true,
   "enhancedNavigation": true,
-  "syllabusPath": "syllabus/"
+  "syllabusPath": "syllabus/",
+  "extensions": {
+    "academicTeluguPilot": true
+  }
 }

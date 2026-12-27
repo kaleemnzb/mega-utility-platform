@@ -1,0 +1,45 @@
+/* Scoped to the two explicitly enabled bilingual Day 1 pilots. */
+.gg-language-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    background: #faf6f0;
+    padding: 8px 10px;
+    margin: 0 0 12px;
+    border: 1px solid #e7d9ca;
+    border-radius: 10px;
+    color: #493326;
+}
+.gg-language-toolbar[hidden] { display: none !important; }
+.gg-language-toolbar > span { font-size: 14px; font-weight: 700; }
+.gg-language-options { display: flex; gap: 4px; flex-wrap: wrap; }
+.gg-language-options a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    color: #503720;
+    background: #f0e5d9;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.gg-language-options a[aria-current="page"] { color: #fff; background: #694730; }
+.gg-language-options a:not([aria-current="page"]):hover { background: #e6d4c1; text-decoration: underline; }
+.gg-language-options a:focus-visible { outline: 3px solid #905b22; outline-offset: 2px; }
+main:has(> .gg-language-toolbar) .source-part[id] { scroll-margin-top: 8rem; }
+html[lang="te"] body { font-family: "Noto Sans Telugu", "Nirmala UI", Gautami, system-ui, sans-serif; }
+html[lang="te"] .source-part { line-height: 1.85; }
+html[lang="te"] h1 { line-height: 1.4; letter-spacing: normal; }
+.gg-language-pilot-notice { padding: 10px 14px; border: 1px solid #d5bc7a; border-radius: 10px; background: #fff4d5; color: #493326; }
+@media (max-width: 520px) {
+    .gg-language-toolbar { gap: 4px; }
+    .gg-language-options a { padding-inline: 10px; }
+    main:has(> .gg-language-toolbar) .source-part[id] { scroll-margin-top: 10rem; }
+}
