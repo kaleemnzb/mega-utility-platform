@@ -191,6 +191,12 @@ as starting checkpoints. Day 1 is never retranslated.
    and free-tier submitted content may be used to improve Google products.
    The tool does not enable billing or guarantee free usage.
 2. Select the programme, day range and request cap; start with one request.
+   For the initial DyEO Day 2 pilot, select 2,000 source characters. The
+   dry run preflights the exact planned request without consuming quota.
+   If a later batch contains source production wording (including prompt/
+   schedule filenames or coverage-audit headings), the tool stops before
+   sending it. Do not exclude a block within an indivisible question group;
+   review its grouping and content first.
    Only type YES if you authorize sending visible study text to Gemini.
    Enter the key in the hidden local prompt (or set `GEMINI_API_KEY` locally).
    Never paste the key into chat, commit it, or include it in a draft archive.
@@ -212,13 +218,13 @@ as starting checkpoints. Day 1 is never retranslated.
 Dry run (no key required, no network calls, no writes):
 
 ```sh
-python bulk_translate.py --programme both --start-day 2 --end-day 3
+python bulk_translate.py --programme dyeo --start-day 2 --end-day 2 --max-chars 2000
 ```
 
 Explicit local API run (one request, prompts for key if unset):
 
 ```sh
-python bulk_translate.py --programme dyeo --start-day 2 --end-day 2 --run --max-requests 1
+python bulk_translate.py --programme dyeo --start-day 2 --end-day 2 --max-chars 2000 --run --max-requests 1
 ```
 
 For longer runs select a larger `--max-requests` and day range; use

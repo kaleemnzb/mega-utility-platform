@@ -39,7 +39,10 @@
   "excludedSourceBlocks": {
     "d2-b3": "Source production prompt/schedule filenames, not educational content.",
     "d2-b189": "Internal source coverage audit heading.",
-    "d2-b190": "Internal source coverage audit table."
+    "d2-b190": "Internal source coverage audit table.",
+    "d2-b196": "Repeated production prompt and schedule filenames; not educational content.",
+    "d2-b449": "Repeated production prompt and schedule filenames; not educational content.",
+    "d2-b903": "Repeated production prompt and schedule filenames; not educational content."
   },
   "sourceReviewNotes": [
     "Before publication, synchronize the source and Telugu wording: exact attribution of definitions needs verification rather than implied verbatim quotation.",
