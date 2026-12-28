@@ -109,8 +109,26 @@ class BulkTests(unittest.TestCase):
     def test_real_day_two_seeds(self):
         for programme, expected in (("dyeo", 158), ("telangana-history-geography", 15)):
             source, m, _ = read_day(programme, 2, self.work)
-            packet = next_batch(programme, 2, manifest=m)
+            packet = next_batch(programme, 2, max_chars=2000, manifest=m)
             self.assertEqual(packet["translated"], expected)
             items = make_request(source, m, packet)
             self.assertFalse(set(m["blocks"]) & {i["id"] for i in items})
             self.assertNotIn("@title", {i["id"] for i in items})
+
+    def test_dyeo_day_two_pilot_preflight(self):
+        source, m, _ = read_day("dyeo", 2, self.work)
+        self.assertTrue({"d2-b196", "d2-b449", "d2-b903"} <= set(m["excludedSourceBlocks"]))
+        # The later checklist is actually referenced by an indivisible source
+        # question group. Never truncate that group or silently delete its members.
+        self.assertNotIn("d2-b442", m["excludedSourceBlocks"])
+        self.assertNotIn("d2-b443", m["excludedSourceBlocks"])
+        packet = next_batch("dyeo", 2, max_chars=2000, manifest=m)
+        items = make_request(source, m, packet)
+        self.assertGreater(len(items), 1)
+        self.assertEqual(packet["blocks"][0]["id"], "d2-b198")
+        packet = next_batch("dyeo", 2, max_chars=8000, manifest=m)
+        with self.assertRaisesRegex(ValueError, "source block d2-b442"):
+            make_request(source, m, packet)
+        args = self.args(start_day=2, end_day=2, max_chars=8000)
+        self.assertEqual(run(args, "unused", lambda *a: self.fail("preflight called API")), (0, ["dyeo day 2"]))
+        self.assertFalse(self.work.exists())
