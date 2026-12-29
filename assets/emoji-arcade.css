@@ -8,9 +8,9 @@
 .gg-emoji .game-panel>div:nth-child(1){margin-bottom:8px}
 .gg-emoji .game-panel>div:nth-child(2){margin-bottom:8px}
 .gg-emoji .arcade-shell footer{margin-top:8px}
-.gg-emoji #mem-board{width:min(100%,clamp(208px,calc(100dvh - 338px),450px));gap:6px}
-.gg-emoji #mem-board[data-grid="4x5"]{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,clamp(250px,calc((100dvh - 338px)*1.25),540px))}
-.gg-emoji #odd-board{width:min(100%,clamp(208px,calc(100dvh - 300px),435px));gap:6px}
+.gg-emoji #mem-board{width:min(100%,clamp(208px,calc(100dvh - 370px),450px));gap:6px}
+.gg-emoji #mem-board[data-grid="4x5"]{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,clamp(250px,calc((100dvh - 370px)*1.25),540px))}
+.gg-emoji #odd-board{width:min(100%,clamp(208px,calc(100dvh - 360px),435px));gap:6px}
 .gg-emoji #odd-start-screen{padding:12px 4px}
 .gg-emoji #panel-quiz>div:nth-child(2)>div:first-child{padding:10px;margin-bottom:8px}
 .gg-emoji #quiz-clue{font-size:clamp(2rem,6vw,4rem);padding:5px 0}
