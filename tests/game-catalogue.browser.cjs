@@ -8,7 +8,7 @@ const jquery = require.resolve('jquery/dist/jquery.min.js');
 const groups = {
   one: ['number-merge-quest','snake-adventure','tic-tac-toe','sudoku-master'],
   two: ['memory-match','word-search-adventure','reaction-time-challenge','treasure-detector'],
-  three: ['bring-chick-home','snakes-and-ladders','little-maze-adventures']
+  three: ['bring-chick-home','snakes-and-ladders','little-maze-adventures','emoji-arcade']
 };
 const slugs = Object.values(groups).flat();
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.svg':'image/svg+xml','.png':'image/png'};
@@ -95,6 +95,27 @@ async function runGame(p, slug, preview){
     case 'bring-chick-home':await shot('#cv');break;
     case 'snakes-and-ladders':await shot('#board');break;
     case 'little-maze-adventures':await shot('#maze');break;
+    case 'emoji-arcade': {
+      await waitFor(p,'#mem-board button');await choose(p,'category-filter','faces');
+      const cards=p.locator('#mem-board button');
+      assert.equal(await cards.count(),16);
+      const values=await cards.evaluateAll(xs=>xs.map(x=>x.dataset.emoji));
+      assert.equal(new Set(values).size,8);
+      const pair=values.map((v,i)=>v===values[0]?i:-1).filter(i=>i>=0);
+      await cards.nth(pair[0]).click();await cards.nth(pair[1]).click();
+      assert.equal(await p.locator('#mem-pairs').textContent(),'1 / 8');assert.equal(await p.locator('#global-score').textContent(),'15');
+      await shot('#mem-board');await p.locator('.mem-grid-btn[data-grid="4x5"]').click();assert.equal(await cards.count(),20);
+      await p.locator('[data-tab="odd"]').click();await click(p,'odd-start-btn');
+      const odd=p.locator('#odd-board button'),emojis=await odd.allTextContents();
+      const different=emojis.findIndex(x=>emojis.filter(y=>y===x).length===1);assert(different>=0);await odd.nth(different).click();
+      await p.waitForFunction(()=>document.querySelector('#odd-round').textContent==='2');
+      assert.equal(await p.locator('#global-score').textContent(),'27');
+      await p.locator('[data-tab="quiz"]').click();const paused=await p.locator('#odd-time-text').textContent();await p.waitForTimeout(300);
+      assert.equal(await p.locator('#odd-time-text').textContent(),paused);await click(p,'quiz-hint-btn');
+      assert((await p.locator('#quiz-hint-text').textContent()).startsWith('Hint:'));assert.equal(await p.locator('#quiz-options button').count(),4);
+      await p.locator('#quiz-options button').first().click();await click(p,'quiz-next-btn');assert.equal(await p.locator('#quiz-round').textContent(),'2');
+      await p.locator('[data-tab="odd"]').click();await p.waitForFunction(v=>document.querySelector('#odd-time-text').textContent!==v,paused);break;
+    }
   }
 }
 
@@ -111,7 +132,8 @@ const fitSelectors={
  'memory-match':['#boardGrid','#btnHint','#btnPause','#btnNewGame'],
  'word-search-adventure':['#gridContainer','#langSelect','#categorySelect','#difficultySelect','#generateStandardBtn','#hintBtn','#pauseBtn','#newPuzzleBtn','.wordlist-panel'],
  'reaction-time-challenge':['#arena','#modeGrid','#difficultySelect','#trialsSelect','#startBtn','#pauseBtn','#restartBtn'],
- 'treasure-detector':['#grid','#diffSelect','#modeSelect','#envSelect','#newGameBtn','#actionModeBtn','#hintBtn','#pauseBtn']
+ 'treasure-detector':['#grid','#diffSelect','#modeSelect','#envSelect','#newGameBtn','#actionModeBtn','#hintBtn','#pauseBtn'],
+ 'emoji-arcade':['#mem-board','#mem-restart-btn','#category-filter','[data-tab=memory]']
 };
 async function verifyFit(p,slug,viewport){
  await p.evaluate(()=>window.scrollTo(0,0));
@@ -171,10 +193,10 @@ async function verifyFit(p,slug,viewport){
     }
   }
   if(process.argv[2]==='three'||!process.argv[2]){
-    assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All eleven preview files must exist');
+    assert(slugs.every(x=>fs.existsSync(path.join(root,'assets','game-previews',x+'.jpg'))),'All twelve preview files must exist');
     const noJs=await browser.newContext({javaScriptEnabled:false});
     const staticPage=await noJs.newPage();await staticPage.goto(base+'/brain-gym.html');
-    assert.equal(await staticPage.locator('#gameGrid a.game-card').count(),11,'Static game links remain visible without JavaScript');
+    assert.equal(await staticPage.locator('#gameGrid a.game-card').count(),12,'Static game links remain visible without JavaScript');
     await noJs.close();
     for(const [width,columns] of [[1440,4],[1024,4],[900,2],[640,2],[375,1]]){
       const p=await browser.newPage({viewport:{width,height:900}});
@@ -213,7 +235,7 @@ async function verifyFit(p,slug,viewport){
         }
       }
       const cards=rootGrid.locator('.game-card:visible');
-      await checkLayout(rootGrid,cards,11);
+      await checkLayout(rootGrid,cards,12);
       assert.equal(await rootGrid.locator('.play-link,.game-card a,.game-card button').count(),0);
       const urls=await cards.evaluateAll(a=>a.map(x=>x.getAttribute('href')));
       assert.deepEqual(urls.sort(),slugs.map(x=>x+'.html').sort());
@@ -225,8 +247,11 @@ async function verifyFit(p,slug,viewport){
       await p.waitForURL('**/bring-chick-home.html');
       await p.goto(base+'/brain-gym.html');
       await p.locator('#gameSearch').fill('Bring Chick Home');await checkLayout(rootGrid,cards,1);
+      await p.locator('#gameSearch').fill('Emoji Arcade');await checkLayout(rootGrid,cards,1);
+      await p.locator('a.game-card[href="emoji-arcade.html"] img').click();await p.waitForURL('**/emoji-arcade.html');
+      await p.locator('nav.gg-game-nav a[href="brain-gym.html"]').click();await p.waitForURL('**/brain-gym.html');
       await p.locator('#gameSearch').fill('not a real game');assert.equal(await cards.count(),0);assert(await p.locator('#noGames').isVisible());
-      await p.locator('#gameSearch').fill('');await checkLayout(rootGrid,cards,11);
+      await p.locator('#gameSearch').fill('');await checkLayout(rootGrid,cards,12);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Brain Gym must fit viewport');
       await p.locator('.main-nav a[href="utility-tools.html"]').click();
       await p.waitForURL('**/utility-tools.html');
@@ -240,7 +265,7 @@ async function verifyFit(p,slug,viewport){
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Utility tools must fit viewport');
       await p.goto(base+'/utility-tools.html#tool-category-games');
       await p.waitForURL('**/brain-gym.html');
-      await checkLayout(rootGrid,cards,11);
+      await checkLayout(rootGrid,cards,12);
       assert.deepEqual(errors,[]);
       console.log('PASS Brain Gym '+width+'px: '+columns+' columns, home navigation, compact previews, search, utility separation and legacy link');await p.close();
     }

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emoji Arcade | GyanGem Brain Gym</title>
+  <link rel="stylesheet" href="assets/emoji-arcade-utilities.css">
+  <link rel="stylesheet" href="assets/brain-gym-games.css">
+  <meta name="description" content="Match emojis, find the odd one out, and decode emoji clues in GyanGem Brain Gym.">
+  <link rel="canonical" href="https://www.gyangem.com/emoji-arcade.html">
+
+  <style>
+    /* Base styling & smooth theme transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(254, 215, 226, 0.55) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(191, 219, 254, 0.55) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(221, 214, 254, 0.55) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(254, 243, 199, 0.55) 0px, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .dark body {
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(131, 24, 67, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(30, 58, 138, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(76, 29, 149, 0.28) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(120, 53, 15, 0.22) 0px, transparent 50%);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* 3D Card Flip for Memory Match */
+    .perspective {
+      perspective: 900px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .flip-card.matched .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    .flip-card.matched .flip-card-back {
+      animation: matchPop 0.4s ease;
+    }
+
+    @keyframes matchPop {
+      0% { transform: rotateY(180deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.12); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-bounce-in {
+      animation: bounceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Playful button depth */
+    .arcade-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+    .arcade-btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/emoji-arcade.css">
+</head>
+<body class="gg-game-page gg-emoji text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-pink-300 selection:text-slate-900">
+
+  <nav class="gg-game-nav" aria-label="GyanGem navigation"><a href="index.html">← GyanGem Home</a><a href="brain-gym.html">← Brain Gym</a></nav>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main App Wrapper -->
+  <div class="arcade-shell max-w-5xl mx-auto px-3 sm:px-6 flex flex-col">
+
+    <!-- Top Header & Global Controls -->
+    <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-white/60 dark:border-slate-700/60 shadow-lg shadow-indigo-500/5 rounded-3xl p-3 sm:p-4 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-500 flex items-center justify-center text-2xl shadow-md animate-float">
+              🕹️
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">
+                Emoji Arcade
+              </h1>
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 -mt-0.5">
+                3 mini-games • 6 emoji worlds
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Toggles -->
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <button id="sound-toggle-mobile" aria-label="Toggle Sound" class="arcade-btn p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-lg">
+              🔊
+            </button>
+            <button id="theme-toggle-mobile" aria-label="Toggle Dark Mode" class="arcade-btn p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-lg">
+              🌙
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Stats & Filters -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Global Score -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-100/90 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-700/50 text-xs sm:text-sm font-semibold">
+            <span>⭐</span>
+            <span class="opacity-75 hidden sm:inline">Score:</span>
+            <span id="global-score" class="font-display text-base">0</span>
+          </div>
+
+          <!-- Global Streak -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-rose-100/90 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-700/50 text-xs sm:text-sm font-semibold">
+            <span>🔥</span>
+            <span class="opacity-75 hidden sm:inline">Streak:</span>
+            <span id="global-streak" class="font-display text-base">0</span>
+          </div>
+
+          <!-- Category Filter Dropdown -->
+          <div class="flex items-center gap-1.5 flex-1 sm:flex-none min-w-[140px]">
+            <label for="category-filter" class="sr-only">Emoji Category</label>
+            <select id="category-filter" class="w-full sm:w-auto px-3 py-2 rounded-2xl bg-indigo-50 dark:bg-slate-700/90 text-slate-700 dark:text-slate-100 border border-indigo-200 dark:border-slate-600 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-400 cursor-pointer">
+              <option value="all">🌈 All Categories</option>
+              <option value="animals">🐾 Animals & Nature</option>
+              <option value="food">🍕 Food & Drink</option>
+              <option value="faces">😄 Faces & Emotions</option>
+              <option value="travel">🚀 Travel & Places</option>
+              <option value="sports">⚽ Activities & Sports</option>
+              <option value="objects">💎 Objects & Symbols</option>
+            </select>
+          </div>
+
+          <!-- Desktop Sound & Theme Toggles -->
+          <div class="hidden lg:flex items-center gap-1.5">
+            <button id="sound-toggle" title="Toggle Sound Effects" aria-label="Toggle Sound" class="arcade-btn px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm font-semibold flex items-center gap-1">
+              <span id="sound-icon">🔊</span>
+            </button>
+            <button id="theme-toggle" title="Toggle Dark/Light Mode" aria-label="Toggle Dark Mode" class="arcade-btn px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm font-semibold flex items-center gap-1">
+              <span id="theme-icon">🌙</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tab Bar -->
+      <nav class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 grid grid-cols-3 gap-2" aria-label="Game Selector">
+        <button data-tab="memory" class="tab-btn arcade-btn px-2 sm:px-4 py-2.5 rounded-2xl font-display font-semibold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md">
+          <span class="text-base sm:text-lg">🃏</span>
+          <span>Memory</span>
+        </button>
+        <button data-tab="odd" class="tab-btn arcade-btn px-2 sm:px-4 py-2.5 rounded-2xl font-display font-semibold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-100/80 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700">
+          <span class="text-base sm:text-lg">🔍</span>
+          <span>Odd One Out</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn arcade-btn px-2 sm:px-4 py-2.5 rounded-2xl font-display font-semibold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-100/80 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700">
+          <span class="text-base sm:text-lg">🧩</span>
+          <span>Emoji Quiz</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- ================= GAME 1: EMOJI MEMORY MATCH ================= -->
+      <section id="panel-memory" class="game-panel flex-1 flex flex-col bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border border-white/60 dark:border-slate-700/60 rounded-3xl shadow-xl shadow-purple-500/5 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+              <span>🃏</span> Emoji Memory Match
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Flip cards to find every matching pair!</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Grid Size Selector -->
+            <div class="inline-flex bg-slate-100 dark:bg-slate-700/80 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-600">
+              <button data-grid="4x4" class="mem-grid-btn px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-600 shadow-sm text-purple-600 dark:text-purple-300 transition">
+                4×4 Easy
+              </button>
+              <button data-grid="4x5" class="mem-grid-btn px-3 py-1 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition">
+                4×5 Med
+              </button>
+            </div>
+            <button id="mem-restart-btn" class="arcade-btn px-3.5 py-1.5 rounded-2xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-800/60 font-semibold text-xs sm:text-sm">
+              ↻ Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+          <div class="bg-pink-50 dark:bg-pink-900/25 border border-pink-200/70 dark:border-pink-700/40 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-pink-600 dark:text-pink-300">Moves</div>
+            <div id="mem-moves" class="font-display text-lg sm:text-xl font-bold text-pink-700 dark:text-pink-200">0</div>
+          </div>
+          <div class="bg-sky-50 dark:bg-sky-900/25 border border-sky-200/70 dark:border-sky-700/40 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-300">Time</div>
+            <div id="mem-timer" class="font-display text-lg sm:text-xl font-bold text-sky-700 dark:text-sky-200">00:00</div>
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-900/25 border border-emerald-200/70 dark:border-emerald-700/40 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">Pairs</div>
+            <div id="mem-pairs" class="font-display text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-200">0 / 8</div>
+          </div>
+        </div>
+
+        <!-- Card Grid -->
+        <div id="mem-board" class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto w-full my-auto"></div>
+      </section>
+
+      <!-- ================= GAME 2: ODD ONE OUT ================= -->
+      <section id="panel-odd" class="game-panel hidden flex-1 flex flex-col bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border border-white/60 dark:border-slate-700/60 rounded-3xl shadow-xl shadow-sky-500/5 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+              <span>🔍</span> Odd One Out
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Spot the sneaky different emoji before time runs out!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="odd-lives" class="text-xl sm:text-2xl tracking-wider bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-700/40 px-3 py-1 rounded-2xl" aria-label="Lives">
+              ❤️❤️❤️
+            </div>
+            <button id="odd-restart-btn" class="arcade-btn px-3.5 py-1.5 rounded-2xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-200 hover:bg-sky-200 dark:hover:bg-sky-800/60 font-semibold text-xs sm:text-sm">
+              ↻ Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Level & Timer Bar -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
+            <span class="text-slate-600 dark:text-slate-300">Round <span id="odd-round" class="font-display text-indigo-600 dark:text-indigo-300 text-base">1</span> • Grid <span id="odd-grid-label" class="font-display">3×3</span></span>
+            <span id="odd-time-text" class="text-slate-500 dark:text-slate-400 font-display">10.0s</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200/80 dark:bg-slate-700 rounded-full overflow-hidden p-0.5">
+            <div id="odd-timer-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Odd One Out Grid / Start Overlay -->
+        <div class="flex-1 flex items-center justify-center">
+          <div id="odd-start-screen" class="text-center py-10 px-4 max-w-sm">
+            <div class="text-6xl mb-4 animate-bounce">🕵️‍♂️</div>
+            <h3 class="font-display text-2xl font-bold mb-2">Ready to spot the imposter?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              Grids grow from <strong>3×3</strong> up to <strong>6×6</strong> as you clear rounds. You have 3 hearts!
+            </p>
+            <button id="odd-start-btn" class="arcade-btn px-7 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-display text-lg font-semibold shadow-lg shadow-sky-500/30 hover:brightness-110">
+              Start Game 🚀
+            </button>
+          </div>
+
+          <div id="odd-board" class="hidden grid gap-2 sm:gap-2.5 w-full max-w-md mx-auto"></div>
+        </div>
+
+        <p id="odd-feedback" class="text-center text-sm font-semibold h-6 mt-4 text-slate-600 dark:text-slate-300"></p>
+      </section>
+
+      <!-- ================= GAME 3: EMOJI QUIZ / GUESS THE COMBO ================= -->
+      <section id="panel-quiz" class="game-panel hidden flex-1 flex flex-col bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border border-white/60 dark:border-slate-700/60 rounded-3xl shadow-xl shadow-amber-500/5 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+              <span>🧩</span> Guess the Combo
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Decode the emoji clue and pick the right answer!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-semibold text-xs sm:text-sm">
+              Round <span id="quiz-round" class="font-display text-base">1</span> / <span id="quiz-total">10</span>
+            </span>
+            <button id="quiz-restart-btn" class="arcade-btn px-3.5 py-1.5 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-200 hover:bg-amber-200 dark:hover:bg-amber-800/60 font-semibold text-xs sm:text-sm">
+              ↻ Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="flex-1 flex flex-col justify-center max-w-xl mx-auto w-full">
+          <div class="bg-gradient-to-br from-amber-50 via-pink-50 to-indigo-50 dark:from-slate-700/70 dark:via-slate-700/50 dark:to-slate-700/70 border border-amber-200/60 dark:border-slate-600 rounded-3xl p-6 sm:p-8 text-center mb-5 shadow-inner">
+            <div class="flex items-center justify-between mb-3">
+              <span id="quiz-cat-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/80 dark:bg-slate-800/80 text-purple-600 dark:text-purple-300 shadow-sm">
+                Category
+              </span>
+              <button id="quiz-hint-btn" class="arcade-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-amber-600 dark:text-amber-300 shadow-sm border border-amber-200/60 dark:border-slate-600">
+                💡 Hint
+              </button>
+            </div>
+
+            <div id="quiz-clue" class="text-5xl sm:text-7xl tracking-widest py-4 select-none animate-bounce-in">
+              🦁👑
+            </div>
+
+            <p id="quiz-hint-text" class="text-xs sm:text-sm text-amber-700 dark:text-amber-300 font-medium min-h-[20px] mt-1"></p>
+          </div>
+
+          <!-- 4 Multiple Choice Options -->
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+          <!-- Instant Feedback & Next Button -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 min-h-[44px]">
+            <p id="quiz-feedback" class="text-sm font-bold text-center sm:text-left"></p>
+            <button id="quiz-next-btn" class="hidden arcade-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-pink-500 text-white font-display font-semibold shadow-md hover:brightness-110">
+              Next Clue →
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-5 text-center text-xs text-slate-400 dark:text-slate-500 font-medium">
+      Play on mobile or desktop • All gameplay stays on your device
+    </footer>
+  </div>
+
+  <!-- Celebration / Game Over Modal -->
+  <div id="arcade-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-800 border border-white/60 dark:border-slate-700 rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-bounce-in">
+      <div id="modal-emoji" class="text-6xl mb-3">🎉</div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-800 dark:text-white mb-2">Awesome!</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="modal-primary-btn" class="arcade-btn px-6 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-display font-semibold shadow-lg hover:brightness-110">
+          Play Again
+        </button>
+        <button id="modal-close-btn" class="arcade-btn px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-600">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************
+     * EMOJI ARCADE - DATA & STATE
+     *************************************************************/
+    const EMOJI_BANK = {
+      animals: ['🐶','🐱','🦊','🐼','🦁','🐸','🐙','🦋','🐢','🦄','🐝','🐬','🦉','🐧','🦩','🦖','🐨','🐯','🐰','🦓'],
+      food:    ['🍕','🍔','🍟','🌮','🍣','🍩','🍪','🍓','🍉','🥑','🍦','🍿','🥐','🥞','🍇','🍒','🧁','🍜','🥨','🍍'],
+      faces:   ['😄','😎','🤩','🥳','😴','🤔','😂','😍','🤯','😇','😜','🤗','🤠','🧐','🥶','😱','😺','😏','🥲','😤'],
+      travel:  ['🚀','✈️','🚂','⛵','🏰','🗽','🌋','🏖️','🏕️','🎡','🗼','🏜️','🌈','🛸','🚁','🗺️','⛰️','🏝️','🚗','🚲'],
+      sports:  ['⚽','🏀','🏈','⚾','🎾','🏐','🏓','🏸','🎳','🎯','🎮','🎲','🎸','🎨','🎭','🏆','🥇','🛹','🏄','🧩'],
+      objects: ['💎','🔑','🎁','🎈','💡','🔮','🧲','⏰','📸','🎧','📚','🔭','🧪','🧸','🪄','👑','⚡','🔥','🌟','🎵']
+    };
+
+    // Odd One Out subtle pairs (base vs odd) grouped by category
+    const ODD_PAIRS = {
+      faces:   [['😄','😃'], ['😀','😁'], ['😎','🤓'], ['😊','☺️'], ['🥳','🤩'], ['😏','😒'], ['😮','😯'], ['😆','😂'], ['🥰','😍'], ['😉','😜']],
+      animals: [['🐶','🐺'], ['🐱','🐯'], ['🐭','🐹'], ['🐻','🐨'], ['🐔','🐤'], ['🐢','🐸'], ['🐳','🐬'], ['🐝','🐞'], ['🐴','🦄'], ['🦆','🦢']],
+      food:    [['🍎','🍅'], ['🍋','🍐'], ['🍊','🍑'], ['🍩','🍪'], ['🍔','🥪'], ['🍣','🍙'], ['🍇','🫐'], ['🍦','🍧'], ['🥐','🥖'], ['🍉','🍈']],
+      travel:  [['🚗','🚕'], ['✈️','🛩️'], ['🚂','🚃'], ['🏠','🏡'], ['🌲','🌳'], ['⛵','🚤'], ['🌞','🌝'], ['🌍','🌎'], ['⛰️','🏔️'], ['🏨','🏢']],
+      sports:  [['⚽','🏐'], ['🏀','🏈'], ['🎾','🥎'], ['🥇','🥈'], ['🎸','🎻'], ['🎯','🎪'], ['🎲','🧩'], ['🏄','🏊'], ['🚲','🛴'], ['🎭','🎨']],
+      objects: [['🔒','🔓'], ['📒','📙'], ['📱','📲'], ['❤️','💖'], ['⭐','🌟'], ['🔔','🔕'], ['🌕','🌖'], ['📌','📍'], ['🔑','🗝️'], ['💡','🔦']]
+    };
+
+    // Emoji Quiz Combos
+    const QUIZ_BANK = [
+      { clue: '🦁👑', answer: 'The Lion King', options: ['The Lion King', 'Jungle Book', 'Madagascar', 'Zootopia'], hint: 'Classic Disney movie set in the savanna.', cat: 'animals' },
+      { clue: '🚀🌕', answer: 'Moon Landing', options: ['Star Wars', 'Moon Landing', 'Sun Eclipse', 'Alien Invasion'], hint: 'One giant leap for mankind!', cat: 'travel' },
+      { clue: '🍕🇮🇹', answer: 'Italian Pizza', options: ['French Fries', 'Italian Pizza', 'Spanish Tapas', 'Greek Salad'], hint: 'A cheesy dish from Naples.', cat: 'food' },
+      { clue: '🌧️🌈', answer: 'Rainbow After Rain', options: ['Snow Day', 'Rainbow After Rain', 'Thunderstorm', 'Sunny Beach'], hint: 'Colorful arc in the sky.', cat: 'travel' },
+      { clue: '👻🏚️', answer: 'Haunted House', options: ['Treehouse', 'Haunted House', 'Castle Tour', 'Magic Shop'], hint: 'Spooky place full of spirits!', cat: 'objects' },
+      { clue: '🕷️🧑', answer: 'Spider-Man', options: ['Batman', 'Spider-Man', 'Ant-Man', 'Iron Man'], hint: 'Friendly neighborhood superhero.', cat: 'sports' },
+      { clue: '🧊🚢', answer: 'Titanic', options: ['Arctic Cruise', 'Titanic', 'Pirate Ship', 'Ice Age'], hint: 'Unsinkable ship that hit an iceberg.', cat: 'travel' },
+      { clue: '🐝🍯', answer: 'Honeybee', options: ['Butterfly Garden', 'Honeybee', 'Flower Shop', 'Sweet Tea'], hint: 'Buzzing insect that makes sweet nectar.', cat: 'animals' },
+      { clue: '☕🍩', answer: 'Coffee & Donuts', options: ['Tea Time', 'Coffee & Donuts', 'Ice Cream Cone', 'Fruit Smoothie'], hint: 'A classic morning treat combo.', cat: 'food' },
+      { clue: '⚽🏆', answer: 'World Cup', options: ['Olympic Pool', 'World Cup', 'Tennis Open', 'Chess Match'], hint: 'Biggest global football tournament.', cat: 'sports' },
+      { clue: '😴🐑', answer: 'Counting Sheep', options: ['Wool Sweater', 'Counting Sheep', 'Farm Morning', 'Wild Wolf'], hint: 'What you do when you cannot sleep.', cat: 'faces' },
+      { clue: '🎂🎉', answer: 'Birthday Party', options: ['Wedding Day', 'Birthday Party', 'New Year', 'Graduation'], hint: 'Make a wish and blow out the candles!', cat: 'faces' },
+      { clue: '🔍👣', answer: 'Detective', options: ['Hiking Trail', 'Detective', 'Marathon', 'Shoe Store'], hint: 'Following clues to solve a mystery.', cat: 'objects' },
+      { clue: '🍿🎬', answer: 'Movie Night', options: ['Cooking Show', 'Movie Night', 'Rock Concert', 'Book Club'], hint: 'Grab a buttery snack and watch a film.', cat: 'food' },
+      { clue: '🎸🔥', answer: 'Rock Concert', options: ['Campfire Song', 'Rock Concert', 'Quiet Library', 'Jazz Cafe'], hint: 'Loud electric music live on stage!', cat: 'sports' },
+      { clue: '🐼🎋', answer: 'Giant Panda', options: ['Koala Bear', 'Giant Panda', 'Polar Bear', 'Grizzly Bear'], hint: 'Black and white bear eating bamboo.', cat: 'animals' },
+      { clue: '❄️⛄', answer: 'Snowman', options: ['Beach Ball', 'Snowman', 'Ice Cream', 'Winter Coat'], hint: 'Built in the yard with a carrot nose.', cat: 'travel' },
+      { clue: '🧠💡', answer: 'Bright Idea', options: ['Light Switch', 'Bright Idea', 'Headache', 'Power Outage'], hint: 'Aha! A clever thought!', cat: 'objects' }
+    ];
+
+    const state = {
+      activeTab: 'memory',
+      score: 0,
+      streak: 0,
+      category: 'all',
+      soundOn: true,
+      darkMode: false
+    };
+
+    /*************************************************************
+     * WEB AUDIO API - SUBTLE SOUND EFFECTS
+     *************************************************************/
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'flip') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === 'match' || type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now); osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.2);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(n, now + i * 0.09);
+            g.gain.setValueAtTime(0.1, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+            o.start(now + i * 0.09);
+            o.stop(now + i * 0.09 + 0.28);
+          });
+        }
+      } catch (e) {
+        // Silently ignore audio errors on restricted devices
+      }
+    }
+
+    /*************************************************************
+     * CONFETTI CELEBRATION
+     *************************************************************/
+    function launchConfetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f472b6', '#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#fb7185'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        r: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 120) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /*************************************************************
+     * HELPERS: SCORE, STREAK, MODAL, POOL
+     *************************************************************/
+    function updateGlobalUI() {
+      document.getElementById('global-score').textContent = state.score;
+      document.getElementById('global-streak').textContent = state.streak;
+    }
+
+    function addScore(points) {
+      state.score += points;
+      state.streak += 1;
+      updateGlobalUI();
+    }
+
+    function resetStreak() {
+      state.streak = 0;
+      updateGlobalUI();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getEmojiPool(cat) {
+      if (cat === 'all') return Object.values(EMOJI_BANK).flat();
+      return EMOJI_BANK[cat] || Object.values(EMOJI_BANK).flat();
+    }
+
+    function getOddPairPool(cat) {
+      if (cat === 'all') return Object.values(ODD_PAIRS).flat();
+      return ODD_PAIRS[cat] || Object.values(ODD_PAIRS).flat();
+    }
+
+    let modalCallback = null;
+    function showModal(emoji, title, body, primaryText, onPrimary) {
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('modal-primary-btn').textContent = primaryText || 'Play Again';
+      modalCallback = onPrimary || null;
+      document.getElementById('arcade-modal').classList.remove('hidden');
+      document.getElementById('modal-primary-btn').focus();
+    }
+
+    function hideModal() {
+      document.getElementById('arcade-modal').classList.add('hidden');
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', hideModal);
+    document.getElementById('modal-primary-btn').addEventListener('click', () => {
+      hideModal();
+      if (modalCallback) modalCallback();
+    });
+
+    /*************************************************************
+     * NAVIGATION, THEME, SOUND & CATEGORY FILTER
+     *************************************************************/
+    function switchTab(tab) {
+      const previous = state.activeTab;
+      state.activeTab = tab;
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          btn.className = 'tab-btn arcade-btn px-2 sm:px-4 py-2.5 rounded-2xl font-display font-semibold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md';
+        } else {
+          btn.className = 'tab-btn arcade-btn px-2 sm:px-4 py-2.5 rounded-2xl font-display font-semibold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-100/80 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700';
+        }
+      });
+
+      // Pause Odd One Out timer if switching away
+      if (previous !== tab) {
+        if (previous === 'odd') stopOddTimer();
+        if (previous === 'memory') stopMemTimer();
+        if (tab === 'odd' && odd.playing && !odd.locked) startOddTimer();
+        if (tab === 'memory' && mem.started && mem.matchedCount < mem.totalPairs) startMemTimer();
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const icon = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-icon').textContent = icon;
+      document.getElementById('sound-toggle-mobile').textContent = icon;
+    }
+    document.getElementById('sound-toggle').addEventListener('click', toggleSound);
+    document.getElementById('sound-toggle-mobile').addEventListener('click', toggleSound);
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      document.documentElement.dataset.theme = state.darkMode ? 'dark' : 'light';
+      const icon = state.darkMode ? '☀️' : '🌙';
+      document.getElementById('theme-icon').textContent = icon;
+      document.getElementById('theme-toggle-mobile').textContent = icon;
+    }
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+    document.getElementById('category-filter').addEventListener('change', (e) => {
+      state.category = e.target.value;
+      initMemoryGame();
+      if (odd.playing) nextOddRound();
+      initQuizGame();
+    });
+
+    /*************************************************************
+     * GAME 1: EMOJI MEMORY MATCH
+     *************************************************************/
+    const mem = {
+      grid: '4x4',
+      cards: [],
+      flipped: [],
+      matchedCount: 0,
+      totalPairs: 8,
+      moves: 0,
+      seconds: 0,
+      timerId: null,
+      locked: false,
+      started: false,
+      pending: null
+    };
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopMemTimer() {
+      if (mem.timerId) {
+        clearInterval(mem.timerId);
+        mem.timerId = null;
+      }
+    }
+
+    function startMemTimer() {
+      if (state.activeTab !== 'memory' || mem.timerId) return;
+      mem.started = true;
+      mem.timerId = setInterval(() => {
+        mem.seconds++;
+        document.getElementById('mem-timer').textContent = formatTime(mem.seconds);
+      }, 1000);
+    }
+
+    function initMemoryGame() {
+      stopMemTimer();
+      clearTimeout(mem.pending);
+      mem.pending = null;
+      mem.started = false;
+      mem.moves = 0;
+      mem.seconds = 0;
+      mem.matchedCount = 0;
+      mem.flipped = [];
+      mem.locked = false;
+      mem.totalPairs = mem.grid === '4x4' ? 8 : 10;
+
+      document.getElementById('mem-moves').textContent = '0';
+      document.getElementById('mem-timer').textContent = '00:00';
+      document.getElementById('mem-pairs').textContent = `0 / ${mem.totalPairs}`;
+
+      const pool = shuffle([...new Set(getEmojiPool(state.category))]).slice(0, mem.totalPairs);
+      mem.cards = shuffle([...pool, ...pool]);
+
+      const board = document.getElementById('mem-board');
+      board.dataset.grid = mem.grid;
+      board.className = mem.grid === '4x4'
+        ? 'grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto w-full my-auto'
+        : 'grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-3 max-w-lg mx-auto w-full my-auto';
+
+      board.innerHTML = '';
+      mem.cards.forEach((emoji, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'flip-card perspective aspect-square w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-2xl';
+        card.dataset.index = idx;
+        card.dataset.emoji = emoji;
+        card.setAttribute('aria-label', 'Hidden memory card ' + (idx + 1));
+
+        card.innerHTML = `
+          <div class="flip-card-inner shadow-md rounded-2xl">
+            <div class="flip-card-front bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 text-white text-2xl sm:text-3xl font-bold border-2 border-white/60 dark:border-slate-600">
+              ?
+            </div>
+            <div class="flip-card-back bg-white dark:bg-slate-700 border-2 border-purple-200 dark:border-purple-500/60 text-3xl sm:text-4xl">
+              ${emoji}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => onMemCardClick(card));
+        board.appendChild(card);
+      });
+    }
+
+    function onMemCardClick(card) {
+      if (mem.locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      startMemTimer();
+      playSound('flip');
+      card.classList.add('flipped');
+      card.setAttribute('aria-label', 'Memory card showing ' + card.dataset.emoji);
+      mem.flipped.push(card);
+
+      if (mem.flipped.length === 2) {
+        mem.moves++;
+        document.getElementById('mem-moves').textContent = mem.moves;
+        const [c1, c2] = mem.flipped;
+
+        if (c1.dataset.emoji === c2.dataset.emoji) {
+          c1.classList.add('matched');
+          c2.classList.add('matched');
+          c1.disabled = true;
+          c2.disabled = true;
+          mem.matchedCount++;
+          mem.flipped = [];
+          addScore(15);
+          playSound('match');
+          document.getElementById('mem-pairs').textContent = `${mem.matchedCount} / ${mem.totalPairs}`;
+
+          if (mem.matchedCount === mem.totalPairs) {
+            stopMemTimer();
+            playSound('win');
+            launchConfetti();
+            mem.pending = setTimeout(() => {
+              if (state.activeTab !== 'memory') return;
+              showModal(
+                '🎉',
+                'Memory Master!',
+                `You matched all ${mem.totalPairs} pairs in ${mem.moves} moves and ${formatTime(mem.seconds)}!`,
+                'Play Again',
+                initMemoryGame
+              );
+            }, 350);
+          }
+        } else {
+          mem.locked = true;
+          resetStreak();
+          mem.pending = setTimeout(() => {
+            c1.classList.remove('flipped');
+            c2.classList.remove('flipped');
+            for (const card of [c1,c2]) card.setAttribute('aria-label', 'Hidden memory card ' + (Number(card.dataset.index) + 1));
+            mem.pending = null;
+            mem.flipped = [];
+            mem.locked = false;
+          }, 700);
+        }
+      }
+    }
+
+    document.querySelectorAll('.mem-grid-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mem.grid = btn.dataset.grid;
+        document.querySelectorAll('.mem-grid-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(b === btn));
+          b.className = b === btn
+            ? 'mem-grid-btn px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-600 shadow-sm text-purple-600 dark:text-purple-300 transition'
+            : 'mem-grid-btn px-3 py-1 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition';
+        });
+        initMemoryGame();
+      });
+    });
+    document.getElementById('mem-restart-btn').addEventListener('click', initMemoryGame);
+
+    /*************************************************************
+     * GAME 2: ODD ONE OUT
+     *************************************************************/
+    const odd = {
+      playing: false,
+      round: 1,
+      lives: 3,
+      timeLeft: 10,
+      maxTime: 10,
+      timerId: null,
+      pending: null,
+      locked: false
+    };
+
+    function stopOddTimer() {
+      if (odd.timerId) {
+        clearInterval(odd.timerId);
+        odd.timerId = null;
+      }
+    }
+
+    function updateOddLives() {
+      document.getElementById('odd-lives').textContent = '❤️'.repeat(Math.max(0, odd.lives)) + '🤍'.repeat(Math.max(0, 3 - odd.lives));
+    }
+
+    function startOddGame() {
+      clearTimeout(odd.pending);
+      odd.pending = null;
+      odd.playing = true;
+      odd.round = 1;
+      odd.lives = 3;
+      updateOddLives();
+      document.getElementById('odd-start-screen').classList.add('hidden');
+      document.getElementById('odd-board').classList.remove('hidden');
+      nextOddRound();
+    }
+
+    function nextOddRound() {
+      stopOddTimer();
+      clearTimeout(odd.pending);
+      odd.pending = null;
+      odd.locked = false;
+      document.getElementById('odd-feedback').textContent = '';
+      document.getElementById('odd-round').textContent = odd.round;
+
+      // Grid scales from 3x3 up to 6x6
+      const size = Math.min(6, 3 + Math.floor((odd.round - 1) / 2));
+      document.getElementById('odd-grid-label').textContent = `${size}×${size}`;
+      const totalCells = size * size;
+
+      const pairPool = getOddPairPool(state.category);
+      const [e1, e2] = pairPool[Math.floor(Math.random() * pairPool.length)];
+      const flipOrder = Math.random() < 0.5;
+      const baseEmoji = flipOrder ? e1 : e2;
+      const oddEmoji = flipOrder ? e2 : e1;
+      const oddIndex = Math.floor(Math.random() * totalCells);
+
+      const board = document.getElementById('odd-board');
+      board.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+      board.innerHTML = '';
+
+      const textSize = size <= 3 ? 'text-4xl sm:text-5xl' : size === 4 ? 'text-3xl sm:text-4xl' : size === 5 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl';
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `arcade-btn aspect-square rounded-2xl bg-sky-50 dark:bg-slate-700/80 border-2 border-sky-100 dark:border-slate-600 hover:bg-sky-100 dark:hover:bg-slate-600 flex items-center justify-center ${textSize} shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-400`;
+        cell.textContent = i === oddIndex ? oddEmoji : baseEmoji;
+        cell.addEventListener('click', () => onOddClick(cell, i === oddIndex));
+        board.appendChild(cell);
+      }
+
+      // Countdown timer bar
+      odd.maxTime = Math.max(4.5, 10 - (odd.round - 1) * 0.45);
+      odd.timeLeft = odd.maxTime;
+      updateOddTimerUI();
+
+      startOddTimer();
+    }
+
+    function startOddTimer() {
+      if (state.activeTab !== 'odd' || odd.timerId || !odd.playing || odd.locked) return;
+      odd.timerId = setInterval(() => {
+        odd.timeLeft -= 0.1;
+        if (odd.timeLeft <= 0) {
+          odd.timeLeft = 0;
+          updateOddTimerUI();
+          stopOddTimer();
+          handleOddMistake("⏰ Time's up!");
+        } else {
+          updateOddTimerUI();
+        }
+      }, 100);
+    }
+
+    function updateOddTimerUI() {
+      const pct = Math.max(0, (odd.timeLeft / odd.maxTime) * 100);
+      document.getElementById('odd-timer-bar').style.width = `${pct}%`;
+      document.getElementById('odd-time-text').textContent = `${odd.timeLeft.toFixed(1)}s`;
+    }
+
+    function onOddClick(cell, isCorrect) {
+      if (!odd.playing || odd.locked || cell.disabled || state.activeTab !== 'odd') return;
+      const fb = document.getElementById('odd-feedback');
+      if (isCorrect) {
+        stopOddTimer();
+        odd.locked = true;
+        playSound('correct');
+        addScore(10 + odd.round * 2);
+        fb.textContent = '✨ Sharp eyes! Next round!';
+        fb.className = 'text-center text-sm font-bold h-6 mt-4 text-emerald-600 dark:text-emerald-400';
+        odd.round++;
+        odd.pending = setTimeout(() => {
+          if (odd.playing) nextOddRound();
+        }, 420);
+      } else {
+        cell.classList.add('animate-shake', 'bg-rose-100', 'dark:bg-rose-900/50', 'border-rose-400');
+        cell.disabled = true;
+        handleOddMistake('❌ Not that one!');
+      }
+    }
+
+    function handleOddMistake(msg) {
+      playSound('wrong');
+      resetStreak();
+      odd.lives--;
+      updateOddLives();
+      const fb = document.getElementById('odd-feedback');
+      fb.textContent = msg;
+      fb.className = 'text-center text-sm font-bold h-6 mt-4 text-rose-600 dark:text-rose-400';
+
+      if (odd.lives <= 0) {
+        stopOddTimer();
+        odd.locked = true;
+        odd.playing = false;
+        showModal(
+          '💔',
+          'Game Over!',
+          `You reached Round ${odd.round}! Ready to beat your streak?`,
+          'Try Again',
+          startOddGame
+        );
+      } else if (odd.timeLeft <= 0) {
+        odd.locked = true;
+        odd.pending = setTimeout(() => {
+          if (odd.playing) nextOddRound();
+        }, 650);
+      }
+    }
+
+    document.getElementById('odd-start-btn').addEventListener('click', startOddGame);
+    document.getElementById('odd-restart-btn').addEventListener('click', () => {
+      stopOddTimer();
+      startOddGame();
+    });
+
+    /*************************************************************
+     * GAME 3: EMOJI QUIZ / GUESS THE COMBO
+     *************************************************************/
+    const quiz = {
+      items: [],
+      index: 0,
+      correctCount: 0,
+      answered: false
+    };
+
+    function initQuizGame() {
+      let pool = state.category === 'all'
+        ? QUIZ_BANK
+        : QUIZ_BANK.filter(q => q.cat === state.category);
+
+
+      quiz.items = shuffle(pool).slice(0, 10);
+      quiz.index = 0;
+      quiz.correctCount = 0;
+      quiz.answered = false;
+
+      document.getElementById('quiz-total').textContent = quiz.items.length;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quiz.answered = false;
+      const item = quiz.items[quiz.index];
+      document.getElementById('quiz-round').textContent = quiz.index + 1;
+      document.getElementById('quiz-cat-badge').textContent = item.cat.toUpperCase();
+      document.getElementById('quiz-hint-text').textContent = '';
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const clueEl = document.getElementById('quiz-clue');
+      clueEl.textContent = item.clue;
+      clueEl.classList.remove('animate-bounce-in');
+      void clueEl.offsetWidth; // trigger reflow
+      clueEl.classList.add('animate-bounce-in');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = '';
+      shuffle(item.options).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'arcade-btn px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-700/90 border-2 border-slate-200 dark:border-slate-600 hover:border-amber-400 dark:hover:border-amber-400 hover:bg-amber-50/70 dark:hover:bg-slate-600 text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-100 shadow-sm text-center';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => onQuizAnswer(btn, opt, item.answer));
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function onQuizAnswer(btn, selected, correct) {
+      if (quiz.answered) return;
+      quiz.answered = true;
+      const fb = document.getElementById('quiz-feedback');
+      const allBtns = document.querySelectorAll('#quiz-options button');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correct) {
+          b.className = 'px-4 py-3.5 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 border-2 border-emerald-500 text-emerald-800 dark:text-emerald-200 text-sm sm:text-base font-bold text-center shadow-sm';
+        }
+      });
+
+      if (selected === correct) {
+        quiz.correctCount++;
+        addScore(20);
+        playSound('correct');
+        fb.textContent = '🎉 Spot on! +20 pts';
+        fb.className = 'text-sm font-bold text-emerald-600 dark:text-emerald-400';
+      } else {
+        resetStreak();
+        playSound('wrong');
+        btn.className = 'animate-shake px-4 py-3.5 rounded-2xl bg-rose-100 dark:bg-rose-900/50 border-2 border-rose-500 text-rose-800 dark:text-rose-200 text-sm sm:text-base font-bold text-center shadow-sm';
+        fb.textContent = `😅 Close! The answer was "${correct}".`;
+        fb.className = 'text-sm font-bold text-rose-600 dark:text-rose-400';
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = quiz.index + 1 >= quiz.items.length ? 'See Results 🏆' : 'Next Clue →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('quiz-hint-btn').addEventListener('click', () => {
+      const item = quiz.items[quiz.index];
+      if (item) {
+        document.getElementById('quiz-hint-text').textContent = `Hint: ${item.hint}`;
+      }
+    });
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      if (quiz.index >= quiz.items.length) return;
+      quiz.index++;
+      if (quiz.index >= quiz.items.length) {
+        playSound('win');
+        launchConfetti();
+        showModal(
+          '🏆',
+          'Quiz Complete!',
+          `You got ${quiz.correctCount} out of ${quiz.items.length} emoji combos right!`,
+          'Play Again',
+          initQuizGame
+        );
+      } else {
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById('quiz-restart-btn').addEventListener('click', initQuizGame);
+
+    /*************************************************************
+     * INITIALIZE ON LOAD
+     *************************************************************/
+    window.addEventListener('load', () => {
+      switchTab('memory');
+      initMemoryGame();
+      initQuizGame();
+      updateGlobalUI();
+    });
+  </script>
+</body>
+</html>

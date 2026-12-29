@@ -1,0 +1,21 @@
+/* Keep the supplied game's cheerful colors while matching Brain Gym navigation. */
+.gg-emoji{background-image:none!important}
+.gg-emoji .arcade-shell{width:min(100%,1160px);padding:5px 14px 12px;min-width:0}
+.gg-emoji .arcade-shell>header{background:var(--gg-paper);color:var(--gg-ink);border:1px solid var(--gg-line);padding:8px 12px;margin-bottom:10px;border-radius:16px}
+.gg-emoji .arcade-shell>header h1{background:none!important;color:var(--gg-ink)!important;font-size:1.35rem}
+.gg-emoji .game-panel{background:var(--gg-paper);border:1px solid var(--gg-line);border-radius:16px;min-width:0;padding:10px 14px}
+.gg-emoji main h2{line-height:1.2;font-size:1.25rem}
+.gg-emoji .game-panel>div:nth-child(1){margin-bottom:8px}
+.gg-emoji .game-panel>div:nth-child(2){margin-bottom:8px}
+.gg-emoji .arcade-shell footer{margin-top:8px}
+.gg-emoji #mem-board{width:min(100%,clamp(208px,calc(100dvh - 338px),450px));gap:6px}
+.gg-emoji #mem-board[data-grid="4x5"]{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,clamp(250px,calc((100dvh - 338px)*1.25),540px))}
+.gg-emoji #odd-board{width:min(100%,clamp(208px,calc(100dvh - 300px),435px));gap:6px}
+.gg-emoji #odd-start-screen{padding:12px 4px}
+.gg-emoji #panel-quiz>div:nth-child(2)>div:first-child{padding:10px;margin-bottom:8px}
+.gg-emoji #quiz-clue{font-size:clamp(2rem,6vw,4rem);padding:5px 0}
+.gg-emoji #quiz-options{gap:6px;margin-bottom:6px}
+.gg-emoji #quiz-options button{padding:8px 5px;overflow-wrap:anywhere}
+.gg-emoji .hidden{display:none!important}
+@media(max-width:739px){.gg-emoji .arcade-shell{padding:4px 10px 12px}.gg-emoji .game-panel{padding:8px 10px}.gg-emoji #mem-board{width:min(100%,360px)}.gg-emoji #mem-board[data-grid="4x5"]{width:min(100%,400px)}.gg-emoji #odd-board{width:min(100%,360px)}.gg-emoji #odd-board button{font-size:clamp(1rem,5vw,2rem)}.gg-emoji #quiz-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gg-emoji *,.gg-emoji *::before,.gg-emoji *::after{animation:none!important;transition:none!important}}
