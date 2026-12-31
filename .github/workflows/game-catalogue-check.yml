@@ -5,6 +5,8 @@ on:
       - '*.html'
       - 'assets/game-previews/**'
       - 'assets/brain-gym-games.css'
+      - 'assets/homepage.*'
+      - 'assets/homepage-marquee.js'
       - 'assets/emoji-arcade*.css'
       - 'tests/game-catalogue.browser.cjs'
       - '.github/workflows/game-catalogue-check.yml'

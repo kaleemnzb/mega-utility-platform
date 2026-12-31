@@ -203,17 +203,27 @@ async function verifyFit(p,slug,viewport){
       await p.route('https://code.jquery.com/**',r=>r.fulfill({path:jquery,contentType:'text/javascript'}));
       const errors=[];p.on('pageerror',e=>errors.push(e.message));
       await p.goto(base+'/index.html');
-      assert.equal(await p.locator('.study-card').count(),7);
-      assert.equal(await p.locator('.study-card[href="utility-tools.html"]').count(),1);
-      assert.equal(await p.locator('.study-card[href="brain-gym.html"]').count(),1);
+      assert.equal(await p.locator('#subjects .programme-card').count(),5);
+      assert.deepEqual(await p.locator('#subjects .programme-card h3').allTextContents(),[
+        'हिंदी साहित्य','Telangana DSC Preparation','Telangana History, Geography and Movement',
+        'Computer Science','Deputy Educational Officer Exam Preparation'
+      ]);
+      assert.equal(await p.locator('#subjects article.programme-card').count(),2,'Unpublished subjects remain non-links');
+      assert.deepEqual(await p.locator('#subjects a.programme-card').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),[
+        '/education/telangana-history-geography/','/education/computer-science/','education/dyeo/index.html'
+      ]);
+      assert.equal(await p.locator('.activity-grid a.activity-card').count(),2);
+      assert.equal(await p.locator('.activity-grid a.activity-card[href="utility-tools.html"]').count(),1);
+      assert.equal(await p.locator('.activity-grid a.activity-card[href="brain-gym.html"]').count(),1);
+      assert.equal(await p.locator('#subjects a[href="utility-tools.html"],#subjects a[href="brain-gym.html"]').count(),0,'Utilities and games stay separate from subjects');
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Home must fit viewport');
-      if(width<=980){
+      if(width<=1170){
         await p.locator('#menuToggle').click();
         assert(await p.locator('#mainNav a[href="brain-gym.html"]').isVisible());
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Expanded menu must fit');
         await p.locator('#menuToggle').click();
       }
-      await p.locator('.study-card[href="brain-gym.html"]').click();
+      await p.locator('.activity-grid a.activity-card[href="brain-gym.html"]').click();
       await p.waitForURL('**/brain-gym.html');
       const rootGrid=p.locator('#gameGrid');
       async function checkLayout(grid,cards,expected){
