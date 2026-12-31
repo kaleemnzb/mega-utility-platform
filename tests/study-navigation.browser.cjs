@@ -65,6 +65,8 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       async function state(expanded){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(expanded));
         assert.equal(await toggle.textContent(),expanded?'Hide study days':'Show study days');
+        assert.equal(await panel.evaluate(e=>e.hidden),!expanded);
+        if(expanded)await panel.waitFor({state:'visible',timeout:2500});
         assert.equal(await panel.isVisible(),expanded);
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-hidden')),!expanded);
         assert.equal(await panel.evaluate(e=>e.inert),!expanded);
