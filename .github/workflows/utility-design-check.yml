@@ -13,7 +13,11 @@ on:
       - 'education/shared/python/gyangem_education/day_v2.py'
       - 'assets/site-protection.*'
       - 'education/**/*.html'
-      - 'education/shared/assets/study-navigation.css'
+      - 'education/shared/assets/study-navigation.*'
+      - 'education/shared/tests/test_study_navigation.cjs'
+      - 'tests/study-navigation.browser.cjs'
+      - 'assets/homepage.*'
+      - 'assets/homepage-marquee.js'
       - 'education/shared/python/gyangem_education/html_rendering.py'
       - 'tests/site-presentation.browser.cjs'
       - 'tests/utility-design.browser.cjs'
@@ -39,5 +43,7 @@ jobs:
 
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/site-presentation.browser.cjs
 
+      - run: node education/shared/tests/test_study_navigation.cjs
+      - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/study-navigation.browser.cjs
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/monetisation.browser.cjs
       - run: python3 -m unittest discover -s education/shared/tests -p 'test_syllabus.py'

@@ -51,17 +51,32 @@ const server=http.createServer((req,res)=>{
     assert.equal(result.select,'none',selector);
     assert.equal(result.editSelect,'text',selector);
   }
+  const clamp=(min,value,max)=>Math.min(max,Math.max(min,value));
+  async function fontNear(selector,expected){
+    const actual=await font(selector);
+    assert(Math.abs(actual-expected)<0.05,selector+' font expected '+expected+'px, got '+actual+'px');
+  }
   for(const width of [1366,768,375]){
     await p.setViewportSize({width,height:900});
     await p.goto(base+'/index.html');
-    assert.equal(await font('header .brand-name'),width<=700?20:23);
-    assert.equal(await font('header .brand-tag'),width<=700?10:11);
-    assert.equal(await font('#subjects .study-card h2'),18);
-    assert.equal(await font('#subjects .study-card p'),12.5);
-    assert.equal(await p.locator('.home-activities-head + .home-trust-message + .home-activities').count(),1);
+    // Approved homepage-only responsive type and distinct subject/activity layout.
+    await fontNear('header .brand-name',clamp(21,width*.02,28));
+    await fontNear('header .brand-tag',10);
+    await fontNear('#subjects .study-card h3',width<=480?20:clamp(16,width*.0145,23));
+    await fontNear('#subjects .study-card p',clamp(12,width*.0105,15));
+    assert.equal(await p.locator('#subjects .programme-grid .programme-card').count(),5);
+    assert.equal(await p.locator('.home-activities-section > .activity-grid > .activity-card').count(),2);
+    assert.equal(await p.locator('.home-activities-section > .activity-grid + .home-trust-message').count(),1);
     assert.equal(await p.locator('.home-trust-message').count(),1);
-    assert.equal(await font('.home-trust-message'),13);
-    await verifyProtection('#subjects .study-card h2');
+    await fontNear('.home-trust-message',12);
+    const columns=async selector=>p.locator(selector).evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    assert.equal(await columns('.programme-grid'),width<=480?1:width<=700?2:width<=1000?3:5);
+    assert.equal(await columns('.activity-grid'),width<=700?1:2);
+    const theme=await p.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,header:getComputedStyle(document.querySelector('.site-header')).backgroundColor,utility:getComputedStyle(document.querySelector('.utility-subject-card')).backgroundColor}));
+    assert.deepEqual(theme,{body:'rgb(250, 246, 240)',header:'rgb(73, 51, 38)',utility:'rgb(232, 239, 226)'});
+    await verifyProtection('#subjects .study-card h3');
+    await verifyProtection('.activity-card h3');
+    await verifyProtection('.marquee-tool');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Home overflow '+width);
     await p.goto(base+'/brain-gym.html');
     assert.equal(await font('.game-info h2'),16);
@@ -83,6 +98,35 @@ const server=http.createServer((req,res)=>{
     await verifyProtection('header .gg-brand-name');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Study page overflow '+width);
   }
+  // Moving utility strip must remain navigable and respect reduced motion.
+  await p.setViewportSize({width:768,height:900});
+  await p.goto(base+'/index.html');
+  const track=p.locator('#toolMarquee'),toggle=p.locator('#marqueeToggle'),next=p.locator('#marqueeNext'),previous=p.locator('#marqueePrev');
+  const links=await track.locator('a.marquee-tool').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+  assert.deepEqual(links,['pdf-merger.html','pdf-splitter.html','passport-photo-studio.html','qr-code-generator.html','emi-calculator.html','image-resizer.html','audio-cutter.html','video-cutter.html','image-compressor.html','age-calculator.html','word-counter.html','unit-converter.html']);
+  assert(links.every(link=>fs.existsSync(path.join(root,link))));
+  await track.scrollIntoViewIfNeeded();
+  await p.mouse.move(0,0);
+  await p.waitForFunction(()=>document.querySelector('#toolMarquee').scrollLeft>3);
+  assert.equal(await toggle.getAttribute('aria-label'),'Pause automatic tool scrolling');
+  await toggle.click();
+  assert.equal(await toggle.textContent(),'Play');
+  await p.mouse.move(0,0);await toggle.blur();
+  const position=()=>track.evaluate(e=>e.scrollLeft);
+  const pausedAt=await position();await p.waitForTimeout(350);assert.equal(await position(),pausedAt,'Paused marquee should stop');
+  await toggle.click();await toggle.blur();await p.mouse.move(0,0);
+  await p.waitForFunction(start=>document.querySelector('#toolMarquee').scrollLeft>start+3,pausedAt);
+  // Reduced-motion users start paused; arrows still expose and navigate the tools.
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.goto(base+'/index.html');
+  await track.scrollIntoViewIfNeeded();
+  assert.equal(await toggle.textContent(),'Play');
+  await p.waitForTimeout(350);
+  assert.equal(await position(),0,'Reduced-motion marquee must not start moving');
+  assert(await next.isVisible()&&await previous.isVisible());
+  await next.click();assert(await position()>0,'Next arrow should scroll the tools');
+  await previous.click();assert.equal(await position(),0,'Previous arrow should scroll back');
+  await p.emulateMedia({reducedMotion:'no-preference'});
   await p.goto(base+'/audio-cutter.html');await verifyProtection('.gg-ac-title');
   await p.goto(base+'/bring-chick-home.html');await verifyProtection('h1');
   // The contextmenu event reaches application-level game handlers, while
@@ -91,6 +135,6 @@ const server=http.createServer((req,res)=>{
     let ran=false;const canvas=document.querySelector('canvas');canvas.addEventListener('contextmenu',()=>{ran=true},{once:true});
     canvas.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2}));return ran;
   }));
-  console.log('Verified restored original card/brand text at desktop, tablet and mobile; protected static text; preserved edit and game actions.');
+  console.log('Verified responsive homepage and original tool/game/study typography at desktop, tablet and mobile; marquee motion/accessibility; protected static text; preserved edit and game actions.');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
