@@ -1,0 +1,40 @@
+/* Student Corner only; use the shared reading and site-brand styles. */
+:root{--school-ink:#342820;--school-brown:#493326;--school-sage:#4b6d43;--school-line:#e0d3c4;--school-page:#faf6f0}
+*{box-sizing:border-box}
+html{scroll-padding-top:8rem;color:var(--school-ink);background:var(--school-page);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html[lang=te]{font-family:"Noto Sans Telugu","Noto Serif Telugu",system-ui,sans-serif;font-size:17px;line-height:1.75}
+body.school-page{margin:0}
+.school-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding:1rem max(1rem,calc((100vw - 1056px)/2));background:#fffdf9;border-bottom:1px solid var(--school-line)}
+.school-header .brand{color:var(--school-brown);text-decoration:none;font-size:1.3rem;font-weight:850}
+.school-header nav{display:flex;gap:.9rem;flex-wrap:wrap;font-weight:700}
+.school-page a{color:var(--school-sage)}
+.school-page a:focus-visible,.school-page summary:focus-visible{outline:3px solid #937044;outline-offset:3px}
+.school-page main,.school-footer{width:100%;max-width:1056px;margin:auto;padding:1rem;min-width:0}
+.school-page h1,.school-page h2,.school-page h3{color:var(--school-brown);overflow-wrap:anywhere}
+.school-page h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.2}
+.crumb{font-size:.9rem;color:#4d633f;overflow-wrap:anywhere}
+.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem;margin:1.2rem 0}
+.school-card{display:flex;flex-direction:column;gap:.5rem;padding:1.15rem;border:1px solid #c9d7c0;background:#fffdf9;border-radius:14px;min-width:0;text-decoration:none;box-shadow:0 4px 9px #4933260a}
+.school-card:hover{border-color:#708b65}
+.school-card strong{font-size:1.2rem;color:var(--school-brown);overflow-wrap:anywhere}
+.school-card span{font-size:.95rem;color:#625449}
+.mediums{display:flex;gap:.65rem;flex-wrap:wrap;margin:.9rem 0}
+.mediums a,.study-nav a{display:inline-block;padding:.55rem .85rem;border:1px solid #87a17a;background:#f4eee1;color:#364e36;border-radius:10px;text-decoration:underline;min-width:0}
+.mediums [aria-current=page]{background:#dbe6d2;font-weight:700}
+.school-page .note,.school-page .study-section{padding:1rem;margin:1rem 0;background:#fff;border:1px solid #d9cdb7;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.source-paragraph{white-space:pre-line}
+.study-nav{position:sticky;top:0;background:#f4eee1;padding:.6rem;z-index:3;display:flex;flex-wrap:wrap;gap:.4rem;border-radius:10px}
+.table-scroll{overflow-x:auto;max-width:100%}
+.table-scroll table{border-collapse:collapse;min-width:100%}
+.table-scroll th,.table-scroll td{border:1px solid #b8b29f;padding:.48rem;text-align:left}
+.school-page .question{border:1px solid #d7d0bd;padding:1rem;margin:.8rem 0;min-width:0}
+.study-answer{font-weight:700}
+math{font-size:1.06em;max-width:100%}
+.formula-scroll{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.test-answer-key{border:1px solid #87a17a;padding:1rem;border-radius:10px}
+.test-answer-key summary{font-weight:700;cursor:pointer}
+.topic-heading{margin:1.3rem 0 .4rem;padding:.6rem;background:#f0f2e8;border-radius:8px}
+.visual-model{margin:-.35rem 1rem .9rem;border-left:3px solid #64805d;padding:.6rem .85rem;background:#eef3e9;color:#30492c;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.visual-model p:last-child{margin-bottom:0}
+.school-footer{border-top:1px solid var(--school-line);color:#625449;font-size:.9rem}
+@media(max-width:580px){html{scroll-padding-top:1rem}.school-page main{padding:.65rem}.school-page .study-section,.school-page .note,.school-page .question{padding:.65rem}.study-nav{position:static}.mediums{gap:.4rem}.mediums a,.study-nav a{padding:.55rem}.crumb{font-size:.82rem}.visual-model{margin:0 0 .8rem}}
