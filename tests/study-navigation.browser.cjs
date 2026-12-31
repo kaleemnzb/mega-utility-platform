@@ -64,7 +64,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.clock.fastForward(999);await moving(true);
       await page.clock.fastForward(1);await state(false);
       assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
-      assert.deepEqual(await toggle.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}),['rgb(255, 223, 87)','rgb(17, 17, 17)']);
+      assert(await toggle.evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(17, 17, 17)'&&s.backgroundColor===(e.matches(':hover')?'rgb(255, 207, 50)':'rgb(255, 223, 87)');}), 'Collapsed toggle must have the correct yellow/black normal or hover colors');
       if(subject.includes('telangana')){
         const maps=page.locator('.gg-maps-link');assert(await maps.isVisible());
         const a=await toggle.boundingBox(),b=await maps.boundingBox();
@@ -117,7 +117,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.clock.fastForward(1);await moving(true);
       await page.clock.fastForward(999);await moving(true);
       await page.clock.fastForward(1);await state(false);
-      assert.deepEqual(await toggle.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}),['rgb(255, 223, 87)','rgb(17, 17, 17)']);
+      assert(await toggle.evaluate(e=>{const s=getComputedStyle(e);return s.color==='rgb(17, 17, 17)'&&s.backgroundColor===(e.matches(':hover')?'rgb(255, 207, 50)':'rgb(255, 223, 87)');}), 'Collapsed toggle must have the correct yellow/black normal or hover colors');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when collapsed');
       assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
       if(subject.includes('telangana')){
