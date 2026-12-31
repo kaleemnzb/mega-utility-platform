@@ -50,22 +50,19 @@
 .gg-sidebar-toggle:focus-visible,
 .gg-back-to-top:focus-visible { outline: 3px solid #c38c5c; outline-offset: 3px; }
 
-/* A collapsed day list always has an obvious way back on desktop.
-   ID specificity also preserves the highlight beside Telangana's maps link. */
-@media (min-width: 781px) and (hover: hover) and (pointer: fine) {
-    #gg-sidebar-toggle[aria-expanded="false"] {
-        background: #ffdf57;
-        color: #111;
-        border-color: #a37c13;
-    }
-    #gg-sidebar-toggle[aria-expanded="false"]:hover {
-        background: #ffcf32;
-        color: #111;
-    }
-    #gg-sidebar-toggle[aria-expanded="false"]:focus-visible {
-        outline: 3px solid #694730;
-        outline-offset: 3px;
-    }
+/* The collapsed control stays visible and highlighted on every input device. */
+#gg-sidebar-toggle[aria-expanded="false"] {
+    background: #ffdf57;
+    color: #111;
+    border-color: #a37c13;
+}
+#gg-sidebar-toggle[aria-expanded="false"]:hover {
+    background: #ffcf32;
+    color: #111;
+}
+#gg-sidebar-toggle[aria-expanded="false"]:focus-visible {
+    outline: 3px solid #694730;
+    outline-offset: 3px;
 }
 #gg-sidebar-toggle[hidden],
 #gg-back-to-top[hidden],
@@ -106,8 +103,9 @@
 }
 .gg-back-to-top span { font-size: 19px; line-height: 1; }
 
-@media (max-width: 780px) {
+@media (max-width: 780px), (hover: none) and (pointer: coarse) {
     .dashboard.gg-sidebar-enabled { grid-template-columns: minmax(0, 1fr); }
+    .dashboard.gg-sidebar-enabled .days-panel { position: static; }
     .dashboard.gg-sidebar-enabled .days-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-height: 260px;
