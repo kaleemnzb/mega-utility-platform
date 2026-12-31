@@ -32,9 +32,33 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.waitForURL(base+'/'+subject.replace(/^\//,''));
       const panel=page.locator('#gg-days-panel'),toggle=page.locator('#gg-sidebar-toggle'),dashboard=page.locator('.dashboard');
       await toggle.waitFor();
-      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-3"]').count());
+      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-4"]').count());
       assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-3"]').count());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow on initial open');
+      async function singleColumn(){
+        const readGeometry=()=>panel.locator('.days-list').evaluate(list=>{
+          const rows=[...list.querySelectorAll('a.day-button')],first=rows[0].getBoundingClientRect();
+          const sameColumn=rows.every((row,i)=>{
+            const r=row.getBoundingClientRect(),prev=i?rows[i-1].getBoundingClientRect():null;
+            return Math.abs(r.x-first.x)<1&&Math.abs(r.width-first.width)<1&&(!prev||r.top>=prev.bottom-1);
+          });
+          return {count:rows.length,sameColumn,cols:getComputedStyle(list).gridTemplateColumns.split(' ').length,
+            verticalScroll:list.scrollHeight>list.clientHeight,overflowX:list.scrollWidth>list.clientWidth+2,
+            clientWidth:list.clientWidth,scrollWidth:list.scrollWidth,firstWidth:first.width,
+            firstHref:rows[0].getAttribute('href'),lastHref:rows[rows.length-1].getAttribute('href')};
+        });
+        let geometry=await readGeometry();
+        // The fake JS clock can finish before Chromium has painted its final grid track.
+        // Wait briefly for real layout only if geometry has not settled; real-time checks
+        // below separately validate the actual one-second transition and final dimensions.
+        for(let i=0;i<5&&geometry.overflowX;i++){
+          await page.waitForTimeout(80);
+          geometry=await readGeometry();
+        }
+        assert(geometry.count>1 && geometry.sameColumn && geometry.cols===1 && geometry.verticalScroll && !geometry.overflowX,
+          'Study days must be one accessible vertical scrolling column: '+JSON.stringify(geometry));
+        assert(geometry.firstHref.includes('day-01')&&geometry.lastHref.includes('day-'+String(geometry.count).padStart(2,'0')));
+      }
       async function state(expanded){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(expanded));
         assert.equal(await toggle.textContent(),expanded?'Hide study days':'Show study days');
@@ -42,6 +66,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-hidden')),!expanded);
         assert.equal(await panel.evaluate(e=>e.inert),!expanded);
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-motion')),false);
+        if(expanded)await singleColumn();
       }
       async function moving(closing){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(!closing));
@@ -73,6 +98,10 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await toggle.click();await moving(false);
       await page.clock.fastForward(1000);await state(true);
       await page.clock.fastForward(10000);await state(true);
+      const firstDay=page.locator('#gg-days-panel a.day-button[data-day="1"]');
+      const secondDay=page.locator('#gg-days-panel a.day-button[data-day="2"]');
+      await firstDay.focus();await page.keyboard.press('Tab');
+      assert(await secondDay.evaluate(e=>document.activeElement===e),'Day links remain keyboard navigable in vertical order');
       // A real day link is still usable after reopening.
       const day=page.locator('#gg-days-panel a.day-button[data-day="2"]');
       const target=await day.evaluate(e=>e.href);await day.click();
@@ -214,6 +243,6 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await context.close();
       console.log('PASS real '+subject+' '+options.viewport.width+'px: start '+Math.round(times[0])+'ms, duration '+Math.round(times[1]-times[0])+'ms, midpoint/reopen geometry, no overflow');
     }
-    console.log('PASS focus, pointer, wheel, phone, touch tablet, narrow desktop, resize, preference change, rapid reversal and real elapsed-time animation.');
+    console.log('PASS vertical single-column day-list geometry and scrollability in every desktop, touch and phone dashboard; focus, pointer, wheel, resize, preference change, rapid reversal and real elapsed-time animation.');
   }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
