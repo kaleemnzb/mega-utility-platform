@@ -76,6 +76,10 @@
 }
 .dashboard.gg-sidebar-enabled:is(.gg-sidebar-hidden, .gg-sidebar-closing) .reading-body { max-width: 90ch; }
 .dashboard.gg-sidebar-enabled .days-panel { min-width: 0; }
+/* Keep the day sequence vertical on desktop, touch desktop-mode and phones. */
+.dashboard.gg-sidebar-enabled .days-list {
+    grid-template-columns: minmax(0, 1fr);
+}
 /* Keep both grid tracks until the one-second slide finishes; switching to a
    single track sooner would snap the reading area into place. */
 .dashboard.gg-sidebar-enabled.gg-sidebar-motion.gg-sidebar-closing {
@@ -137,13 +141,9 @@
         border-block-width: 0;
     }
     .dashboard.gg-sidebar-enabled .days-panel { position: static; }
-    .dashboard.gg-sidebar-enabled .days-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-height: 260px;
-    }
+    .dashboard.gg-sidebar-enabled .days-list { max-height: 260px; }
 }
 @media (max-width: 520px) {
-    .dashboard.gg-sidebar-enabled .days-list { grid-template-columns: minmax(0, 1fr); }
     .gg-back-to-top { right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
 }
 
