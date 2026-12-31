@@ -56,14 +56,27 @@ const server=http.createServer((req,res)=>{
     const actual=await font(selector);
     assert(Math.abs(actual-expected)<0.05,selector+' font expected '+expected+'px, got '+actual+'px');
   }
-  for(const width of [1366,768,375]){
+  for(const width of [1366,1024,980,768,375]){
     await p.setViewportSize({width,height:900});
     await p.goto(base+'/index.html');
     // Approved homepage-only responsive type and distinct subject/activity layout.
     await fontNear('header .brand-name',clamp(21,width*.02,28));
     await fontNear('header .brand-tag',10);
-    await fontNear('#subjects .study-card h3',width<=480?20:clamp(16,width*.0145,23));
-    await fontNear('#subjects .study-card p',clamp(12,width*.0105,15));
+    await fontNear('#subjects .study-card h3',width<=480?22:clamp(18,width*.0155,25));
+    await fontNear('#subjects .study-card p',clamp(14,width*.0115,17));
+    await fontNear('#subjects .programme-label',11);
+    await fontNear('.activity-copy h3',clamp(17,width*.0175,24));
+    await fontNear('.activity-copy p',12);
+    assert(await p.locator('link[href="/assets/homepage.css?v=20261231-1"]').count());
+    const cardGeometry=await p.locator('#subjects .programme-card').evaluateAll(cards=>cards.map(card=>{
+      const r=card.getBoundingClientRect(),h=card.querySelector('h3'),para=card.querySelector('p'),end=card.querySelector('.programme-end');
+      const textContained=[h,para,end].every(e=>{const x=e.getBoundingClientRect();return x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1&&e.scrollWidth<=e.clientWidth+2});
+      return {x:r.x,y:r.y,w:r.width,textContained,title:parseFloat(getComputedStyle(h).fontSize),description:parseFloat(getComputedStyle(para).fontSize)};
+    }));
+    assert(cardGeometry.every(c=>c.textContained&&c.title>=(width<=480?22:18)&&c.description>=14),'All subject card text remains readable and contained');
+    if(width>1000){
+      assert(cardGeometry.every(c=>Math.abs(c.y-cardGeometry[0].y)<1&&Math.abs(c.w-cardGeometry[0].w)<1),'All five subject cards stay in the same horizontal row');
+    }
     assert.equal(await p.locator('#subjects .programme-grid .programme-card').count(),5);
     assert.equal(await p.locator('.home-activities-section > .activity-grid > .activity-card').count(),2);
     assert.equal(await p.locator('.home-activities-section > .activity-grid + .home-trust-message').count(),1);

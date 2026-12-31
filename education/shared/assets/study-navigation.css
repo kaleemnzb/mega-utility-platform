@@ -76,7 +76,7 @@
 }
 .dashboard.gg-sidebar-enabled:is(.gg-sidebar-hidden, .gg-sidebar-closing) .reading-body { max-width: 90ch; }
 .dashboard.gg-sidebar-enabled .days-panel { min-width: 0; }
-/* Keep the day sequence vertical on desktop, touch desktop-mode and phones. */
+/* One column by default: narrow screens and touch desktop-mode stay vertical. */
 .dashboard.gg-sidebar-enabled .days-list {
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
@@ -114,7 +114,7 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
-/* Text inside the single-column flex cards must wrap to the available width. */
+/* Text inside the day cards must wrap to the available width. */
 .dashboard.gg-sidebar-enabled .day-button > :is(.gg-day-number, .gg-day-topic) {
     min-width: 0;
     max-width: 100%;
@@ -122,6 +122,17 @@
 }
 .gg-day-number { display: block; font-size: 11px; font-weight: 800; }
 .gg-day-topic { display: block; font-size: 13px; font-weight: 650; }
+
+/* A wide mouse/trackpad PC can use two day columns. Keep enough card width for
+   readable topics while leaving the study reading pane comfortably wide. */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    .dashboard.gg-sidebar-enabled {
+        grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    }
+    .dashboard.gg-sidebar-enabled .days-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 .gg-back-to-top {
     position: fixed;

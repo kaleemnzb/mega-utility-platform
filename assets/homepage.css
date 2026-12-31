@@ -45,8 +45,8 @@ a.programme-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);borde
 .photo-dyeo{background-position:center 100%}
 .programme-content{display:flex;flex-direction:column;flex:1;padding:12px 15px 13px;min-width:0}
 .programme-icon{font-size:24px;line-height:1.2;margin-bottom:6px}
-.programme-content h3{font-size:clamp(16px,1.45vw,23px);line-height:1.23;letter-spacing:-.025em;color:var(--navy);margin:0 0 8px;overflow-wrap:anywhere}
-.programme-content p{font-size:clamp(12px,1.05vw,15px);line-height:1.5;color:#66564b;margin:0 0 12px;flex:1}
+.programme-content h3{font-size:clamp(18px,1.55vw,25px);line-height:1.23;letter-spacing:-.025em;color:var(--navy);margin:0 0 8px;overflow-wrap:anywhere}
+.programme-content p{font-size:clamp(14px,1.15vw,17px);line-height:1.5;color:#66564b;margin:0 0 12px;flex:1}
 .programme-label{font-size:11px;font-weight:700;color:#795f47;line-height:1.35;display:block;margin-top:auto}
 .programme-end{display:flex;align-items:center;justify-content:flex-end;min-height:24px;margin-top:8px;color:#4c6c44;font-size:23px;font-weight:850;line-height:1}
 article.programme-card .programme-end{font-size:11px;color:#795f47;font-weight:650}
@@ -126,7 +126,7 @@ article.programme-card .programme-end{font-size:11px;color:#795f47;font-weight:6
  .programme-grid{grid-template-columns:1fr;gap:13px}
  .programme-photo{height:150px}
  .programme-content{padding:12px 14px}
- .programme-content h3{font-size:20px}
+ .programme-content h3{font-size:22px}
  .activity-card{flex-wrap:wrap;gap:10px}
  .activity-features{width:100%;padding-left:0;border-left:0;flex:1 0 100%}
  .activity-features span{flex:1}

@@ -32,31 +32,34 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.waitForURL(base+'/'+subject.replace(/^\//,''));
       const panel=page.locator('#gg-days-panel'),toggle=page.locator('#gg-sidebar-toggle'),dashboard=page.locator('.dashboard');
       await toggle.waitFor();
-      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-4"]').count());
+      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-5"]').count());
       assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-3"]').count());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow on initial open');
-      async function singleColumn(){
-        const readGeometry=()=>panel.locator('.days-list').evaluate(list=>{
-          const rows=[...list.querySelectorAll('a.day-button')],first=rows[0].getBoundingClientRect();
-          const sameColumn=rows.every((row,i)=>{
-            const r=row.getBoundingClientRect(),prev=i?rows[i-1].getBoundingClientRect():null;
-            return Math.abs(r.x-first.x)<1&&Math.abs(r.width-first.width)<1&&(!prev||r.top>=prev.bottom-1);
+      async function dayColumns(){
+        const expected=await page.evaluate(()=>matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)').matches?2:1);
+        const readGeometry=()=>panel.locator('.days-list').evaluate((list,cols)=>{
+          const rows=[...list.querySelectorAll('a.day-button')],rects=rows.map(row=>row.getBoundingClientRect());
+          const ordered=rects.every((r,i)=>{
+            const first=rects[i%cols],prevRow=i>=cols?rects[i-cols]:null;
+            return Math.abs(r.x-first.x)<1&&Math.abs(r.width-first.width)<1&&(!prevRow||r.top>=prevRow.bottom-1)
+              &&(i%cols===0||Math.abs(r.top-rects[i-1].top)<1&&r.left>=rects[i-1].right);
           });
-          return {count:rows.length,sameColumn,cols:getComputedStyle(list).gridTemplateColumns.split(' ').length,
+          const minCardWidth=Math.min(...rects.map(r=>r.width)),study=document.querySelector('.study-panel')?.getBoundingClientRect();
+          const textFits=rows.every(row=>[...row.querySelectorAll('.gg-day-number,.gg-day-topic')].every(e=>e.scrollWidth<=e.clientWidth+2));
+          return {count:rows.length,ordered,cols:getComputedStyle(list).gridTemplateColumns.split(' ').length,
             verticalScroll:list.scrollHeight>list.clientHeight,overflowX:list.scrollWidth>list.clientWidth+2,
-            clientWidth:list.clientWidth,scrollWidth:list.scrollWidth,firstWidth:first.width,
+            clientWidth:list.clientWidth,scrollWidth:list.scrollWidth,minCardWidth,studyWidth:study?.width,textFits,
             firstHref:rows[0].getAttribute('href'),lastHref:rows[rows.length-1].getAttribute('href')};
-        });
+        },expected);
         let geometry=await readGeometry();
-        // The fake JS clock can finish before Chromium has painted its final grid track.
-        // Wait briefly for real layout only if geometry has not settled; real-time checks
-        // below separately validate the actual one-second transition and final dimensions.
-        for(let i=0;i<5&&geometry.overflowX;i++){
+        // A simulated JS clock may finish before Chromium paints the final grid track.
+        for(let i=0;i<5&&(geometry.overflowX||geometry.minCardWidth<(expected===2?140:100)||!geometry.textFits);i++){
           await page.waitForTimeout(80);
           geometry=await readGeometry();
         }
-        assert(geometry.count>1 && geometry.sameColumn && geometry.cols===1 && geometry.verticalScroll && !geometry.overflowX,
-          'Study days must be one accessible vertical scrolling column: '+JSON.stringify(geometry));
+        assert(geometry.count>1 && geometry.ordered && geometry.cols===expected && geometry.verticalScroll && !geometry.overflowX
+          && geometry.minCardWidth>=(expected===2?140:100) && geometry.textFits && (expected===1||geometry.studyWidth>=550),
+          'Study days must match the accessible desktop/touch column layout: '+JSON.stringify({expected,...geometry}));
         assert(geometry.firstHref.includes('day-01')&&geometry.lastHref.includes('day-'+String(geometry.count).padStart(2,'0')));
       }
       async function state(expanded){
@@ -66,7 +69,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-hidden')),!expanded);
         assert.equal(await panel.evaluate(e=>e.inert),!expanded);
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-motion')),false);
-        if(expanded)await singleColumn();
+        if(expanded)await dayColumns();
       }
       async function moving(closing){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(!closing));
@@ -101,7 +104,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       const firstDay=page.locator('#gg-days-panel a.day-button[data-day="1"]');
       const secondDay=page.locator('#gg-days-panel a.day-button[data-day="2"]');
       await firstDay.focus();await page.keyboard.press('Tab');
-      assert(await secondDay.evaluate(e=>document.activeElement===e),'Day links remain keyboard navigable in vertical order');
+      assert(await secondDay.evaluate(e=>document.activeElement===e),'Day links remain keyboard navigable in numerical order');
       // A real day link is still usable after reopening.
       const day=page.locator('#gg-days-panel a.day-button[data-day="2"]');
       const target=await day.evaluate(e=>e.href);await day.click();
@@ -138,6 +141,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       {viewport:{width:375,height:812},isMobile:true,hasTouch:true},
       {viewport:{width:980,height:768},isMobile:true,hasTouch:true},
       {viewport:{width:1024,height:768},hasTouch:true},
+      {viewport:{width:1366,height:900},hasTouch:true},
       {viewport:{width:768,height:1024}}
     ]){
       const {context,page,toggle,dashboard,state,moving}=await open(subject,options);
@@ -161,6 +165,17 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when reopened');
       await context.close();
       console.log('PASS touch/narrow dashboard '+subject+' at '+options.viewport.width+'px');
+    }
+    // Narrow desktop still needs readable one-column cards; test the PC breakpoint.
+    for(const subject of subjects) for(const width of [1024,1100,1536]){
+      const edge=await open(subject,{viewport:{width,height:900}});
+      assert.equal(await edge.dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+      await edge.page.clock.fastForward(5000);await edge.moving(true);
+      await edge.page.clock.fastForward(1000);await edge.state(false);
+      await edge.toggle.click();await edge.page.clock.fastForward(1000);await edge.state(true);
+      assert(await edge.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      await edge.context.close();
+      console.log('PASS fine-pointer PC '+subject+' '+width+'px adaptive columns');
     }
     const resized=await open(subjects[0]);
     await resized.page.setViewportSize({width:768,height:900});
@@ -243,6 +258,6 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await context.close();
       console.log('PASS real '+subject+' '+options.viewport.width+'px: start '+Math.round(times[0])+'ms, duration '+Math.round(times[1]-times[0])+'ms, midpoint/reopen geometry, no overflow');
     }
-    console.log('PASS vertical single-column day-list geometry and scrollability in every desktop, touch and phone dashboard; focus, pointer, wheel, resize, preference change, rapid reversal and real elapsed-time animation.');
+    console.log('PASS readable two-column day lists on wide PCs and single-column on narrow/touch/phone dashboards; focus, pointer, wheel, resize, preference change, rapid reversal and real elapsed-time animation.');
   }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
