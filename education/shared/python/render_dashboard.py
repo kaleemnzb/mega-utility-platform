@@ -271,8 +271,8 @@ def render_dashboard(config, root):
                             + day_links(published, count, dashboard_path, first, enhanced_navigation(config))
                             + '\n   </div>', 1)
     # Dashboard-specific versioning refreshes cached navigation assets after a release.
-    navigation = navigation_head(config).replace('study-navigation.css"', 'study-navigation.css?v=20261231-2"')
-    navigation = navigation.replace('study-navigation.js"', 'study-navigation.js?v=20261231-2"')
+    navigation = navigation_head(config).replace('study-navigation.css"', 'study-navigation.css?v=20261231-3"')
+    navigation = navigation.replace('study-navigation.js"', 'study-navigation.js?v=20261231-3"')
     before = before.replace("</head>", content_protection_head(config) + navigation + "</head>", 1)
     if config.get("syllabusPath") == "syllabus/":
         before = before.replace(' </section><div class="gg-ad-slot"',
