@@ -36,7 +36,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-3"]').count());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow on initial open');
       async function singleColumn(){
-        const geometry=await panel.locator('.days-list').evaluate(list=>{
+        const readGeometry=()=>panel.locator('.days-list').evaluate(list=>{
           const rows=[...list.querySelectorAll('a.day-button')],first=rows[0].getBoundingClientRect();
           const sameColumn=rows.every((row,i)=>{
             const r=row.getBoundingClientRect(),prev=i?rows[i-1].getBoundingClientRect():null;
@@ -44,8 +44,17 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
           });
           return {count:rows.length,sameColumn,cols:getComputedStyle(list).gridTemplateColumns.split(' ').length,
             verticalScroll:list.scrollHeight>list.clientHeight,overflowX:list.scrollWidth>list.clientWidth+2,
+            clientWidth:list.clientWidth,scrollWidth:list.scrollWidth,firstWidth:first.width,
             firstHref:rows[0].getAttribute('href'),lastHref:rows[rows.length-1].getAttribute('href')};
         });
+        let geometry=await readGeometry();
+        // The fake JS clock can finish before Chromium has painted its final grid track.
+        // Wait briefly for real layout only if geometry has not settled; real-time checks
+        // below separately validate the actual one-second transition and final dimensions.
+        for(let i=0;i<5&&geometry.overflowX;i++){
+          await page.waitForTimeout(80);
+          geometry=await readGeometry();
+        }
         assert(geometry.count>1 && geometry.sameColumn && geometry.cols===1 && geometry.verticalScroll && !geometry.overflowX,
           'Study days must be one accessible vertical scrolling column: '+JSON.stringify(geometry));
         assert(geometry.firstHref.includes('day-01')&&geometry.lastHref.includes('day-'+String(geometry.count).padStart(2,'0')));

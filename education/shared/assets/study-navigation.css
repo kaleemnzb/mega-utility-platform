@@ -79,6 +79,7 @@
 /* Keep the day sequence vertical on desktop, touch desktop-mode and phones. */
 .dashboard.gg-sidebar-enabled .days-list {
     grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
 }
 /* Keep both grid tracks until the one-second slide finishes; switching to a
    single track sooner would snap the reading area into place. */
@@ -111,6 +112,12 @@
     min-height: 44px;
     text-align: start;
     line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+/* Text inside the single-column flex cards must wrap to the available width. */
+.dashboard.gg-sidebar-enabled .day-button > :is(.gg-day-number, .gg-day-topic) {
+    min-width: 0;
+    max-width: 100%;
     overflow-wrap: anywhere;
 }
 .gg-day-number { display: block; font-size: 11px; font-weight: 800; }
