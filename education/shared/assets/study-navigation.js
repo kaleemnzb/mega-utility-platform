@@ -15,7 +15,32 @@
             toggle.textContent = expanded ? "Hide study days" : "Show study days";
         }
         setSidebar(true);
-        toggle.addEventListener("click", () => setSidebar(panel.hidden));
+
+        // Auto-collapse only the two-column desktop reading layout. Never
+        // close an actively used day list or a list the reader reopened.
+        const desktop = window.matchMedia("(min-width: 781px) and (hover: hover) and (pointer: fine)");
+        let autoCollapseTimer = null;
+        function cancelAutoCollapse() {
+            if (autoCollapseTimer !== null) {
+                window.clearTimeout(autoCollapseTimer);
+                autoCollapseTimer = null;
+            }
+        }
+        if (desktop.matches) {
+            autoCollapseTimer = window.setTimeout(() => {
+                autoCollapseTimer = null;
+                if (desktop.matches && !panel.hidden && !panel.contains(document.activeElement)) {
+                    setSidebar(false);
+                }
+            }, 5000);
+        }
+        panel.addEventListener("pointerdown", cancelAutoCollapse);
+        panel.addEventListener("focusin", cancelAutoCollapse);
+        panel.addEventListener("wheel", cancelAutoCollapse, { passive: true });
+        toggle.addEventListener("click", () => {
+            cancelAutoCollapse();
+            setSidebar(panel.hidden);
+        });
     }
 
     const topButton = document.getElementById("gg-back-to-top");
@@ -44,3 +69,4 @@ if (typeof document !== "undefined" && !globalThis.GyanGemAssertionRules) {
     readingAid.defer = true;
     document.head.appendChild(readingAid);
 }
+
