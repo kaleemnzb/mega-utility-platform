@@ -74,8 +74,30 @@
 .dashboard.gg-sidebar-enabled.gg-sidebar-hidden {
     grid-template-columns: minmax(0, 1fr);
 }
-.dashboard.gg-sidebar-enabled.gg-sidebar-hidden .reading-body { max-width: 90ch; }
+.dashboard.gg-sidebar-enabled:is(.gg-sidebar-hidden, .gg-sidebar-closing) .reading-body { max-width: 90ch; }
 .dashboard.gg-sidebar-enabled .days-panel { min-width: 0; }
+/* Keep both grid tracks until the one-second slide finishes; switching to a
+   single track sooner would snap the reading area into place. */
+.dashboard.gg-sidebar-enabled.gg-sidebar-motion.gg-sidebar-closing {
+    grid-template-columns: minmax(0, 0px) minmax(0, 1fr);
+    gap: 0;
+}
+.dashboard.gg-sidebar-enabled.gg-sidebar-transition {
+    transition: grid-template-columns 1s ease-in-out, gap 1s ease-in-out;
+}
+.dashboard.gg-sidebar-enabled.gg-sidebar-motion .days-panel {
+    max-height: var(--gg-days-height);
+    overflow: hidden;
+}
+.dashboard.gg-sidebar-enabled.gg-sidebar-transition .days-panel {
+    transition: opacity 1s ease-in-out, max-height 1s ease-in-out, padding 1s ease-in-out, border-width 1s ease-in-out;
+}
+.dashboard.gg-sidebar-enabled.gg-sidebar-closing .days-panel {
+    padding-inline: 0;
+    border-inline-width: 0;
+    opacity: 0;
+}
+
 .dashboard.gg-sidebar-enabled .day-button {
     display: flex;
     flex-direction: column;
@@ -105,6 +127,15 @@
 
 @media (max-width: 780px), (hover: none) and (pointer: coarse) {
     .dashboard.gg-sidebar-enabled { grid-template-columns: minmax(0, 1fr); }
+    /* On a stacked dashboard collapse the panel vertically instead. */
+    .dashboard.gg-sidebar-enabled.gg-sidebar-motion.gg-sidebar-closing {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dashboard.gg-sidebar-enabled.gg-sidebar-closing .days-panel {
+        max-height: 0;
+        padding-block: 0;
+        border-block-width: 0;
+    }
     .dashboard.gg-sidebar-enabled .days-panel { position: static; }
     .dashboard.gg-sidebar-enabled .days-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,6 +149,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
+    .dashboard.gg-sidebar-enabled.gg-sidebar-transition,
+    .dashboard.gg-sidebar-enabled.gg-sidebar-transition .days-panel { transition: none; }
 }
 
 /* Shared study reading layout: align option lines, not just the first line.

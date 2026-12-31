@@ -8,13 +8,57 @@
     const dashboard = panel && panel.closest(".dashboard");
     if (toggle && panel && dashboard) {
         toggle.hidden = false;
-        function setSidebar(expanded) {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const motionDuration = 1000;
+        let expanded = true;
+        let motionTimer = null;
+
+        function finishMotion() {
+            if (motionTimer !== null) {
+                window.clearTimeout(motionTimer);
+                motionTimer = null;
+            }
             panel.hidden = !expanded;
             dashboard.classList.toggle("gg-sidebar-hidden", !expanded);
+            dashboard.classList.remove("gg-sidebar-motion", "gg-sidebar-closing", "gg-sidebar-transition");
+            panel.style.removeProperty("--gg-days-height");
+        }
+
+        function setSidebar(nextExpanded, animate = true) {
+            if (nextExpanded === expanded && animate) return;
+            expanded = nextExpanded;
             toggle.setAttribute("aria-expanded", String(expanded));
             toggle.textContent = expanded ? "Hide study days" : "Show study days";
+            // During the closing motion the panel is still visible but cannot receive focus.
+            panel.inert = !expanded;
+
+            if (!animate || reducedMotion.matches) {
+                finishMotion();
+                return;
+            }
+
+            // Set up a fresh transition from the currently settled layout.
+            // If interrupted, retain the current CSS transition and reverse it.
+            if (motionTimer === null) {
+                panel.hidden = false;
+                dashboard.classList.remove("gg-sidebar-hidden");
+                panel.style.setProperty("--gg-days-height", panel.getBoundingClientRect().height + "px");
+                dashboard.classList.add("gg-sidebar-motion");
+                dashboard.classList.toggle("gg-sidebar-closing", expanded);
+                // Commit the starting geometry before enabling the one-second transition.
+                void dashboard.offsetWidth;
+                dashboard.classList.add("gg-sidebar-transition");
+            } else {
+                window.clearTimeout(motionTimer);
+            }
+
+            dashboard.classList.toggle("gg-sidebar-closing", !expanded);
+            motionTimer = window.setTimeout(finishMotion, motionDuration);
         }
-        setSidebar(true);
+        setSidebar(true, false);
+        reducedMotion.addEventListener("change", () => {
+            if (reducedMotion.matches && motionTimer !== null) finishMotion();
+        });
 
         // Start once on every dashboard, regardless of viewport or input device.
         // Cancel when the reader interacts with the day list or toggle.
@@ -27,7 +71,7 @@
         }
         autoCollapseTimer = window.setTimeout(() => {
             autoCollapseTimer = null;
-            if (!panel.hidden && !panel.contains(document.activeElement)) {
+            if (expanded && !panel.contains(document.activeElement)) {
                 setSidebar(false);
             }
         }, 5000);
@@ -38,7 +82,7 @@
         panel.addEventListener("wheel", cancelAutoCollapse, { passive: true });
         toggle.addEventListener("click", () => {
             cancelAutoCollapse();
-            setSidebar(panel.hidden);
+            setSidebar(!expanded);
         });
     }
 

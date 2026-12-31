@@ -32,23 +32,36 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.waitForURL(base+'/'+subject.replace(/^\//,''));
       const panel=page.locator('#gg-days-panel'),toggle=page.locator('#gg-sidebar-toggle'),dashboard=page.locator('.dashboard');
       await toggle.waitFor();
-      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-2"]').count());
-      assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-2"]').count());
+      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-3"]').count());
+      assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-3"]').count());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow on initial open');
       async function state(expanded){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(expanded));
         assert.equal(await toggle.textContent(),expanded?'Hide study days':'Show study days');
         assert.equal(await panel.isVisible(),expanded);
         assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-hidden')),!expanded);
+        assert.equal(await panel.evaluate(e=>e.inert),!expanded);
+        assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-motion')),false);
+      }
+      async function moving(closing){
+        assert.equal(await toggle.getAttribute('aria-expanded'),String(!closing));
+        assert.equal(await toggle.textContent(),closing?'Show study days':'Hide study days');
+        assert.equal(await panel.evaluate(e=>e.hidden),false);
+        assert.equal(await panel.evaluate(e=>e.inert),closing);
+        assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-motion')),true);
+        assert.equal(await dashboard.evaluate(e=>e.classList.contains('gg-sidebar-closing')),closing);
+        assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).transitionDuration),'1s, 1s');
       }
       await state(true);
-      return {context,page,panel,toggle,dashboard,state};
+      return {context,page,panel,toggle,dashboard,state,moving};
     }
     for(const subject of subjects){
-      const {context,page,toggle,dashboard,state}=await open(subject);
+      const {context,page,toggle,dashboard,state,moving}=await open(subject);
       assert(await page.evaluate(()=>matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches));
       assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
       await page.clock.fastForward(4999);await state(true);
+      await page.clock.fastForward(1);await moving(true);
+      await page.clock.fastForward(999);await moving(true);
       await page.clock.fastForward(1);await state(false);
       assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
       assert.deepEqual(await toggle.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}),['rgb(255, 223, 87)','rgb(17, 17, 17)']);
@@ -57,7 +70,8 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
         const a=await toggle.boundingBox(),b=await maps.boundingBox();
         assert(Math.abs(a.y-b.y)<2&&Math.abs(a.height-b.height)<2&&b.x>a.x+a.width,'Maps must remain aligned directly to the right of highlighted toggle');
       }
-      await toggle.click();await state(true);
+      await toggle.click();await moving(false);
+      await page.clock.fastForward(1000);await state(true);
       await page.clock.fastForward(10000);await state(true);
       // A real day link is still usable after reopening.
       const day=page.locator('#gg-days-panel a.day-button[data-day="2"]');
@@ -97,9 +111,11 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       {viewport:{width:1024,height:768},hasTouch:true},
       {viewport:{width:768,height:1024}}
     ]){
-      const {context,page,toggle,dashboard,state}=await open(subject,options);
+      const {context,page,toggle,dashboard,state,moving}=await open(subject,options);
       assert.equal(await page.evaluate(()=>matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches),false);
       await page.clock.fastForward(4999);await state(true);
+      await page.clock.fastForward(1);await moving(true);
+      await page.clock.fastForward(999);await moving(true);
       await page.clock.fastForward(1);await state(false);
       assert.deepEqual(await toggle.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}),['rgb(255, 223, 87)','rgb(17, 17, 17)']);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when collapsed');
@@ -110,7 +126,8 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
         const a=await toggle.boundingBox(),b=await maps.boundingBox();
         assert(Math.abs(a.y-b.y)<2&&Math.abs(a.height-b.height)<2&&b.x>a.x+a.width,'Maps remain aligned beside Show study days');
       }
-      await toggle.click();await state(true);
+      await toggle.click();await moving(false);
+      await page.clock.fastForward(1000);await state(true);
       await page.clock.fastForward(10000);await state(true);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when reopened');
       await context.close();
@@ -118,12 +135,85 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
     }
     const resized=await open(subjects[0]);
     await resized.page.setViewportSize({width:768,height:900});
-    await resized.page.clock.fastForward(5000);await resized.state(false);
+    await resized.page.clock.fastForward(5000);await resized.moving(true);
+    await resized.page.clock.fastForward(1000);await resized.state(false);
     await resized.context.close();
-    // Real elapsed-time smoke test, in addition to deterministic boundary checks.
-    const real=await open(subjects[0],{},false);
-    await real.panel.waitFor({state:'hidden',timeout:7500});await real.state(false);
-    await real.context.close();
-    console.log('PASS focus, pointer, wheel, phone, touch tablet, narrow desktop, resize and real elapsed timer.');
+    // Reduced-motion users retain the original instantaneous collapse/reopen.
+    for(const subject of subjects){
+      const reduced=await open(subject,{reducedMotion:'reduce'});
+      await reduced.page.clock.fastForward(4999);await reduced.state(true);
+      await reduced.page.clock.fastForward(1);await reduced.state(false);
+      await reduced.toggle.click();await reduced.state(true);
+      await reduced.page.clock.fastForward(10000);await reduced.state(true);
+      await reduced.context.close();
+    }
+    const race=await open(subjects[0]);
+    await race.page.clock.fastForward(5000);await race.moving(true);
+    await race.page.clock.fastForward(250);
+    await race.toggle.click();await race.moving(false);
+    await race.page.clock.fastForward(250);
+    await race.toggle.click();await race.moving(true);
+    await race.page.clock.fastForward(1000);await race.state(false);
+    await race.toggle.click();await race.moving(false);
+    await race.page.clock.fastForward(1000);await race.state(true);
+    await race.page.clock.fastForward(10000);await race.state(true);
+    await race.context.close();
+    const changed=await open(subjects[0]);
+    await changed.page.clock.fastForward(5250);await changed.moving(true);
+    await changed.page.emulateMedia({reducedMotion:'reduce'});
+    await changed.panel.waitFor({state:'hidden'});await changed.state(false);
+    await changed.context.close();
+
+    // Actual elapsed-time/geometry tests for every dashboard on PC, regular phone,
+    // and wide touch "desktop site" phone. No simulated CSS clock here.
+    for(const subject of subjects) for(const options of [
+      {viewport:{width:1366,height:900}},
+      {viewport:{width:375,height:812},isMobile:true,hasTouch:true},
+      {viewport:{width:980,height:768},isMobile:true,hasTouch:true}
+    ]){
+      const real=await open(subject,options,false);
+      const {context,page,panel,toggle,state}=real;
+      const desktop=await page.evaluate(()=>matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches);
+      const read=()=>panel.evaluate((e,isDesktop)=>{
+        const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+        return {size:isDesktop?r.width:r.height,opacity:Number(s.opacity),hidden:e.hidden,
+          time:performance.now(),overflow:document.documentElement.scrollWidth>innerWidth+3};
+      },desktop);
+      const before=await read();
+      assert(before.size>100&&!before.overflow);
+      // Detect the real start and end of the animation via the actual DOM mutations.
+      await page.evaluate(()=>{
+        const b=document.querySelector('#gg-sidebar-toggle'),p=document.querySelector('#gg-days-panel');
+        window.__collapseStart=window.__collapseEnd=null;
+        new MutationObserver(()=>{if(b.getAttribute('aria-expanded')==='false'&&window.__collapseStart===null)window.__collapseStart=performance.now();})
+          .observe(b,{attributes:true,attributeFilter:['aria-expanded']});
+        new MutationObserver(()=>{if(p.hidden&&window.__collapseEnd===null)window.__collapseEnd=performance.now();})
+          .observe(p,{attributes:true,attributeFilter:['hidden']});
+      });
+      await page.getByRole('button',{name:'Show study days',exact:true}).waitFor({state:'visible',timeout:7500});
+      await page.waitForTimeout(350);
+      const mid=await read();
+      assert(!mid.hidden && mid.size>0 && mid.size<before.size-1 && mid.opacity>0 && mid.opacity<1 && !mid.overflow,
+        'Panel must be visibly partway through the slide: '+JSON.stringify({before,mid,desktop,subject}));
+      await panel.waitFor({state:'hidden',timeout:2000});await state(false);
+      const times=await page.evaluate(()=>[window.__collapseStart,window.__collapseEnd]);
+      assert(times[0]>=4900 && times[1]-times[0]>=900 && times[1]-times[0]<=1300,
+        'Real animation should start after 5 sec and last 1 sec: '+JSON.stringify(times));
+      await toggle.click();
+      await page.waitForTimeout(350);
+      const opening=await read();
+      assert(!opening.hidden && opening.size>0 && opening.size<before.size-1 && opening.opacity>0 && opening.opacity<1 && !opening.overflow,
+        'Manual reopening should be visibly partway through the reverse slide: '+JSON.stringify({before,opening,desktop,subject}));
+      await page.waitForTimeout(800);await state(true);
+      const after=await read();
+      assert(Math.abs(after.size-before.size)<3&&!after.overflow);
+      if(subject.includes('telangana')){
+        const maps=page.locator('.gg-maps-link'),a=await toggle.boundingBox(),b=await maps.boundingBox();
+        assert(Math.abs(a.y-b.y)<2&&Math.abs(a.height-b.height)<2&&b.x>a.x+a.width);
+      }
+      await context.close();
+      console.log('PASS real '+subject+' '+options.viewport.width+'px: start '+Math.round(times[0])+'ms, duration '+Math.round(times[1]-times[0])+'ms, midpoint/reopen geometry, no overflow');
+    }
+    console.log('PASS focus, pointer, wheel, phone, touch tablet, narrow desktop, resize, preference change, rapid reversal and real elapsed-time animation.');
   }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
