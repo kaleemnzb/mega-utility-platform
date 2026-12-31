@@ -53,8 +53,8 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
         },expected);
         let geometry=await readGeometry();
         // A simulated JS clock may finish before Chromium paints the final grid track.
-        for(let i=0;i<5&&(geometry.overflowX||geometry.minCardWidth<(expected===2?140:100)||!geometry.textFits);i++){
-          await page.waitForTimeout(80);
+        for(let i=0;i<15&&(geometry.overflowX||geometry.minCardWidth<(expected===2?140:100)||!geometry.textFits);i++){
+          await page.waitForTimeout(100);
           geometry=await readGeometry();
         }
         assert(geometry.count>1 && geometry.ordered && geometry.cols===expected && geometry.verticalScroll && !geometry.overflowX
