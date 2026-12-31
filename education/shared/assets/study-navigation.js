@@ -16,9 +16,8 @@
         }
         setSidebar(true);
 
-        // Auto-collapse only the two-column desktop reading layout. Never
-        // close an actively used day list or a list the reader reopened.
-        const desktop = window.matchMedia("(min-width: 781px) and (hover: hover) and (pointer: fine)");
+        // Start once on every dashboard, regardless of viewport or input device.
+        // Cancel when the reader interacts with the day list or toggle.
         let autoCollapseTimer = null;
         function cancelAutoCollapse() {
             if (autoCollapseTimer !== null) {
@@ -26,15 +25,15 @@
                 autoCollapseTimer = null;
             }
         }
-        if (desktop.matches) {
-            autoCollapseTimer = window.setTimeout(() => {
-                autoCollapseTimer = null;
-                if (desktop.matches && !panel.hidden && !panel.contains(document.activeElement)) {
-                    setSidebar(false);
-                }
-            }, 5000);
-        }
+        autoCollapseTimer = window.setTimeout(() => {
+            autoCollapseTimer = null;
+            if (!panel.hidden && !panel.contains(document.activeElement)) {
+                setSidebar(false);
+            }
+        }, 5000);
         panel.addEventListener("pointerdown", cancelAutoCollapse);
+        panel.addEventListener("touchstart", cancelAutoCollapse, { passive: true });
+        panel.addEventListener("click", cancelAutoCollapse);
         panel.addEventListener("focusin", cancelAutoCollapse);
         panel.addEventListener("wheel", cancelAutoCollapse, { passive: true });
         toggle.addEventListener("click", () => {

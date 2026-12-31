@@ -16,7 +16,7 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
   const base='http://127.0.0.1:'+server.address().port;
   let browser;
   try{
-    browser=await chromium.launch({headless:true});
+    browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {})});
     async function open(subject,options={},controlled=true){
       const context=await browser.newContext({viewport:{width:1366,height:900},...options});
       await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
@@ -32,6 +32,9 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       await page.waitForURL(base+'/'+subject.replace(/^\//,''));
       const panel=page.locator('#gg-days-panel'),toggle=page.locator('#gg-sidebar-toggle'),dashboard=page.locator('.dashboard');
       await toggle.waitFor();
+      assert(await page.locator('link[href="/education/shared/assets/study-navigation.css?v=20261231-2"]').count());
+      assert(await page.locator('script[src="/education/shared/assets/study-navigation.js?v=20261231-2"]').count());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow on initial open');
       async function state(expanded){
         assert.equal(await toggle.getAttribute('aria-expanded'),String(expanded));
         assert.equal(await toggle.textContent(),expanded?'Hide study days':'Show study days');
@@ -88,22 +91,34 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
       if(action==='pointer')await page.mouse.up();
       await context.close();
     }
-    for(const options of [
+    for(const subject of subjects) for(const options of [
       {viewport:{width:375,height:812},isMobile:true,hasTouch:true},
+      {viewport:{width:980,height:768},isMobile:true,hasTouch:true},
       {viewport:{width:1024,height:768},hasTouch:true},
       {viewport:{width:768,height:1024}}
     ]){
-      const {context,page,toggle,state}=await open(subjects[0],options);
+      const {context,page,toggle,dashboard,state}=await open(subject,options);
       assert.equal(await page.evaluate(()=>matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches),false);
-      await page.clock.fastForward(10000);await state(true);
-      await toggle.click();await state(false);
-      assert.notEqual(await toggle.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 223, 87)','Mobile/touch appearance stays unchanged');
+      await page.clock.fastForward(4999);await state(true);
+      await page.clock.fastForward(1);await state(false);
+      assert.deepEqual(await toggle.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color]}),['rgb(255, 223, 87)','rgb(17, 17, 17)']);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when collapsed');
+      assert.equal(await dashboard.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+      if(subject.includes('telangana')){
+        const maps=page.locator('.gg-maps-link');
+        assert(await maps.isVisible());
+        const a=await toggle.boundingBox(),b=await maps.boundingBox();
+        assert(Math.abs(a.y-b.y)<2&&Math.abs(a.height-b.height)<2&&b.x>a.x+a.width,'Maps remain aligned beside Show study days');
+      }
       await toggle.click();await state(true);
+      await page.clock.fastForward(10000);await state(true);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal overflow when reopened');
       await context.close();
+      console.log('PASS touch/narrow dashboard '+subject+' at '+options.viewport.width+'px');
     }
     const resized=await open(subjects[0]);
     await resized.page.setViewportSize({width:768,height:900});
-    await resized.page.clock.fastForward(5000);await resized.state(true);
+    await resized.page.clock.fastForward(5000);await resized.state(false);
     await resized.context.close();
     // Real elapsed-time smoke test, in addition to deterministic boundary checks.
     const real=await open(subjects[0],{},false);
