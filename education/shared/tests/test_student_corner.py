@@ -83,6 +83,29 @@ class StudentCornerTests(unittest.TestCase):
      if href.startswith("#"):self.assertIn('id="'+href[1:]+'"',page)
      elif href=="/":self.assertTrue((ROOT/"index.html").is_file())
      else:self.assertIn(href,pages)
+ def test_selection_panels_only_auto_close_after_selection(self):
+  from html.parser import HTMLParser
+  class SelectionParser(HTMLParser):
+   def __init__(self):
+    super().__init__();self.groups={};self.toggles={};self.panels=set()
+   def handle_starttag(self, tag, attrs):
+    a=dict(attrs)
+    if 'data-school-selection' in a:self.groups[a['data-school-selection']]=a['data-auto-collapse']
+    if tag=='button' and 'school-selection-toggle' in a.get('class',''):
+     self.toggles[a['aria-controls']]=a
+    if 'school-selection-panel' in a.get('class',''):self.panels.add(a['id']);assert 'hidden' not in a
+  for file in (ROOT/BASE.lstrip("/")).rglob("index.html"):
+   route=page_route(file);parts=route.removeprefix(BASE).strip('/').split('/')
+   expected={'classes':'true' if parts[0] else 'false'}
+   if parts[0]:expected['subjects']='true' if len(parts)>1 else 'false'
+   parser=SelectionParser();parser.feed(file.read_text(encoding='utf-8'))
+   self.assertEqual(parser.groups,expected,route)
+   self.assertEqual(parser.panels,{'school-'+k+'-panel' for k in expected},route)
+   self.assertEqual(set(parser.toggles),parser.panels,route)
+   for kind in expected:
+    a=parser.toggles['school-'+kind+'-panel'];self.assertEqual(a['aria-expanded'],'true')
+    self.assertIn('hidden',a);self.assertEqual(a['data-hide-label'],'Hide '+kind);self.assertEqual(a['data-show-label'],'Show '+kind)
+
  def test_official_titles_and_exact_live_educational_bodies(self):
   titles={1:"పూర్ణ సంఖ్యలు",2:"భిన్నాలు, దశాంశాలు మరియు అకరణీయ సంఖ్యలు"}
   mat=BASE+"class-7/mathematics/"

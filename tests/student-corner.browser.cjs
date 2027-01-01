@@ -22,12 +22,17 @@ const server=http.createServer((req,res)=>{
   async function focused(p,a,key='Enter'){await a.focus();assert(await a.evaluate(e=>document.activeElement===e),'Focus missing '+label(p));await p.keyboard.press(key);}
   async function checkMath(p,locator,kind){assert(await locator.count()>0,'Missing '+kind+' '+label(p));await locator.scrollIntoViewIfNeeded();let m=await locator.evaluate(e=>{let b=e.getBoundingClientRect();return {ns:e.namespaceURI,w:b.width,h:b.height,display:getComputedStyle(e).display}});assert(m.ns==='http://www.w3.org/1998/Math/MathML'&&m.w>0&&m.h>0&&m.display!=='none','Native '+kind+' not laid out '+label(p)+' '+JSON.stringify(m));}
   async function showPanel(p){const toggle=p.locator('#gg-sidebar-toggle'),panel=p.locator('#gg-days-panel');if(await toggle.getAttribute('aria-expanded')==='false'){await toggle.click();await panel.waitFor({state:'visible',timeout:2500});}return panel}
+  async function showSelection(p,kind){
+   const toggle=p.locator('[data-school-selection="'+kind+'"] .school-selection-toggle');
+   if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();
+   const panel=p.locator('#school-'+kind+'-panel');await panel.waitFor({state:'visible',timeout:2500});
+  }
   async function choose(p,section){await focused(p,p.locator('a[data-school-section="'+section+'"]'));await p.waitForURL(u=>u.hash==='#'+section);assert(await p.locator('section#'+section).isVisible(),'Study section hidden '+section+' '+label(p));assert.equal(await p.locator('.reading-body > section.study-section:visible').count(),1,'Only selected study section visible '+label(p));}
   // All visible placeholder tiers and wrong-grade source guard.
   const pc=await context({viewport:{width:1366,height:768}}),p=await pc.newPage();
   await p.goto(base+'/');const card=p.locator('#subjects a.programme-card[href="'+school+'"]');assert.equal(await card.locator('h3').innerText(),'TG School Subjects');await focused(p,card);await p.waitForURL(base+school);
   assert.equal(await p.locator('.school-classes a').count(),5);
-  for(const n of [6,7,8,9,10]){await focused(p,p.locator('.school-classes a[href="'+school+'class-'+n+'/"]'));await p.waitForURL(base+school+'class-'+n+'/');assert(await p.locator('.school-subjects a').count()>=6);await overflow(p);}
+  for(const n of [6,7,8,9,10]){await showSelection(p,'classes');await focused(p,p.locator('.school-classes a[href="'+school+'class-'+n+'/"]'));await p.waitForURL(base+school+'class-'+n+'/');assert(await p.locator('.school-subjects a').count()>=6);await overflow(p);}
   await p.goto(base+school+'class-6/mathematics/');assert.equal(await p.locator('#edition-en button.coming-soon').count(),14);assert(await p.locator('#edition-en button.coming-soon').first().isDisabled());
   await focused(p,p.locator('[data-school-variant="te"]'));assert(await p.locator('#edition-te').isVisible());assert(!await p.locator('#edition-en').isVisible());
   await p.goto(base+school+'class-8/social-studies/');await focused(p,p.locator('[data-school-variant="te"]'));assert((await p.locator('#edition-te').innerText()).includes('Lesson titles pending verification'));assert.equal(await p.locator('#edition-te button.coming-soon').count(),0);await focused(p,p.locator('[data-school-variant="bilingual"]'));assert.equal(await p.locator('#edition-bilingual button.coming-soon').count(),25);
@@ -68,6 +73,38 @@ const server=http.createServer((req,res)=>{
     console.log('PASS TG school actual Chromium both media chapter '+n+' '+label(p));
    }
    await c.close();
+  }
+  // Selection controls remain open for the next unselected level, but the
+  // selected level auto-collapses after five seconds with a one-second slide.
+  for(const opts of [{viewport:{width:1366,height:768}},{viewport:{width:390,height:844},isMobile:true,hasTouch:true}]){
+   const c=await context(opts),p=await c.newPage();await p.goto(base+school);
+   const ctl=kind=>p.locator('[data-school-selection="'+kind+'"] .school-selection-toggle');
+   const pane=kind=>p.locator('#school-'+kind+'-panel');
+   await p.waitForTimeout(6200);
+   assert.equal(await ctl('classes').getAttribute('aria-expanded'),'true','Unselected classes hidden');
+   assert(await pane('classes').isVisible());
+   await focused(p,ctl('classes'));await pane('classes').waitFor({state:'hidden',timeout:2500});
+   assert.equal(await ctl('classes').innerText(),'Show classes');
+   await focused(p,ctl('classes'),'Space');await pane('classes').waitFor({state:'visible',timeout:2500});
+   await focused(p,p.locator('.school-classes a[href="'+school+'class-7/"]'));await p.waitForURL(base+school+'class-7/');
+   await p.waitForTimeout(6200);
+   assert.equal(await ctl('classes').getAttribute('aria-expanded'),'false');
+   assert.equal(await ctl('subjects').getAttribute('aria-expanded'),'true','Unselected subjects hidden');
+   await focused(p,p.locator('.school-subjects a[href="'+maths+'"]'));await p.waitForURL(base+maths);
+   let start=Date.now();
+   await p.getByRole('button',{name:'Show subjects',exact:true}).waitFor({state:'visible',timeout:8000});
+   assert(Date.now()-start>=4500,'Selected subject collapsed early');
+   assert.equal(await pane('subjects').evaluate(e=>getComputedStyle(e).transitionDuration),'1s, 1s');
+   await pane('subjects').waitFor({state:'hidden',timeout:2500});
+   assert.equal(await ctl('classes').getAttribute('aria-expanded'),'false');
+   for(const kind of ['classes','subjects']){
+    assert(await ctl(kind).evaluate(e=>{let s=getComputedStyle(e);return s.color==='rgb(17, 17, 17)'&&['rgb(255, 223, 87)','rgb(255, 207, 50)'].includes(s.backgroundColor)}));
+    await focused(p,ctl(kind));await pane(kind).waitFor({state:'visible',timeout:2500});
+   }
+   await p.waitForTimeout(6200);
+   for(const kind of ['classes','subjects'])assert.equal(await ctl(kind).getAttribute('aria-expanded'),'true','Manual reopen not retained');
+   await overflow(p);await c.close();
+   console.log('PASS selected/unselected class and subject collapse '+opts.viewport.width);
   }
   // Real elapsed auto-hide and 1s slide on desktop and wide touch desktop-mode.
   for(const opts of [{viewport:{width:1366,height:768}},{viewport:{width:1024,height:768},isMobile:true,hasTouch:true}]){

@@ -19,6 +19,7 @@ BASE = approved.BASE  # preserve every published bookmark and canonical URL
 DOMAIN = approved.DOMAIN
 NAME = "TG School Subjects"
 NAV_VERSION = "20270101-1"
+SCHOOL_NAV_VERSION = "20270101-2"
 SECTIONS = approved.SECTIONS
 LABELS = approved.LABELS
 
@@ -33,16 +34,29 @@ def classpath(n):
 def subjectpath(n, subject):
     return classpath(n) + subject["id"] + "/"
 
+def selection_group(kind, nav, selected):
+    """Keep the next unselected navigation level open until the reader chooses it."""
+    label = "classes" if kind == "classes" else "subjects"
+    panel_id = "school-" + kind + "-panel"
+    auto = "true" if selected else "false"
+    return (f'<div class="school-selection" data-school-selection="{kind}" data-auto-collapse="{auto}">'
+            f'<button type="button" class="gg-sidebar-toggle school-selection-toggle" aria-controls="{panel_id}" '
+            f'aria-expanded="true" data-hide-label="Hide {label}" data-show-label="Show {label}" hidden>Hide {label}</button>'
+            f'<div id="{panel_id}" class="school-selection-panel"><div class="school-selection-content">'
+            + nav + '</div></div></div>')
+
 def classes_bar(cat, active=None):
-    return '<nav class="school-select school-classes" aria-label="Choose class">'+''.join(
+    nav = '<nav class="school-select school-classes" aria-label="Choose class">'+''.join(
         a(classpath(g["class"]),f'Class {g["class"]}',"school-button",g["class"]==active)
         for g in cat["classes"])+'</nav>'
+    return selection_group("classes", nav, active is not None)
 
 def subject_bar(grade, active=None):
     n=grade["class"]
-    return '<nav class="school-select school-subjects" aria-label="Choose subject">'+''.join(
+    nav = '<nav class="school-select school-subjects" aria-label="Choose subject">'+''.join(
         a(subjectpath(n,s),s["name"],"school-button",s["id"]==active)
         for s in grade["subjects"])+'</nav>'
+    return selection_group("subjects", nav, active is not None)
 
 def trail(levels,lang="en"):
     return ('<nav class="crumb" aria-label="'+("Breadcrumb" if lang=="en" else "విభాగాల మార్గం")+'">'+
@@ -67,7 +81,7 @@ def shell(route,title,description,body,levels,lang="en",indexed=True,alternate=(
     header='<header class="school-header"><a class="brand" href="/" aria-label="GyanGem.com home">'+compact_brand_markup()+'</a><nav aria-label="Site navigation">'+a("/","Home")+a(BASE,NAME)+'</nav></header>'
     assets=(STYLESHEET+'<link rel="stylesheet" href="/assets/site-protection.css">\n<script defer src="/assets/site-protection.js"></script>\n'+
         f'<link rel="stylesheet" href="/education/shared/assets/study-navigation.css?v={NAV_VERSION}">\n<script defer src="/education/shared/assets/study-navigation.js?v={NAV_VERSION}"></script>\n'+
-        f'<link rel="stylesheet" href="{BASE}student-corner.css?v={NAV_VERSION}">\n<script defer src="{BASE}tg-school-navigation.js?v={NAV_VERSION}"></script>\n')
+        f'<link rel="stylesheet" href="{BASE}student-corner.css?v={SCHOOL_NAV_VERSION}">\n<script defer src="{BASE}tg-school-navigation.js?v={SCHOOL_NAV_VERSION}"></script>\n')
     top='<button type="button" id="gg-back-to-top" class="gg-back-to-top" aria-label="Go to top" hidden><span aria-hidden="true">↑</span> Top</button>'
     return ('<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+meta+'\n'+json_ld(*nodes)+'\n'+alt+assets+
             '<style>'+reading_css(True)+'</style></head><body class="school-page">'+header+'<main id="main" class="reading-normalized">'+body+'</main><footer class="school-footer">'+a(BASE,NAME)+' · '+a("/","Home")+'</footer>'+top+'</body></html>\n')
