@@ -13607,40 +13607,14 @@
               "sequence": 699,
               "source": {
                 "elementIndex": 699,
-                "paragraph": 649
+                "paragraph": 649,
+                "presentationReview": "Revision material, not a multiple-choice question"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "8. HIGH-YIELD MEMORY AIDS",
-              "readingRole": "prompt",
-              "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "missing",
-                "sourceBlockRefs": [
-                  "d28-b699",
-                  "d28-b700",
-                  "d28-b701",
-                  "d28-b702",
-                  "d28-b703",
-                  "d28-b704",
-                  "d28-b705",
-                  "d28-b706",
-                  "d28-b707",
-                  "d28-b708",
-                  "d28-b709",
-                  "d28-b710",
-                  "d28-b711",
-                  "d28-b712",
-                  "d28-b713",
-                  "d28-b714",
-                  "d28-b715",
-                  "d28-b716",
-                  "d28-b718",
-                  "d28-b719"
-                ]
-              }
+              "text": "8. HIGH-YIELD MEMORY AIDS"
             },
             {
               "id": "d28-b700",
@@ -13653,8 +13627,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "A. Axiology",
-              "readingRole": "option"
+              "text": "A. Axiology"
             },
             {
               "id": "d28-b701",
@@ -13667,8 +13640,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "A-E-A",
-              "readingRole": "explanation"
+              "text": "A-E-A"
             },
             {
               "id": "d28-b702",
@@ -13687,8 +13659,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b703",
@@ -13707,8 +13678,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b704",
@@ -13727,8 +13697,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b705",
@@ -13741,8 +13710,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "B. Kohlberg's Six Stages",
-              "readingRole": "option"
+              "text": "B. Kohlberg's Six Stages"
             },
             {
               "id": "d28-b706",
@@ -13755,8 +13723,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Punishment → Exchange → Approval → Order → Rights → Principles",
-              "readingRole": "explanation"
+              "text": "Punishment → Exchange → Approval → Order → Rights → Principles"
             },
             {
               "id": "d28-b707",
@@ -13799,8 +13766,7 @@
                   "Principles"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d28-b708",
@@ -13813,8 +13779,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "C. Durkheim's Moral Education",
-              "readingRole": "option"
+              "text": "C. Durkheim's Moral Education"
             },
             {
               "id": "d28-b709",
@@ -13827,8 +13792,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "D-A-A",
-              "readingRole": "explanation"
+              "text": "D-A-A"
             },
             {
               "id": "d28-b710",
@@ -13847,8 +13811,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b711",
@@ -13867,8 +13830,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b712",
@@ -13887,8 +13849,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b713",
@@ -13901,8 +13862,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "D. Ethical Theories",
-              "readingRole": "option"
+              "text": "D. Ethical Theories"
             },
             {
               "id": "d28-b714",
@@ -13921,8 +13881,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b715",
@@ -13941,8 +13900,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b716",
@@ -13961,8 +13919,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d28-b717",
@@ -13986,8 +13943,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "PART 3 COVERAGE CHECK",
-              "readingRole": "explanation"
+              "text": "PART 3 COVERAGE CHECK"
             },
             {
               "id": "d28-b719",
@@ -14058,8 +14014,7 @@
                   "✅"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d28-b722",
@@ -29731,7 +29686,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 9,
-    "questionGroups": 124,
+    "questionGroups": 123,
     "mappedBlocks": 1423,
     "spacingBlocks": 43
   },

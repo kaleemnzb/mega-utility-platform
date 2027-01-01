@@ -5854,7 +5854,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b326",
                   "d8-b327",
@@ -5889,7 +5889,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Hermann Ebbinghaus",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b329",
@@ -5931,7 +5932,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b331",
                   "d8-b332",
@@ -6011,7 +6012,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Encoding → Storage → Retrieval",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b337",
@@ -6053,7 +6055,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b339",
                   "d8-b340",
@@ -6133,7 +6135,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Sensory Memory",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b345",
@@ -6175,7 +6178,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b347",
                   "d8-b348",
@@ -6255,7 +6258,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Atkinson & Shiffrin",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b353",
@@ -6297,7 +6301,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b355",
                   "d8-b356",
@@ -6377,7 +6381,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Greatest immediately after learning",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b361",
@@ -6419,7 +6424,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b363",
                   "d8-b364",
@@ -6499,7 +6504,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Craik & Lockhart",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b369",
@@ -6541,7 +6547,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b371",
                   "d8-b372",
@@ -6621,7 +6627,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Repression",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b377",
@@ -6663,7 +6670,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b379",
                   "d8-b380",
@@ -6743,7 +6750,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) STM capacity (7 ± 2)",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b385",
@@ -6785,7 +6793,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b387",
                   "d8-b388",
@@ -6865,7 +6873,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Semantic",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b393",
@@ -6907,7 +6916,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b395",
                   "d8-b396",
@@ -6987,7 +6996,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Savings Method",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b401",
@@ -8225,7 +8235,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b465",
                   "d8-b466",
@@ -8305,7 +8315,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b471",
@@ -8347,7 +8358,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b473",
                   "d8-b474",
@@ -8427,7 +8438,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b479",
@@ -8469,7 +8481,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b481",
                   "d8-b482",
@@ -8549,7 +8561,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: D",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d8-b487",
@@ -8591,7 +8604,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b489",
                   "d8-b490",
@@ -8671,7 +8684,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b495",
@@ -8713,7 +8727,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b497",
                   "d8-b498",
@@ -8793,7 +8807,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b503",
@@ -8835,7 +8850,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b505",
                   "d8-b506",
@@ -8915,7 +8930,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b511",
@@ -8957,7 +8973,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b513",
                   "d8-b514",
@@ -9037,7 +9053,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d8-b519",
@@ -9079,7 +9096,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b521",
                   "d8-b522",
@@ -9159,7 +9176,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b527",
@@ -9201,7 +9219,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b529",
                   "d8-b530",
@@ -9281,7 +9299,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b535",
@@ -9323,7 +9342,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b537",
                   "d8-b538",
@@ -9403,7 +9422,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b543",
@@ -10490,7 +10510,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b613",
                   "d8-b614",
@@ -10585,7 +10605,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b620",
@@ -10627,7 +10648,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b622",
                   "d8-b623",
@@ -10729,7 +10750,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d8-b629",
@@ -10771,7 +10793,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d8-b631",
                   "d8-b632",
@@ -10897,7 +10919,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: D",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d8-b638",

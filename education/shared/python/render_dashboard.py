@@ -221,7 +221,7 @@ _MAP_TOOLBAR_STYLE = """<style id="gg-map-toolbar-style">
 def render_dashboard(config, root):
     base, published = approved_days(config, root)
     nav = config["navigation"]
-    rich = config.get("extensions", {}).get("richStudyContent") is True
+    rich = any(config.get("extensions", {}).get(key) is True for key in ("richStudyContent", "mathStudyContent"))
     tabs = nav["studyTabs"]
     if not tabs or len({tab["id"] for tab in tabs}) != len(tabs):
         raise ValueError("Expected distinct study sections.")

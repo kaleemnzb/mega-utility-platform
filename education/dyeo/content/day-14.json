@@ -20035,6 +20035,10 @@
     "spacingBlocks": 87
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\(5 \\times 4 \\times 6 = 120\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding=\"application/x-tex\">5 \\times 4 \\times 6 = 120</annotation></semantics></math>",
+      "\\[ 5 \\times 4 \\times 6 = 120 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>5</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding=\"application/x-tex\">5 \\times 4 \\times 6 = 120</annotation></semantics></math>"
+    }
   }
 }

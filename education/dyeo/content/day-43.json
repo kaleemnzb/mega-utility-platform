@@ -21103,65 +21103,14 @@
               "sequence": 1130,
               "source": {
                 "elementIndex": 1130,
-                "paragraph": 1074
+                "paragraph": 1074,
+                "presentationReview": "Revision material, not a multiple-choice question"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "1. One-Page Quick Revision Notes",
-              "readingRole": "prompt",
-              "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "missing",
-                "sourceBlockRefs": [
-                  "d43-b1130",
-                  "d43-b1131",
-                  "d43-b1132",
-                  "d43-b1133",
-                  "d43-b1134",
-                  "d43-b1135",
-                  "d43-b1136",
-                  "d43-b1137",
-                  "d43-b1138",
-                  "d43-b1139",
-                  "d43-b1140",
-                  "d43-b1141",
-                  "d43-b1142",
-                  "d43-b1143",
-                  "d43-b1144",
-                  "d43-b1145",
-                  "d43-b1146",
-                  "d43-b1148",
-                  "d43-b1149",
-                  "d43-b1150",
-                  "d43-b1151",
-                  "d43-b1152",
-                  "d43-b1153",
-                  "d43-b1154",
-                  "d43-b1155",
-                  "d43-b1156",
-                  "d43-b1157",
-                  "d43-b1158",
-                  "d43-b1159",
-                  "d43-b1161",
-                  "d43-b1162",
-                  "d43-b1163",
-                  "d43-b1164",
-                  "d43-b1165",
-                  "d43-b1166",
-                  "d43-b1167",
-                  "d43-b1168",
-                  "d43-b1169",
-                  "d43-b1170",
-                  "d43-b1171",
-                  "d43-b1172",
-                  "d43-b1173",
-                  "d43-b1174",
-                  "d43-b1175",
-                  "d43-b1176"
-                ]
-              }
+              "text": "1. One-Page Quick Revision Notes"
             },
             {
               "id": "d43-b1131",
@@ -21174,8 +21123,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "A. Core Concepts",
-              "readingRole": "option"
+              "text": "A. Core Concepts"
             },
             {
               "id": "d43-b1132",
@@ -21194,8 +21142,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1133",
@@ -21214,8 +21161,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1134",
@@ -21234,8 +21180,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1135",
@@ -21254,8 +21199,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1136",
@@ -21274,8 +21218,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1137",
@@ -21294,8 +21237,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1138",
@@ -21314,8 +21256,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1139",
@@ -21334,8 +21275,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1140",
@@ -21354,8 +21294,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1141",
@@ -21374,8 +21313,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1142",
@@ -21394,8 +21332,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 11
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1143",
@@ -21408,8 +21345,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "B. Types of Skills",
-              "readingRole": "option"
+              "text": "B. Types of Skills"
             },
             {
               "id": "d43-b1144",
@@ -21459,8 +21395,7 @@
                   "Using relevant software"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1145",
@@ -21473,8 +21408,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "C. Essential Distinctions",
-              "readingRole": "option"
+              "text": "C. Essential Distinctions"
             },
             {
               "id": "d43-b1146",
@@ -21524,8 +21458,7 @@
                   "Formal recognition of learning or achievement vs. demonstrated ability to perform tasks"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1147",
@@ -21549,8 +21482,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "2. National Skills Framework and Indian Initiatives",
-              "readingRole": "explanation"
+              "text": "2. National Skills Framework and Indian Initiatives"
             },
             {
               "id": "d43-b1149",
@@ -21563,8 +21495,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "National Skills Qualifications Framework (NSQF)",
-              "readingRole": "explanation"
+              "text": "National Skills Qualifications Framework (NSQF)"
             },
             {
               "id": "d43-b1150",
@@ -21577,8 +21508,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Remember these key points:",
-              "readingRole": "explanation"
+              "text": "Remember these key points:"
             },
             {
               "id": "d43-b1151",
@@ -21597,8 +21527,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1152",
@@ -21617,8 +21546,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1153",
@@ -21637,8 +21565,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1154",
@@ -21657,8 +21584,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1155",
@@ -21677,8 +21603,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1156",
@@ -21697,8 +21622,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1157",
@@ -21711,8 +21635,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Related Institutions and Initiatives",
-              "readingRole": "explanation"
+              "text": "Related Institutions and Initiatives"
             },
             {
               "id": "d43-b1158",
@@ -21771,8 +21694,7 @@
                   "Policy emphasis on vocational exposure, practical learning and reducing the separation between academic and vocational education"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1159",
@@ -21785,8 +21707,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Exam caution: Do not confuse a policy, a framework, a regulatory body, an institution and a training scheme. Their functions are different.",
-              "readingRole": "explanation"
+              "text": "Exam caution: Do not confuse a policy, a framework, a regulatory body, an institution and a training scheme. Their functions are different."
             },
             {
               "id": "d43-b1160",
@@ -21810,8 +21731,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "3. Important Scholars and Their Contributions",
-              "readingRole": "explanation"
+              "text": "3. Important Scholars and Their Contributions"
             },
             {
               "id": "d43-b1162",
@@ -21824,8 +21744,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "This is a high-yield revision table. Focus on the scholar, the concept and its educational application.",
-              "readingRole": "explanation"
+              "text": "This is a high-yield revision table. Focus on the scholar, the concept and its educational application."
             },
             {
               "id": "d43-b1163",
@@ -21935,8 +21854,7 @@
                   "Understanding autonomy, competence and relatedness in motivation"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1164",
@@ -21949,8 +21867,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Particularly Important Scholar–Concept Pairs",
-              "readingRole": "explanation"
+              "text": "Particularly Important Scholar–Concept Pairs"
             },
             {
               "id": "d43-b1165",
@@ -21963,8 +21880,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Memorise these associations:",
-              "readingRole": "explanation"
+              "text": "Memorise these associations:"
             },
             {
               "id": "d43-b1166",
@@ -21983,8 +21899,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1167",
@@ -22003,8 +21918,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1168",
@@ -22023,8 +21937,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1169",
@@ -22043,8 +21956,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1170",
@@ -22063,8 +21975,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1171",
@@ -22083,8 +21994,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1172",
@@ -22103,8 +22013,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1173",
@@ -22123,8 +22032,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1174",
@@ -22143,8 +22051,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1175",
@@ -22163,8 +22070,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1176",
@@ -22177,8 +22083,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Exam trap: Do not attribute Kolb's four-stage cycle to Dewey, even though both are associated with experiential approaches to learning. Similarly, do not confuse Skinner's operant conditioning with Bandura's observational learning.",
-              "readingRole": "explanation"
+              "text": "Exam trap: Do not attribute Kolb's four-stage cycle to Dewey, even though both are associated with experiential approaches to learning. Similarly, do not confuse Skinner's operant conditioning with Bandura's observational learning."
             },
             {
               "id": "d43-b1177",
@@ -22196,70 +22101,14 @@
               "sequence": 1178,
               "source": {
                 "elementIndex": 1178,
-                "paragraph": 1118
+                "paragraph": 1118,
+                "presentationReview": "Revision material, not a multiple-choice question"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "4. Essential Frameworks and Models",
-              "readingRole": "prompt",
-              "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "missing",
-                "sourceBlockRefs": [
-                  "d43-b1178",
-                  "d43-b1179",
-                  "d43-b1180",
-                  "d43-b1181",
-                  "d43-b1182",
-                  "d43-b1183",
-                  "d43-b1184",
-                  "d43-b1185",
-                  "d43-b1186",
-                  "d43-b1187",
-                  "d43-b1188",
-                  "d43-b1189",
-                  "d43-b1190",
-                  "d43-b1191",
-                  "d43-b1192",
-                  "d43-b1194",
-                  "d43-b1195",
-                  "d43-b1196",
-                  "d43-b1197",
-                  "d43-b1198",
-                  "d43-b1199",
-                  "d43-b1200",
-                  "d43-b1201",
-                  "d43-b1202",
-                  "d43-b1203",
-                  "d43-b1204",
-                  "d43-b1205",
-                  "d43-b1206",
-                  "d43-b1207",
-                  "d43-b1208",
-                  "d43-b1209",
-                  "d43-b1210",
-                  "d43-b1211",
-                  "d43-b1212",
-                  "d43-b1213",
-                  "d43-b1214",
-                  "d43-b1215",
-                  "d43-b1216",
-                  "d43-b1217",
-                  "d43-b1218",
-                  "d43-b1219",
-                  "d43-b1220",
-                  "d43-b1221",
-                  "d43-b1222",
-                  "d43-b1223",
-                  "d43-b1224",
-                  "d43-b1226",
-                  "d43-b1227",
-                  "d43-b1229",
-                  "d43-b1230"
-                ]
-              }
+              "text": "4. Essential Frameworks and Models"
             },
             {
               "id": "d43-b1179",
@@ -22272,8 +22121,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "A. Kolb's Experiential Learning Cycle",
-              "readingRole": "option"
+              "text": "A. Kolb's Experiential Learning Cycle"
             },
             {
               "id": "d43-b1180",
@@ -22308,8 +22156,7 @@
                   "Tests or applies the explanation"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1181",
@@ -22322,8 +22169,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Recall sequence: Experience → Reflect → Conceptualise → Experiment.",
-              "readingRole": "explanation"
+              "text": "Recall sequence: Experience → Reflect → Conceptualise → Experiment."
             },
             {
               "id": "d43-b1182",
@@ -22336,8 +22182,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Application: A student repairs a device, reflects on the fault, develops an explanation and tests a revised repair procedure.",
-              "readingRole": "explanation"
+              "text": "Application: A student repairs a device, reflects on the fault, develops an explanation and tests a revised repair procedure."
             },
             {
               "id": "d43-b1183",
@@ -22350,8 +22195,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "B. Holland's RIASEC Model",
-              "readingRole": "option"
+              "text": "B. Holland's RIASEC Model"
             },
             {
               "id": "d43-b1184",
@@ -22401,8 +22245,7 @@
                   "Organising and systematising"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1185",
@@ -22415,8 +22258,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Application: Career guidance and exploration of occupational interests.",
-              "readingRole": "explanation"
+              "text": "Application: Career guidance and exploration of occupational interests."
             },
             {
               "id": "d43-b1186",
@@ -22429,8 +22271,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Limitation: The model should support career exploration, not dictate a learner's career or permanently label an individual.",
-              "readingRole": "explanation"
+              "text": "Limitation: The model should support career exploration, not dictate a learner's career or permanently label an individual."
             },
             {
               "id": "d43-b1187",
@@ -22443,8 +22284,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "C. Kirkpatrick's Training Evaluation Framework",
-              "readingRole": "option"
+              "text": "C. Kirkpatrick's Training Evaluation Framework"
             },
             {
               "id": "d43-b1188",
@@ -22479,8 +22319,7 @@
                   "What relevant outcomes occurred?"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1189",
@@ -22493,8 +22332,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Exam trap: Positive participant feedback does not, by itself, demonstrate that learning occurred or that workplace performance improved.",
-              "readingRole": "explanation"
+              "text": "Exam trap: Positive participant feedback does not, by itself, demonstrate that learning occurred or that workplace performance improved."
             },
             {
               "id": "d43-b1190",
@@ -22507,8 +22345,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "D. Three Approaches to Learning Practical Skills",
-              "readingRole": "option"
+              "text": "D. Three Approaches to Learning Practical Skills"
             },
             {
               "id": "d43-b1191",
@@ -22543,8 +22380,7 @@
                   "Learning workshop tasks under experienced supervision"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1192",
@@ -22557,8 +22393,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "These approaches can complement one another in vocational education.",
-              "readingRole": "explanation"
+              "text": "These approaches can complement one another in vocational education."
             },
             {
               "id": "d43-b1193",
@@ -22582,8 +22417,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "5. Vocational Education: Major Advantages and Challenges",
-              "readingRole": "explanation"
+              "text": "5. Vocational Education: Major Advantages and Challenges"
             },
             {
               "id": "d43-b1195",
@@ -22596,8 +22430,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Advantages",
-              "readingRole": "explanation"
+              "text": "Advantages"
             },
             {
               "id": "d43-b1196",
@@ -22616,8 +22449,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1197",
@@ -22636,8 +22468,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1198",
@@ -22656,8 +22487,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1199",
@@ -22676,8 +22506,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1200",
@@ -22696,8 +22525,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1201",
@@ -22716,8 +22544,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1202",
@@ -22736,8 +22563,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1203",
@@ -22756,8 +22582,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1204",
@@ -22770,8 +22595,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Challenges",
-              "readingRole": "explanation"
+              "text": "Challenges"
             },
             {
               "id": "d43-b1205",
@@ -22790,8 +22614,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1206",
@@ -22810,8 +22633,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1207",
@@ -22830,8 +22652,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1208",
@@ -22850,8 +22671,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1209",
@@ -22870,8 +22690,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1210",
@@ -22890,8 +22709,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1211",
@@ -22910,8 +22728,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1212",
@@ -22930,8 +22747,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1213",
@@ -22950,8 +22766,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1214",
@@ -22970,8 +22785,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1215",
@@ -22984,8 +22798,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "What Should an Educational Officer Do?",
-              "readingRole": "explanation"
+              "text": "What Should an Educational Officer Do?"
             },
             {
               "id": "d43-b1216",
@@ -23004,8 +22817,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1217",
@@ -23024,8 +22836,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1218",
@@ -23044,8 +22855,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1219",
@@ -23064,8 +22874,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1220",
@@ -23084,8 +22893,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1221",
@@ -23104,8 +22912,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1222",
@@ -23124,8 +22931,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1223",
@@ -23144,8 +22950,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1224",
@@ -23164,8 +22969,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d43-b1225",
@@ -23189,8 +22993,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "6. High-Probability Examination Traps",
-              "readingRole": "explanation"
+              "text": "6. High-Probability Examination Traps"
             },
             {
               "id": "d43-b1227",
@@ -23257,8 +23060,7 @@
                   "Returns depend on costs, quality, employment conditions and other factors."
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d43-b1228",
@@ -23282,8 +23084,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "7. Final Coverage Audit: Day 43",
-              "readingRole": "explanation"
+              "text": "7. Final Coverage Audit: Day 43"
             },
             {
               "id": "d43-b1230",
@@ -23297,7 +23098,6 @@
               ],
               "type": "paragraph",
               "text": "The frozen schedule identifies the core areas as Employability, Vocationalisation and the National Skill Framework. The audit below checks these areas against the notes delivered across Parts 1–5. Schedule2.txt",
-              "readingRole": "explanation",
               "studentFacing": true
             },
             {
@@ -25388,7 +25188,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 9,
-    "questionGroups": 64,
+    "questionGroups": 62,
     "mappedBlocks": 1196,
     "spacingBlocks": 54
   },

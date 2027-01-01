@@ -37,7 +37,7 @@ function studyIllustration(parent,block){
 // Decorate the shared renderer rather than maintaining a second renderer.
 const ggOriginalStudyText=studyText;
 studyText=function(parent,tag,block){
- if(block.readingRole==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^(?:in)?correct\s*[–—:-]\s*\S/i.test(block.text||"")){
+ if(dayData.presentation?.richStudyContent&&block.readingRole==="answer"&&/^[A-H]$/.test(block.answerLabel||"")&&/^(?:in)?correct\s*[–—:-]\s*\S/i.test(block.text||"")){
   const feedback=block.text.replace(/^(?:in)?correct\s*[–—:-]\s*/i,"");
   const explanation=feedback.replace(new RegExp("^answer\\s*[:：]\\s*"+block.answerLabel+"\\s*","i"),"");
   block={...block,text:"Correct answer: "+block.answerLabel+". "+explanation,answerLabel:undefined,emphasis:[]};

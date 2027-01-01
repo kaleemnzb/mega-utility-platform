@@ -15719,7 +15719,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b916",
                   "d3-b917",
@@ -15758,7 +15758,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Alfred Binet",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b919",
@@ -15880,7 +15881,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b925",
                   "d3-b926",
@@ -15919,7 +15920,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) William Stern",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b928",
@@ -16041,7 +16043,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b934",
                   "d3-b935",
@@ -16080,7 +16082,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Two-Factor Theory",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b937",
@@ -16202,7 +16205,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b943",
                   "d3-b944",
@@ -16236,7 +16239,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) General Intelligence",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b946",
@@ -16264,7 +16268,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b947",
                   "d3-b948",
@@ -16299,7 +16303,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Primary Mental Abilities",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d3-b950",
@@ -16341,7 +16346,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b952",
                   "d3-b953",
@@ -16376,7 +16381,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Structure of Intellect",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b955",
@@ -16418,7 +16424,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b957",
                   "d3-b958",
@@ -16453,7 +16459,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) 120 Factors",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b960",
@@ -16495,7 +16502,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b962",
                   "d3-b963",
@@ -16530,7 +16537,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Guilford",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b965",
@@ -16572,7 +16580,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b967",
                   "d3-b968",
@@ -16606,7 +16614,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Gardner",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b970",
@@ -16634,7 +16643,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b971",
                   "d3-b972",
@@ -16669,7 +16678,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Practical",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b974",
@@ -16711,7 +16721,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b976",
                   "d3-b977",
@@ -16745,7 +16755,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Sternberg",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b979",
@@ -16773,7 +16784,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b980",
                   "d3-b981",
@@ -16807,7 +16818,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Sternberg",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b983",
@@ -16835,7 +16847,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b984",
                   "d3-b985",
@@ -16869,7 +16881,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Fluid Intelligence",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b987",
@@ -16897,7 +16910,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b988",
                   "d3-b989",
@@ -16931,7 +16944,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Crystallized Intelligence",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d3-b991",
@@ -16959,7 +16973,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b992",
                   "d3-b993",
@@ -16993,7 +17007,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Daniel Goleman",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b995",
@@ -17021,7 +17036,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b996",
                   "d3-b997",
@@ -17055,7 +17070,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Wechsler Adult Intelligence Scale",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d3-b999",
@@ -17083,7 +17099,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b1000",
                   "d3-b1001",
@@ -17117,7 +17133,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Wechsler Intelligence Scale for Children",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b1003",
@@ -17145,7 +17162,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b1004",
                   "d3-b1005",
@@ -17179,7 +17196,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Raven's Progressive Matrices",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d3-b1007",
@@ -17207,7 +17225,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b1008",
                   "d3-b1009",
@@ -17241,7 +17259,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Non-Verbal Intelligence Test",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d3-b1011",
@@ -17269,7 +17288,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d3-b1012",
                   "d3-b1013",
@@ -17351,7 +17370,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Crystallized Intelligence",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d3-b1015",
@@ -20909,6 +20929,9 @@
     "spacingBlocks": 167
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\(IQ=\\frac{Mental\\ Age}{Chronological\\ Age}\\times100\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>I</mi><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>M</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>a</mi><mi>l</mi><mtext> </mtext><mi>A</mi><mi>g</mi><mi>e</mi></mrow><mrow><mi>C</mi><mi>h</mi><mi>r</mi><mi>o</mi><mi>n</mi><mi>o</mi><mi>l</mi><mi>o</mi><mi>g</mi><mi>i</mi><mi>c</mi><mi>a</mi><mi>l</mi><mtext> </mtext><mi>A</mi><mi>g</mi><mi>e</mi></mrow></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">IQ=\\frac{Mental\\ Age}{Chronological\\ Age}\\times100</annotation></semantics></math>"
+    }
   }
 }

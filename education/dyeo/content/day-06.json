@@ -12566,7 +12566,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d6-b710",
                   "d6-b711",
@@ -12665,7 +12665,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: C",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d6-b717",

@@ -16461,13 +16461,15 @@
               "sequence": 922,
               "source": {
                 "elementIndex": 924,
-                "paragraph": 901
+                "paragraph": 901,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "Day 10 is complete."
+              "text": "Day 10 is complete.",
+              "studentFacing": false
             },
             {
               "id": "d10-b925",

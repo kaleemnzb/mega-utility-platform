@@ -18202,35 +18202,26 @@
               "sequence": 948,
               "source": {
                 "elementIndex": 948,
-                "paragraph": 899
+                "paragraph": 899,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "5. A learner understands pollution, develops concern about it, learns to investigate its causes and participates in reducing it. Which approach to environmental education does this best represent?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d38-b948",
                   "d38-b949",
                   "d38-b950",
                   "d38-b951",
-                  "d38-b953",
-                  "d38-b954",
-                  "d38-b955",
-                  "d38-b956",
-                  "d38-b957",
-                  "d38-b958",
-                  "d38-b959",
-                  "d38-b960",
-                  "d38-b961",
-                  "d38-b962",
-                  "d38-b963"
+                  "d38-b953"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b949",
@@ -18258,7 +18249,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: B",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d38-b951",
@@ -18304,14 +18296,30 @@
               "sequence": 954,
               "source": {
                 "elementIndex": 954,
-                "paragraph": 905
+                "paragraph": 905,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "6. Match the scholars with their principal contributions.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d38-b954",
+                  "d38-b955",
+                  "d38-b956",
+                  "d38-b957",
+                  "d38-b958",
+                  "d38-b959",
+                  "d38-b960",
+                  "d38-b961",
+                  "d38-b962"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b955",
@@ -18347,7 +18355,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b956",
@@ -18361,7 +18369,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct combination:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b957",
@@ -18375,7 +18383,7 @@
               ],
               "type": "paragraph",
               "text": "A. 1-b, 2-a, 3-d, 4-c\nB. 1-a, 2-b, 3-c, 4-d\nC. 1-c, 2-d, 3-a, 4-b\nD. 1-d, 2-c, 3-b, 4-a ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d38-b958",
@@ -18389,7 +18397,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d38-b959",
@@ -18482,8 +18491,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b964",
@@ -19536,70 +19544,25 @@
               "sequence": 1024,
               "source": {
                 "elementIndex": 1024,
-                "paragraph": 973
+                "paragraph": 973,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "Which statements are correct?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d38-b1024",
                   "d38-b1025",
                   "d38-b1026",
-                  "d38-b1027",
-                  "d38-b1028",
-                  "d38-b1029",
-                  "d38-b1030",
-                  "d38-b1031",
-                  "d38-b1032",
-                  "d38-b1033",
-                  "d38-b1034",
-                  "d38-b1035",
-                  "d38-b1036",
-                  "d38-b1037",
-                  "d38-b1038",
-                  "d38-b1039",
-                  "d38-b1040",
-                  "d38-b1041",
-                  "d38-b1042",
-                  "d38-b1043",
-                  "d38-b1044",
-                  "d38-b1045",
-                  "d38-b1046",
-                  "d38-b1047",
-                  "d38-b1048",
-                  "d38-b1049",
-                  "d38-b1050",
-                  "d38-b1052",
-                  "d38-b1053",
-                  "d38-b1054",
-                  "d38-b1055",
-                  "d38-b1056",
-                  "d38-b1057",
-                  "d38-b1058",
-                  "d38-b1059",
-                  "d38-b1060",
-                  "d38-b1061",
-                  "d38-b1062",
-                  "d38-b1063",
-                  "d38-b1064",
-                  "d38-b1065",
-                  "d38-b1066",
-                  "d38-b1067",
-                  "d38-b1068",
-                  "d38-b1069",
-                  "d38-b1070",
-                  "d38-b1071",
-                  "d38-b1072",
-                  "d38-b1073",
-                  "d38-b1075"
+                  "d38-b1027"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1025",
@@ -19627,7 +19590,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: C — 1 and 2 only.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d38-b1027",
@@ -19648,14 +19612,28 @@
               "sequence": 1028,
               "source": {
                 "elementIndex": 1028,
-                "paragraph": 977
+                "paragraph": 977,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "18. Assertion–Reason",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d38-b1028",
+                  "d38-b1029",
+                  "d38-b1030",
+                  "d38-b1031",
+                  "d38-b1032",
+                  "d38-b1033",
+                  "d38-b1034"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1029",
@@ -19669,7 +19647,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion (A): Environmental education should extend beyond the transmission of factual knowledge.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1030",
@@ -19683,7 +19661,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): Environmental education also seeks to develop responsible attitudes, practical skills and participation in addressing environmental problems.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1031",
@@ -19697,7 +19675,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct answer:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1032",
@@ -19711,7 +19689,7 @@
               ],
               "type": "paragraph",
               "text": "A. Both A and R are true, and R correctly explains A.\nB. Both A and R are true, but R does not correctly explain A.\nC. A is true, but R is false.\nD. A is false, but R is true. ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d38-b1033",
@@ -19725,7 +19703,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d38-b1034",
@@ -19746,14 +19725,28 @@
               "sequence": 1035,
               "source": {
                 "elementIndex": 1035,
-                "paragraph": 984
+                "paragraph": 984,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "19. Assertion–Reason",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d38-b1035",
+                  "d38-b1036",
+                  "d38-b1037",
+                  "d38-b1038",
+                  "d38-b1039",
+                  "d38-b1040",
+                  "d38-b1041"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1036",
@@ -19767,7 +19760,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion (A): The United Nations 2030 Agenda applies exclusively to developing countries.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1037",
@@ -19781,7 +19774,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): The Sustainable Development Goals address interconnected social, economic and environmental challenges across countries.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1038",
@@ -19795,7 +19788,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct answer:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1039",
@@ -19809,7 +19802,7 @@
               ],
               "type": "paragraph",
               "text": "A. Both A and R are true, and R correctly explains A.\nB. Both A and R are true, but R does not correctly explain A.\nC. A is true, but R is false.\nD. A is false, but R is true. ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d38-b1040",
@@ -19823,7 +19816,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: D.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d38-b1041",
@@ -19844,14 +19838,30 @@
               "sequence": 1042,
               "source": {
                 "elementIndex": 1042,
-                "paragraph": 991
+                "paragraph": 991,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "20. Match the environmental education approaches with their descriptions.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d38-b1042",
+                  "d38-b1043",
+                  "d38-b1044",
+                  "d38-b1045",
+                  "d38-b1046",
+                  "d38-b1047",
+                  "d38-b1048",
+                  "d38-b1049",
+                  "d38-b1050"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1043",
@@ -19883,7 +19893,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1044",
@@ -19897,7 +19907,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct combination:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d38-b1045",
@@ -19911,7 +19921,7 @@
               ],
               "type": "paragraph",
               "text": "A. 1-c, 2-a, 3-b\nB. 1-a, 2-b, 3-c\nC. 1-b, 2-c, 3-a\nD. 1-c, 2-b, 3-a ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d38-b1046",
@@ -19925,7 +19935,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A — 1-c, 2-a, 3-b.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d38-b1047",
@@ -20023,8 +20034,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section B — 20 Master Bullet Points for Rapid Revision",
-              "readingRole": "explanation"
+              "text": "Section B — 20 Master Bullet Points for Rapid Revision"
             },
             {
               "id": "d38-b1053",
@@ -20037,8 +20047,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "These 20 points consolidate the most important facts, definitions, scholars and conceptual distinctions from Day 38.",
-              "readingRole": "explanation"
+              "text": "These 20 points consolidate the most important facts, definitions, scholars and conceptual distinctions from Day 38."
             },
             {
               "id": "d38-b1054",
@@ -20057,8 +20066,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1055",
@@ -20077,8 +20085,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1056",
@@ -20097,8 +20104,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1057",
@@ -20117,8 +20123,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1058",
@@ -20137,8 +20142,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1059",
@@ -20157,8 +20161,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 6
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1060",
@@ -20177,8 +20180,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 7
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1061",
@@ -20197,8 +20199,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 8
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1062",
@@ -20217,8 +20218,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 9
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1063",
@@ -20237,8 +20237,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 10
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1064",
@@ -20257,8 +20256,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 11
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1065",
@@ -20277,8 +20275,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 12
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1066",
@@ -20297,8 +20294,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 13
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1067",
@@ -20317,8 +20313,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 14
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1068",
@@ -20337,8 +20332,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 15
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1069",
@@ -20357,8 +20351,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 16
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1070",
@@ -20377,8 +20370,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 17
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1071",
@@ -20397,8 +20389,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 18
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1072",
@@ -20417,8 +20408,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 19
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1073",
@@ -20437,8 +20427,7 @@
                 "level": 0,
                 "format": "decimal",
                 "ordinal": 20
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d38-b1074",
@@ -20462,8 +20451,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section C — Frequently Asked Areas with Answers",
-              "readingRole": "explanation"
+              "text": "Section C — Frequently Asked Areas with Answers"
             },
             {
               "id": "d38-b1076",
@@ -32482,7 +32470,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 10,
-    "questionGroups": 98,
+    "questionGroups": 102,
     "mappedBlocks": 1573,
     "spacingBlocks": 41
   },

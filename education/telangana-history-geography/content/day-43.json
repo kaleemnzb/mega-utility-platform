@@ -17039,13 +17039,15 @@
               "sequence": 953,
               "source": {
                 "elementIndex": 913,
-                "paragraph": 889
+                "paragraph": 889,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Day 43 completed."
+              "text": "Day 43 completed.",
+              "studentFacing": false
             }
           ]
         }

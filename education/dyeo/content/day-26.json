@@ -19171,47 +19171,25 @@
               "sequence": 1028,
               "source": {
                 "elementIndex": 1028,
-                "paragraph": 955
+                "paragraph": 955,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "Which statements are correct?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d26-b1028",
                   "d26-b1029",
                   "d26-b1030",
-                  "d26-b1031",
-                  "d26-b1032",
-                  "d26-b1033",
-                  "d26-b1034",
-                  "d26-b1035",
-                  "d26-b1036",
-                  "d26-b1037",
-                  "d26-b1038",
-                  "d26-b1039",
-                  "d26-b1040",
-                  "d26-b1041",
-                  "d26-b1042",
-                  "d26-b1043",
-                  "d26-b1044",
-                  "d26-b1045",
-                  "d26-b1046",
-                  "d26-b1047",
-                  "d26-b1048",
-                  "d26-b1049",
-                  "d26-b1050",
-                  "d26-b1051",
-                  "d26-b1052",
-                  "d26-b1053",
-                  "d26-b1054"
+                  "d26-b1031"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1029",
@@ -19239,7 +19217,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: D. 1, 2 and 3",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d26-b1031",
@@ -19260,14 +19239,27 @@
               "sequence": 1032,
               "source": {
                 "elementIndex": 1032,
-                "paragraph": 959
+                "paragraph": 959,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "13. Match the following.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d26-b1032",
+                  "d26-b1033",
+                  "d26-b1034",
+                  "d26-b1035",
+                  "d26-b1036",
+                  "d26-b1037"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1033",
@@ -19303,7 +19295,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1034",
@@ -19317,7 +19309,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct code.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1035",
@@ -19331,7 +19323,7 @@
               ],
               "type": "paragraph",
               "text": "A. A–2, B–1, C–3, D–4\nB. A–1, B–2, C–4, D–3\nC. A–3, B–4, C–1, D–2\nD. A–4, B–3, C–2, D–1 ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d26-b1036",
@@ -19345,7 +19337,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A. A–2, B–1, C–3, D–4",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d26-b1037",
@@ -19366,14 +19359,26 @@
               "sequence": 1038,
               "source": {
                 "elementIndex": 1038,
-                "paragraph": 964
+                "paragraph": 964,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "14. Match the work with its publication year.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d26-b1038",
+                  "d26-b1039",
+                  "d26-b1040",
+                  "d26-b1041",
+                  "d26-b1042"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1039",
@@ -19401,7 +19406,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1040",
@@ -19415,7 +19420,7 @@
               ],
               "type": "paragraph",
               "text": "A. A–1, B–2\nB. A–2, B–1\nC. A–1, B–1\nD. A–2, B–2 ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d26-b1041",
@@ -19429,7 +19434,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: B. A–2, B–1",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d26-b1042",
@@ -19450,14 +19456,27 @@
               "sequence": 1043,
               "source": {
                 "elementIndex": 1043,
-                "paragraph": 968
+                "paragraph": 968,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "15. Assertion–Reason Question",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d26-b1043",
+                  "d26-b1044",
+                  "d26-b1045",
+                  "d26-b1046",
+                  "d26-b1047",
+                  "d26-b1048"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1044",
@@ -19471,7 +19490,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion (A): Krishnamurti emphasised self-knowledge in education.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1045",
@@ -19485,7 +19504,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): He believed that education should help individuals understand their own thoughts, fears, and conditioning.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1046",
@@ -19499,7 +19518,7 @@
               ],
               "type": "paragraph",
               "text": "A. Both A and R are true, and R correctly explains A.\nB. Both A and R are true, but R does not correctly explain A.\nC. A is true, but R is false.\nD. A is false, but R is true. ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d26-b1047",
@@ -19513,7 +19532,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A. Both A and R are true, and R correctly explains A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d26-b1048",
@@ -19534,14 +19554,27 @@
               "sequence": 1049,
               "source": {
                 "elementIndex": 1049,
-                "paragraph": 974
+                "paragraph": 974,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "16. Assertion–Reason Question",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d26-b1049",
+                  "d26-b1050",
+                  "d26-b1051",
+                  "d26-b1052",
+                  "d26-b1053",
+                  "d26-b1054"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1050",
@@ -19555,7 +19588,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion (A): Jyotirao Phule considered education important for social emancipation.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1051",
@@ -19569,7 +19602,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): He challenged educational exclusion and social inequalities affecting women and disadvantaged communities.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d26-b1052",
@@ -19583,7 +19616,7 @@
               ],
               "type": "paragraph",
               "text": "A. Both A and R are true, and R correctly explains A.\nB. Both A and R are true, but R does not correctly explain A.\nC. A is true, but R is false.\nD. A is false, but R is true. ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d26-b1053",
@@ -19597,7 +19630,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A. Both A and R are true, and R correctly explains A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d26-b1054",
@@ -26932,7 +26966,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 12,
-    "questionGroups": 88,
+    "questionGroups": 92,
     "mappedBlocks": 1285,
     "spacingBlocks": 55
   },

@@ -26559,6 +26559,23 @@
     "spacingBlocks": 1
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\(E\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi></mrow><annotation encoding=\"application/x-tex\">E</annotation></semantics></math>",
+      "\\[ B=f(P,E) \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>B</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>E</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">B=f(P,E)</annotation></semantics></math>",
+      "\\(B\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math>",
+      "\\(P\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi></mrow><annotation encoding=\"application/x-tex\">P</annotation></semantics></math>",
+      "\\[ \\text{Motivational Force}=E\\times I\\times V \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>Motivational Force</mtext><mo>=</mo><mi>E</mi><mo>×</mo><mi>I</mi><mo>×</mo><mi>V</mi></mrow><annotation encoding=\"application/x-tex\">\\text{Motivational Force}=E\\times I\\times V</annotation></semantics></math>",
+      "\\(I\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>I</mi></mrow><annotation encoding=\"application/x-tex\">I</annotation></semantics></math>",
+      "\\(V\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>V</mi></mrow><annotation encoding=\"application/x-tex\">V</annotation></semantics></math>",
+      "\\(B=f(P,E)\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>E</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">B=f(P,E)</annotation></semantics></math>",
+      "\\[ M=E\\times I\\times V \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>M</mi><mo>=</mo><mi>E</mi><mo>×</mo><mi>I</mi><mo>×</mo><mi>V</mi></mrow><annotation encoding=\"application/x-tex\">M=E\\times I\\times V</annotation></semantics></math>",
+      "\\(M\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>M</mi></mrow><annotation encoding=\"application/x-tex\">M</annotation></semantics></math>",
+      "\\(0.8\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.8</mn></mrow><annotation encoding=\"application/x-tex\">0.8</annotation></semantics></math>",
+      "\\(0.5\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding=\"application/x-tex\">0.5</annotation></semantics></math>",
+      "\\(0.9\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.9</mn></mrow><annotation encoding=\"application/x-tex\">0.9</annotation></semantics></math>",
+      "\\[ M=0.8\\times0.5\\times0.9=0.36 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0.8</mn><mo>×</mo><mn>0.5</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.36</mn></mrow><annotation encoding=\"application/x-tex\">M=0.8\\times0.5\\times0.9=0.36</annotation></semantics></math>",
+      "\\(0.36\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.36</mn></mrow><annotation encoding=\"application/x-tex\">0.36</annotation></semantics></math>"
+    }
   }
 }
