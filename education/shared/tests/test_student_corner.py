@@ -106,6 +106,17 @@ class StudentCornerTests(unittest.TestCase):
     a=parser.toggles['school-'+kind+'-panel'];self.assertEqual(a['aria-expanded'],'true')
     self.assertIn('hidden',a);self.assertEqual(a['data-hide-label'],'Hide '+kind);self.assertEqual(a['data-show-label'],'Show '+kind)
 
+ def test_language_alternate_sets_are_reciprocal(self):
+  domain="https://www.gyangem.com"
+  for chapter in (1,2):
+   base=BASE+f"class-7/mathematics/lesson-{chapter:02d}/"
+   expected={("en-IN",domain+base+"en/"),("te-IN",domain+base+"te/"),("x-default",domain+base)}
+   for suffix in ("", "en/", "te/"):
+    page=read(base+suffix).split("</head>")[0]
+    alternates=re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',page)
+    self.assertEqual(len(alternates),len(expected));self.assertEqual(set(alternates),expected)
+    graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1))["@graph"]
+    self.assertEqual(any(g["@type"]=="Article" for g in graph),bool(suffix))
  def test_official_titles_and_exact_live_educational_bodies(self):
   titles={1:"పూర్ణ సంఖ్యలు",2:"భిన్నాలు, దశాంశాలు మరియు అకరణీయ సంఖ్యలు"}
   mat=BASE+"class-7/mathematics/"

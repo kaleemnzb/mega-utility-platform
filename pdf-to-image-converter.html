@@ -4,8 +4,18 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>PDF to Image Converter — Render PDF Pages as JPG or PNG</title>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<meta name="description" content="Convert selected or all pages of a PDF to PNG or JPG images, with adjustable output scale and page previews.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.gyangem.com/pdf-to-image-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF to Image Converter — Render PDF Pages as JPG or PNG">
+<meta property="og:description" content="Convert selected or all pages of a PDF to PNG or JPG images, with adjustable output scale and page previews.">
+<meta property="og:url" content="https://www.gyangem.com/pdf-to-image-converter.html">
+<meta property="og:site_name" content="GyanGem">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Image Converter — Render PDF Pages as JPG or PNG","url":"https://www.gyangem.com/pdf-to-image-converter.html","description":"Convert selected or all pages of a PDF to PNG or JPG images, with adjustable output scale and page previews.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script src="/libs/vendor/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
+<script src="/libs/vendor/pdf-3.11.174.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"></script>
 <style>
 :root{
   --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
@@ -45,7 +55,7 @@ header{background:var(--surf);border-bottom:1px solid var(--brd);
 .card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
   box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
 .chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
-.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.chd h1,.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
 .cbody{padding:16px}
 .note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
   padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
@@ -127,7 +137,7 @@ header{background:var(--surf);border-bottom:1px solid var(--brd);
 
 <div class="wrap">
   <div class="card">
-    <div class="chd"><h2>Tool #16 — PDF to Image Converter (Select Pages or Convert All)</h2></div>
+    <div class="chd"><h1>Tool #16 — PDF to Image Converter (Select Pages or Convert All)</h1></div>
     <div class="cbody">
       <p class="note">Tick the pages you want to convert (or use <strong>Convert All Pages</strong>) to render high-resolution PNG or JPG images directly in your browser with zero server uploads.</p>
 
@@ -213,7 +223,7 @@ $(function () {
 
   if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      "/libs/vendor/pdf.worker-3.11.174.min.js";
   }
 
   let pdfDoc = null;
@@ -336,13 +346,13 @@ $(function () {
       return;
     }
     if (!window.pdfjsLib || !window.pdfjsLib.getDocument) {
-      showToast("PDF.js library not loaded. Check CDN connection.");
+      showToast("PDF.js library not loaded. Reload the page and try again.");
       return;
     }
 
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const loadingTask = window.pdfjsLib.getDocument({ data: bytes });
+      const loadingTask = window.pdfjsLib.getDocument({ data: bytes, isEvalSupported: false });
       pdfDoc = await loadingTask.promise;
       totalPages = pdfDoc.numPages;
       selectedPages = new Set([1]);

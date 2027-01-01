@@ -4,8 +4,18 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>PDF Page Deleter — Remove Unwanted Pages Locally</title>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<meta name="description" content="Select unwanted pages in a PDF and download a new PDF containing the remaining pages, without editing your original file.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.gyangem.com/pdf-page-deleter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF Page Deleter — Remove Unwanted Pages Locally">
+<meta property="og:description" content="Select unwanted pages in a PDF and download a new PDF containing the remaining pages, without editing your original file.">
+<meta property="og:url" content="https://www.gyangem.com/pdf-page-deleter.html">
+<meta property="og:site_name" content="GyanGem">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Page Deleter — Remove Unwanted Pages Locally","url":"https://www.gyangem.com/pdf-page-deleter.html","description":"Select unwanted pages in a PDF and download a new PDF containing the remaining pages, without editing your original file.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script src="/libs/vendor/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
+<script src="/libs/vendor/pdf-lib-1.17.1.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script>
 <style>
 :root{
   --g:#86BC25;--gd:#6B9A1E;--bk:#0A0A0A;--ch:#282728;
@@ -45,7 +55,7 @@ header{background:var(--surf);border-bottom:1px solid var(--brd);
 .card{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);
   box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
 .chd{padding:11px 16px;border-bottom:1px solid var(--brd)}
-.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.chd h1,.chd h2{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
 .cbody{padding:16px}
 .note{font-size:.72rem;color:var(--txt2);background:var(--surf2);border-left:3px solid var(--g);
   padding:8px 12px;border-radius:0 5px 5px 0;line-height:1.55;margin-bottom:14px}
@@ -115,7 +125,7 @@ header{background:var(--surf);border-bottom:1px solid var(--brd);
 
 <div class="wrap">
   <div class="card">
-    <div class="chd"><h2>Tool #15 — PDF Page Deleter (Remove Unwanted Pages Locally)</h2></div>
+    <div class="chd"><h1>Tool #15 — PDF Page Deleter (Remove Unwanted Pages Locally)</h1></div>
     <div class="cbody">
       <p class="note">Select pages to remove by clicking them or entering page numbers/ranges (such as <code>2, 4-6</code>), then download the cleaned PDF directly in your browser.</p>
 
@@ -278,7 +288,7 @@ $(function () {
       return;
     }
     if (!window.PDFLib || !window.PDFLib.PDFDocument) {
-      showToast("PDF library not loaded. Check CDN connection.");
+      showToast("PDF library not loaded. Reload the page and try again.");
       return;
     }
 

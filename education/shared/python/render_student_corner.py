@@ -123,6 +123,7 @@ def school_schema(route, title, description, lang, is_lesson):
 
 def shell(route, title, description, body, lang="en", alternate=()):
     """Shared indexable metadata and caption. Outputs are local candidate files."""
+    is_lesson = any(path == route and code != "x-default" for code, path in alternate)
     alt = "".join(f'<link rel="alternate" hreflang="{langcode}" href="{DOMAIN+path}">\n'
                   for langcode, path in alternate)
     header = ('<header class="school-header"><a class="brand" href="/" aria-label="GyanGem.com home">'
@@ -130,8 +131,8 @@ def shell(route, title, description, body, lang="en", alternate=()):
               + link("/", "Home") + link(BASE, "Student Corner") + "</nav></header>")
     return ('<!doctype html>\n<html lang="' + lang + '"><head><meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            + render_document_metadata(title + " | GyanGem", description, DOMAIN + route, og_type="article" if alternate else "website")
-            + "\n" + school_schema(route, title, description, lang, bool(alternate)) + "\n" + alt + STYLESHEET
+            + render_document_metadata(title + " | GyanGem", description, DOMAIN + route, og_type="article" if is_lesson else "website")
+            + "\n" + school_schema(route, title, description, lang, is_lesson) + "\n" + alt + STYLESHEET
             + '<link rel="stylesheet" href="/assets/site-protection.css">\n'
             + '<script defer src="/assets/site-protection.js"></script>\n'
             + '<link rel="stylesheet" href="' + BASE + 'student-corner.css">\n'
@@ -184,7 +185,8 @@ def build(proof, out):
                                 f"Choose English or Telugu medium for Class 7 Mathematics Chapter {ch}: {en} ({te}).",
                                 breadcrumbs(levels) + f'<h1>Chapter {ch}: {escape(en)}</h1><p lang="te">{escape(te)}</p>'
                                 + grid(card(base+"en/", "English Medium", "Notes, practice and lesson test", "en"),
-                                       card(base+"te/", "తెలుగు మాధ్యమం", "గమనికలు, అభ్యాసం మరియు పాఠం పరీక్ష", "te")))
+                                       card(base+"te/", "తెలుగు మాధ్యమం", "గమనికలు, అభ్యాసం మరియు పాఠం పరీక్ష", "te")),
+                                alternate=(("en-IN",base+"en/"),("te-IN",base+"te/"),("x-default",base)))
             for lang, name in zip(("en", "te"), names):
                 sect = checked_sections(z, ch, lang)
                 if ch == 1 and lang == "en":

@@ -64,12 +64,14 @@ function makeHarness(folder,address){
  const browser=browserAt(address),requests=[],delays=new Map(),failures=new Set();
  async function fetchSource(url,options){
   requests.push({url,options});
-  const bytes=fs.readFileSync(path.join(root,url.slice(1)));
+  const requested=new URL(url,browser.location.href),sourcePath=requested.pathname;
+  const bytes=fs.readFileSync(path.join(root,sourcePath.slice(1)));
   const digest="sha256-"+crypto.createHash("sha256").update(bytes).digest("base64");
   assert.equal(options.integrity,digest,"Approved content integrity must remain enforced");
-  assert.equal(options.cache,"no-store");
-  if(delays.has(url))await delays.get(url).promise;
-  if(failures.delete(url))return {ok:false};
+  assert.equal(options.cache,"default");
+  assert.equal(requested.searchParams.get("v"),digest,"A changed digest must change the cache URL");
+  if(delays.has(sourcePath))await delays.get(sourcePath).promise;
+  if(failures.delete(sourcePath))return {ok:false};
   return {ok:true,json:async()=>JSON.parse(bytes.toString("utf8"))};
  }
  const sandbox={window:browser,document,URL,fetch:fetchSource,MutationObserver:class{observe(){}},console};

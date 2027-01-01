@@ -4,7 +4,17 @@ const root=path.resolve(__dirname,'..');
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 const pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')).map(f=>path.join(root,f)),...walk(path.join(root,'education')).filter(f=>f.endsWith('.html'))];
 for(const file of pages){
-  const head=fs.readFileSync(file,'utf8').split(/<\/head>/i)[0];
+  const html=fs.readFileSync(file,'utf8');
+  const head=html.split(/<\/head>/i)[0];
+  // The retired homepage is a redirect, not a content page. Keep its destination
+  // and indexing policy explicitly tested instead of loading unnecessary assets.
+  if(file===path.join(root,'index_backup.html')){
+    assert.match(head,/<meta name="robots" content="noindex,follow">/);
+    assert.match(head,/<link rel="canonical" href="https:\/\/www\.gyangem\.com\/">/);
+    assert.match(head,/<meta http-equiv="refresh" content="0;url=\/">/);
+    assert.match(html,/<a href="\/">/);
+    continue;
+  }
   assert.match(head,/href="\/assets\/site-brand\.css"/,file);
   if(head.includes('gg-content-protection-js')){
     assert.match(head,/id="gg-content-protection-css"/,file);
@@ -13,7 +23,7 @@ for(const file of pages){
     assert.match(head,/src="\/assets\/site-protection\.js"/,file);
   }
 }
-console.log('Protection and branding coverage: '+pages.length+' static HTML pages');
+console.log('Protection and branding coverage: '+(pages.length-1)+' static content pages; verified retired homepage redirect.');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
   let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
