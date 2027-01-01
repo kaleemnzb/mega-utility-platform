@@ -28,7 +28,7 @@
             if (nextExpanded === expanded && animate) return;
             expanded = nextExpanded;
             toggle.setAttribute("aria-expanded", String(expanded));
-            toggle.textContent = expanded ? "Hide study days" : "Show study days";
+            toggle.textContent = expanded ? (toggle.dataset?.hideLabel || "Hide study days") : (toggle.dataset?.showLabel || "Show study days");
             // During the closing motion the panel is still visible but cannot receive focus.
             panel.inert = !expanded;
 

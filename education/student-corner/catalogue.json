@@ -1,0 +1,3368 @@
+{
+  "version": "2026–27 verified-title inventory; 31 December 2026 research checkpoint",
+  "classes": [
+    {
+      "class": 6,
+      "subjects": [
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Knowing Our Numbers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Whole Numbers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Playing with Numbers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Basic Geometrical Ideas",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Measures of Lines and Angles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Integers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Fractions and Decimals",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Data Handling",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Introduction to Algebra",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Perimeter and Area",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Ratio and Proportion",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Symmetry",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Practical Geometry",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Understanding 3D and 2D Shapes",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "మన సంఖ్యలను తెలుసుకుందాం !",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "పూర్ణాంకాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "సంఖ్యలతో ఆడుకొందాం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "ప్రాథమిక జ్యామితీయ భావనలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "రేఖలు మరియు కోణముల కొలతలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "పూర్ణ సంఖ్యలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "భిన్నాలు - దశాంశ భిన్నాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "దత్తాంశ నిర్వహణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "బీజగణిత పరిచయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "చుట్టుకొలత మరియు వైశాల్యము",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "నిష్పత్తి మరియు అనుపాతము",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "సౌష్టవం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "ప్రాయోగిక జ్యామితి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "త్రిమితీయ - ద్విమితీయ ఆకారాల అవగాహన",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general-science",
+          "name": "General Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Our food",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Playing with magnets",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Rain: where does it come from?",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "What do animals eat?",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Materials - Objects",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Habitat",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Separation of Substances",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Fibre to Fabric",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Plants: parts and functions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Changes around us",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Water in our life",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Simple electric circuits",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Learning how to measure",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Movements in animals",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Light, Shadows and Images",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Living and non living",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "మన ఆహారం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "అయస్కాంతాలతో ఆటలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "వర్షం ఎక్కడి నుంచి వస్తుంది?",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "జంతువులు ఏమి తింటాయి?",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "పదార్థాలు - వస్తువులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "ఆవాసం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "పదార్థాలను వేరుచేయడం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "దారాల నుంచి దుస్తుల దాకా",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "మొక్కలు భాగాలు వాటి విధులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "మనచుట్టూ జరిగే మార్పులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "నీరు మనకు ప్రాణాధారం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "సాధారణ విద్యుత్ వలయాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "ఎలా కొలవాలో నేర్చుకుందాం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "జంతువులలో చలనాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "కాంతి - నీడలు - ప్రతిబింబాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "సజీవులు - నిర్జీవులు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "social-studies",
+          "name": "Social Studies",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Reading and Making Maps",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Globe – A Model of the earth",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Land Forms (Part -A); Penamakuru – A Village in the Krishna Delta (Part-B)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Dokur – A Village on the Plateau",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Penugolu – A Village on the Hills",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "From Gathering Food to Growing Food - The Earliest People",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Agriculture in Our Times",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Trade in Agricultural Produce – Part-A; Trade in Agricultural Produce – Part-B",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Community Decision Making in a Tribe",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Emergence of Kingdoms and Republics",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "First Empires",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Democratic Government",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Village Panchayats",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Local Self – Government in Urban Areas",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Diversity in our Society",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Towards gender equality",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "Religion and society in early times",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "Devotion and love towards god",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "Language, Script and Scriptures",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "Sculptures and Buildings",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "Greenery in Telangana",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "పటాల అధ్యయనం, తయారీ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "గ్లోబు - భూమికి నమూనా",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "భూస్వరూపాలు (మొదటి భాగం); కృష్ణాడెల్టాలోని ఒక గ్రామం - పెనమకూరు (రెండవ భాగం)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "డోకూర్ - పీఠభూమిలో ఒక గ్రామం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "పెనుగోలు - కొండలపై ఒక గ్రామం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "ఆహార సేకరణ నుంచి ఆహార ఉత్పత్తివరకు - ఆదిమానవులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "నేటి వ్యవసాయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "వ్యవసాయ ఉత్పత్తుల అమ్మకం (మొదటి భాగం); వ్యవసాయ ఉత్పత్తుల అమ్మకం (రెండో భాగం)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "తెగలు - సామాజిక నిర్ణయాధికారం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "సామ్రాజ్యాలు, గణతంత్రాల ఆవిర్భావం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "మొదటి సామ్రాజ్యాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "ప్రజాస్వామ్య ప్రభుత్వం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "గ్రామ పంచాయితీలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "పట్టణ ప్రాంతంలో స్థానిక స్వపరిపాలన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "మన సమాజంలో వైవిధ్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "స్త్రీ, పురుష సమానత్వ దిశగా పయనం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "ప్రాచీనకాలంలో మతం - సమాజం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "దేవుని యందు భక్తి మరియు ప్రేమ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "భాష, లిపి మరియు గొప్ప గ్రంథాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "శిల్పం మరియు కట్టడాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "తెలంగాణలో పచ్చదనం",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "variants": [
+            {
+              "id": "native",
+              "label": "English",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Current edition titles pending verification; older contents are not substituted."
+            }
+          ]
+        },
+        {
+          "id": "telugu",
+          "name": "Telugu",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "అభినందన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "స్నేహబంధం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "వర్షం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "లేఖ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "శతకసుధ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "పోతన బాల్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "ఉడుత సాయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "చెరువు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "చీమలబారు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "బాలనాగమ్మ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "పల్లెటూరి పిల్లగాడా!",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "కాపాడుకుందాం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం 1. సోమనాద్రి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం 2. మన జాతర - జన జాతర",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం 3. ఎలుకమ్మ పెళ్ళి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం 4. తెలంగాణ పల్లెలు - సంస్కృతి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం 5. వాగ్గేయకారుడు రామదాసు",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "om",
+              "label": "Other-media Telugu",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "2026 reprint title list is verified; current academic-year applicability is pending."
+            }
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "2026 reprint has a verified title list, but 2026–27 cover/applicability is not yet confirmed; current lesson titles pending verification."
+            },
+            {
+              "id": "sl",
+              "label": "Second Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 7,
+      "subjects": [
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Integers",
+                  "status": "available",
+                  "url": "/education/student-corner/class-7/mathematics/lesson-01/en/"
+                },
+                {
+                  "number": 2,
+                  "title": "Fractions, Decimals and Rational Numbers",
+                  "status": "available",
+                  "url": "/education/student-corner/class-7/mathematics/lesson-02/en/"
+                },
+                {
+                  "number": 3,
+                  "title": "Simple Equations",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Lines and Angles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Triangle and Its Properties",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Ratio - Applications",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Data Handling",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Congruency of Triangles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Construction of Triangles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Algebraic Expressions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Powers and Exponents",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Quadrilaterals",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Area and Perimeter",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Understanding 3D and 2D Shapes",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Symmetry",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "పూర్ణ సంఖ్యలు",
+                  "status": "available",
+                  "url": "/education/student-corner/class-7/mathematics/lesson-01/te/"
+                },
+                {
+                  "number": 2,
+                  "title": "భిన్నాలు, దశాంశాలు మరియు అకరణీయ సంఖ్యలు",
+                  "status": "available",
+                  "url": "/education/student-corner/class-7/mathematics/lesson-02/te/"
+                },
+                {
+                  "number": 3,
+                  "title": "సామాన్య సమీకరణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "రేఖలు - కోణములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "త్రిభుజము ధర్మాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "నిష్పత్తి - ఉపయోగాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "దత్తాంశ నిర్వహణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "త్రిభుజాల సర్వసమానత్వం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "త్రిభుజాల నిర్మాణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "బీజీయ సమాసాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "ఘాతాలు మరియు ఘాతాంకాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "చతుర్భుజాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "వైశాల్యం - చుట్టుకొలత",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "త్రిమితీయ మరియు ద్విమితీయ ఆకారాల అవగాహన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "సౌష్టవం",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general-science",
+          "name": "General Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        },
+        {
+          "id": "social-studies",
+          "name": "Social Studies",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Reading Maps of Different kinds",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Rain and Rivers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Tanks and Ground Water",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Oceans and Fishing",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Europe",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Africa",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Handicrafts and Handlooms",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Industrial Revolution",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Production in a Factory - A Paper Mill",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Importance of Transport System",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "New Kings and Kingdoms",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "The Kakatiyas - Emergence of a Regional Kingdom",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "The Kings of Vijayanagara",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Mughal Empire",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Establishment of the British Empire in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Making of Laws in the State Assembly",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "Implementation of Laws in the District",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "Caste Discrimination and the Struggle for Equalities",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "Livelihood and Struggles of Urban Workers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "Folk - Religion",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "Devotional Paths to the Divine",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 22,
+                  "title": "Rulers and Buildings",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "వివిధ రకాల పటాలను అర్థంచేసుకోవడం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "వర్షం - నదులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "చెరువులు, భూగర్భజలాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "మహాసముద్రాలు - చేపలు పట్టడం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "యూరప్",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "ఆఫ్రికా",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "చేతివృత్తులు - చేనేత వస్త్రాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "పారిశ్రామిక విప్లవం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "ఫ్యాక్టరీలో ఉత్పత్తి - కాగితపు పరిశ్రమ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "రవాణావ్యవస్థ - ప్రాధాన్యత",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "కొత్త రాజులు - రాజ్యాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "ప్రాంతీయ రాజ్యాల ఆవిర్భావం - కాకతీయులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "విజయనగర రాజులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "మొగల్ సామ్రాజ్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "భారతదేశంలో బ్రిటిష్ సామ్రాజ్యస్థాపన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "రాష్ట్ర శాసనసభ - చట్టాల తయారీ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "జిల్లాలో చట్టాల అమలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "కుల వివక్ష - సమానత్వానికై పోరాటం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "జీవనాధారం - పట్టణ కార్మికుల పోరాటాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "జానపదులు - మతం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "దైవ సంబంధ భక్తి మార్గాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 22,
+                  "title": "రాజులు - కట్టడాలు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "variants": [
+            {
+              "id": "native",
+              "label": "English",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "A. The Town Mouse and the Country Mouse; B. The Town Child & The Country Child (Poem); C. The New Blue Dress",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "A. C.V.Raman, the Pride of India; B. It’s Change… (Poem); C. Susruta, an Ancient Plastic Surgeon",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "A. Puru, the Brave; B. Home They Brought Her Warrior Dead (Poem); C. The Magic of Silk",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "A. Tenali Paints a Horse; B. Dear Mum (Poem); C. The Emperor’s New Clothes",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "A. A Trip to Andaman; B. My Trip to the Moon (Poem); C. Sindbad, the Sailor",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "A. A Hero; B. My Nasty Adventure (Poem); C. Learn How to Climb Trees",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "A. The Wonderful World of Chess; B. Chess (Poem); C. Koneru Humpy",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "A. Snakes in India; B. Trees (Poem); C. A Letter from Mother Earth",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "telugu",
+          "name": "Telugu",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "2025 reprint verified; current lesson titles pending verification."
+            },
+            {
+              "id": "om",
+              "label": "Other-media Telugu",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "2026 reprint title list verified; current academic-year applicability pending."
+            }
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Edition year unresolved; current lesson titles pending verification."
+            },
+            {
+              "id": "sl",
+              "label": "Second Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 8,
+      "subjects": [
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Rational Numbers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Linear Equations in One Variable",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Construction of Quadrilaterals",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Exponents and Powers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Comparing Quantities using Proportion",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Square Roots and Cube Roots",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Frequency Distribution Tables and Graphs",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Exploring Geometrical Figures",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Area of Plane Figures",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Direct and Inverse Proportions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Algebraic Expressions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Factorisation",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Visualising 3-D in 2-D",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Surface Areas And Volume (Cube and Cuboid)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Playing with Numbers",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "అకరణీయ సంఖ్యలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "ఏకచరరాశిలో రేఖీయ సమీకరణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "చతుర్భుజాల నిర్మాణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "ఘాతాంకాలు మరియు ఘాతాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "అనుపాతముతో రాశులను పోల్చుట",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "వర్గమూలాలు, ఘనమూలాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "పౌనఃపున్య విభాజన పట్టికలు, రేఖాచిత్రములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "జ్యామితీయ పటాల అన్వేషణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "సమతల పటముల వైశాల్యములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "అనులోమ మరియు విలోమ అనుపాతములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "బీజీయ సమాసాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "కారణాంక విభజన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "త్రిమితీయ వస్తువులను ద్విమితీయంగా చూపుట",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "ఉపరితల వైశాల్యము మరియు ఘనపరిమాణం (ఘనము మరియు దీర్ఘఘనము)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "సంఖ్యలతో ఆడుకుందాం",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical-science",
+          "name": "Physical Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "బలం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "ఘర్షణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "కృత్రిమ దారాలు మరియు ప్లాస్టిక్‌లు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "లోహాలు మరియు అలోహాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "ధ్వని",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "సమతలాలపై కాంతి పరావర్తనం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "నేలబొగ్గు మరియు పెట్రోలియమ్",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "దహనం, ఇంధనాలు మరియు మంట",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "ద్రవాల విద్యుత్ వాహకత",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "కొన్ని సహజ దృగ్విషయాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "నక్షత్రాలు - సౌరకుటుంబం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "చలనం యొక్క రేఖాచిత్రాలు",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "bilingual",
+              "label": "Bilingual EM–TM edition",
+              "titleStatus": "partial",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Force / బలం",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 2,
+                  "title": "Friction / ఘర్షణ",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 3,
+                  "title": "Synthetic fibres and plastics / కృత్రిమ దారాలు మరియు ప్లాస్టిక్‌లు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 4,
+                  "title": "Metals and non-metals / లోహాలు మరియు అలోహాలు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 5,
+                  "title": "Sound / ధ్వని",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 6,
+                  "title": "Reflection of light at plane surfaces / సమతలాలపై కాంతి పరావర్తనం",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                }
+              ],
+              "note": "Verified Part 1 only. Part 2 lesson titles pending verification."
+            }
+          ]
+        },
+        {
+          "id": "biological-science",
+          "name": "Biological Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        },
+        {
+          "id": "social-studies",
+          "name": "Social Studies",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Reading and Analysis of Maps",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Energy from the Sun",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Earth Movements and Seasons",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "The Polar Regions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Forests: Uses and Protection",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Minerals and Mining",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Money and Banking",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Impact of Technology on Livelihoods",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Public Health and the Government",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Landlords and Tenants under the British and the Nizam",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "11A. National Movement - The Early Phase 1885-1919",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "11B. National Movement - The Last Phase 1919-1947",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Freedom Movement in Hyderabad State",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "The Indian Constitution",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Parliament and Central Government",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Law and Justice - A Case Study",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Abolition of Zamindari System",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "Understanding Poverty",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "Rights Approach to Development",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "Social and Religious Reform Movements",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "Understanding Secularism",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "Performing Arts and Artistes in Modern Times",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 22,
+                  "title": "Film and Print Media",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 23,
+                  "title": "Sports: Nationalism and Commerce",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 24,
+                  "title": "Disaster Management",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Current linked standalone Telugu source is wrong-grade; Class 8 titles pending verification. Bilingual edition is separate."
+            },
+            {
+              "id": "bilingual",
+              "label": "Bilingual EM–TM edition",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Reading and Analysis of Maps / పటాల అధ్యయనం మరియు విశ్లేషణ",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 2,
+                  "title": "Energy from the Sun / సూర్యుడు - శక్తి వనరు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 3,
+                  "title": "Earth Movements and Seasons / భూ చలనాలు మరియు ఋతువులు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 4,
+                  "title": "The Polar Regions / ధ్రువ ప్రాంతాలు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 5,
+                  "title": "Forests:Using and Protecting / అడవులు: వినియోగం మరియు సంరక్షణ",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 6,
+                  "title": "Minerals and Mining / ఖనిజాలు మరియు గనులు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 7,
+                  "title": "Money and Banking / ద్రవ్యం మరియు బ్యాంకింగ్",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 8,
+                  "title": "Impact of Technology on Livelihoods / జీవనోపాధులు - సాంకేతిక విజ్ఞాన ప్రభావం",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 9,
+                  "title": "Public Health and the Government / ప్రజారోగ్యం - ప్రభుత్వం",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 10,
+                  "title": "Landlords and Tenants under the British and the Nizam / బ్రిటిష్, నిజాం పాలనలో భూస్వాములు, కౌలుదార్లు",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": null,
+                  "title": "11A. National Movement - The Early Phase 1885-1919 / జాతీయోద్యమం : తొలి దశ 1885–1919",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": null,
+                  "title": "11B. National Movement - The Last Phase 1919-1947 / జాతీయోద్యమం : మలి దశ 1919–1947",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 12,
+                  "title": "Freedom Movement in Hyderabad State / హైదరాబాద్ రాష్ట్రంలో స్వాతంత్ర్యోద్యమం",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 13,
+                  "title": "The Indian Constitution / భారత రాజ్యాంగం",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 14,
+                  "title": "Parliament and Central Government / పార్లమెంటు - కేంద్ర ప్రభుత్వం",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 15,
+                  "title": "Law and Justice - A Case Study / చట్టం, న్యాయం - ఒక సన్నివేశ అధ్యయనం",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 16,
+                  "title": "Abolition of Zamindari System / జమీందారీ వ్యవస్థ రద్దు",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 17,
+                  "title": "Understanding Poverty / పేదరికం - అవగాహన",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 18,
+                  "title": "Rights Approach to Development / హక్కులు - అభివృద్ధి",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 19,
+                  "title": "Social and Religious Reform Movements / సాంఘిక, మత సంస్కరణోద్యమాలు",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 20,
+                  "title": "Understanding Secularism / లౌకికత్వం - అవగాహన",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 21,
+                  "title": "Performing Arts and Artistes in Modern Times / ఆధునిక కాలంలో కళలు - కళాకారులు",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 22,
+                  "title": "Film and Print Media / సినిమా - ముద్రణా మాధ్యమాలు",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 23,
+                  "title": "Sports: Nationalism and Commerce / క్రీడలు : జాతీయత, వాణిజ్యం",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 24,
+                  "title": "Disaster Management / విపత్తులు - నిర్వహణ",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                }
+              ],
+              "note": "Separate verified bilingual Part 1 and Part 2; not certified as standalone Telugu edition."
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "variants": [
+            {
+              "id": "native",
+              "label": "English",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Family — A. The Tattered Blanket; B. My Mother (Poem); C. A Letter to a Friend",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Social Issues — A. Oliver Asks for More; B. The Cry of Children (Poem); C. Reaching the Unreached",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Humanity — A. The Selfish Giant I (One act play); B. The Selfish Giant II (One act play); C. The Garden Within (Poem)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Science and Technology — A. The Fun They Had; B. Preteen Pretext (Poem); C. The Computer Game (One act play)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Education and Career — A. The Treasure Within (Part I); B. The Treasure Within (Part II); C. They Literally Build the Nation",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Art and Culture — A. The Story of Ikat; B. The Earthen Goblet (Poem); C. Maestro with a Mission",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Women Empowerment — A. Bonsai Life (Part I); B. Bonsai Life (Part II); C. I Can Take Care of Myself",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Gratitude — A. Dr. Dwarakanath Kotnis; B. Be Thankful (Poem); C. The Dead Rat",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "telugu",
+          "name": "Telugu",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "om",
+              "label": "Other-media Telugu",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "2026 reprint title list verified; current academic-year applicability pending."
+            }
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Edition year unresolved; current lesson titles pending verification."
+            },
+            {
+              "id": "sl",
+              "label": "Second Language",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "हम होंगे कामयाब (गीत)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "पूरक. हँसी - खुशी (चुटकुले)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "राजा बदल गया (कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "प्यारा गाँव (संवाद)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "कौन? (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "पूरक. ऐसा प्यारा देश है मेरा (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "धरती की आँखें (कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "दिल्ली से पत्र (पत्र)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "त्योहारों का देश (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "चावल के दाने (कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "मैं सिनेमा हूँ ... (आत्मकथा)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "पूरक. भाषा खेल",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "अनमोल रत्न (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "हार के आगे जीत है (जीवनी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "बढ़ते कदम (डायरी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "पूरक. आओ पत्रिका निकालें (प्रायोगिक निबंध)",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 9,
+      "subjects": [
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Real Numbers",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Polynomials and Factorisation",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "The Elements of Geometry",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Lines and Angles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Co-Ordinate Geometry",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Linear Equations in Two variables",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Triangles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Quadrilaterals",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Statistics",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Surface areas and Volumes",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Areas",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Circles",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Geometrical Constructions",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Probability",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Proofs in Mathematics",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "వాస్తవ సంఖ్యలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "బహుపదులు మరియు కారణాంక విభజన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "జ్యామితీయ మూలాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "సరళ రేఖలు మరియు కోణములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "నిరూపక జ్యామితి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "రెండు చరరాశులలో రేఖీయ సమీకరణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "త్రిభుజాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "చతుర్భుజాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "సాంఖ్యక శాస్త్రము",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "ఉపరితల వైశాల్యములు మరియు ఘనపరిమాణములు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "వైశాల్యాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "వృత్తాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "జ్యామితీయ నిర్మాణాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "సంభావ్యత",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "గణితములో నిరూపణలు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical-science",
+          "name": "Physical Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        },
+        {
+          "id": "biological-science",
+          "name": "Biological Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "కణం - నిర్మాణం మరియు విధులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "వృక్ష కణజాలాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "జంతు కణజాలాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "ప్లాస్మా పొర గుండా పదార్థాల రవాణా",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "జీవులలో వైవిధ్యం-వర్గీకరణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "జ్ఞానేంద్రియాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "జంతువులలో ప్రవర్తన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "వ్యవసాయ ఉత్పత్తులు - సవాళ్లు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "ఆవరణ వ్యవస్థలలో అనుకూలనాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "నేల కాలుష్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "జీవ భౌగోళిక రసాయనిక వలయాలు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "social-studies",
+          "name": "Social Studies",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Our Earth",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "The Natural Realms of the Earth - Lithosphere",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Hydrosphere",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Atmosphere",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Biosphere",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Agriculture in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Industries in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Service Activities in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Credit in the Financial System",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Prices and Cost of Living",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "The Government Budget and Taxation",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "Democratic and Nationalist Revolutions: 17th, 18th & 19th Centuries",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "Industrialisation and Social Change",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "Social Protest Movements",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "Colonialism in Latin America, Asia and Africa",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Impact of Colonialism in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "Expansion of Democracy",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "Democracy: An Evolving Idea",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "Human Rights and Fundamental Rights",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "Women Protection Acts",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "Disaster Management",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 22,
+                  "title": "Traffic Education",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "భూమి - మనం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "భూమి - సహజ ఆవరణములు-శిలావరణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "జలావరణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "వాతావరణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "జీవావరణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "భారతదేశంలో వ్యవసాయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "భారతదేశంలో పరిశ్రమలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "భారతదేశంలో సేవా కార్యకలాపాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "ద్రవ్యవ్యవస్థ - రుణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "ధరలు - జీవనవ్యయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "ప్రభుత్వ బడ్జెట్ - పన్నులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "17, 18, 19వ శతాబ్దాలలో ప్రజాస్వామిక, జాతీయవాద విప్లవాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "పారిశ్రామికీకరణ, సామాజిక మార్పు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "సామాజిక నిరసనోద్యమాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "లాటిన్ అమెరికా, ఆసియా, ఆఫ్రికాలలో వలసవాదం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "భారతదేశంపై వలసవాద ప్రభావం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "విస్తరిస్తున్న ప్రజాస్వామ్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "ప్రజాస్వామ్యం - రూపుదిద్దుకుంటున్న భావన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "మానవహక్కులు, ప్రాథమిక హక్కులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "మహిళా రక్షణ చట్టాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "విపత్తుల నిర్వహణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 22,
+                  "title": "రోడ్డు భద్రతా విద్య",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "variants": [
+            {
+              "id": "native",
+              "label": "English",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Current book inaccessible; older contents are not substituted."
+            }
+          ]
+        },
+        {
+          "id": "telugu",
+          "name": "Telugu",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "om",
+              "label": "Other-media Telugu",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            }
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "sl",
+              "label": "Second Language",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "जिस देश में गंगा बहती है..",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "गाने वाली चिड़िया",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "बदलें अपनी सोच",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "उपवाचक: तारे ज़मीं पर",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "प्रकृति की सीख",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "फ़ुटबॉल",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "बेटी के नाम पत्र",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "उपवाचक: सम्मक्का-सारक्का जातरा",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "मेरा जीवन",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "यक्ष प्रश्न",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "रमज़ान",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "उपवाचक: बुद्धिमान बालक",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "अमर वाणी",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "सुनीता विलियम्स",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "जागो ग्राहक जागो!",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "उपवाचक: अपना स्थान स्वयं बनाएँ",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "environmental-education",
+          "name": "Environmental Education",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Catalogue-listed subject; current chapter titles pending verification."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Catalogue-listed subject; current chapter titles pending verification."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 10,
+      "subjects": [
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "bilingual",
+              "label": "Bilingual EM–TM edition",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Real Numbers",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 2,
+                  "title": "Sets",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 3,
+                  "title": "Polynomials",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 4,
+                  "title": "Pair of Linear Equations in Two Variables",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 8,
+                  "title": "Similar Triangles",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 11,
+                  "title": "Trigonometry",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 12,
+                  "title": "Applications of Trigonometry",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 14,
+                  "title": "Statistics",
+                  "status": "coming-soon",
+                  "editionPart": 1
+                },
+                {
+                  "number": 5,
+                  "title": "Quadratic Equations",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 6,
+                  "title": "Progressions",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 7,
+                  "title": "Coordinate Geometry",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 9,
+                  "title": "Tangents and Secants to a Circle",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 10,
+                  "title": "Mensuration",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 13,
+                  "title": "Probability",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": null,
+                  "title": "Mathematical Modelling",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                }
+              ],
+              "note": "Separate exact bilingual Parts 1 and 2. Standalone editions not verified. Telugu title transcription pending."
+            }
+          ]
+        },
+        {
+          "id": "physical-science",
+          "name": "Physical Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "bilingual",
+              "label": "Bilingual EM–TM edition",
+              "titleStatus": "partial",
+              "items": [
+                {
+                  "number": 7,
+                  "title": "Classification of Elements- The Periodic Table",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 8,
+                  "title": "Chemical Bonding",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 9,
+                  "title": "Electric Current",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 10,
+                  "title": "Electromagnetism",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 11,
+                  "title": "Principles of Metallurgy",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                },
+                {
+                  "number": 12,
+                  "title": "Carbon and its Compounds",
+                  "status": "coming-soon",
+                  "editionPart": 2
+                }
+              ],
+              "note": "Part 2 English titles verified. Part 1 and Telugu title transcription pending."
+            }
+          ]
+        },
+        {
+          "id": "biological-science",
+          "name": "Biological Science",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "పోషణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "శ్వాసక్రియ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "ప్రసరణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "విసర్జన",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "నియంత్రణ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "ప్రత్యుత్పత్తి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "జీవక్రియలలో సమన్వయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "అనువంశికత - పరిణామం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "మన పర్యావరణం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "సహజ వనరులు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "social-studies",
+          "name": "Social Studies",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "India: Relief Features",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Ideas of Development",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Production and Employment",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Climate of India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Indian Rivers and Water Resources",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "The Population",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Settlements - Migrations",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Rampur: A Village Economy",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "Globalisation",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "Food Security",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "Sustainable Development with Equity",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "World Between the World Wars (1914–1945)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 13,
+                  "title": "National Liberation Movements in the Colonies",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 14,
+                  "title": "National Movement in India–Partition & Independence: 1939–1947",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 15,
+                  "title": "The Making of Independent India's Constitution",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 16,
+                  "title": "Election Process in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 17,
+                  "title": "Independent India (The First 30 years-1947-77)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 18,
+                  "title": "Emerging Political Trends 1977 to 2000",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 19,
+                  "title": "Post - War World and India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 20,
+                  "title": "Social Movements in Our Times",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 21,
+                  "title": "The Movement for the Formation of Telangana State",
+                  "status": "coming-soon"
+                }
+              ]
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Current native standalone source inaccessible; titles pending verification."
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "variants": [
+            {
+              "id": "native",
+              "label": "English",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "Personality Development — Attitude is Altitude; Every Success Story is also a Story of Great Failures; I will do it",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "Wit and Humour — The Dear Departed Parts I and II; The Brave Potter",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "Human Relations — The Journey; Another Woman (Poem); The Never-Never Nest",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "Films and Theatre — Rendezvous with Ray; Maya Bazaar; A Tribute",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "Social Issues — The Storeyed House Parts I and II; Abandoned (poem)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "Bio-Diversity — Environment; Or will the Dreamer Wake? (poem); A Tale of Three Villages",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "Nation and Diversity — My Childhood; A Plea for India (poem); Unity in Diversity in India",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "Human Rights — Jamaican Fragment; Once upon a Time (poem); What is My Name?",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "telugu",
+          "name": "Telugu",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "om",
+              "label": "Other-media Telugu",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "చల్లలారగించుట",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "పొడుపు కథలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "ప్రపంచ పదులు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "భాగ్యోదయం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "నీతి పరిమళాలు",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "తెలుగు మహిళ",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "శ్రమజీవి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "హస్తకళా నైపుణ్యం",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం కథ 1. హంస ఎవరిది?",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం కథ 2. సమయస్ఫూర్తి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం కథ 3. ఊరు - అడవి",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం కథ 4. రిక్షావాలా",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "ఉపవాచకం కథ 5. బకాసురుడి విందు",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi",
+          "variants": [
+            {
+              "id": "fl",
+              "label": "First Language",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Lesson titles pending verification for this edition."
+            },
+            {
+              "id": "sl",
+              "label": "Second Language",
+              "titleStatus": "verified",
+              "items": [
+                {
+                  "number": 1,
+                  "title": "बरसते बादल (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 2,
+                  "title": "ईदगाह (कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "यह रास्ता कहाँ जाता है? (पठन हेतु नाटक)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 3,
+                  "title": "माँ मुझे आने दे! (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "शांति की राह में (उपवाचक-निबंध)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 4,
+                  "title": "कण-कण का अधिकारी (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 5,
+                  "title": "लोकगीत (निबंध)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "उलझन (पठन हेतु कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 6,
+                  "title": "अंतर्राष्ट्रीय स्तर पर हिंदी (पत्र)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "हम सब एक हैं (उपवाचक-निबंध)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 7,
+                  "title": "भक्ति पद (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 8,
+                  "title": "स्वराज्य की नींव (एकांकी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "हम भारतवासी (पठन हेतु कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 9,
+                  "title": "दक्षिणी गंगा गोदावरी (यात्रा-वृत्तांत)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "अपने स्कूल को एक उपहार (उपवाचक-कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 10,
+                  "title": "नीति दोहे (कविता)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 11,
+                  "title": "जल ही जीवन है (कहानी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "क्या आपको पता है? (पठन हेतु पीपीटी)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": 12,
+                  "title": "धरती के सवाल अंतरिक्ष के जवाब (साक्षात्कार)",
+                  "status": "coming-soon"
+                },
+                {
+                  "number": null,
+                  "title": "अनोखा उपाय (उपवाचक-अनूदित कहानी)",
+                  "status": "coming-soon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "environmental-education",
+          "name": "Environmental Education",
+          "variants": [
+            {
+              "id": "en",
+              "label": "English Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Catalogue-listed subject; current chapter titles pending verification."
+            },
+            {
+              "id": "te",
+              "label": "Telugu Medium",
+              "titleStatus": "pending",
+              "items": [],
+              "note": "Catalogue-listed subject; current chapter titles pending verification."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

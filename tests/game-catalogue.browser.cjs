@@ -203,16 +203,16 @@ async function verifyFit(p,slug,viewport){
       await p.route('https://code.jquery.com/**',r=>r.fulfill({path:jquery,contentType:'text/javascript'}));
       const errors=[];p.on('pageerror',e=>errors.push(e.message));
       await p.goto(base+'/index.html');
-      assert.equal(await p.locator('#subjects .programme-card').count(),5);
+      assert.equal(await p.locator('#subjects .programme-card').count(),6);
       assert.deepEqual(await p.locator('#subjects .programme-card h3').allTextContents(),[
         'हिंदी साहित्य','Telangana DSC Preparation','Telangana History, Geography and Movement',
-        'Computer Science','Deputy Educational Officer Exam Preparation'
+        'Computer Science','Deputy Educational Officer Exam Preparation','TG School Subjects'
       ]);
       assert.deepEqual(await p.locator('#subjects article.programme-card h3').allTextContents(),[
         'Telangana DSC Preparation'
       ],'Only the unpublished DSC programme remains a non-link');
       assert.deepEqual(await p.locator('#subjects a.programme-card').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),[
-        '/education/hindi-sahitya/','/education/telangana-history-geography/','/education/computer-science/','education/dyeo/index.html'
+        '/education/hindi-sahitya/','/education/telangana-history-geography/','/education/computer-science/','education/dyeo/index.html','/education/student-corner/'
       ]);
       assert.equal(await p.locator('.activity-grid a.activity-card').count(),2);
       assert.equal(await p.locator('.activity-grid a.activity-card[href="utility-tools.html"]').count(),1);

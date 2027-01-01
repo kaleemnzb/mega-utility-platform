@@ -67,23 +67,23 @@ const server=http.createServer((req,res)=>{
     await fontNear('#subjects .programme-label',11);
     await fontNear('.activity-copy h3',clamp(17,width*.0175,24));
     await fontNear('.activity-copy p',12);
-    assert(await p.locator('link[href="/assets/homepage.css?v=20261231-1"]').count());
+    assert(await p.locator('link[href="/assets/homepage.css?v=20270101-1"]').count());
     const cardGeometry=await p.locator('#subjects .programme-card').evaluateAll(cards=>cards.map(card=>{
       const r=card.getBoundingClientRect(),h=card.querySelector('h3'),para=card.querySelector('p'),end=card.querySelector('.programme-end');
       const textContained=[h,para,end].every(e=>{const x=e.getBoundingClientRect();return x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1&&e.scrollWidth<=e.clientWidth+2});
       return {x:r.x,y:r.y,w:r.width,textContained,title:parseFloat(getComputedStyle(h).fontSize),description:parseFloat(getComputedStyle(para).fontSize)};
     }));
     assert(cardGeometry.every(c=>c.textContained&&c.title>=(width<=480?22:18)&&c.description>=14),'All subject card text remains readable and contained');
-    if(width>1000){
-      assert(cardGeometry.every(c=>Math.abs(c.y-cardGeometry[0].y)<1&&Math.abs(c.w-cardGeometry[0].w)<1),'All five subject cards stay in the same horizontal row');
+    if(width>1170){
+      assert(cardGeometry.every(c=>Math.abs(c.y-cardGeometry[0].y)<1&&Math.abs(c.w-cardGeometry[0].w)<1),'All six subject cards stay in the same horizontal row');
     }
-    assert.equal(await p.locator('#subjects .programme-grid .programme-card').count(),5);
+    assert.equal(await p.locator('#subjects .programme-grid .programme-card').count(),6);
     assert.equal(await p.locator('.home-activities-section > .activity-grid > .activity-card').count(),2);
     assert.equal(await p.locator('.home-activities-section > .activity-grid + .home-trust-message').count(),1);
     assert.equal(await p.locator('.home-trust-message').count(),1);
     await fontNear('.home-trust-message',12);
     const columns=async selector=>p.locator(selector).evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
-    assert.equal(await columns('.programme-grid'),width<=480?1:width<=700?2:width<=1000?3:5);
+    assert.equal(await columns('.programme-grid'),width<=480?1:width<=700?2:width<=1170?3:6);
     assert.equal(await columns('.activity-grid'),width<=700?1:2);
     const theme=await p.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,header:getComputedStyle(document.querySelector('.site-header')).backgroundColor,utility:getComputedStyle(document.querySelector('.utility-subject-card')).backgroundColor}));
     assert.deepEqual(theme,{body:'rgb(250, 246, 240)',header:'rgb(73, 51, 38)',utility:'rgb(232, 239, 226)'});
