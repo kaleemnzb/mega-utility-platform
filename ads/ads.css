@@ -75,6 +75,8 @@
 .gg-ad-promotion strong { color: #493326; font-size: 1rem; line-height: 1.35; }
 .gg-ad-promotion p { margin: 0; color: #5f5147; }
 .gg-ad-promotion .gg-ad-disclosure { font-size: 0.78rem; }
+.gg-ad-promotion .gg-ad-privacy { color: #5f5147; font-size: 0.78rem; text-decoration: underline; padding: 0.3rem 0; }
+.gg-ad-promotion .gg-ad-privacy:focus-visible { outline: 3px solid #c38c5c; outline-offset: 3px; }
 .gg-ad-promotion .gg-ad-link {
   display: inline-flex;
   align-items: center;

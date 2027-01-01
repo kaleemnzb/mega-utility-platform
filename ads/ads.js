@@ -118,7 +118,7 @@
     var preferences = document.createElement("a");
     preferences.href = "/privacy-policy.html#privacy-choices";
     preferences.textContent = "Privacy choices";
-    preferences.className = "gg-ad-disclosure";
+    preferences.className = "gg-ad-privacy";
     copy.appendChild(preferences);
     panel.append(copy, link);
     slot.replaceChildren(panel);

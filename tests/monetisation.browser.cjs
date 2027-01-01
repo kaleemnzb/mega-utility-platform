@@ -252,6 +252,28 @@ const server = http.createServer((req,res)=>{
         assert.equal(await visible(),1,p+' duplicate after consent event');
       }
     }
+    // Exercise the real controls and confirm no Google consent signal is created.
+    for (const width of [375, 1366]) {
+      await page.setViewportSize({width,height:900});
+      await go('/education/dyeo/index.html');
+      assert.equal(await visible(),1);
+      await page.locator('.gg-ad-privacy').click();
+      assert.match(page.url(),/privacy-policy\.html#privacy-choices$/);
+      await page.locator('#gg-prefs-hide').click();
+      assert.equal(await page.locator('#gg-prefs-hide').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.evaluate(()=>window.GyanGemConsent),undefined);
+      await go('/education/dyeo/index.html');
+      assert.equal(await visible(),0,'Preference did not hide affiliate recommendation');
+      await go('/typing-speed-test.html');
+      assert.equal(await visible(),0,'Preference did not persist across pages');
+      await go('/privacy-policy.html');
+      await page.locator('#gg-prefs-show').click();
+      assert.equal(await page.locator('#gg-prefs-show').getAttribute('aria-pressed'),'true');
+      await go('/education/dyeo/index.html');
+      assert.equal(await visible(),1,'Preference did not restore the approved recommendation');
+    }
+    console.log('PASS reversible browser-local privacy preferences at mobile and desktop widths.');
+    await page.setViewportSize({width:1366,height:900});
     // Promotion labels, title and disclosure stay readable on dark pages too.
     await page.emulateMedia({colorScheme:'dark'});
     for (const p of ['typing-speed-test.html','education/telangana-history-geography/day-23/index.html']){
