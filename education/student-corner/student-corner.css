@@ -89,3 +89,17 @@ math{font-size:1.06em;max-width:100%}
  .school-classes,.school-subjects,.school-section-select,.edition-select{grid-template-columns:minmax(0,1fr)}
  .school-page .school-study-panel .mediums{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Selection levels collapse vertically on PC and mobile; the chapter sidebar
+   keeps its existing separate shared layout and animation. */
+.school-selection{min-width:0}
+.school-selection-toggle{margin:0 0 8px}
+.school-selection-toggle[hidden],.school-selection-panel[hidden]{display:none!important}
+.school-selection-toggle[aria-expanded="false"]{background:#ffdf57;color:#111;border-color:#a37c13}
+.school-selection-toggle[aria-expanded="false"]:hover{background:#ffcf32;color:#111}
+.school-selection-panel{display:grid;grid-template-rows:minmax(0,1fr);opacity:1;min-width:0;transition:grid-template-rows 1s ease-in-out,opacity 1s ease-in-out}
+.school-selection-content{min-height:0;min-width:0;overflow:hidden;padding-inline:4px}
+.school-selection-content .school-select{padding-block:4px}
+.school-selection-collapsed{grid-template-rows:minmax(0,0fr);opacity:0}
+@media(prefers-reduced-motion:reduce){.school-selection-panel{transition:none}}
