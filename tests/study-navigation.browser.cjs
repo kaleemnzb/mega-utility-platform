@@ -17,6 +17,36 @@ const subjects=['/education/telangana-history-geography/','/education/computer-s
   let browser;
   try{
     browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {})});
+
+    // Hindi readability applies in both the dashboard and standalone lesson,
+    // without changing English/Telugu study text or the page-level layout.
+    for(const width of [390,1366]){
+      const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+      await ctx.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      const page=await ctx.newPage();
+      await page.goto(base+'/education/hindi-sahitya/');
+      await page.waitForFunction(()=>document.querySelector('#readingBody.reading-normalized')?.querySelector('p,li,table'));
+      const dashboardSize=await page.locator('#readingBody').evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
+      assert(Math.abs(dashboardSize-Math.min(20,Math.max(18,width*.011+3)))<.1,'Hindi dashboard text has increased by 3px');
+      assert.equal(await page.locator('#readingBody').evaluate(e=>getComputedStyle(e).getPropertyValue('--education-compact-table-size').trim()),'18px');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Hindi dashboard fits viewport');
+      for(const [route,size,table] of [
+        ['/education/hindi-sahitya/day-01/',21,19],
+        ['/education/hindi-sahitya/day-30/',21,19],
+        ['/education/hindi-sahitya/day-60/',21,19],
+        ['/education/computer-science/day-30/',18,16],
+        ['/education/dyeo/day-01/te/',18,16]
+      ]){
+        await page.goto(base+route);
+        const part=page.locator('.source-part').first();
+        assert.equal(await part.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),size,route+' reading size');
+        const tbl=page.locator('.source-part table').first();
+        if(await tbl.count())assert.equal(await tbl.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),table,route+' table size');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),route+' fits viewport');
+      }
+      await ctx.close();
+      console.log('PASS Hindi readability and language isolation at '+width+'px');
+    }
     async function open(subject,options={},controlled=true){
       const context=await browser.newContext({viewport:{width:1366,height:900},...options});
       await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
