@@ -205,3 +205,19 @@
     .gg-assertion-rules { padding: 11px 12px; }
 }
 
+
+/* Hindi study content: larger Devanagari text in both reading views.
+   Scope to Hindi lesson containers so other languages and navigation are unchanged. */
+html[lang="hi"] .source-part {
+    --education-body-size: 21px;
+    --education-table-size: 19px;
+}
+html[lang="hi"] .reading-body {
+    --education-compact-body-size: 19px;
+    --education-compact-table-size: 18px;
+}
+html[lang="hi"] .reading-body.reading-normalized {
+    font-size: clamp(18px, calc(1.1vw + 3px), 20px);
+}
+html[lang="hi"] .source-subsection h3 { font-size: 22px; }
+html[lang="hi"] .source-subsection h4:not(.study-heading):not(.study-subheading) { font-size: 19px; }
