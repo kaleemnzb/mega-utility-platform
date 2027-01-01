@@ -208,9 +208,11 @@ async function verifyFit(p,slug,viewport){
         'हिंदी साहित्य','Telangana DSC Preparation','Telangana History, Geography and Movement',
         'Computer Science','Deputy Educational Officer Exam Preparation'
       ]);
-      assert.equal(await p.locator('#subjects article.programme-card').count(),2,'Unpublished subjects remain non-links');
+      assert.deepEqual(await p.locator('#subjects article.programme-card h3').allTextContents(),[
+        'Telangana DSC Preparation'
+      ],'Only the unpublished DSC programme remains a non-link');
       assert.deepEqual(await p.locator('#subjects a.programme-card').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),[
-        '/education/telangana-history-geography/','/education/computer-science/','education/dyeo/index.html'
+        '/education/hindi-sahitya/','/education/telangana-history-geography/','/education/computer-science/','education/dyeo/index.html'
       ]);
       assert.equal(await p.locator('.activity-grid a.activity-card').count(),2);
       assert.equal(await p.locator('.activity-grid a.activity-card[href="utility-tools.html"]').count(),1);
