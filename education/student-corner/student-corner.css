@@ -38,3 +38,54 @@ math{font-size:1.06em;max-width:100%}
 .visual-model p:last-child{margin-bottom:0}
 .school-footer{border-top:1px solid var(--school-line);color:#625449;font-size:.9rem}
 @media(max-width:580px){html{scroll-padding-top:1rem}.school-page main{padding:.65rem}.school-page .study-section,.school-page .note,.school-page .question{padding:.65rem}.study-nav{position:static}.mediums{gap:.4rem}.mediums a,.study-nav a{padding:.55rem}.crumb{font-size:.82rem}.visual-model{margin:0 0 .8rem}}
+
+/* School hierarchy uses the same warm ivory, brown and sage controls and the
+   shared dashboard, sidebar animation and floating Top implementation. */
+.school-page main,.school-footer{max-width:1500px}
+.school-header{padding-inline:max(1rem,calc((100vw - 1468px)/2))}
+.school-page .page-summary{font-size:1rem;color:#66564b}
+.school-select{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 .85rem}
+.school-button,.school-section-select .section-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #e2d0bb;border-radius:10px;background:#f2e7da;color:#5d422f;text-align:center;text-decoration:none;font-weight:750;min-height:44px;font-size:.93rem;min-width:0;overflow-wrap:anywhere}
+.school-button:hover,.school-section-select .section-button:hover{background:#eee0d0;text-decoration:none}
+.school-button[aria-current=page],.school-section-select .section-button[aria-current=page]{background:#8b5e3c;color:#fff;border-color:#6f472d}
+.school-classes .school-button{min-width:96px}
+.school-subjects .school-button{min-width:110px}
+.school-section-select{position:static;background:transparent;display:flex;gap:8px;flex-wrap:wrap;padding:.75rem 0}
+.school-section-select .section-button{flex:1 1 142px}
+.school-inventory-note{padding:.75rem;border:1px solid #dce7d4;border-radius:12px;background:#eef4e9;color:#34402f}
+.school-dashboard{display:grid;gap:16px;align-items:start;min-width:0;padding-bottom:2rem}
+.school-dashboard .panel{background:#fffdf9;border:1px solid #e7d9ca;border-radius:18px;box-shadow:0 8px 24px rgba(78,52,31,.08);min-width:0}
+.school-dashboard .days-panel{position:sticky;top:12px;padding:15px}
+.school-dashboard .panel-title{margin:0 0 10px;color:#493326;font-size:1rem}
+.school-dashboard .days-list{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:8px;max-height:min(70vh,680px);overflow:auto;padding:1px 4px 1px 1px;min-width:0}
+.school-edition{display:flex;flex-direction:column;gap:8px;min-width:0}
+.school-edition[hidden],.school-page .study-section[hidden]{display:none!important}
+.school-edition h3{font-size:1rem;margin:.3rem 0 .2rem}
+.school-edition .edition-note,.school-edition .pending-title{font-size:.87rem;line-height:1.45}
+.school-edition .pending-title{padding:.6rem;border:1px dashed #c7ad93;border-radius:8px;background:#f4eadf}
+.school-dashboard .day-button{border:1px solid transparent;border-radius:10px;background:#f5eee5;color:#564333;text-decoration:none;text-align:left;padding:9px 11px;min-width:0}
+.school-dashboard .day-button.available:hover{background:#eee0d0}
+.school-dashboard .day-button[aria-current=page]{background:#8b5e3c;color:white;border-color:#6f472d}
+.school-dashboard .day-button:disabled{opacity:1;color:#74675b;background:#f4f0e9;border-color:#e9e2d8;cursor:not-allowed;transform:none}
+.chapter-status{font-size:11px;font-weight:750;line-height:1.4;color:#6c5b49}
+.day-button[aria-current=page] .chapter-status{color:#fff}
+.school-dashboard .school-study-panel{padding:18px;min-width:0;overflow-wrap:anywhere}
+.school-dashboard .current-day{padding:12px 15px;border-radius:12px;background:linear-gradient(115deg,#4a3427,#63452f);color:#fff}
+.school-dashboard .current-day h2{color:#fff;margin:0;font-size:1.15rem}
+.school-dashboard .reading-body{min-width:0;max-width:none!important}
+.school-dashboard .study-section{padding:.85rem;min-width:0}
+.school-dashboard .study-section math{max-width:100%}
+.school-dashboard .school-part{margin:.5rem 0 .2rem;font-size:.9rem}
+@media(max-width:780px),(hover:none) and (pointer:coarse){
+ .school-dashboard .days-panel{position:static}
+ .school-dashboard .days-list{max-height:260px}
+ .school-dashboard .school-study-panel{padding:.65rem}
+ .school-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .school-select .school-button{width:100%;min-width:0}
+ .school-section-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .school-section-select .section-button{min-width:0}
+}
+@media(max-width:480px){
+ .school-classes,.school-subjects,.school-section-select,.edition-select{grid-template-columns:minmax(0,1fr)}
+ .school-page .school-study-panel .mediums{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

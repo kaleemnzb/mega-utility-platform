@@ -6,11 +6,11 @@ const vm = require("node:vm");
 const source = fs.readFileSync(path.join(__dirname, "../assets/study-navigation.js"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "../assets/study-navigation.css"), "utf8");
 
-function fixture(reduced = false, hasSidebar = true) {
+function fixture(reduced = false, hasSidebar = true, labels = undefined) {
     const handlers = {};
     const classes = new Set();
     const toggle = {
-        hidden: true, textContent: "", attrs: {},
+        hidden: true, textContent: "", attrs: {}, dataset: labels,
         setAttribute(k, v) { this.attrs[k] = v; },
         addEventListener(type, fn) { handlers["toggle:" + type] = fn; }
     };
@@ -125,6 +125,15 @@ preferenceChanged.media.matches = true;
 preferenceChanged.fire("media:change"); hidden(preferenceChanged);
 preferenceChanged.advance(10000); hidden(preferenceChanged);
 
+// School dashboards reuse the same timer/motion, with scoped accessible labels.
+const school = fixture(false, true, { hideLabel: "Hide chapters", showLabel: "Show chapters" });
+assert.equal(school.toggle.textContent, "Hide chapters");
+school.advance(4999); assert.equal(school.toggle.textContent, "Hide chapters");
+school.advance(1); assert.equal(school.toggle.textContent, "Show chapters");
+assert.equal(school.panel.hidden, false); assert.equal(school.panel.inert, true);
+school.advance(1000); assert.equal(school.panel.hidden, true);
+school.fire("toggle:click"); assert.equal(school.toggle.textContent, "Hide chapters");
+school.advance(1000); assert.equal(school.panel.hidden, false);
 assert.equal(fixture(false, false).timers.size, 0);
 assert.match(css, /#gg-sidebar-toggle\[aria-expanded="false"\]\s*\{[^}]*background: #ffdf57;[^}]*color: #111;/);
 assert.match(css, /transition: grid-template-columns 1s ease-in-out, gap 1s ease-in-out/);
