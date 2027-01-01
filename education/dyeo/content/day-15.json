@@ -18039,6 +18039,10 @@
     "spacingBlocks": 67
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\[ \\text{IQ}=\\frac{\\text{Mental Age}}{\\text{Chronological Age}}\\times100 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>IQ</mtext><mo>=</mo><mfrac><mtext>Mental Age</mtext><mtext>Chronological Age</mtext></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">\\text{IQ}=\\frac{\\text{Mental Age}}{\\text{Chronological Age}}\\times100</annotation></semantics></math>",
+      "\\[ \\text{IQ}=\\frac{10}{8}\\times100=125 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>IQ</mtext><mo>=</mo><mfrac><mn>10</mn><mn>8</mn></mfrac><mo>×</mo><mn>100</mn><mo>=</mo><mn>125</mn></mrow><annotation encoding=\"application/x-tex\">\\text{IQ}=\\frac{10}{8}\\times100=125</annotation></semantics></math>"
+    }
   }
 }

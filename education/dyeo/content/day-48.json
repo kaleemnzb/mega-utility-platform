@@ -19904,7 +19904,8 @@
               "sequence": 1090,
               "source": {
                 "elementIndex": 1090,
-                "paragraph": 1031
+                "paragraph": 1031,
+                "presentationReview": "Descriptive question with existing prose answer"
               },
               "tabs": [
                 "analytical-questions",
@@ -19914,8 +19915,8 @@
               "text": "Question 5. Explain E. Paul Torrance's contribution to creativity research.",
               "readingRole": "prompt",
               "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "missing",
+                "questionType": "question",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d48-b1090",
                   "d48-b1091",
@@ -19963,7 +19964,7 @@
               ],
               "type": "paragraph",
               "text": "E. Paul Torrance is closely associated with research on creativity and the Torrance Tests of Creative Thinking.",
-              "readingRole": "option"
+              "readingRole": "answer"
             },
             {
               "id": "d48-b1093",

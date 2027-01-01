@@ -19171,7 +19171,8 @@
               "sequence": 1088,
               "source": {
                 "elementIndex": 1048,
-                "paragraph": 1023
+                "paragraph": 1023,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "revision-points"
@@ -19179,7 +19180,8 @@
               "type": "heading",
               "text": "DAY 30 COMPLETED",
               "level": 2,
-              "readingRole": "subheading"
+              "readingRole": "subheading",
+              "studentFacing": false
             },
             {
               "id": "d30-b1049",
@@ -20548,6 +20550,10 @@
     "spacingBlocks": 1
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\[ \\text{Sex Ratio}=\\frac{\\text{Female Population}}{\\text{Male Population}}\\times1000 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>Sex Ratio</mtext><mo>=</mo><mfrac><mtext>Female Population</mtext><mtext>Male Population</mtext></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding=\"application/x-tex\">\\text{Sex Ratio}=\\frac{\\text{Female Population}}{\\text{Male Population}}\\times1000</annotation></semantics></math>",
+      "\\[ \\text{Dependency Ratio}= \\frac{\\text{Population aged 0–14 + Population aged 65+}} {\\text{Population aged 15–64}}\\times100 \\]": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>Dependency Ratio</mtext><mo>=</mo><mfrac><mtext>Population aged 0–14 + Population aged 65+</mtext><mtext>Population aged 15–64</mtext></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">\\text{Dependency Ratio}= \\frac{\\text{Population aged 0–14 + Population aged 65+}} {\\text{Population aged 15–64}}\\times100</annotation></semantics></math>"
+    }
   }
 }

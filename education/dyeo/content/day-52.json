@@ -16957,17 +16957,17 @@
               "sequence": 928,
               "source": {
                 "elementIndex": 928,
-                "paragraph": 888
+                "paragraph": 888,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "11. Which statements correctly describe informal learning?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d52-b928",
                   "d52-b929",
@@ -16976,49 +16976,10 @@
                   "d52-b932",
                   "d52-b933",
                   "d52-b934",
-                  "d52-b935",
-                  "d52-b937",
-                  "d52-b938",
-                  "d52-b939",
-                  "d52-b940",
-                  "d52-b941",
-                  "d52-b942",
-                  "d52-b943",
-                  "d52-b945",
-                  "d52-b946",
-                  "d52-b947",
-                  "d52-b948",
-                  "d52-b949",
-                  "d52-b951",
-                  "d52-b952",
-                  "d52-b953",
-                  "d52-b954",
-                  "d52-b955",
-                  "d52-b957",
-                  "d52-b958",
-                  "d52-b959",
-                  "d52-b960",
-                  "d52-b961",
-                  "d52-b962",
-                  "d52-b963",
-                  "d52-b964",
-                  "d52-b965",
-                  "d52-b966",
-                  "d52-b968",
-                  "d52-b969",
-                  "d52-b970",
-                  "d52-b971",
-                  "d52-b973",
-                  "d52-b974",
-                  "d52-b975",
-                  "d52-b976",
-                  "d52-b978",
-                  "d52-b979",
-                  "d52-b980",
-                  "d52-b981",
-                  "d52-b983"
+                  "d52-b935"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b929",
@@ -17038,7 +16999,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b930",
@@ -17058,7 +17019,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b931",
@@ -17078,7 +17039,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b932",
@@ -17098,7 +17059,7 @@
                 "format": "decimal",
                 "ordinal": 4
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b933",
@@ -17126,7 +17087,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b935",
@@ -17164,22 +17126,34 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "C. Match-the-Following Questions",
-              "readingRole": "explanation"
+              "text": "C. Match-the-Following Questions"
             },
             {
               "id": "d52-b938",
               "sequence": 938,
               "source": {
                 "elementIndex": 938,
-                "paragraph": 898
+                "paragraph": 898,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "12. Match the scholar with the associated contribution.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b938",
+                  "d52-b939",
+                  "d52-b940",
+                  "d52-b941",
+                  "d52-b942",
+                  "d52-b943"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b939",
@@ -17215,7 +17189,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b940",
@@ -17229,7 +17203,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct answer.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b941",
@@ -17243,7 +17217,7 @@
               ],
               "type": "paragraph",
               "text": "A. A–1, B–2, C–3, D–4\nB. A–2, B–1, C–4, D–3\nC. A–3, B–4, C–1, D–2\nD. A–4, B–3, C–2, D–1",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d52-b942",
@@ -17257,7 +17231,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b943",
@@ -17289,14 +17264,26 @@
               "sequence": 945,
               "source": {
                 "elementIndex": 945,
-                "paragraph": 904
+                "paragraph": 904,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "13. Match the learning type with its example.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b945",
+                  "d52-b946",
+                  "d52-b947",
+                  "d52-b948",
+                  "d52-b949"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b946",
@@ -17332,7 +17319,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b947",
@@ -17346,7 +17333,7 @@
               ],
               "type": "paragraph",
               "text": "A. A–1, B–2, C–3, D–4\nB. A–2, B–3, C–4, D–1\nC. A–3, B–1, C–2, D–4\nD. A–4, B–2, C–1, D–3",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d52-b948",
@@ -17360,7 +17347,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b949",
@@ -17392,14 +17380,26 @@
               "sequence": 951,
               "source": {
                 "elementIndex": 951,
-                "paragraph": 909
+                "paragraph": 909,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "14. Match the Delors pillar with its emphasis.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b951",
+                  "d52-b952",
+                  "d52-b953",
+                  "d52-b954",
+                  "d52-b955"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b952",
@@ -17435,7 +17435,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b953",
@@ -17449,7 +17449,7 @@
               ],
               "type": "paragraph",
               "text": "A. A–1, B–2, C–3, D–4\nB. A–2, B–1, C–4, D–3\nC. A–3, B–4, C–1, D–2\nD. A–4, B–3, C–2, D–1",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d52-b954",
@@ -17463,7 +17463,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b955",
@@ -17501,8 +17502,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "D. Assertion–Reason Questions",
-              "readingRole": "explanation"
+              "text": "D. Assertion–Reason Questions"
             },
             {
               "id": "d52-b958",
@@ -17515,8 +17515,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "For Questions 15–18, use the following codes:",
-              "readingRole": "explanation"
+              "text": "For Questions 15–18, use the following codes:"
             },
             {
               "id": "d52-b959",
@@ -17535,8 +17534,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d52-b960",
@@ -17555,8 +17553,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d52-b961",
@@ -17575,8 +17572,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d52-b962",
@@ -17595,22 +17591,32 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d52-b963",
               "sequence": 963,
               "source": {
                 "elementIndex": 963,
-                "paragraph": 920
+                "paragraph": 920,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "15. Assertion: Adults' previous experiences can be valuable resources in learning.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b963",
+                  "d52-b964",
+                  "d52-b965",
+                  "d52-b966"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b964",
@@ -17624,7 +17630,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Adults may connect new knowledge with situations they have encountered in personal or professional life.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b965",
@@ -17638,7 +17644,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b966",
@@ -17670,14 +17677,25 @@
               "sequence": 968,
               "source": {
                 "elementIndex": 968,
-                "paragraph": 925
+                "paragraph": 925,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "16. Assertion: All adult learning must be completely self-directed.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b968",
+                  "d52-b969",
+                  "d52-b970",
+                  "d52-b971"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b969",
@@ -17691,7 +17709,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Knowles's framework recognises self-direction as an important characteristic or tendency in adult learning.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b970",
@@ -17705,7 +17723,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: D",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d52-b971",
@@ -17737,14 +17756,25 @@
               "sequence": 973,
               "source": {
                 "elementIndex": 973,
-                "paragraph": 930
+                "paragraph": 930,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "17. Assertion: Continuing education can contribute to lifelong education.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b973",
+                  "d52-b974",
+                  "d52-b975",
+                  "d52-b976"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b974",
@@ -17758,7 +17788,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Lifelong education recognises the importance of learning opportunities throughout life.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b975",
@@ -17772,7 +17802,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: A",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d52-b976",
@@ -17804,14 +17835,25 @@
               "sequence": 978,
               "source": {
                 "elementIndex": 978,
-                "paragraph": 935
+                "paragraph": 935,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "18. Assertion: Non-formal education is necessarily unplanned.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d52-b978",
+                  "d52-b979",
+                  "d52-b980",
+                  "d52-b981"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b979",
@@ -17825,7 +17867,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Informal learning can occur through ordinary daily experiences without a prescribed curriculum.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d52-b980",
@@ -17839,7 +17881,8 @@
               ],
               "type": "paragraph",
               "text": "Correct answer: D",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d52-b981",
@@ -17877,8 +17920,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "E. Application and Higher-Order Questions",
-              "readingRole": "explanation"
+              "text": "E. Application and Higher-Order Questions"
             },
             {
               "id": "d52-b984",
@@ -23246,7 +23288,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 9,
-    "questionGroups": 86,
+    "questionGroups": 93,
     "mappedBlocks": 1092,
     "spacingBlocks": 100
   },

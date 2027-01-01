@@ -7396,7 +7396,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d62-b431",
                   "d62-b432",
@@ -7433,7 +7433,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: D",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d62-b434",

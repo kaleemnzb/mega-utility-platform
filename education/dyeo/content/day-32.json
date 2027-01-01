@@ -21773,31 +21773,26 @@
               "sequence": 1182,
               "source": {
                 "elementIndex": 1182,
-                "paragraph": 1122
+                "paragraph": 1122,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "5. Which statement about cultural lag is most accurate?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d32-b1182",
                   "d32-b1183",
                   "d32-b1184",
                   "d32-b1185",
-                  "d32-b1186",
-                  "d32-b1187",
-                  "d32-b1188",
-                  "d32-b1189",
-                  "d32-b1190",
-                  "d32-b1191",
-                  "d32-b1192"
+                  "d32-b1186"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1183",
@@ -21825,7 +21820,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: C.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d32-b1185",
@@ -21860,14 +21856,27 @@
               "sequence": 1187,
               "source": {
                 "elementIndex": 1187,
-                "paragraph": 1127
+                "paragraph": 1127,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "6. Match the scholars with their associated concepts.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d32-b1187",
+                  "d32-b1188",
+                  "d32-b1189",
+                  "d32-b1190",
+                  "d32-b1191",
+                  "d32-b1192"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1188",
@@ -21903,7 +21912,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1189",
@@ -21917,7 +21926,7 @@
               ],
               "type": "paragraph",
               "text": "Choose the correct combination:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1190",
@@ -21931,7 +21940,7 @@
               ],
               "type": "paragraph",
               "text": "A. 1-b, 2-c, 3-a, 4-d\nB. 1-c, 2-d, 3-b, 4-a\nC. 1-a, 2-b, 3-d, 4-c\nD. 1-d, 2-a, 3-c, 4-b ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d32-b1191",
@@ -21945,7 +21954,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d32-b1192",
@@ -22839,42 +22849,25 @@
               "sequence": 1242,
               "source": {
                 "elementIndex": 1242,
-                "paragraph": 1181
+                "paragraph": 1181,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "Which statements are correct?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d32-b1242",
                   "d32-b1243",
                   "d32-b1244",
-                  "d32-b1245",
-                  "d32-b1246",
-                  "d32-b1247",
-                  "d32-b1248",
-                  "d32-b1249",
-                  "d32-b1250",
-                  "d32-b1251",
-                  "d32-b1252",
-                  "d32-b1253",
-                  "d32-b1254",
-                  "d32-b1255",
-                  "d32-b1256",
-                  "d32-b1257",
-                  "d32-b1258",
-                  "d32-b1259",
-                  "d32-b1260",
-                  "d32-b1261",
-                  "d32-b1262",
-                  "d32-b1263"
+                  "d32-b1245"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1243",
@@ -22902,7 +22895,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: B. 1, 2 and 3 only.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d32-b1245",
@@ -22929,8 +22923,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "IV. Assertion–Reason Questions",
-              "readingRole": "explanation"
+              "text": "IV. Assertion–Reason Questions"
             },
             {
               "id": "d32-b1247",
@@ -22943,8 +22936,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "For Questions 15–17, use the following code:",
-              "readingRole": "explanation"
+              "text": "For Questions 15–17, use the following code:"
             },
             {
               "id": "d32-b1248",
@@ -22963,8 +22955,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d32-b1249",
@@ -22983,8 +22974,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d32-b1250",
@@ -23003,8 +22993,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d32-b1251",
@@ -23023,22 +23012,32 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d32-b1252",
               "sequence": 1252,
               "source": {
                 "elementIndex": 1252,
-                "paragraph": 1191
+                "paragraph": 1191,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "15. Assertion: Socialization contributes to the development of the self.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d32-b1252",
+                  "d32-b1253",
+                  "d32-b1254",
+                  "d32-b1255"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1253",
@@ -23052,7 +23051,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Individuals learn social expectations and roles through interaction with others.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1254",
@@ -23066,7 +23065,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d32-b1255",
@@ -23087,14 +23087,25 @@
               "sequence": 1256,
               "source": {
                 "elementIndex": 1256,
-                "paragraph": 1195
+                "paragraph": 1195,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "16. Assertion: Cultural lag may occur when a school introduces digital technology.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d32-b1256",
+                  "d32-b1257",
+                  "d32-b1258",
+                  "d32-b1259"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1257",
@@ -23108,7 +23119,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Teacher preparation, assessment rules and institutional practices may change at a different rate from the technology.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1258",
@@ -23122,7 +23133,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d32-b1259",
@@ -23143,14 +23155,25 @@
               "sequence": 1260,
               "source": {
                 "elementIndex": 1260,
-                "paragraph": 1199
+                "paragraph": 1199,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "17. Assertion: The “I” and the “Me” are concepts associated with Mead.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d32-b1260",
+                  "d32-b1261",
+                  "d32-b1262",
+                  "d32-b1263"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1261",
@@ -23164,7 +23187,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: The “I” is the socially organized aspect of the self, whereas the “Me” is the spontaneous response.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d32-b1262",
@@ -23178,7 +23201,8 @@
               ],
               "type": "paragraph",
               "text": "Correct Answer: C.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d32-b1263",
@@ -25507,13 +25531,15 @@
               "sequence": 1383,
               "source": {
                 "elementIndex": 1383,
-                "paragraph": 1319
+                "paragraph": 1319,
+                "presentationReview": "Nonacademic assistant follow-up"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "If you want, we can use Part 6 as an additional Day 32 revision extension—a comprehensive scholar-wise comparison, missing-fact audit and advanced examination traps—without changing the frozen schedule."
+              "text": "If you want, we can use Part 6 as an additional Day 32 revision extension—a comprehensive scholar-wise comparison, missing-fact audit and advanced examination traps—without changing the frozen schedule.",
+              "studentFacing": false
             },
             {
               "id": "d32-b1384",
@@ -29542,7 +29568,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 12,
-    "questionGroups": 118,
+    "questionGroups": 122,
     "mappedBlocks": 1437,
     "spacingBlocks": 73
   },

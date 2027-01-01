@@ -21157,47 +21157,14 @@
               "sequence": 1082,
               "source": {
                 "elementIndex": 1082,
-                "paragraph": 997
+                "paragraph": 997,
+                "presentationReview": "Revision material, not a multiple-choice question"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "8. FINAL EXAM MEMORY TRICKS",
-              "readingRole": "prompt",
-              "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "missing",
-                "sourceBlockRefs": [
-                  "d40-b1082",
-                  "d40-b1083",
-                  "d40-b1084",
-                  "d40-b1085",
-                  "d40-b1086",
-                  "d40-b1087",
-                  "d40-b1088",
-                  "d40-b1089",
-                  "d40-b1090",
-                  "d40-b1091",
-                  "d40-b1092",
-                  "d40-b1093",
-                  "d40-b1094",
-                  "d40-b1095",
-                  "d40-b1096",
-                  "d40-b1097",
-                  "d40-b1098",
-                  "d40-b1099",
-                  "d40-b1100",
-                  "d40-b1101",
-                  "d40-b1102",
-                  "d40-b1103",
-                  "d40-b1104",
-                  "d40-b1105",
-                  "d40-b1107",
-                  "d40-b1108",
-                  "d40-b1109"
-                ]
-              }
+              "text": "8. FINAL EXAM MEMORY TRICKS"
             },
             {
               "id": "d40-b1083",
@@ -21210,8 +21177,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "A. The five sociological thinkers",
-              "readingRole": "option"
+              "text": "A. The five sociological thinkers"
             },
             {
               "id": "d40-b1084",
@@ -21224,8 +21190,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Remember:",
-              "readingRole": "explanation"
+              "text": "Remember:"
             },
             {
               "id": "d40-b1085",
@@ -21238,8 +21203,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "D–P–M–W–B",
-              "readingRole": "explanation"
+              "text": "D–P–M–W–B"
             },
             {
               "id": "d40-b1086",
@@ -21258,8 +21222,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1087",
@@ -21278,8 +21241,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1088",
@@ -21298,8 +21260,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1089",
@@ -21318,8 +21279,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1090",
@@ -21338,8 +21298,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 5
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1091",
@@ -21352,8 +21311,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "B. The three social-self concepts",
-              "readingRole": "option"
+              "text": "B. The three social-self concepts"
             },
             {
               "id": "d40-b1092",
@@ -21372,8 +21330,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1093",
@@ -21392,8 +21349,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1094",
@@ -21412,8 +21368,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1095",
@@ -21426,8 +21381,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "C. The four justice-related concepts",
-              "readingRole": "option"
+              "text": "C. The four justice-related concepts"
             },
             {
               "id": "d40-b1096",
@@ -21446,8 +21400,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1097",
@@ -21466,8 +21419,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1098",
@@ -21486,8 +21438,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1099",
@@ -21506,8 +21457,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1100",
@@ -21520,8 +21470,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "D. The two economic-analysis methods",
-              "readingRole": "option"
+              "text": "D. The two economic-analysis methods"
             },
             {
               "id": "d40-b1101",
@@ -21540,8 +21489,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1102",
@@ -21560,8 +21508,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1103",
@@ -21574,8 +21521,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "E. Dates to retain",
-              "readingRole": "option"
+              "text": "E. Dates to retain"
             },
             {
               "id": "d40-b1104",
@@ -21650,8 +21596,7 @@
                   "2015"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d40-b1105",
@@ -21664,8 +21609,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Date caution: The year of an original publication may differ from the year of its English translation or a later edition. Questions may distinguish between them.",
-              "readingRole": "explanation"
+              "text": "Date caution: The year of an original publication may differ from the year of its English translation or a later edition. Questions may distinguish between them."
             },
             {
               "id": "d40-b1106",
@@ -21689,8 +21633,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "9. DAY 40 — PART 3 COMPLETION AUDIT",
-              "readingRole": "explanation"
+              "text": "9. DAY 40 — PART 3 COMPLETION AUDIT"
             },
             {
               "id": "d40-b1108",
@@ -21765,8 +21708,7 @@
                   "✅"
                 ]
               ],
-              "merges": [],
-              "readingRole": "explanation"
+              "merges": []
             },
             {
               "id": "d40-b1109",
@@ -21779,8 +21721,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Coverage note: This completes the requested Part 3 revision and exam-intelligence sections. It does not, by itself, constitute completion of all five parts of Day 40.",
-              "readingRole": "explanation"
+              "text": "Coverage note: This completes the requested Part 3 revision and exam-intelligence sections. It does not, by itself, constitute completion of all five parts of Day 40."
             },
             {
               "id": "d40-b1112",
@@ -23154,65 +23095,25 @@
               "sequence": 1195,
               "source": {
                 "elementIndex": 1195,
-                "paragraph": 1108
+                "paragraph": 1108,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "20. Which pair is correctly matched?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d40-b1195",
                   "d40-b1196",
                   "d40-b1197",
-                  "d40-b1198",
-                  "d40-b1200",
-                  "d40-b1201",
-                  "d40-b1202",
-                  "d40-b1203",
-                  "d40-b1204",
-                  "d40-b1205",
-                  "d40-b1206",
-                  "d40-b1207",
-                  "d40-b1208",
-                  "d40-b1209",
-                  "d40-b1210",
-                  "d40-b1211",
-                  "d40-b1212",
-                  "d40-b1213",
-                  "d40-b1214",
-                  "d40-b1215",
-                  "d40-b1216",
-                  "d40-b1217",
-                  "d40-b1218",
-                  "d40-b1219",
-                  "d40-b1220",
-                  "d40-b1221",
-                  "d40-b1222",
-                  "d40-b1223",
-                  "d40-b1224",
-                  "d40-b1225",
-                  "d40-b1226",
-                  "d40-b1227",
-                  "d40-b1228",
-                  "d40-b1229",
-                  "d40-b1230",
-                  "d40-b1231",
-                  "d40-b1232",
-                  "d40-b1233",
-                  "d40-b1234",
-                  "d40-b1235",
-                  "d40-b1236",
-                  "d40-b1237",
-                  "d40-b1238",
-                  "d40-b1239",
-                  "d40-b1240"
+                  "d40-b1198"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1196",
@@ -23240,7 +23141,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: C. Schultz — Investment in Human Capital (1961)",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d40-b1198",
@@ -23278,8 +23180,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Section B — Statement-Based Questions",
-              "readingRole": "explanation"
+              "text": "Section B — Statement-Based Questions"
             },
             {
               "id": "d40-b1201",
@@ -23292,22 +23193,35 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "For each question, identify the correct combination of statements.",
-              "readingRole": "explanation"
+              "text": "For each question, identify the correct combination of statements."
             },
             {
               "id": "d40-b1202",
               "sequence": 1202,
               "source": {
                 "elementIndex": 1202,
-                "paragraph": 1115
+                "paragraph": 1115,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "21. Consider the following statements about Weber:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1202",
+                  "d40-b1203",
+                  "d40-b1204",
+                  "d40-b1205",
+                  "d40-b1206",
+                  "d40-b1207",
+                  "d40-b1208"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1203",
@@ -23327,7 +23241,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1204",
@@ -23347,7 +23261,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1205",
@@ -23367,7 +23281,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1206",
@@ -23381,7 +23295,7 @@
               ],
               "type": "paragraph",
               "text": "A. Only 1 is correct\nB. Only 1 and 2 are correct\nC. Only 2 and 3 are correct\nD. All three are correct ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d40-b1207",
@@ -23395,7 +23309,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: D. All three are correct.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d40-b1208",
@@ -23416,14 +23331,29 @@
               "sequence": 1209,
               "source": {
                 "elementIndex": 1209,
-                "paragraph": 1122
+                "paragraph": 1122,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "22. Consider the following statements about social justice:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1209",
+                  "d40-b1210",
+                  "d40-b1211",
+                  "d40-b1212",
+                  "d40-b1213",
+                  "d40-b1214",
+                  "d40-b1215",
+                  "d40-b1216"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1210",
@@ -23443,7 +23373,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1211",
@@ -23463,7 +23393,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1212",
@@ -23483,7 +23413,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1213",
@@ -23503,7 +23433,7 @@
                 "format": "decimal",
                 "ordinal": 4
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1214",
@@ -23517,7 +23447,7 @@
               ],
               "type": "paragraph",
               "text": "A. Only 1 and 2 are correct\nB. Only 2, 3 and 4 are correct\nC. Only 1, 3 and 4 are correct\nD. All four are correct ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d40-b1215",
@@ -23531,7 +23461,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: B. Only 2, 3 and 4 are correct.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d40-b1216",
@@ -23552,14 +23483,29 @@
               "sequence": 1217,
               "source": {
                 "elementIndex": 1217,
-                "paragraph": 1130
+                "paragraph": 1130,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "23. Consider the following statements about educational privatization:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1217",
+                  "d40-b1218",
+                  "d40-b1219",
+                  "d40-b1220",
+                  "d40-b1221",
+                  "d40-b1222",
+                  "d40-b1223",
+                  "d40-b1224"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1218",
@@ -23579,7 +23525,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1219",
@@ -23599,7 +23545,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1220",
@@ -23619,7 +23565,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1221",
@@ -23639,7 +23585,7 @@
                 "format": "decimal",
                 "ordinal": 4
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1222",
@@ -23653,7 +23599,7 @@
               ],
               "type": "paragraph",
               "text": "A. Only 1 and 4 are correct\nB. Only 2 and 3 are correct\nC. Only 1, 2 and 3 are correct\nD. All four are correct ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d40-b1223",
@@ -23667,7 +23613,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: B. Only 2 and 3 are correct.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d40-b1224",
@@ -23688,14 +23635,29 @@
               "sequence": 1225,
               "source": {
                 "elementIndex": 1225,
-                "paragraph": 1138
+                "paragraph": 1138,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "24. Consider the following statements about teacher professionalism:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1225",
+                  "d40-b1226",
+                  "d40-b1227",
+                  "d40-b1228",
+                  "d40-b1229",
+                  "d40-b1230",
+                  "d40-b1231",
+                  "d40-b1232"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1226",
@@ -23715,7 +23677,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1227",
@@ -23735,7 +23697,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1228",
@@ -23755,7 +23717,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1229",
@@ -23775,7 +23737,7 @@
                 "format": "decimal",
                 "ordinal": 4
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1230",
@@ -23789,7 +23751,7 @@
               ],
               "type": "paragraph",
               "text": "A. Only 1 and 2 are correct\nB. Only 2 and 4 are correct\nC. Only 1, 2 and 3 are correct\nD. All four are correct ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d40-b1231",
@@ -23803,7 +23765,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: C. Only 1, 2 and 3 are correct.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d40-b1232",
@@ -23824,14 +23787,28 @@
               "sequence": 1233,
               "source": {
                 "elementIndex": 1233,
-                "paragraph": 1146
+                "paragraph": 1146,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
               "text": "25. Consider the following statements about sustainable development:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1233",
+                  "d40-b1234",
+                  "d40-b1235",
+                  "d40-b1236",
+                  "d40-b1237",
+                  "d40-b1238",
+                  "d40-b1239"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1234",
@@ -23851,7 +23828,7 @@
                 "format": "decimal",
                 "ordinal": 1
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1235",
@@ -23871,7 +23848,7 @@
                 "format": "decimal",
                 "ordinal": 2
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1236",
@@ -23891,7 +23868,7 @@
                 "format": "decimal",
                 "ordinal": 3
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1237",
@@ -23911,7 +23888,7 @@
                 "format": "decimal",
                 "ordinal": 4
               },
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1238",
@@ -23925,7 +23902,7 @@
               ],
               "type": "paragraph",
               "text": "A. Only 1 and 2 are correct\nB. Only 1, 3 and 4 are correct\nC. Only 2 and 3 are correct\nD. All four are correct ",
-              "readingRole": "explanation"
+              "readingRole": "option"
             },
             {
               "id": "d40-b1239",
@@ -23939,7 +23916,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: B. Only 1, 3 and 4 are correct.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d40-b1240",
@@ -23952,8 +23930,7 @@
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Explanation: Sustainable development integrates environmental, social, and economic concerns. It is not limited to economic growth.",
-              "readingRole": "explanation"
+              "text": "Explanation: Sustainable development integrates environmental, social, and economic concerns. It is not limited to economic growth."
             },
             {
               "id": "d40-b1241",
@@ -28047,64 +28024,24 @@
               "sequence": 1470,
               "source": {
                 "elementIndex": 1470,
-                "paragraph": 1381
+                "paragraph": 1381,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "20. Which is the strongest example of an equity-oriented educational intervention?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "conflicting",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d40-b1470",
                   "d40-b1471",
-                  "d40-b1472",
-                  "d40-b1474",
-                  "d40-b1475",
-                  "d40-b1476",
-                  "d40-b1477",
-                  "d40-b1478",
-                  "d40-b1479",
-                  "d40-b1480",
-                  "d40-b1481",
-                  "d40-b1482",
-                  "d40-b1483",
-                  "d40-b1484",
-                  "d40-b1485",
-                  "d40-b1486",
-                  "d40-b1487",
-                  "d40-b1488",
-                  "d40-b1489",
-                  "d40-b1490",
-                  "d40-b1491",
-                  "d40-b1492",
-                  "d40-b1493",
-                  "d40-b1494",
-                  "d40-b1495",
-                  "d40-b1496",
-                  "d40-b1497",
-                  "d40-b1498",
-                  "d40-b1499",
-                  "d40-b1500",
-                  "d40-b1501",
-                  "d40-b1502",
-                  "d40-b1503",
-                  "d40-b1504",
-                  "d40-b1506",
-                  "d40-b1507",
-                  "d40-b1508",
-                  "d40-b1509",
-                  "d40-b1510",
-                  "d40-b1511",
-                  "d40-b1512",
-                  "d40-b1513",
-                  "d40-b1514",
-                  "d40-b1515"
+                  "d40-b1472"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1471",
@@ -28132,7 +28069,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: B. Providing proportionate support to address relevant barriers to participation.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d40-b1473",
@@ -28156,8 +28094,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section B — Assertion–Reason Master Test",
-              "readingRole": "explanation"
+              "text": "Section B — Assertion–Reason Master Test"
             },
             {
               "id": "d40-b1475",
@@ -28170,8 +28107,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Use these options:",
-              "readingRole": "explanation"
+              "text": "Use these options:"
             },
             {
               "id": "d40-b1476",
@@ -28190,8 +28126,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1477",
@@ -28210,8 +28145,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1478",
@@ -28230,8 +28164,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1479",
@@ -28250,22 +28183,33 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "explanation"
+              }
             },
             {
               "id": "d40-b1480",
               "sequence": 1480,
               "source": {
                 "elementIndex": 1480,
-                "paragraph": 1391
+                "paragraph": 1391,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "21. Education and Socialization",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1480",
+                  "d40-b1481",
+                  "d40-b1482",
+                  "d40-b1483",
+                  "d40-b1484"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1481",
@@ -28279,7 +28223,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion: Durkheim regarded education as important for socialization.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1482",
@@ -28293,7 +28237,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Education can transmit shared values and norms to younger generations.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1483",
@@ -28307,7 +28251,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d40-b1484",
@@ -28328,14 +28273,26 @@
               "sequence": 1485,
               "source": {
                 "elementIndex": 1485,
-                "paragraph": 1396
+                "paragraph": 1396,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "22. Cultural Capital",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1485",
+                  "d40-b1486",
+                  "d40-b1487",
+                  "d40-b1488",
+                  "d40-b1489"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1486",
@@ -28349,7 +28306,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion: Cultural capital can influence educational experiences.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1487",
@@ -28363,7 +28320,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: All students enter school with identical cultural resources and familiarity with school expectations.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1488",
@@ -28377,7 +28334,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: C.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d40-b1489",
@@ -28398,14 +28356,26 @@
               "sequence": 1490,
               "source": {
                 "elementIndex": 1490,
-                "paragraph": 1401
+                "paragraph": 1401,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "23. Cultural Lag",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1490",
+                  "d40-b1491",
+                  "d40-b1492",
+                  "d40-b1493",
+                  "d40-b1494"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1491",
@@ -28419,7 +28389,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion: Cultural lag can occur when technology changes rapidly.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1492",
@@ -28433,7 +28403,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Social institutions and norms may take longer to adapt to technological developments.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1493",
@@ -28447,7 +28417,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d40-b1494",
@@ -28468,14 +28439,26 @@
               "sequence": 1495,
               "source": {
                 "elementIndex": 1495,
-                "paragraph": 1406
+                "paragraph": 1406,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "24. Justice and Capabilities",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1495",
+                  "d40-b1496",
+                  "d40-b1497",
+                  "d40-b1498",
+                  "d40-b1499"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1496",
@@ -28489,7 +28472,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion: Providing identical resources does not always guarantee identical educational opportunities.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1497",
@@ -28503,7 +28486,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Learners may differ in their circumstances and in their ability to convert resources into meaningful opportunities.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1498",
@@ -28517,7 +28500,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: A.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d40-b1499",
@@ -28538,14 +28522,26 @@
               "sequence": 1500,
               "source": {
                 "elementIndex": 1500,
-                "paragraph": 1411
+                "paragraph": 1411,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "25. Teacher Professionalism",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1500",
+                  "d40-b1501",
+                  "d40-b1502",
+                  "d40-b1503",
+                  "d40-b1504"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1501",
@@ -28559,7 +28555,7 @@
               ],
               "type": "paragraph",
               "text": "Assertion: Teacher autonomy can coexist with professional accountability.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1502",
@@ -28573,7 +28569,7 @@
               ],
               "type": "paragraph",
               "text": "Reason: Professional autonomy means that teachers have no obligations to learners or educational institutions.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1503",
@@ -28587,7 +28583,8 @@
               ],
               "type": "paragraph",
               "text": "Answer: C.",
-              "readingRole": "answer"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d40-b1504",
@@ -28625,22 +28622,31 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Section C — Match-the-Following Master Test",
-              "readingRole": "explanation"
+              "text": "Section C — Match-the-Following Master Test"
             },
             {
               "id": "d40-b1507",
               "sequence": 1507,
               "source": {
                 "elementIndex": 1507,
-                "paragraph": 1418
+                "paragraph": 1418,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "26. Match the scholars with their concepts",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "question",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1507",
+                  "d40-b1508",
+                  "d40-b1509"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1508",
@@ -28680,7 +28686,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1509",
@@ -28701,14 +28707,24 @@
               "sequence": 1510,
               "source": {
                 "elementIndex": 1510,
-                "paragraph": 1420
+                "paragraph": 1420,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "27. Match the thinkers with their central ideas",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "question",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1510",
+                  "d40-b1511",
+                  "d40-b1512"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1511",
@@ -28748,7 +28764,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1512",
@@ -28769,14 +28785,24 @@
               "sequence": 1513,
               "source": {
                 "elementIndex": 1513,
-                "paragraph": 1422
+                "paragraph": 1422,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "28. Match the scholar with the publication",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "question",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d40-b1513",
+                  "d40-b1514",
+                  "d40-b1515"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1514",
@@ -28816,7 +28842,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d40-b1515",
@@ -34614,7 +34640,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 8,
-    "questionGroups": 117,
+    "questionGroups": 129,
     "mappedBlocks": 1637,
     "spacingBlocks": 63
   },

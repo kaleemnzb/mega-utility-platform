@@ -29,7 +29,7 @@ RULES = {
 }
 QUESTION = re.compile(r"(?i)^\s*(?:(?:(?:practice\s+)?question|mcq|q)\s*[.:#-]?\s*\d+\b|(?:question|q)\s*:)")
 ANSWER = re.compile(
-    r"(?i)^\s*(?:\*(?=(?:correct\s+)?answer\s*[:：]))?(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
+    r"(?i)^\s*(?:[✅✔☑✓]\s*)?(?:\*(?=(?:correct\s+)?answer\s*[:：]))?(?:(?P<framework>(?:(?:model|suggested|descriptive|expected)\s+)?answer\s+(?:writing\s+)?"
     r"(?:framework|outline|structure)|expected\s+(?:answer\s+)?dimensions)|"
     r"(?:(?:correct|model|suggested|expected)[\s-]+)?(?:ans(?:wer)?|उत्तर)|correct\s+matching|matching\s+answer)\s*(?:[:：.–—-]\s*|$)")
 # Initials can begin a person's name even in the middle of a question group.

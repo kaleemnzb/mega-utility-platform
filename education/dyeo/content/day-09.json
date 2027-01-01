@@ -8969,7 +8969,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b508",
                   "d9-b509",
@@ -9004,7 +9004,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b511",
@@ -9046,7 +9047,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b513",
                   "d9-b514",
@@ -9126,7 +9127,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b519",
@@ -9168,7 +9170,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b521",
                   "d9-b522",
@@ -9248,7 +9250,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b527",
@@ -9290,7 +9293,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b529",
                   "d9-b530",
@@ -9370,7 +9373,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b535",
@@ -9412,7 +9416,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b537",
                   "d9-b538",
@@ -9492,7 +9496,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b543",
@@ -9534,7 +9539,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b545",
                   "d9-b546",
@@ -9614,7 +9619,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b551",
@@ -9656,7 +9662,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b553",
                   "d9-b554",
@@ -9736,7 +9742,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b559",
@@ -9778,7 +9785,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b561",
                   "d9-b562",
@@ -9858,7 +9865,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b567",
@@ -9900,7 +9908,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b569",
                   "d9-b570",
@@ -9980,7 +9988,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b575",
@@ -10022,7 +10031,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b577",
                   "d9-b578",
@@ -10102,7 +10111,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b583",
@@ -10144,7 +10154,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b585",
                   "d9-b586",
@@ -10224,7 +10234,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b591",
@@ -10266,7 +10277,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b593",
                   "d9-b594",
@@ -10346,7 +10357,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b599",
@@ -10388,7 +10400,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b601",
                   "d9-b602",
@@ -10468,7 +10480,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b607",
@@ -10510,7 +10523,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b609",
                   "d9-b610",
@@ -10590,7 +10603,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b615",
@@ -10622,17 +10636,17 @@
               "sequence": 617,
               "source": {
                 "elementIndex": 617,
-                "paragraph": 590
+                "paragraph": 590,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "15. Which of the following is NOT part of cognition?",
-              "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b617",
                   "d9-b618",
@@ -10640,28 +10654,10 @@
                   "d9-b620",
                   "d9-b621",
                   "d9-b622",
-                  "d9-b623",
-                  "d9-b625",
-                  "d9-b626",
-                  "d9-b627",
-                  "d9-b628",
-                  "d9-b629",
-                  "d9-b631",
-                  "d9-b632",
-                  "d9-b633",
-                  "d9-b634",
-                  "d9-b635",
-                  "d9-b637",
-                  "d9-b638",
-                  "d9-b639",
-                  "d9-b640",
-                  "d9-b641",
-                  "d9-b642",
-                  "d9-b643",
-                  "d9-b644",
-                  "d9-b645"
+                  "d9-b623"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b618",
@@ -10675,7 +10671,7 @@
               ],
               "type": "paragraph",
               "text": "A) Attention",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b619",
@@ -10689,7 +10685,7 @@
               ],
               "type": "paragraph",
               "text": "B) Perception",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b620",
@@ -10703,7 +10699,7 @@
               ],
               "type": "paragraph",
               "text": "C) Digestion",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b621",
@@ -10717,7 +10713,7 @@
               ],
               "type": "paragraph",
               "text": "D) Reasoning",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b622",
@@ -10731,7 +10727,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b623",
@@ -10763,14 +10760,26 @@
               "sequence": 625,
               "source": {
                 "elementIndex": 625,
-                "paragraph": 598
+                "paragraph": 598,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "16. Assertion (A): Perception gives meaning to sensory experiences.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d9-b625",
+                  "d9-b626",
+                  "d9-b627",
+                  "d9-b628",
+                  "d9-b629"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b626",
@@ -10784,7 +10793,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): Sensation interprets stimuli.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b627",
@@ -10812,7 +10821,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d9-b629",
@@ -10844,14 +10854,26 @@
               "sequence": 631,
               "source": {
                 "elementIndex": 631,
-                "paragraph": 604
+                "paragraph": 604,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "17. Assertion (A): Dewey emphasized reflective thinking.",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d9-b631",
+                  "d9-b632",
+                  "d9-b633",
+                  "d9-b634",
+                  "d9-b635"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b632",
@@ -10865,7 +10887,7 @@
               ],
               "type": "paragraph",
               "text": "Reason (R): Reflection improves intelligent problem solving.",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b633",
@@ -10893,7 +10915,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d9-b635",
@@ -10925,14 +10948,30 @@
               "sequence": 637,
               "source": {
                 "elementIndex": 637,
-                "paragraph": 610
+                "paragraph": 610,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "18. Match the Following:",
-              "readingRole": "explanation"
+              "questionGroup": {
+                "questionType": "mcq",
+                "answerStatus": "explicit",
+                "sourceBlockRefs": [
+                  "d9-b637",
+                  "d9-b638",
+                  "d9-b639",
+                  "d9-b640",
+                  "d9-b641",
+                  "d9-b642",
+                  "d9-b643",
+                  "d9-b644",
+                  "d9-b645"
+                ]
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b638",
@@ -10968,7 +11007,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b639",
@@ -10982,7 +11021,7 @@
               ],
               "type": "paragraph",
               "text": "Options:",
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b640",
@@ -10996,7 +11035,7 @@
               ],
               "type": "paragraph",
               "text": "A) A-2, B-1, C-3, D-4",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b641",
@@ -11010,7 +11049,7 @@
               ],
               "type": "paragraph",
               "text": "B) A-1, B-2, C-3, D-4",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b642",
@@ -11024,7 +11063,7 @@
               ],
               "type": "paragraph",
               "text": "C) A-2, B-3, C-1, D-4",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b643",
@@ -11038,7 +11077,7 @@
               ],
               "type": "paragraph",
               "text": "D) A-3, B-2, C-1, D-4",
-              "readingRole": "option"
+              "readingRole": "prompt"
             },
             {
               "id": "d9-b644",
@@ -11052,7 +11091,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d9-b645",
@@ -11094,7 +11134,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b647",
                   "d9-b648",
@@ -11174,7 +11214,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b653",
@@ -11216,7 +11257,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d9-b655",
                   "d9-b656",
@@ -11320,7 +11361,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d9-b661",
@@ -13820,7 +13862,7 @@
     "tabularRows": 0,
     "tabularTables": 0,
     "excludedInterfaceBlocks": 9,
-    "questionGroups": 42,
+    "questionGroups": 45,
     "mappedBlocks": 635,
     "spacingBlocks": 106
   },

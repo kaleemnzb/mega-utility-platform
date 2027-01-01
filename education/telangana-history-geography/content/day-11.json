@@ -13398,13 +13398,15 @@
               "sequence": 792,
               "source": {
                 "elementIndex": 792,
-                "paragraph": 780
+                "paragraph": 780,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Day 11 completed."
+              "text": "Day 11 completed.",
+              "studentFacing": false
             },
             {
               "id": "d11-b793",

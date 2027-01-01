@@ -14512,13 +14512,15 @@
               "sequence": 864,
               "source": {
                 "elementIndex": 864,
-                "paragraph": 848
+                "paragraph": 848,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "Day 17 completed."
+              "text": "Day 17 completed.",
+              "studentFacing": false
             },
             {
               "id": "d17-b865",

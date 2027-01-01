@@ -15676,13 +15676,15 @@
               "sequence": 894,
               "source": {
                 "elementIndex": 894,
-                "paragraph": 876
+                "paragraph": 876,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "master-notes"
               ],
               "type": "paragraph",
-              "text": "DAY 33 COMPLETED"
+              "text": "DAY 33 COMPLETED",
+              "studentFacing": false
             },
             {
               "id": "d33-b895",

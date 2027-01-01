@@ -14372,13 +14372,15 @@
               "sequence": 838,
               "source": {
                 "elementIndex": 838,
-                "paragraph": 820
+                "paragraph": 820,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "revision-points"
               ],
               "type": "paragraph",
-              "text": "DAY 4 COMPLETED"
+              "text": "DAY 4 COMPLETED",
+              "studentFacing": false
             },
             {
               "id": "d4-b839",

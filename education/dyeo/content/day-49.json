@@ -23934,30 +23934,25 @@
               "sequence": 1268,
               "source": {
                 "elementIndex": 1268,
-                "paragraph": 1206
+                "paragraph": 1206,
+                "presentationReview": "Separated adjacent source questions at reviewed boundaries"
               },
               "tabs": [
                 "mock-test"
               ],
               "type": "paragraph",
               "text": "Q14. Match the SAMR levels with their descriptions.",
-              "readingRole": "prompt",
               "questionGroup": {
-                "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "questionType": "question",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d49-b1268",
                   "d49-b1269",
                   "d49-b1270",
-                  "d49-b1271",
-                  "d49-b1273",
-                  "d49-b1274",
-                  "d49-b1275",
-                  "d49-b1276",
-                  "d49-b1277",
-                  "d49-b1278"
+                  "d49-b1271"
                 ]
-              }
+              },
+              "readingRole": "prompt"
             },
             {
               "id": "d49-b1269",
@@ -23993,7 +23988,7 @@
                 ]
               ],
               "merges": [],
-              "readingRole": "explanation"
+              "readingRole": "prompt"
             },
             {
               "id": "d49-b1270",
@@ -24007,7 +24002,7 @@
               ],
               "type": "paragraph",
               "text": "Correct code: A–3, B–4, C–1, D–2.",
-              "readingRole": "explanation"
+              "readingRole": "answer"
             },
             {
               "id": "d49-b1271",
@@ -24045,8 +24040,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "Part IV: Assertion–Reason Questions",
-              "readingRole": "explanation"
+              "text": "Part IV: Assertion–Reason Questions"
             },
             {
               "id": "d49-b1274",
@@ -24059,8 +24053,7 @@
                 "mock-test"
               ],
               "type": "paragraph",
-              "text": "For Questions 15–18, use the following code:",
-              "readingRole": "explanation"
+              "text": "For Questions 15–18, use the following code:"
             },
             {
               "id": "d49-b1275",
@@ -24079,8 +24072,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 1
-              },
-              "readingRole": "option"
+              }
             },
             {
               "id": "d49-b1276",
@@ -24099,8 +24091,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 2
-              },
-              "readingRole": "option"
+              }
             },
             {
               "id": "d49-b1277",
@@ -24119,8 +24110,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 3
-              },
-              "readingRole": "option"
+              }
             },
             {
               "id": "d49-b1278",
@@ -24139,8 +24129,7 @@
                 "level": 0,
                 "format": "bullet",
                 "ordinal": 4
-              },
-              "readingRole": "option"
+              }
             },
             {
               "id": "d49-b1279",

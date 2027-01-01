@@ -10817,7 +10817,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b646",
                   "d2-b647",
@@ -10867,7 +10867,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b650",
@@ -10909,7 +10910,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b652",
                   "d2-b653",
@@ -10959,7 +10960,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b656",
@@ -11001,7 +11003,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b658",
                   "d2-b659",
@@ -11052,7 +11054,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b662",
@@ -11108,7 +11111,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b665",
                   "d2-b666",
@@ -11157,7 +11160,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b669",
@@ -11185,7 +11189,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b670",
                   "d2-b671",
@@ -11234,7 +11238,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b674",
@@ -11262,7 +11267,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b675",
                   "d2-b676",
@@ -11312,7 +11317,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b679",
@@ -11354,7 +11360,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b681",
                   "d2-b682",
@@ -11403,7 +11409,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b685",
@@ -11431,7 +11438,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b686",
                   "d2-b687",
@@ -11480,7 +11487,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b690",
@@ -11508,7 +11516,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b691",
                   "d2-b692",
@@ -11558,7 +11566,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: D",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d2-b695",
@@ -11600,7 +11609,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b697",
                   "d2-b698",
@@ -11649,7 +11658,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b701",
@@ -11677,7 +11687,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b702",
                   "d2-b703",
@@ -11726,7 +11736,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b706",
@@ -11754,7 +11765,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b707",
                   "d2-b708",
@@ -11804,7 +11815,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b711",
@@ -11846,7 +11858,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b713",
                   "d2-b714",
@@ -11895,7 +11907,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b717",
@@ -11923,7 +11936,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b718",
                   "d2-b719",
@@ -11972,7 +11985,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b722",
@@ -12000,7 +12014,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b723",
                   "d2-b724",
@@ -12050,7 +12064,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b727",
@@ -12092,7 +12107,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b729",
                   "d2-b730",
@@ -12141,7 +12156,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b733",
@@ -12169,7 +12185,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b734",
                   "d2-b735",
@@ -12218,7 +12234,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b738",
@@ -12246,7 +12263,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b739",
                   "d2-b740",
@@ -12296,7 +12313,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b743",
@@ -12338,7 +12356,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b745",
                   "d2-b746",
@@ -12387,7 +12405,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b749",
@@ -12415,7 +12434,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b750",
                   "d2-b751",
@@ -12464,7 +12483,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b754",
@@ -12492,7 +12512,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b755",
                   "d2-b756",
@@ -12542,7 +12562,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b759",
@@ -12584,7 +12605,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b761",
                   "d2-b762",
@@ -12633,7 +12654,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b765",
@@ -12661,7 +12683,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b766",
                   "d2-b767",
@@ -12710,7 +12732,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b770",
@@ -12738,7 +12761,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b771",
                   "d2-b772",
@@ -12788,7 +12811,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b775",
@@ -12830,7 +12854,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b777",
                   "d2-b778",
@@ -12879,7 +12903,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b781",
@@ -12907,7 +12932,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b782",
                   "d2-b783",
@@ -12956,7 +12981,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b786",
@@ -12984,7 +13010,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b787",
                   "d2-b788",
@@ -13034,7 +13060,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b791",
@@ -13076,7 +13103,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b793",
                   "d2-b794",
@@ -13125,7 +13152,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b797",
@@ -13153,7 +13181,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b798",
                   "d2-b799",
@@ -13202,7 +13230,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b802",
@@ -13230,7 +13259,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b803",
                   "d2-b804",
@@ -13280,7 +13309,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b807",
@@ -13322,7 +13352,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b809",
                   "d2-b810",
@@ -13371,7 +13401,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b813",
@@ -13399,7 +13430,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b814",
                   "d2-b815",
@@ -13448,7 +13479,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: D",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "D"
             },
             {
               "id": "d2-b818",
@@ -13476,7 +13508,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b819",
                   "d2-b820",
@@ -13526,7 +13558,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b823",
@@ -13568,7 +13601,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b825",
                   "d2-b826",
@@ -13617,7 +13650,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b829",
@@ -13645,7 +13679,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b830",
                   "d2-b831",
@@ -13694,7 +13728,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b834",
@@ -13722,7 +13757,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b835",
                   "d2-b836",
@@ -13772,7 +13807,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b839",
@@ -13814,7 +13850,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b841",
                   "d2-b842",
@@ -13863,7 +13899,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b845",
@@ -13891,7 +13928,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b846",
                   "d2-b847",
@@ -13940,7 +13977,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b850",
@@ -17694,7 +17732,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1083",
                   "d2-b1084",
@@ -17744,7 +17782,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Mendel",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1087",
@@ -17786,7 +17825,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1089",
                   "d2-b1090",
@@ -17835,7 +17874,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Locke",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1093",
@@ -17863,7 +17903,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1094",
                   "d2-b1095",
@@ -17912,7 +17952,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Galton",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1098",
@@ -17940,7 +17981,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1099",
                   "d2-b1100",
@@ -17989,7 +18030,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Law of Dominance",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1103",
@@ -18017,7 +18059,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1104",
                   "d2-b1105",
@@ -18066,7 +18108,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Heredity",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1108",
@@ -18094,7 +18137,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1109",
                   "d2-b1110",
@@ -18143,7 +18186,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1113",
@@ -18171,7 +18215,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1114",
                   "d2-b1115",
@@ -18220,7 +18264,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1118",
@@ -18248,7 +18293,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1119",
                   "d2-b1120",
@@ -18297,7 +18342,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1123",
@@ -18325,7 +18371,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1124",
                   "d2-b1125",
@@ -18374,7 +18420,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1128",
@@ -18402,7 +18449,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1129",
                   "d2-b1130",
@@ -18451,7 +18498,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1133",
@@ -18493,7 +18541,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1135",
                   "d2-b1136",
@@ -18569,7 +18617,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1140",
@@ -18597,7 +18646,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1141",
                   "d2-b1142",
@@ -18673,7 +18722,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1146",
@@ -18701,7 +18751,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1147",
                   "d2-b1148",
@@ -18777,7 +18827,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1152",
@@ -18805,7 +18856,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1153",
                   "d2-b1154",
@@ -18882,7 +18933,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1158",
@@ -18924,7 +18976,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1160",
                   "d2-b1161",
@@ -18996,7 +19048,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1164",
@@ -19038,7 +19091,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1166",
                   "d2-b1167",
@@ -19109,7 +19162,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1171",
@@ -19137,7 +19191,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1172",
                   "d2-b1173",
@@ -19208,7 +19262,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1177",
@@ -19236,7 +19291,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1178",
                   "d2-b1179",
@@ -19307,7 +19362,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1183",
@@ -19335,7 +19391,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1184",
                   "d2-b1185",
@@ -19384,7 +19440,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1188",
@@ -19412,7 +19469,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "missing",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1189",
                   "d2-b1190",
@@ -19483,7 +19540,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1193",
@@ -20950,7 +21008,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1278",
                   "d2-b1279",
@@ -21004,7 +21062,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Gregor Mendel",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1282",
@@ -21124,7 +21183,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1288",
                   "d2-b1289",
@@ -21178,7 +21237,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Locke",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1292",
@@ -21298,7 +21358,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1298",
                   "d2-b1299",
@@ -21351,7 +21411,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Galton",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1302",
@@ -21457,7 +21518,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1307",
                   "d2-b1308",
@@ -21511,7 +21572,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Law of Dominance",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1311",
@@ -21631,7 +21693,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1317",
                   "d2-b1318",
@@ -21682,7 +21744,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Heredity",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1321",
@@ -21760,7 +21823,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1324",
                   "d2-b1325",
@@ -21813,7 +21876,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Woodworth",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1328",
@@ -21919,7 +21983,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1333",
                   "d2-b1334",
@@ -21970,7 +22034,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Differential Psychology",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1337",
@@ -22048,7 +22113,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1340",
                   "d2-b1341",
@@ -22099,7 +22164,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Behaviour Genetics",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1344",
@@ -22177,7 +22243,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1347",
                   "d2-b1348",
@@ -22231,7 +22297,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: B) Monozygotic twins",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "B"
             },
             {
               "id": "d2-b1351",
@@ -22351,7 +22418,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1357",
                   "d2-b1358",
@@ -22402,7 +22469,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C) Adoption Study",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1361",
@@ -22480,7 +22548,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1364",
                   "d2-b1365",
@@ -22559,7 +22627,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A) Both true",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1369",
@@ -22629,7 +22698,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1373",
                   "d2-b1374",
@@ -22708,7 +22777,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: C",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "C"
             },
             {
               "id": "d2-b1378",
@@ -22778,7 +22848,7 @@
               "readingRole": "prompt",
               "questionGroup": {
                 "questionType": "mcq",
-                "answerStatus": "explanation-only",
+                "answerStatus": "explicit",
                 "sourceBlockRefs": [
                   "d2-b1382",
                   "d2-b1383",
@@ -22844,7 +22914,8 @@
               ],
               "type": "paragraph",
               "text": "✅ Answer: A",
-              "readingRole": "explanation"
+              "readingRole": "answer",
+              "answerLabel": "A"
             },
             {
               "id": "d2-b1387",
@@ -30835,6 +30906,9 @@
     "spacingBlocks": 257
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\(Development = Heredity + Environment\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mi>e</mi><mi>v</mi><mi>e</mi><mi>l</mi><mi>o</mi><mi>p</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mo>=</mo><mi>H</mi><mi>e</mi><mi>r</mi><mi>e</mi><mi>d</mi><mi>i</mi><mi>t</mi><mi>y</mi><mo>+</mo><mi>E</mi><mi>n</mi><mi>v</mi><mi>i</mi><mi>r</mi><mi>o</mi><mi>n</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">Development = Heredity + Environment</annotation></semantics></math>"
+    }
   }
 }

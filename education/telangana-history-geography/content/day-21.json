@@ -12589,13 +12589,15 @@
               "sequence": 749,
               "source": {
                 "elementIndex": 709,
-                "paragraph": 694
+                "paragraph": 694,
+                "presentationReview": "Nonacademic completion marker"
               },
               "tabs": [
                 "mcq-practice"
               ],
               "type": "paragraph",
-              "text": "Day 21 complete."
+              "text": "Day 21 complete.",
+              "studentFacing": false
             },
             {
               "id": "d21-b710",

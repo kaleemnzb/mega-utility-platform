@@ -29010,6 +29010,12 @@
     "spacingBlocks": 106
   },
   "presentation": {
-    "reading": true
+    "reading": true,
+    "mathML": {
+      "\\(r\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi></mrow><annotation encoding=\"application/x-tex\">r</annotation></semantics></math>",
+      "\\(r=+1\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">r=+1</annotation></semantics></math>",
+      "\\(r=-1\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">r=-1</annotation></semantics></math>",
+      "\\(r=0\\)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">r=0</annotation></semantics></math>"
+    }
   }
 }
