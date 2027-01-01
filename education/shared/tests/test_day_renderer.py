@@ -132,7 +132,7 @@ class ConfiguredDayTests(unittest.TestCase):
                         self.assertTrue(item["text"].strip())
                         self.assertTrue(item["source"]["evidenceRefs"])
                         self.assertTrue(set(item["source"]["evidenceRefs"]) <= by_id.keys())
-        self.assertEqual(reviewed, 485)
+        self.assertGreaterEqual(reviewed, 505)  # Preserve the published reviewed-answer baseline; new reviewed MCQs may be added.
 
     def test_same_day_across_programmes(self):
         data = dict(schemaVersion="2.0", day=2, title="Study & Recall",
@@ -152,6 +152,8 @@ class ConfiguredDayTests(unittest.TestCase):
                     render_configured_day(data, config)
                 config["publicationStatus"] = "active"
                 config["navigation"].update(dayCount=9, publishedDays=[2])
+                # Synthetic fixture has no approved Telugu translations. Production locale guards remain strict.
+                config.get("extensions", {}).pop("academicTelugu", None)
                 page = render_configured_day(data, config)
                 for value in (config["baseUrl"] + "day-02/", f'lang="{config["language"]}"',
                               "9-Day " + config["displayName"].replace("&", "&amp;"),

@@ -15749,7 +15749,10 @@
               "sequence": 880,
               "source": {
                 "elementIndex": 881,
-                "paragraph": 858
+                "paragraph": 858,
+                "evidenceRefs": [
+                  "d10-b598"
+                ]
               },
               "tabs": [
                 "mcq-practice"
@@ -15862,7 +15865,10 @@
               "sequence": 887,
               "source": {
                 "elementIndex": 888,
-                "paragraph": 865
+                "paragraph": 865,
+                "evidenceRefs": [
+                  "d10-b610"
+                ]
               },
               "tabs": [
                 "mcq-practice"
@@ -15975,7 +15981,10 @@
               "sequence": 894,
               "source": {
                 "elementIndex": 895,
-                "paragraph": 872
+                "paragraph": 872,
+                "evidenceRefs": [
+                  "d10-b201"
+                ]
               },
               "tabs": [
                 "mcq-practice"
@@ -16088,7 +16097,10 @@
               "sequence": 901,
               "source": {
                 "elementIndex": 902,
-                "paragraph": 879
+                "paragraph": 879,
+                "evidenceRefs": [
+                  "d10-b616"
+                ]
               },
               "tabs": [
                 "mcq-practice"
@@ -16201,7 +16213,10 @@
               "sequence": 908,
               "source": {
                 "elementIndex": 909,
-                "paragraph": 886
+                "paragraph": 886,
+                "evidenceRefs": [
+                  "d10-b610"
+                ]
               },
               "tabs": [
                 "mcq-practice"

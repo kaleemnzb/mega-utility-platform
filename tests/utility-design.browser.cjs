@@ -59,6 +59,7 @@ for (const f of expected) {
   const html = read(f);
   assert(html.includes('href="assets/utility-design.css"'),f);
   assert(html.includes('href="utility-tools.html"'),f);
+  assert(!/<script[^>]+src=[\"']https?:/i.test(html),f+' scripts must be local');
   if(process.env.BASE_SHA) {
     const old = execFileSync('git',['show',process.env.BASE_SHA+':'+f],{encoding:'utf8'});
     assert.deepEqual(scripts(html),scripts(old),f+' script preservation');
@@ -68,13 +69,6 @@ for (const f of expected) {
     if(!/\bsrc=|application\/ld\+json/.test(m[1]))new vm.Script(m[2],{filename:f});
   }
 }
-const deps = {
-  'jquery-3.7.1.min.js':require.resolve('jquery/dist/jquery.min.js'),
-  'pdf-lib.min.js':require.resolve('pdf-lib/dist/pdf-lib.min.js'),
-  'pdf.min.js':require.resolve('pdfjs-dist/build/pdf.min.js'),
-  'pdf.worker.min.js':require.resolve('pdfjs-dist/build/pdf.worker.min.js'),
-  'qrcode.min.js':require.resolve('qrcode-generator/qrcode.js')
-};
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const server = http.createServer((req,res)=>{
   const name = path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -101,8 +95,6 @@ async function checkWithin(p,sel,label){
     await context.route('**/*',async r=>{
       const u=new URL(r.request().url());
       if(u.origin===origin && !u.pathname.startsWith('/ads/'))return r.continue();
-      const dep=deps[path.basename(u.pathname)];
-      if(dep)return r.fulfill({path:dep,contentType:'application/javascript'});
       return r.abort();
     });
     const p=await context.newPage();
@@ -186,6 +178,28 @@ async function checkWithin(p,sel,label){
     await p.goto(origin+'/word-counter.html');
     await p.locator('#textInput').fill('Three little words');
     assert.equal((await p.locator('#wordCountOut').textContent()).trim(),'3');
+    // Real local PDF and QR dependencies work with the network blocked.
+    const {PDFDocument,rgb}=require(path.join(root,'libs/vendor/pdf-lib-1.17.1.min.js'));
+    const pdf=await PDFDocument.create();pdf.addPage([120,160]).drawRectangle({x:10,y:10,width:40,height:40,color:rgb(0,0,0)});
+    const fixture=Buffer.from(await pdf.save());
+    await p.goto(origin+'/pdf-merger.html');
+    await p.locator('#fileInput').setInputFiles([{name:'one.pdf',mimeType:'application/pdf',buffer:fixture},{name:'two.pdf',mimeType:'application/pdf',buffer:fixture}]);
+    await p.waitForFunction(()=>!document.querySelector('#mergeBtn').disabled);
+    const [merged]=await Promise.all([p.waitForEvent('download'),p.locator('#mergeBtn').click()]);
+    assert.equal((await PDFDocument.load(fs.readFileSync(await merged.path()))).getPageCount(),2,'Local PDF merge output');
+    await p.goto(origin+'/pdf-to-image-converter.html');
+    await p.locator('#fileInput').setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer:fixture});
+    await p.waitForFunction(()=>document.querySelector('#imgDimText').textContent.includes('Page 1'));
+    assert.equal((await p.locator('#docPages').textContent()).trim(),'1');
+    const [converted]=await Promise.all([p.waitForEvent('download'),p.locator('#convertSelectedBtn').click()]);
+    const image=fs.readFileSync(await converted.path());
+    assert(image.length>100 && (image[0]===0x89||image[0]===0xff),'Local PDF worker renders a real image');
+    await p.goto(origin+'/qr-code-generator.html');
+    await p.locator('#qrRawInput').fill('https://www.gyangem.com/');
+    await p.waitForFunction(()=>document.querySelector('#qrPayloadPreview').textContent.includes('www.gyangem.com'));
+    const [qr]=await Promise.all([p.waitForEvent('download'),p.locator('#downloadQrBtn').click()]);
+    const qrBytes=fs.readFileSync(await qr.path());assert(qrBytes[0]===0x89&&qrBytes.length>100,'Local QR PNG output');
+    console.log('PASS local pinned PDF merge, PDF image worker, and QR generation');
     await p.goto(origin+'/number-to-words-converter.html');
     await p.locator('#numberInput').fill('42');
     assert.match(await p.locator('#wordsOutput').textContent(),/forty.two/i);

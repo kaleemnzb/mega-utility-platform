@@ -64,7 +64,7 @@ def trail(levels,lang="en"):
 
 def shell(route,title,description,body,levels,lang="en",indexed=True,alternate=()):
     canonical=DOMAIN+route
-    lesson=bool(alternate)
+    lesson=any(path == route and code != "x-default" for code, path in alternate)
     meta=render_document_metadata(title+" | GyanGem",description,canonical,og_type="article" if lesson else "website")
     if not indexed:meta=re.sub(r'<meta name="robots"[^>]+>','<meta name="robots" content="noindex,follow">',meta)
     crumbs=[(text,DOMAIN+path) for path,text in levels]
@@ -175,7 +175,7 @@ def build(proof,catalogue,out):
                     base=path+f"lesson-{chapter:02d}/";cpath=base.removeprefix(BASE)
                     lv=levels+[(base,f"Chapter {chapter}")]
                     cbody=trail(lv)+f'<h1>Chapter {chapter}: {escape(en)}</h1><p lang="te">{escape(te)}</p>'+classes_bar(cat,n)+subject_bar(g,subject["id"])+'<nav class="school-select" aria-label="Language medium">'+a(base+"en/","English Medium","school-button")+a(base+"te/","తెలుగు మాధ్యమం","school-button",extra=' lang="te"')+'</nav>'
-                    pages[base]=shell(base,f"Class 7 Mathematics Chapter {chapter} – {en}",f"Choose English or Telugu medium for Class 7 Mathematics Chapter {chapter}: {en} ({te}).",cbody,lv)
+                    pages[base]=shell(base,f"Class 7 Mathematics Chapter {chapter} – {en}",f"Choose English or Telugu medium for Class 7 Mathematics Chapter {chapter}: {en} ({te}).",cbody,lv,alternate=(("en-IN",base+"en/"),("te-IN",base+"te/"),("x-default",base)))
                     for lang,name in (("en",en),("te",te)):
                         route=base+lang+"/"; source=(seed/cpath/lang/"index.html").read_text()
                         start=source.index('<section id="master_notes"');end=source.rindex("</main>")

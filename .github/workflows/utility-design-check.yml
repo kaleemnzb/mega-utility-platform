@@ -4,6 +4,14 @@ on:
     paths:
       - '*.html'
       - 'assets/utility-design.css'
+      - 'libs/vendor/**'
+      - 'education/shared/python/render_dashboard.py'
+      - 'education/shared/python/render_tg_school_navigation.py'
+      - 'education/shared/python/render_student_corner.py'
+      - 'education/shared/tests/test_site_audit.py'
+      - 'education/shared/tests/test_day_renderer.py'
+      - 'education/shared/tests/test_student_corner.py'
+      - 'education/shared/tests/test_study_deep_links.cjs'
       - 'assets/utility-previews/**'
       - 'tests/capture-utility-previews.cjs'
       - 'assets/site-brand.css'
@@ -48,3 +56,8 @@ jobs:
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/study-navigation.browser.cjs
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/monetisation.browser.cjs
       - run: python3 -m unittest discover -s education/shared/tests -p 'test_syllabus.py'
+      - run: python3 -m unittest discover -s education/shared/tests -p 'test_site_audit.py'
+      - run: python3 -m unittest discover -s education/shared/tests -p 'test_day_renderer.py'
+      - run: python3 -m unittest discover -s education/shared/tests -p 'test_student_corner.py'
+      - run: python3 -m unittest discover -s education/shared/tests -p 'test_dashboard.py'
+      - run: node education/shared/tests/test_study_deep_links.cjs

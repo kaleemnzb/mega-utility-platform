@@ -115,7 +115,7 @@
   .gg-utility-page :is(.chd,.card-heading) {
     padding:13px 16px; border-bottom-color:var(--ut-line);
   }
-  .gg-utility-page :is(.chd h2,.card-heading,.gg-ac-card-title,.gg-vc-card-title) {
+  .gg-utility-page :is(.chd h1,.chd h2,.card-heading,.gg-ac-card-title,.gg-vc-card-title) {
     font-size:15px; line-height:1.4; font-weight:750; letter-spacing:0;
     text-transform:none; color:var(--ut-text);
   }

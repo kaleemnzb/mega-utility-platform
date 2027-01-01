@@ -965,7 +965,8 @@ function renderDayBlocks(parent,refs,byId){
   setActiveButtons();
   renderReading();
   try{
-   const response=await fetch(entry.path,{cache:"no-store",integrity:entry.integrity});
+   // Version by the approved digest so cached bytes cannot cross content revisions.
+   const response=await fetch(entry.path+"?v="+encodeURIComponent(entry.integrity),{cache:"default",integrity:entry.integrity});
    if(!response.ok)throw new Error("Request failed");
    const data=await response.json();
    if(sequence!==loadSequence||selectedDay!==day)return;
