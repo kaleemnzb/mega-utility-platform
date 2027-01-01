@@ -23,6 +23,7 @@ def future(root):
     config.update(id="art", displayName="कला & కళ", description="अभ्यास", language="hi",
                   baseUrl="https://www.gyangem.com/education/art/",
                   contentDirectory="education/art-source/content/", publicationStatus="active")
+    config.pop("syllabusPath", None)
     nav = config["navigation"]
     nav.update(dayCount=5, publishedDays=[4, 2])
     nav["studyTabs"][0] = dict(id="study", label="पाठ")
@@ -174,10 +175,19 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("study-navigation.js", original)
         self.assertIn("study-assertion-rules.js", original)
 
-    def test_planned_programmes(self):
-        for folder in ("hindi-sahitya",):
-            with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, "active"):
-                render_dashboard(programme(folder), EDUCATION.parent)
+    def test_hindi_sahitya_publication(self):
+        config = programme("hindi-sahitya")
+        self.assertEqual(config["navigation"]["publishedDays"], list(range(1, 61)))
+        self.assertEqual([t["id"] for t in config["navigation"]["studyTabs"]],
+                         ["master-notes", "analytical-questions", "mcq-practice", "revision-points"])
+        page = render_dashboard(config, EDUCATION.parent)
+        self.assertEqual(page.encode(), (EDUCATION / "hindi-sahitya/index.html").read_bytes())
+        check_links(self, page, config)
+        self.assertIn('lang="hi"', page)
+        self.assertIn('href="syllabus/"', page)
+        self.assertIn('id="gg-sidebar-toggle"', page)
+        self.assertIn('id="gg-back-to-top"', page)
+        self.assertIn('मास्टर नोट्स', page)
 
     def test_computer_science_publication(self):
         config = programme("computer-science")

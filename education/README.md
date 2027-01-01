@@ -1,6 +1,6 @@
 # GyanGem Education
 
-Every programme uses the same static day-wise v2.0 model. [DyEO](dyeo/) has 70 published study days and a [70-day syllabus](dyeo/syllabus/). [Telangana History, Geography and Movement](telangana-history-geography/) has 45 published days under the programme ID `telangana-studies`. Hindi Sahitya and Computer Science remain planned.
+Every programme uses the same static day-wise v2.0 model. [DyEO](dyeo/) has 70 published study days and a [70-day syllabus](dyeo/syllabus/). [Telangana History, Geography and Movement](telangana-history-geography/) has 45 published days under the programme ID `telangana-studies`. [Computer Science](computer-science/) and [Hindi Sahitya](hindi-sahitya/) each have 60 published days and a day-wise syllabus. Hindi Sahitya uses four consolidated study sections, preserving its approved source mappings with empty study sections omitted.
 
 ## Adding a programme
 

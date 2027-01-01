@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "id": "hindi-sahitya",
-  "displayName": "Hindi Sahitya",
-  "description": "Hindi literature preparation organized around its own syllabus and learning sequence.",
+  "displayName": "हिंदी साहित्य",
+  "description": "हिंदी साहित्य का 60-दिवसीय अध्ययन कार्यक्रम — विस्तृत नोट्स, प्रश्नोत्तर, बहुविकल्पीय प्रश्न और पुनरावृत्ति बिंदु।",
   "contentModel": "day-based",
   "language": "hi",
   "baseUrl": "https://www.gyangem.com/education/hindi-sahitya/",
@@ -10,42 +10,95 @@
   "navigation": {
     "mode": "days",
     "dayRoutePattern": "day-{day:02d}/",
-    "publishedDays": [],
+    "publishedDays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
     "studyTabs": [
       {
         "id": "master-notes",
-        "label": "Master Notes"
-      },
-      {
-        "id": "pyqs",
-        "label": "PYQs"
+        "label": "मास्टर नोट्स"
       },
       {
         "id": "analytical-questions",
-        "label": "Analytical Questions"
+        "label": "प्रश्नोत्तर एवं परीक्षा-अभ्यास"
       },
       {
         "id": "mcq-practice",
-        "label": "MCQ Practice"
+        "label": "बहुविकल्पीय प्रश्न (MCQ)"
       },
       {
         "id": "revision-points",
-        "label": "Revision Points"
-      },
-      {
-        "id": "mock-test",
-        "label": "Mock Test"
-      },
-      {
-        "id": "practice-recall",
-        "label": "Practice & Recall"
+        "label": "पुनरावृत्ति बिंदु"
       }
-    ]
+    ],
+    "dayCount": 60
   },
   "seoDefaults": {
-    "title": "Hindi Sahitya Preparation | GyanGem",
-    "description": "Hindi Sahitya study resources organized by day."
+    "title": "हिंदी साहित्य अध्ययन कार्यक्रम | GyanGem",
+    "description": "हिंदी साहित्य के दिनवार अध्ययन नोट्स, प्रश्नोत्तर, MCQ और पुनरावृत्ति बिंदु।"
   },
-  "publicationStatus": "planned",
-  "contentSchemaVersion": "2.0"
+  "publicationStatus": "active",
+  "contentSchemaVersion": "2.0",
+  "contentProtection": true,
+  "enhancedNavigation": true,
+  "syllabusPath": "syllabus/"
 }
