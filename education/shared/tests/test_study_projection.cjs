@@ -42,7 +42,7 @@ function render(data,projection,section){
 function same(a,b,message){assert.equal(JSON.stringify(a),JSON.stringify(b),message);}
 const totals={days:0,sections:0,visible:0,groups:0,tables:0,ordinals:0,changedTabs:0,assertionRuleBoxes:0};
 const highlightedDays=new Set();
-for(const folder of ["dyeo","telangana-history-geography"]){
+for(const folder of ["dyeo","telangana-history-geography","hindi-sahitya"]){
  const base=path.join(education,folder), config=JSON.parse(fs.readFileSync(path.join(base,"config.json")));
  for(const day of config.navigation.publishedDays){
   const filename=path.join(base,"content",`day-${String(day).padStart(2,"0")}.json`),data=JSON.parse(fs.readFileSync(filename,"utf8"));

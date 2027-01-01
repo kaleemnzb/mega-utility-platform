@@ -64,7 +64,7 @@ for (const config of programmes.values()) {
     assert.equal(config.publicationStatus, "active");
     assert.equal(config.navigation.dayCount, 45);
     assert.deepEqual(config.navigation.publishedDays, Array.from({ length: 45 }, (_, i) => i + 1));
-  } else if (config.id === "computer-science") {
+  } else if (["computer-science", "hindi-sahitya"].includes(config.id)) {
     assert.equal(config.publicationStatus, "active");
     assert.equal(config.navigation.dayCount, 60);
     assert.deepEqual(config.navigation.publishedDays, Array.from({ length: 60 }, (_, i) => i + 1));
