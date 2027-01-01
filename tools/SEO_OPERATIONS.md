@@ -32,7 +32,7 @@ python3 tools/render_utility_directory.py
 python3 tools/site_seo.py generate
 python3 tools/site_seo.py check
 ```
-PRs run validation and build without deploying. A weekly scheduled audit
+PRs run validation and build without deploying. Jekyll excludes repository instructions, the education architecture README and this operations guide so they cannot become unintended indexable website pages. A weekly scheduled audit
 reports technical issues in the Actions summary and JSON report, without
 deploying or changing main. For Search Console: review Pages indexing,
 Sitemaps, and Performance reports (queries, landing pages, impressions,
