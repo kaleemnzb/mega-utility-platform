@@ -1,0 +1,13 @@
+# This is a static HTML site. Do not turn repository instructions and
+# architecture/operations documentation into public Jekyll pages.
+exclude:
+  - AGENTS.md
+  - education/README.md
+  - tools/SEO_OPERATIONS.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby

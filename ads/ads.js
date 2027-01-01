@@ -19,7 +19,13 @@
       document.body.getAttribute("data-gg-ads-eligible") === "true";
   }
 
-  // Only the public URL path is used. No cookies, query, hash, storage or referrer.
+  // The user's browser-local display preference is not advertising consent.
+  function promotionsHidden() {
+    try { return window.localStorage.getItem("gyangem.contextual-promotions") === "hide"; }
+    catch (_) { return false; }
+  }
+
+  // Only the public URL path is used for contextual selection.
   function contexts() {
     var path = location.pathname.replace(/\/(?:index\.html)?$/, "").replace(/^\//, "");
     if (!path || path === "index.html") return ["home"];
@@ -109,6 +115,11 @@
     var copy = document.createElement("div");
     copy.className = "gg-ad-copy";
     copy.append(label(name), heading, description, disclosure);
+    var preferences = document.createElement("a");
+    preferences.href = "/privacy-policy.html#privacy-choices";
+    preferences.textContent = "Privacy choices";
+    preferences.className = "gg-ad-privacy";
+    copy.appendChild(preferences);
     panel.append(copy, link);
     slot.replaceChildren(panel);
     slot.setAttribute("aria-label", name);
@@ -201,6 +212,9 @@
     var config = window.GyanGemAdsConfig;
     if (!config || config.enabled !== true) return;
     var pageContexts = contexts();
+    if (promotionsHidden()) {
+      document.querySelectorAll(SLOT + '[data-gg-ad-mode="affiliate"], ' + SLOT + '[data-gg-ad-mode="sponsored"]').forEach(hide);
+    }
     var slots = Array.from(document.querySelectorAll(SLOT));
     var isLesson = /^education\/[a-z0-9-]+\/day-\d+$/.test(pageContexts[0] || "");
     var maximum = isLesson ? 2 : 1; // Deliberately conservative, not an ad quota.
@@ -222,6 +236,7 @@
       var rule = placementFor(config, key, pageContexts);
       if (!rule || own(config.providers, rule.mode) !== true) return;
       if (rule.mode === "affiliate" || rule.mode === "sponsored") {
+        if (promotionsHidden()) return;
         var campaign = approvedCampaign(config, rule, rule.mode);
         if (!campaign) return;
         showPromotion(slot, rule.mode, campaign);
@@ -240,6 +255,9 @@
   }
 
   document.addEventListener("gyangem:consentchange", initialize);
+  window.addEventListener("storage", function (event) {
+    if (event.key === "gyangem.contextual-promotions" || event.key === null) initialize();
+  });
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
