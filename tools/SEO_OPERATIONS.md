@@ -1,0 +1,54 @@
+# GyanGem SEO operations
+
+This repository's public HTML is the source of truth. The sitemap generator
+includes canonical, crawlable, published pages; excludes redirects, drafts,
+noindex and duplicate aliases; preserves the existing exclusion of the three
+linked legal pages; and checks for broken internal links and orphan pages.
+It does not manufacture last-modified dates, request indexing, or transmit
+visitor data. The utility catalogue has a crawlable static view generated
+from the existing JavaScript data. Day-based publication requires the active
+programme and the publishedDays gate (including the Telugu language gate).
+
+## One-time Pages activation
+
+1. Merge the reviewed PR. Confirm the SEO PR check and build pass.
+2. In repository Settings > Pages > Build and deployment, choose **GitHub
+   Actions** as Source. Keep the existing custom domain, HTTPS setting and
+   Search Console verification tag. Do not add a separate starter workflow.
+3. In Actions, select **Sitemap, SEO checks and Pages deployment**, run it
+   on main, and verify the successful deployment. If there is a build or
+   deployment failure, investigate before retrying; the previous deployed
+   artifact remains available. The owner can revert to the previous branch
+   source if necessary.
+4. Check https://www.gyangem.com/sitemap.xml and the Search Console sitemap
+   report. Do not delete or resubmit the property on every new publication.
+
+Every main push after activation rebuilds the directory and sitemap from
+the actual site before deployment. The checked-in sitemap is a snapshot;
+the deployed artifact is authoritative. When publishing manually with
+branch source, run the same generators and commit their results first:
+```
+python3 tools/render_utility_directory.py
+python3 tools/site_seo.py generate
+python3 tools/site_seo.py check
+```
+PRs run validation and build without deploying. A weekly scheduled audit
+reports technical issues in the Actions summary and JSON report, without
+deploying or changing main. For Search Console: review Pages indexing,
+Sitemaps, and Performance reports (queries, landing pages, impressions,
+clicks, CTR and average position). Actual Google indexing and ranking are
+not inferred from sitemap eligibility. The property owner must connect
+read access or supply exports for analysis. Compare comparable periods
+and prioritise relevant low-CTR/high-impression pages and valid index errors.
+
+## Monetisation readiness
+
+Contextual owner-approved Amazon recommendations remain labelled and
+optional; visitors can hide them locally. The display preference is not a
+CMP, advertising consent or a tracking identifier. AdSense and sponsorship
+stay disabled. Before applying/activating: verify policy accuracy,
+responsible operator identity and an appropriate privacy-rights request
+channel, review child-directed surfaces and current advertiser policies,
+obtain genuine publisher/site approval and IDs, implement required CMP
+and regional consent choices, verify ads.txt and test withdrawal. No live
+Google ad requests, invented IDs or placeholder contacts.

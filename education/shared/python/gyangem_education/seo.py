@@ -111,8 +111,8 @@ def dashboard_metadata(config):
         return (f"Telangana Studies: {count}-Day Exam Preparation | GyanGem",
                 f"Study Telangana history, geography, the statehood movement, culture and heritage with {count} days of notes, practice questions and revision.")
     if page_language(config).split("-")[0] == "hi":
-        return (f"{subject}: {count}-दिवसीय अध्ययन कार्यक्रम | GyanGem",
-                f"{subject} का {count}-दिवसीय अध्ययन कार्यक्रम। प्रकाशित पाठ दिनवार पढ़ें।")
+        return (f"{subject}: {count}-दिवसीय अध्ययन योजना, नोट्स व MCQ | GyanGem",
+                f"{subject} के {count} दिनों में विस्तृत नोट्स, प्रश्नोत्तर, बहुविकल्पीय प्रश्न और पुनरावृत्ति बिंदु दिनवार पढ़ें।")
     return f"{subject}: {count}-Day Study Plan | GyanGem", clean(config["description"])
 
 

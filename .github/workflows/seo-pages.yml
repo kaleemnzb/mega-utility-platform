@@ -1,0 +1,106 @@
+name: Sitemap, SEO checks and Pages deployment
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 3 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: seo-pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate crawlable directory and sitemap
+        run: |
+          python3 -m unittest discover -s tools -p test_site_seo.py
+          node --test tests/privacy-preferences.test.cjs
+          python3 tools/render_utility_directory.py
+          python3 tools/site_seo.py generate --report "$RUNNER_TEMP/gyangem-seo.json"
+          python3 tools/site_seo.py check
+      - name: Technical SEO report
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/gyangem-seo.json" ]; then
+            echo '## Technical SEO audit' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/gyangem-seo.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: technical-seo-report
+          path: ${{ runner.temp }}/gyangem-seo.json
+          if-no-files-found: ignore
+      - name: Check Pages publication source
+        id: mode
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {data} = await github.rest.repos.getPages(context.repo);
+            core.setOutput('mode', data.build_type);
+            if (data.build_type !== 'workflow') {
+              core.notice('Branch-source Pages is unchanged. Owner must select GitHub Actions in Settings > Pages to enable automated publication.');
+            }
+      - uses: actions/configure-pages@v5
+        if: steps.mode.outputs.mode == 'workflow'
+      - name: Build using GitHub Pages Jekyll
+        if: github.event_name != 'schedule'
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Validate built website before deployment
+        if: github.event_name != 'schedule'
+        run: |
+          python3 tools/site_seo.py check --root _site
+          python3 tools/render_utility_directory.py --root _site --check
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Verification(HTMLParser):
+              values = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta" and a.get("name") == "google-site-verification":
+                      self.values.append(a.get("content"))
+          def values(path):
+              p = Verification()
+              p.values = []
+              p.feed(Path(path).read_text())
+              return p.values
+          original = values("index.html")
+          assert len(original) == 1 and original[0] and original == values("_site/index.html"), "Search Console verification tag lost"
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.mode == 'workflow'
+        with:
+          path: _site
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && needs.validate.outputs.pages_mode == 'workflow' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -135,6 +135,9 @@ Use approved text, no implied endorsements, unauthorised imagery, or
 unverified prices. Links are explicit, keyboard accessible, labelled, and
 rel="sponsored noopener noreferrer"; no background merchant requests,
 automatic redirects, cookie reads, pixels or remote promotional images.
+Visitors can show or hide contextual recommendations via the Privacy Policy.
+The only local-storage value read by the promotion engine is that display
+preference; it is never used for targeting or Google advertising consent.
 
 Before AdSense: complete publisher/site approval and verification, privacy
 contact and policy, ads.txt if required, current policy and audience review,
