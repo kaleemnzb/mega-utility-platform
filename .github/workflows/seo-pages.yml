@@ -97,6 +97,9 @@ jobs:
           node --test tests/search.test.mjs
           npm install --prefix "$RUNNER_TEMP/gg-search" --no-save --no-package-lock --no-audit --no-fund pagefind@1.4.0 playwright@1.56.1
           python3 tools/build_search_records.py --root _site --output "$RUNNER_TEMP/gg-search-records.json"
+          # The Jekyll container creates _site as root. Grant the runner
+          # ownership only of the new generated search directory, not the site.
+          sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" _site/pagefind
           node tools/build_search_index.mjs "$RUNNER_TEMP/gg-search-records.json" _site/pagefind "$RUNNER_TEMP/gg-search/node_modules/pagefind/lib/index.js"
       - name: Verify search before deployment
         if: github.event_name != 'schedule'
