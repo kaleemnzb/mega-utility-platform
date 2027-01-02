@@ -4,6 +4,9 @@ exclude:
   - AGENTS.md
   - education/README.md
   - tools/SEO_OPERATIONS.md
+  - tools/build_search_records.py
+  - tools/build_search_index.mjs
+  - tools/test_search_records.py
   - Gemfile
   - Gemfile.lock
   - node_modules

@@ -3,6 +3,31 @@
     "use strict";
 
     if (typeof document === "undefined") return;
+    // Keep the study navigation unchanged; a small separate link group
+    // provides global search and the current lesson's exact search scope.
+    const canonical = document.querySelector?.('link[rel="canonical"]');
+    const main = document.querySelector?.("main");
+    if (canonical && main) {
+        const path = new URL(canonical.href).pathname;
+        if (path.startsWith("/education/") && !main.querySelector("[data-gg-study-search]")) {
+            const group = document.createElement("nav");
+            group.setAttribute("data-gg-study-search", "");
+            group.setAttribute("aria-label", "Study search");
+            group.style.cssText = "display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:16px;";
+            const global = document.createElement("a");
+            global.href = "/search.html";
+            global.textContent = "Search GyanGem";
+            group.append(global);
+            if (/\/(?:day|lesson)-\d+\//.test(path)) {
+                const within = document.createElement("a");
+                within.href = "/search.html?" + new URLSearchParams({ within: path });
+                within.textContent = "Search this lesson";
+                group.append(within);
+            }
+            main.prepend(group);
+        }
+    }
+
     const toggle = document.getElementById("gg-sidebar-toggle");
     const panel = document.getElementById("gg-days-panel");
     const dashboard = panel && panel.closest(".dashboard");

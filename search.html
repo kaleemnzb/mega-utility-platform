@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search GyanGem | Study materials, tools and games</title>
+  <meta name="description" content="Find study material, notes, practice questions, school lessons, free tools and brain games on GyanGem.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#493326">
+  <link rel="canonical" href="https://www.gyangem.com/search.html">
+  <link rel="stylesheet" href="/assets/search.css">
+  <script type="module" src="/assets/search.js"></script>
+</head>
+<body>
+  <header class="site-head"><div class="wrap head-inner">
+    <a class="brand" href="/">GyanGem</a>
+    <nav aria-label="Main navigation"><a href="/#subjects">Subjects</a><a href="/utility-tools.html">Utility Tools</a><a href="/brain-gym.html">Brain Gym</a></nav>
+  </div></header>
+  <main class="wrap">
+    <h1>Search GyanGem</h1>
+    <p class="intro">Find topics, explanations, questions, school lessons, tools and games.</p>
+    <form id="search-form" role="search">
+      <label for="query" class="sr-only">Search GyanGem</label>
+      <div class="query-row"><div class="query-wrap">
+        <input type="search" id="query" name="q" autocomplete="off" maxlength="160" placeholder="Try Boolean Algebra, आदिकाल or PDF merger" aria-describedby="suggestion-label">
+        <div id="suggestion-box" hidden><p id="suggestion-label">Suggested pages</p><ul id="suggestions"></ul></div>
+      </div><button type="submit" id="submit">Search</button></div>
+      <fieldset class="filters"><legend>Filter results</legend>
+        <label>Category<select name="category" data-filter="Category"><option value="">All categories</option></select></label>
+        <label>Programme<select name="programme" data-filter="Programme"><option value="">All programmes</option></select></label>
+        <label>Subject<select name="subject" data-filter="Subject"><option value="">All subjects</option></select></label>
+        <label>Class<select name="class" data-filter="Class"><option value="">All classes</option></select></label>
+        <label>Language / medium<select name="medium" data-filter="Medium"><option value="">All languages</option></select></label>
+        <label>Content type<select name="type" data-filter="Type"><option value="">All types</option></select></label>
+        <button class="secondary" id="clear" type="button">Clear filters</button>
+      </fieldset>
+      <p id="scope" hidden><span id="scope-title"></span> <button type="button" id="clear-scope" class="text-button">Search everywhere</button></p>
+    </form>
+    <p id="status" role="status" aria-live="polite">Loading search…</p>
+    <div id="correction" hidden></div>
+    <ol id="results" aria-label="Search results"></ol>
+    <button id="more" type="button" class="secondary" hidden>Show more results</button>
+    <noscript><p>Search requires JavaScript. Browse the <a href="/#subjects">subjects</a> or <a href="/utility-tools.html">utility tools</a> instead.</p></noscript>
+  </main>
+  <footer class="wrap"><a href="/">GyanGem home</a> · <a href="/privacy-policy.html">Privacy Policy</a></footer>
+</body>
+</html>
