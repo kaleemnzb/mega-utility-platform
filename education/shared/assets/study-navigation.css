@@ -221,3 +221,36 @@ html[lang="hi"] .reading-body.reading-normalized {
 }
 html[lang="hi"] .source-subsection h3 { font-size: 22px; }
 html[lang="hi"] .source-subsection h4:not(.study-heading):not(.study-subheading) { font-size: 19px; }
+
+/* Match the approved Hindi readability treatment for the three established
+   day-based programmes. The canonical route scopes standalone lessons and
+   translated lessons; programme markers also scope dashboard reading panes.
+   Do not inflate navigation, utility pages or school lesson layouts. */
+html:is([data-programme="dyeo"], [data-programme="computer-science"], [data-programme="telangana-studies"],
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/dyeo/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/computer-science/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/telangana-history-geography/"])) .source-part {
+    --education-body-size: 21px;
+    --education-table-size: 19px;
+}
+html:is([data-programme="dyeo"], [data-programme="computer-science"], [data-programme="telangana-studies"],
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/dyeo/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/computer-science/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/telangana-history-geography/"])) .reading-body {
+    --education-compact-body-size: 19px;
+    --education-compact-table-size: 18px;
+}
+html:is([data-programme="dyeo"], [data-programme="computer-science"], [data-programme="telangana-studies"],
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/dyeo/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/computer-science/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/telangana-history-geography/"])) .reading-body.reading-normalized {
+    font-size: clamp(18px, calc(1.1vw + 3px), 20px);
+}
+html:is([data-programme="dyeo"], [data-programme="computer-science"], [data-programme="telangana-studies"],
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/dyeo/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/computer-science/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/telangana-history-geography/"])) .source-subsection h3 { font-size: 22px; }
+html:is([data-programme="dyeo"], [data-programme="computer-science"], [data-programme="telangana-studies"],
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/dyeo/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/computer-science/"]),
+    :has(head > link[rel="canonical"][href^="https://www.gyangem.com/education/telangana-history-geography/"])) .source-subsection h4:not(.study-heading):not(.study-subheading) { font-size: 19px; }
