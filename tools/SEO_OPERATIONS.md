@@ -52,3 +52,32 @@ channel, review child-directed surfaces and current advertiser policies,
 obtain genuine publisher/site approval and IDs, implement required CMP
 and regional consent choices, verify ads.txt and test withdrawal. No live
 Google ad requests, invented IDs or placeholder contacts.
+
+## On-site search
+
+The homepage search opens `/search.html`; the existing utility directory
+keeps its own focused filter. The shared study navigation includes a global
+search link and a lesson-scoped link. Every non-scheduled Pages build extracts
+searchable text from the validated sitemap, including actual stable academic
+section IDs, and generates a local Pagefind index. The temporary full records
+are never published. Only Pagefind's bundled static index and a title
+suggestion catalogue are deployed. No hosted search service, API keys, query
+telemetry or visitor account permissions are needed.
+
+The index covers the approved public HTML only; no drafts, private resources,
+noindex pages or unpublished JSON content. Search results are noindex and
+link to existing canonical URLs and real sections. Cross-language search
+uses one index with separate verified language/medium filters, exact native
+script matching, curated transliteration aliases and bounded Latin-script
+title spelling suggestions. It does not claim full multilingual stemming,
+arbitrary translation, or AI semantic answers. Mixed question sets are
+labelled question practice, not authenticated PYQs; difficulty isn't inferred.
+Class and subject filters are derived from actual published routes. Newly
+published study sections, classes and utility/game catalogue entries are
+incorporated automatically on main deployments.
+
+The CI browser check verifies representative real searches, deep links,
+mobile layout, safe rendering, and no external search requests before
+the Pages artifact is uploaded. A failing search build/test stops deployment;
+the previous production artifact remains available. Search is distinct from
+Google Search Console: the on-site index does not guarantee Google ranking.

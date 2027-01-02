@@ -86,6 +86,26 @@ jobs:
           original = values("index.html")
           assert len(original) == 1 and original[0] and original == values("_site/index.html"), "Search Console verification tag lost"
           PY
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule'
+        with:
+          node-version: '22'
+      - name: Build local-only search index from the deployed sitemap
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -m unittest discover -s tools -p test_search_records.py
+          node --test tests/search.test.mjs
+          npm install --prefix "$RUNNER_TEMP/gg-search" --no-save --no-package-lock --no-audit --no-fund pagefind@1.4.0 playwright@1.56.1
+          python3 tools/build_search_records.py --root _site --output "$RUNNER_TEMP/gg-search-records.json"
+          # The Jekyll container creates _site as root. Grant the runner
+          # ownership only of the new generated search directory, not the site.
+          sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" _site/pagefind
+          node tools/build_search_index.mjs "$RUNNER_TEMP/gg-search-records.json" _site/pagefind "$RUNNER_TEMP/gg-search/node_modules/pagefind/lib/index.js"
+      - name: Verify search before deployment
+        if: github.event_name != 'schedule'
+        run: |
+          "$RUNNER_TEMP/gg-search/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/gg-search/node_modules" node tests/search.browser.cjs _site
       - uses: actions/upload-pages-artifact@v3
         if: steps.mode.outputs.mode == 'workflow'
         with:
