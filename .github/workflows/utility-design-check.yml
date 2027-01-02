@@ -31,6 +31,7 @@ on:
       - 'assets/homepage-marquee.js'
       - 'education/shared/python/gyangem_education/html_rendering.py'
       - 'tests/site-presentation.browser.cjs'
+      - 'tests/navigation-type.browser.cjs'
       - 'tests/utility-design.browser.cjs'
       - '.github/workflows/utility-design-check.yml'
 permissions:
@@ -54,6 +55,7 @@ jobs:
           BASE_SHA: ${{ github.head_ref == 'feature/clickable-preview-cards' && github.event.pull_request.base.sha || '' }}
 
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/site-presentation.browser.cjs
+      - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/navigation-type.browser.cjs
 
       - run: node education/shared/tests/test_study_navigation.cjs
       - run: NODE_PATH="$RUNNER_TEMP/gg-utility-browser/node_modules" node tests/study-navigation.browser.cjs
